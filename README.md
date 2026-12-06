@@ -4,7 +4,7 @@
 
 ### Counterfactual Physical AI Visual Task Factory, Dual-Route Independent Geometry Verifier & Anti-Shortcut VLM/VLA Evaluation Harness
 
-**Built for Innodata AI Hackathon 2026 — Track 2: Visual Task Factory · *Beyond the Caption* for Physical AI**
+**Innodata AI Hackathon 2026 · Track 2: Visual Task Factory (*Beyond the Caption* for Physical AI)**
 
 [![Open In Colab](https://img.shields.io/badge/Open_in_Colab-Zero--Docker_Live_Demo-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)
 [![Live Showcase](https://img.shields.io/badge/Live_Web_Demo-5--Chapter_Judge_Showcase-0284C7?style=for-the-badge)](https://rhudhresh.github.io/physiologic-3d/)
@@ -20,7 +20,7 @@
   <img src="figures/innodata_track2_architecture_scorecard.png" alt="PhysioLogic-3D Innodata Track 2 Executive Proof Scorecard showing 1,242 G1-G6 checks passed, 20/20 adversarial mutants killed, Harbor 0.25.0 Oracle 1.0/No-Op 0.0, +37.2 pp visual grounding gap, and 48.0s live zero-Docker Colab replay" width="98%">
 </p>
 
-> **Verified Live on Google Colab (`results/colab_live_verification.json`)**: Fresh zero-Docker headless OSMesa replay regenerated all **40 proof cases**, passed **1,242 / 1,242** applicable assertions (`G1–G6`), killed **20 / 20** adversarial corruptions (`G7`) in **47.96 s**, passed **30 automated unit tests**, and verified **0.062 mm / 0.064 mm** optical 3D sphere-fit alignment against MuJoCo 1 ms replay.
+> **Verified on Google Colab (`results/colab_live_verification.json`)**: A fresh headless OSMesa run (no Docker) regenerated all **40 proof cases**, passed **1,242 / 1,242** applicable checks (`G1–G6`), caught **20 / 20** adversarial corruptions (`G7`) in **47.96 s**, passed **30 automated unit tests**, and matched optical 3D sphere fits to MuJoCo 1 ms replay within **0.062 mm / 0.064 mm**.
 
 ---
 
@@ -28,13 +28,13 @@
 
 **0% LLM-written answers · 0% generative-AI images · Zero benchmark contamination.**
 
-Standard Vision-Language Model (VLM) benchmarks suffer from the **text-shortcut fallacy** and **silent failures**—models sound fluent while exploiting language priors, option **placement bias**, or majority-class shortcuts instead of grounding answers in 3D physics. Meanwhile, synthetic visual task generators often suffer from **circular verification** (the generator grades itself from its own metadata) and **2D monocular pixel-grid approximation errors**.
+Standard Vision-Language Model (VLM) benchmarks are easy to game. Models fall into the **text-shortcut fallacy** and produce **silent failures**, sounding confident while leaning on language priors, option **placement bias**, or majority-class guesses instead of 3D physics. On the synthetic side, many visual task generators suffer from **circular verification** (grading outputs from their own simulator metadata) and **2D monocular pixel-grid approximation errors**.
 
-**PhysioLogic-3D** is a deterministic, **seed-driven Physical AI Visual Task Factory** built on **MuJoCo** with **integrity by construction**. For any integer seed, it synthesizes paired **Exocentric + Egocentric/Wrist 3D camera views**, **2D world-frame engineering blueprints**, **Set-of-Mark (SoM) overlays**, **axial metric depth**, and **pixel-level segmentation**—testing whether **VLMs**, **Vision-Language-Action (VLA) policies**, and **World Models** can pass three non-negotiable physical grounding tests:
+**PhysioLogic-3D** is a deterministic, **seed-driven Physical AI Visual Task Factory** built on **MuJoCo** with **integrity by construction**. Given any integer seed, it renders paired **Exocentric + Egocentric/Wrist 3D camera views**, **2D world-frame engineering blueprints**, **Set-of-Mark (SoM) overlays**, **axial metric depth**, and **pixel-level segmentation**. Each case tests whether **VLMs**, **Vision-Language-Action (VLA) policies**, and **World Models** handle three physical grounding behaviors:
 
 1. **Revise** when a **minimal-pair physical geometry edit** (including **3D frame chirality / handedness** flips) crosses the decision boundary (`base` → `critical_flip`).
-2. **Preserve** when only a **visual nuisance** (lighting/appearance) changes (`base` → `nuisance_keep`).
-3. **Abstain (`CANNOT_DETERMINE`)** when **occlusion** makes two opposite latent physical worlds produce **byte-identical public camera views and blueprints** (`unanswerable_occluded`).
+2. **Preserve** when only a **visual nuisance** (lighting or appearance) changes (`base` → `nuisance_keep`).
+3. **Abstain (`CANNOT_DETERMINE`)** when **occlusion** forces two opposite hidden physical worlds to render **byte-identical public camera views and blueprints** (`unanswerable_occluded`).
 
 ### How PhysioLogic-3D Compares Against Existing Visual Task Factories
 
@@ -45,23 +45,27 @@ Standard Vision-Language Model (VLM) benchmarks suffer from the **text-shortcut 
 | **Executable Adversarial Self-Test** | Static gate checklist | Static gate checklist | **Live `20/20` Mutation Audit (`G7`: gravity off, depth swap, reflected basis)** |
 | **Certified Epistemic Abstention** | None or heuristic blur/cloud | Heuristic occlusion ratio | **Dual-World Counterworld Replay (`0` px + Identical Public Views)** |
 | **Anti-Shortcut VLM Harness + Post-Training Loop** | Single-pass accuracy | Dataset only | **4-Rotation `CircularEval` + QLoRA Shortcut Audit + RLVR Recovery Vectors** |
-| **Turnkey Packaging & Zero-Friction Live Demo** | CLI or static repo | HF dataset only | **Harbor 0.25.0 (`1.0`/`0.0`) + Zero-Docker Colab HTTPS Lab + Static Showcase** |
+| **Packaging & Reproducible Live Demo** | CLI or static repo | HF dataset only | **Harbor 0.25.0 (`1.0`/`0.0`) + Zero-Docker Colab HTTPS Lab + Static Showcase** |
 
-> **Explicit Architectural Scope (`3,540` Total Audited Physical AI Rows)**: PhysioLogic-3D ships three clearly separated, strictly seed-isolated suites—**(1) the 40-Case Geometric Proof Kernel** (`proof/`, `validator/`), where dual-timestep physics replay (`G1`), independent depth ray back-projection (`G2`, `0.062 mm` accuracy), dual-world byte-identical occlusion proof, and `20/20` mutation auditing mathematically certify two settled sphere-order routes; **(2) the 2,000-Scene Four-Pillar Physical AI Benchmark** (`generator/`, `500` held-out eval + `1,500` SFT, `46/46` gates passed), extending MuJoCo physics verification to exo-to-ego frames, stack contact dynamics, grasp clearance, and rollout failures; and **(3) the 1,500-Row Seed-Isolated RLVR Recovery Corpus** (`export_recovery.py`, `30/30` gates passed, `375` mm-precision signed recovery vectors). Everything runs **1-click inside Google Colab** with zero Docker and zero local GPU required.
+> **Scope and Suite Separation (`3,540` Audited Physical AI Rows)**: PhysioLogic-3D keeps three seed-isolated suites separate so verification claims stay clear.
+> 1. **40-Case Geometric Proof Kernel** (`proof/`, `validator/`): certifies two settled sphere-order routes via dual-timestep physics replay (`G1`), independent depth ray back-projection (`G2`, `0.062 mm` error), dual-world byte-identical occlusion proof, and `20/20` mutation auditing.
+> 2. **2,000-Scene Four-Pillar Physical AI Benchmark** (`generator/`): `500` held-out evaluation scenes and `1,500` SFT scenes (`46/46` gates passed), extending MuJoCo physics verification to exo-to-ego frames, stack contact dynamics, grasp clearance, and rollout failures.
+> 3. **1,500-Row Seed-Isolated RLVR Recovery Corpus** (`export_recovery.py`): adaptation split (`30/30` gates passed) with `375` mm-precision signed recovery vectors.
+> Everything runs in Google Colab with no Docker and no local GPU.
 
 ---
 
 ## Industrial Sensor Telemetry & Adversarial Mutation Kill Matrix
 
 ### 6-Panel Multimodal Sensor & Gate `G2` 3D Ray Back-Projection Telemetry
-Rendered directly from a live Google Colab OSMesa capture (`triplet-000-base`, Seed `42`), showing **Exocentric RGB**, **Egocentric Wrist RGB**, **Axial Metric Depth Heatmap (`depth.npy`)**, **Integer Instance Segmentation (`seg_id.npy`)**, **Synchronized 2D Orthographic Blueprint**, and **Gate `G2` Independent 3D Depth Ray Back-Projection Sphere Fit** (`0.062 mm` / `0.064 mm` error vs. MuJoCo 1 ms physics replay — zero access to simulator poses):
+Captured from a live Google Colab OSMesa run (`triplet-000-base`, Seed `42`). Panels show **Exocentric RGB**, **Egocentric Wrist RGB**, **Axial Metric Depth (`depth.npy`)**, **Integer Instance Segmentation (`seg_id.npy`)**, the **2D Orthographic Blueprint**, and the **Gate `G2` Independent 3D Depth Ray Back-Projection Sphere Fit** (`0.062 mm` / `0.064 mm` error against MuJoCo 1 ms replay, reading zero simulator poses):
 
 <p align="center">
   <img src="figures/industrial_sensor_telemetry_panel.png" alt="6-panel industrial sensor telemetry showing Exocentric RGB, Wrist RGB, Axial Metric Depth Heatmap, Integer Instance Segmentation, 2D Engineering Blueprint, and 3D Ray Back-Projection Sphere Fit with 0.062mm optical alignment" width="98%">
 </p>
 
 ### Gate `G7` Adversarial Mutation Kill Matrix (`20 / 20` Corruptions Killed · Defense-in-Depth)
-Every single one of the **20 preregistered adversarial corruptions** (zero gravity, physical/pixel near-ties, blank RGB/blueprint, zero focal length, reflected camera chirality, swapped native depth buffer, negative depth, erased target masks, detached IDs, altered critical question) is injected against a real passing triplet and killed at its target invariant gate (with secondary defense-in-depth co-triggers shown in blue):
+All **20 preregistered adversarial corruptions** (zero gravity, physical and pixel near-ties, blank RGB or blueprint, zero focal length, reflected camera chirality, swapped depth buffer, negative depth, erased target masks, detached IDs, altered critical question) are injected into a passing triplet and caught at their target invariant gate. Secondary defense-in-depth triggers appear in blue:
 
 <p align="center">
   <img src="figures/mutation_kill_matrix_heatmap.png" alt="20x6 Adversarial Mutation Kill Matrix Heatmap showing 20 of 20 preregistered corruptions killed across verification gates G1 through G6" width="94%">
@@ -69,7 +73,12 @@ Every single one of the **20 preregistered adversarial corruptions** (zero gravi
 
 ---
 
-## Live Demo Showcase (Real Rendered Screenshots)
+## Live Demo Showcase (Auto-Playing Walkthrough & Screenshots)
+
+### Zero-Click Animated Walkthrough (Counterfactual Triplet, Occlusion Proof, Optical Depth & 20/20 Audit)
+<p align="center">
+  <img src="figures/physiologic3d_demo_walkthrough.gif" alt="Auto-playing 8-frame walkthrough of PhysioLogic-3D showing Seed 42 Base, Critical Flip, Nuisance Keep, Occluded CANNOT_DETERMINE, Gate G2 Optical Depth Back-Projection, 20/20 Mutation Kill Matrix, and QLoRA Stack Collapse Heatmap" width="92%">
+</p>
 
 ### 1. Interactive Geometry Proof Lab (`demo/server.py` → `/`)
 Enter **any seed** to synthesize a fresh minimal-pair counterfactual triplet + occluded case on the fly, toggle **Exocentric/Wrist 3D views** vs. **2D Plan/Elevation Blueprints**, inspect the **independent optical depth/segmentation measurements**, and click **Run corruption audit** to execute the live 20-mutant verifier self-test.
@@ -79,14 +88,14 @@ Enter **any seed** to synthesize a fresh minimal-pair counterfactual triplet + o
 </p>
 
 ### 2. Side-by-Side Counterfactual & Occlusion Comparator
-Inspect all four cases (`Base`, `Critical flip`, `Nuisance keep`, `Occluded`) simultaneously to verify that the **question and choices remain 100% locked** while geometry flips the answer, lighting preserves it, and occlusion mathematically forces `CANNOT_DETERMINE`.
+Inspect all four cases (`Base`, `Critical flip`, `Nuisance keep`, `Occluded`) side by side. The **question and choices stay 100% locked** while geometry flips the answer, lighting preserves it, and occlusion forces `CANNOT_DETERMINE`.
 
 <p align="center">
   <img src="demo-review/live-comparison.png" alt="Side-by-side comparison of Base, Critical Flip, Nuisance Keep, and Occluded blueprint views showing answer transitions" width="92%">
 </p>
 
 ### 3. Five-Chapter Judge Showcase (`demo/server.py` → `/showcase` & [Live GitHub Pages](https://rhudhresh.github.io/physiologic-3d/))
-An interactive, rubric-structured briefing built specifically for hackathon reviewers—paired with our **[Live 10-Slide Interactive HTML Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**—explicitly separating **live verification runs**, **saved model experiments**, **anti-shortcut diagnostics**, and **open experimental bounds**.
+A rubric-mapped briefing paired with the **[Live 10-Slide Interactive HTML Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**. It keeps **live verification runs**, **saved model experiments**, **anti-shortcut diagnostics**, and **open experimental bounds** clearly separated.
 
 <p align="center">
   <img src="demo-review/showcase-desktop.png" alt="PhysioLogic-3D 5-Chapter Judge Showcase mapped directly to the Innodata Track 2 evaluation rubric" width="92%">
@@ -142,7 +151,7 @@ Within each matched triplet, the **question and answer choices remain 100% locke
 
 ## Four-Pillar Physical AI Benchmark (2,000 Seed-Isolated Scenes)
 
-Alongside the Geometric Proof Edition, PhysioLogic-3D delivers a **2,000-scene Four-Pillar Physical AI corpus** (`500` held-out evaluation + `1,500` adaptation SFT, strictly seed-isolated, `46/46` integrity checks passed) spanning **5 difficulty tiers** with paired **Raw RGB** and **Set-of-Mark (SoM)** overlays:
+Alongside the Geometric Proof Edition, the repository includes a **2,000-scene Four-Pillar Physical AI corpus** (`500` held-out evaluation + `1,500` adaptation SFT, strictly seed-isolated, `46/46` integrity checks passed) across **5 difficulty tiers**, with paired **Raw RGB** and **Set-of-Mark (SoM)** overlays:
 
 | Pillar | Physical AI / VLA / World Model Capability | Controlled Variation Axis | Scope of Physics Verification |
 | :--- | :--- | :--- | :--- |
@@ -162,7 +171,7 @@ Alongside the Geometric Proof Edition, PhysioLogic-3D delivers a **2,000-scene F
 
 ## Empirical Evaluation: Visual Grounding Gap & Shortcut Audit
 
-We report **every model evaluation transparently**—explicitly separating diagnostic probes, constrained-logit GPU benchmarks, and strict structured-JSON CircularEval pilots to demonstrate how PhysioLogic-3D exposes silent failures.
+Every model evaluation is reported separately across diagnostic probes, constrained-logit GPU benchmarks, and strict structured-JSON CircularEval pilots so silent failures stay visible rather than averaged away.
 
 ### A. Visual Grounding Gap (`A - B`) & Qwen2.5-VL-3B Derivation QLoRA (500 Held-Out Scenes)
 
@@ -173,8 +182,8 @@ We report **every model evaluation transparently**—explicitly separating diagn
 | **C0 / C1 · Set-of-Mark Overlays** | 25.2% | 76.4% | 24.6% | **42.6%** *(+18.0 pp, 95% CI [+13.2, +22.8])* |
 | **Visual Grounding Gap (`A - B`)** | 0.0 pp | **+37.2 pp** *([+32.8, +41.4])* | −3.0 pp *([−6.4, +0.4])* | — |
 
-> **Key Scientific Finding — Catching Majority-Label Silent Failure (`stack_shortcut_audit.json`)**:
-> Even though 4-bit QLoRA increased pooled Qwen2.5-VL-3B accuracy by **+18.0 pp**, our **automated shortcut audit** revealed that **both tuned visual conditions predicted the semantic majority `≤ 20 mm` stack verdict on 125/125 stack scenes** (matching 101/125 majority labels), while accuracy across the remaining 375 non-stack scenes barely moved (`109 → 112` on SoM; `100 → 99` on Raw). **Catching that exact text/prior shortcut motivated building the Counterfactual Proof Edition** with locked minimal pairs, nuisance controls, and CircularEval option rotations.
+> **Key Finding: Catching Majority-Label Silent Failure (`stack_shortcut_audit.json`)**
+> 4-bit QLoRA raised pooled Qwen2.5-VL-3B accuracy by **+18.0 pp**, but our automated shortcut audit showed where that gain came from: **both tuned visual conditions predicted the majority `≤ 20 mm` stack label on 125/125 stack scenes** (matching 101/125 ground-truth labels), while accuracy across the remaining 375 non-stack scenes barely moved (`109 → 112` on SoM; `100 → 99` on Raw). Seeing a headline accuracy jump hide a class-prior shortcut is what motivated the Counterfactual Proof Edition, with locked minimal pairs, nuisance controls, and CircularEval option rotations.
 
 <p align="center">
   <img src="figures/vlm_pillar_tier_heatmap.png" alt="Four-Pillar by Five-Tier Physical AI Performance Heatmap comparing CPU Probe Raw, CPU Probe Caption-Only, Qwen2.5-VL-3B Base SoM, and Qwen2.5-VL-3B 4-Bit QLoRA SoM exposing 125/125 Stack Majority-Class Collapse" width="98%">
@@ -203,13 +212,13 @@ We report **every model evaluation transparently**—explicitly separating diagn
 | **SmolVLM2-2.2B** *(BF16)* | 2D Blueprint | 1 / 28 | 1 / 28 | 0 / 28 *(0.0%)* | **0 / 7** |
 | **SmolVLM2-2.2B** *(BF16)* | Question-Only | 0 / 28 | 0 / 28 | 0 / 28 *(0.0%)* | **0 / 7** |
 
-*Neither open-weight VLM solved a single proof scene consistently across all four option rotations—proving the necessity of combining placement-bias elimination (`CircularEval`), strict schema scoring, and counterfactual physical geometry.*
+*Neither open-weight VLM solved a single proof scene consistently across all four option rotations. Without placement-bias checks (`CircularEval`), strict schema scoring, and counterfactual geometry, single-pass accuracy hides that failure.*
 
 ---
 
 ## Multi-Domain Enterprise Physical AI Use Cases
 
-PhysioLogic-3D's modular architecture maps directly onto **five enterprise Physical AI & Data Engineering verticals** aligned with Innodata's strategic roadmap (with explicit separation between what is verified today and the production extension path):
+The same verification and generation modules apply to **five enterprise Physical AI workflows**. Each row separates what runs and passes today from what a production rollout would swap in:
 
 | Enterprise Use Case | Core PhysioLogic-3D Modules | Verified Deliverable Today | Production Extension Path |
 | :--- | :--- | :--- | :--- |
@@ -223,10 +232,10 @@ PhysioLogic-3D's modular architecture maps directly onto **five enterprise Physi
 
 ## Zero-Docker Google Colab Live Demo (No Local GPU Needed)
 
-You do **not** need Docker, a local GPU, or Linux OpenGL drivers to reproduce or physically demo PhysioLogic-3D.
+You do **not** need Docker, a local GPU, or Linux OpenGL drivers to reproduce or demo PhysioLogic-3D.
 
 ### Option 1: Live Proof Generation, 20/20 Mutation Audit & Interactive Web Demo (FREE Colab CPU)
-1. Click **[Open in Google Colab — Live Proof Lab & Demo](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** (`REPO_URL` is pre-configured to `https://github.com/RHUDHRESH/physiologic-3d.git`).
+1. Click **[Open in Google Colab: Live Proof Lab & Demo](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** (`REPO_URL` is pre-configured to `https://github.com/RHUDHRESH/physiologic-3d.git`).
 2. Press **Runtime → Run all** (or run Cells 1–4 sequentially):
    - **Cell 1** (~15 s): Clones the repo and installs headless `libosmesa6` + Python deps.
    - **Cell 2** (~48 s on Colab Free CPU): Regenerates the **40-case seed-42 Proof Pack**, runs all **7 independent verification gates (`1,242` checks)**, and kills **20/20 adversarial corruptions** live.
@@ -235,7 +244,7 @@ You do **not** need Docker, a local GPU, or Linux OpenGL drivers to reproduce or
 3. *(Optional)* Toggle `LAUNCH_GRADIO_EXPLORER = True` in **Cell 5** to open the **Gradio 4-Pillar Explorer** (`share=True`).
 
 ### Option 2: Live GPU VLM Inference & 4-Bit NF4 QLoRA Fine-Tuning (Colab T4 / L4 GPU)
-1. Click **[Open in Google Colab — GPU VLM Eval & QLoRA](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_GPU_VLM_Eval_and_QLoRA.ipynb)** and switch to **Runtime → T4 GPU**.
+1. Click **[Open in Google Colab: GPU VLM Eval & QLoRA](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_GPU_VLM_Eval_and_QLoRA.ipynb)** and switch to **Runtime → T4 GPU**.
 2. Set `RUN_VLM = True` (and optionally `RUN_QLORA = True`) to run live Qwen2.5-VL-3B evaluation, derivation QLoRA adaptation, and stack shortcut auditing directly on Colab GPU.
 
 ### Option 3: One-Command Native Python CPU Replay (Linux / CI with OSMesa)
@@ -255,21 +264,21 @@ MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa python -m judges.run_offline_check --o
 
 ## 90-Second Live Hackathon Demo Script (Step-by-Step)
 
-1. **`0:00–0:20` · Seeded Dual-Modality Synthesis**: Open the live **Geometry Proof Lab** (`/`), enter **Seed `42`**, and click **Generate & verify**. Point to the paired **Exocentric + Wrist 3D camera views** and the matching **2D Plan/Elevation Blueprint**.
-2. **`0:20–0:45` · Minimal-Pair Flip & Nuisance Invariance**: Click **Base** → **Reveal reference answer** (`B`). Switch to **Critical flip** (`A` — wrist pose chirality edit reverses the answer while question/choices stay identical). Switch to **Nuisance keep** (`B` — lighting edit leaves geometry & answer unchanged). Expand **Compare all four cases side by side**.
-3. **`0:45–1:00` · Certified Epistemic Abstention**: Click **Occluded**. Point to **0 visible pixels** for Marker A in both cameras in the validator measurement panel; explain that the verifier replays a counterworld with the opposite latent height order and confirms byte-identical public views → **`CANNOT_DETERMINE`**.
-4. **`1:00–1:30` · Independent Optical Verifier + Live 20/20 Corruption Audit**: Click **Run corruption audit** live to watch the validator catch **20/20** injected faults (zero gravity, depth buffer swap, reflected camera basis, erased segmentation mask, altered prompt). Finish on **`/showcase`** Chapter 2 showing the **Qwen2.5-VL-3B Stack Shortcut Audit** and **Harbor 0.25.0 Oracle `1.0` / No-Op `0.0`** verification.
+1. **`0:00–0:20` · Seeded Dual-Modality Synthesis**: Open the **Geometry Proof Lab** (`/`), enter **Seed `42`**, and click **Generate & verify**. Point to the paired **Exocentric + Wrist 3D camera views** next to the **2D Plan/Elevation Blueprint**.
+2. **`0:20–0:45` · Minimal-Pair Flip & Nuisance Invariance**: Click **Base**, then **Reveal reference answer** (`B`). Switch to **Critical flip** (`A`): one wrist-pose chirality edit flips the answer while the question and choices stay locked. Switch to **Nuisance keep** (`B`): lighting shifts, geometry stays fixed, and the answer stays `B`. Expand **Compare all four cases side by side**.
+3. **`0:45–1:00` · Certified Epistemic Abstention**: Click **Occluded**. Point out **0 visible pixels** for Marker A in both cameras inside the measurement panel. The verifier replays a counterworld with the opposite hidden height order, confirms byte-identical public views, and locks the answer to **`CANNOT_DETERMINE`**.
+4. **`1:00–1:30` · Independent Optical Verifier + Live 20/20 Corruption Audit**: Click **Run corruption audit** to inject 20 faults live (zero gravity, depth buffer swap, reflected camera basis, erased segmentation mask, altered prompt) and watch the validator catch **20/20**. End on **`/showcase`** Chapter 2 with the **Qwen2.5-VL-3B Stack Shortcut Audit** and **Harbor 0.25.0 Oracle `1.0` / No-Op `0.0`** report.
 
 ---
 
 ## Physical AI & Innodata Data Engineering Alignment
 
-PhysioLogic-3D directly operationalizes Innodata's frontier **Physical AI** and **Robotics Data Engineering** thesis (*"Physical AI starts with data, not models"*):
+PhysioLogic-3D is built around Innodata's **Physical AI** and **Robotics Data Engineering** premise (*"Physical AI starts with data, not models"*):
 
-- **Direct 3D Optical Ground Truth vs. 2D Pixel-Grid Error**: Mirrors external optical motion-capture (e.g., Vicon) auditing of robot telemetry by back-projecting calibrated **axial metric depth**, **integer instance segmentation**, and **camera intrinsics** (`G2`) to cross-check internal physics state (`G1`).
-- **Embodied Perception, Spatial Ontologies & Affordance Learning**: Synchronizes **exocentric + egocentric wrist-camera RGB**, **3D frame chirality/handedness**, **contact dynamics**, **grasp affordance & clearance**, and **multi-checkpoint manipulation trajectories**.
-- **Integrity by Construction & Turnkey Verification**: Deterministic **seed-driven procedural generation** (**zero benchmark contamination**), **dual-timestep MuJoCo replay**, **20/20 adversarial mutation testing**, and **Harbor 0.25.0** packaging (`task.toml`, `instruction.md`, `tests/`, `solution/`, `Oracle = 1.0` / `No-Op = 0.0`).
-- **Closed-Loop Frontier Evaluation & RLVR Post-Training**: **Beyond-the-Caption visual grounding gap (`A - B`)**, **minimal-pair counterfactuals**, **Set-of-Mark (SoM) visual prompting**, **CircularEval placement-bias elimination**, **epistemic abstention (`CANNOT_DETERMINE`)**, **majority-shortcut auditing**, **Expected Calibration Error (ECE)**, and **seed-isolated mm-precision signed recovery vectors** for **4-bit NF4 QLoRA / RLVR** post-training.
+- **Optical 3D ground truth instead of 2D pixel heuristics**: Similar to auditing robot kinematics with an external optical tracker (such as Vicon), Gate `G2` back-projects calibrated **axial metric depth**, **integer instance segmentation**, and **camera intrinsics** to cross-check internal physics state (`G1`).
+- **Embodied perception and manipulation affordances**: Scenes pair **exocentric and egocentric wrist-camera RGB** with **3D frame chirality/handedness**, **contact dynamics**, **grasp affordance and clearance**, and **multi-checkpoint manipulation trajectories**.
+- **Integrity by construction and reproducible packaging**: Deterministic **seed-driven procedural generation** (**zero benchmark contamination**), **dual-timestep MuJoCo replay**, **20/20 adversarial mutation testing**, and **Harbor 0.25.0** task bundles (`task.toml`, `instruction.md`, `tests/`, `solution/`, `Oracle = 1.0` / `No-Op = 0.0`).
+- **Closed-loop evaluation and RLVR post-training**: **Beyond-the-Caption visual grounding gap (`A - B`)**, **minimal-pair counterfactuals**, **Set-of-Mark (SoM)** overlays, **CircularEval placement-bias checks**, **epistemic abstention (`CANNOT_DETERMINE`)**, **majority-shortcut auditing**, **Expected Calibration Error (ECE)**, and **seed-isolated mm-precision signed recovery vectors** for **4-bit NF4 QLoRA / RLVR** post-training.
 
 ---
 
@@ -290,7 +299,7 @@ PhysioLogic-3D directly operationalizes Innodata's frontier **Physical AI** and 
 ├── demo/                       # FastAPI Geometry Proof Lab + 5-Chapter Rubric Judge Showcase
 ├── judges/                     # Offline judge verifier CLI + Harbor 0.25.0 verified sample tasks & reports
 ├── results/                    # Machine-readable gate, mutation, Harbor, CPU probe, Qwen3B & SmolVLM2 audit reports
-├── figures/                    # Publication-grade verification grids, funnels & VLM diagnostic plots
+├── figures/                    # Verification grids, funnels & VLM diagnostic plots
 ├── demo-review/                # Verified desktop & mobile screenshots of the live interactive demos
 ├── docs/                       # Technical explanation, validation evidence, recovery corpus, literature & deck outline
 ├── tests/                      # Automated unit tests for factory, proof validator, protocol, reward & demo API
@@ -306,8 +315,8 @@ PhysioLogic-3D directly operationalizes Innodata's frontier **Physical AI** and 
 
 ## Additional Documentation & Reproducibility
 
-- **[Judge Quickstart (`JUDGES_START_HERE.md`)](JUDGES_START_HERE.md)** — Zero-Docker Colab & native CPU replay, Harbor 0.25.0 oracle/no-op verification, and evidence index.
-- **[Validation Evidence (`docs/VALIDATION_EVIDENCE.md`)](docs/VALIDATION_EVIDENCE.md)** — Exact assertion counts (`1,242` passed subchecks across `G1–G6`), depth sphere-fit formulation, and `20/20` mutation table.
-- **[Technical Explanation (`docs/TECHNICAL_EXPLANATION.md`)](docs/TECHNICAL_EXPLANATION.md)** — Dual-route verification architecture and scope boundaries.
-- **[Proof Edition Report (`PROOF_EDITION_REPORT.md`)](PROOF_EDITION_REPORT.md)** & **[Four-Pillar Report (`SUBMISSION_REPORT.md`)](SUBMISSION_REPORT.md)** — Full experimental findings, bootstrap confidence intervals, and scientific limits.
-- **[10-Slide Pitch Deck Outline (`docs/JUDGE_DECK_OUTLINE.md`)](docs/JUDGE_DECK_OUTLINE.md)** & **[Live Interactive Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)** — Presentation walkthrough and live interactive slides.
+- **[Judge Quickstart (`JUDGES_START_HERE.md`)](JUDGES_START_HERE.md)**: Zero-Docker Colab and native CPU replay, Harbor 0.25.0 oracle/no-op verification, and evidence index.
+- **[Validation Evidence (`docs/VALIDATION_EVIDENCE.md`)](docs/VALIDATION_EVIDENCE.md)**: Exact assertion counts (`1,242` passed subchecks across `G1–G6`), depth sphere-fit formulation, and `20/20` mutation table.
+- **[Technical Explanation (`docs/TECHNICAL_EXPLANATION.md`)](docs/TECHNICAL_EXPLANATION.md)**: Dual-route verification architecture and scope boundaries.
+- **[Proof Edition Report (`PROOF_EDITION_REPORT.md`)](PROOF_EDITION_REPORT.md)** & **[Four-Pillar Report (`SUBMISSION_REPORT.md`)](SUBMISSION_REPORT.md)**: Full experimental findings, bootstrap confidence intervals, and scientific limits.
+- **[10-Slide Pitch Deck Outline (`docs/JUDGE_DECK_OUTLINE.md`)](docs/JUDGE_DECK_OUTLINE.md)** & **[Live Interactive Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**: Presentation walkthrough and live interactive slides.

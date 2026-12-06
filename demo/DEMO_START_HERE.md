@@ -1,10 +1,10 @@
 # PhysioLogic-3D Geometry Proof Lab
 
-An interactive CPU demo for reviewers. Enter a seed to produce a fresh matched triplet and an occluded case, then compare the camera and blueprint views. The same request executes the on-disk validator. There are no model calls or precomputed scene images in the runtime image.
+An interactive CPU demo for reviewers. Enter any integer seed to generate a matched minimal-pair triplet and an occluded case on the fly, compare the 3D camera views against the 2D blueprint, and run the on-disk validator in the same request. No model calls or precomputed scene images live inside the runtime image.
 
 ## Open it locally or on Google Colab
 
-For **zero-Docker, one-click execution**, open [`notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb`](../notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb) in Google Colab and run Cells 1–4.
+For **zero-Docker execution**, open [`notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb`](../notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb) in Google Colab and run Cells 1–4.
 
 To run locally from the repository root with Docker Buildx:
 
@@ -13,22 +13,22 @@ docker buildx build --load --platform linux/amd64 -f Dockerfile.demo -t physiolo
 docker run --rm -p 127.0.0.1:8080:8080 physiologic3d-demo:local
 ```
 
-For a presentation, start at <http://127.0.0.1:8080/showcase>. It has five chapters matching the judging rubric, the five Qwen evaluation conditions, galleries of real saved scenes, and a clear boundary between live checks, saved experiments, and work not yet verified. The live workbench remains at <http://127.0.0.1:8080>.
+For a structured walkthrough, start at <http://127.0.0.1:8080/showcase>. It maps five chapters to the judging rubric, covers all five Qwen evaluation conditions and saved scene galleries, and separates live checks, saved experiments, and open limits. The live workbench stays at <http://127.0.0.1:8080>.
 
-For the read-only local run, image publishing steps and AWS configuration, see the [AWS runbook](AWS_RUNBOOK.md). The build needs network access to fetch pinned Python dependencies and system libraries. Live scene generation does not require an external service.
+For read-only local execution, image publishing, and AWS setup, see the [AWS runbook](AWS_RUNBOOK.md). Building the image requires network access for pinned Python and system packages; scene generation at runtime runs offline.
 
 ## One-minute walkthrough
 
-1. Click **Generate & verify** on seed 42. Review both camera panels and the engineering blueprint. Change the seed and generate again to see a different scene.
-2. Open **Base**, then reveal the reference answer. Open **Critical flip** to see the physical edit and reversed answer. Then open **Nuisance keep** to see an appearance change that leaves the answer unchanged.
-3. Open **Occluded**. The reference answer is `CANNOT_DETERMINE` because the checker finds two physically distinct scenes with different hidden answers and matching public views.
-4. Expand **Compare all four cases side by side** to see the edits in one grid. Inspect the independent geometry measurements for the current case; the occluded target shows zero visible pixels where the checker verified it.
-5. Click **Run corruption audit** to change copies of selected artifacts and see the actual validator outcomes. The checked triplet itself is not modified. **Download verification JSON** saves the current seed, answers, measurements, and audit report without the images.
+1. Click **Generate & verify** on seed 42, then inspect both camera panels alongside the 2D blueprint. Change the seed and generate again to confirm fresh synthesis.
+2. Open **Base** and reveal the reference answer. Switch to **Critical flip** to inspect the physical geometry edit and flipped answer, then open **Nuisance keep** to see a lighting-only change leave the answer intact.
+3. Open **Occluded**. The reference answer is `CANNOT_DETERMINE` because the checker verifies two physically distinct worlds with opposite hidden answers and byte-identical public views.
+4. Expand **Compare all four cases side by side** to view every edit in one grid, and check the independent geometry measurements panel: the occluded target reports zero visible pixels.
+5. Click **Run corruption audit** to mutate copies of selected artifacts and inspect real validator failures without modifying the verified triplet. Click **Download verification JSON** to export the seed, answers, measurements, and audit report (without images).
 
-The demo covers geometric wrist-order comparison and a matched occlusion case. It is not a live VLM demo and does not independently certify dynamic contact. See the [local verification note](LOCAL_DOCKER_VERIFICATION.md), [desktop screenshot](../demo-review/proof-demo-desktop.png), and [mobile screenshot](../demo-review/proof-demo-mobile.png).
+This demo covers geometric wrist-order comparison and matched occlusion abstention. It does not invoke a live VLM or certify dynamic contact. See the [local verification note](LOCAL_DOCKER_VERIFICATION.md), [desktop screenshot](../demo-review/proof-demo-desktop.png), and [mobile screenshot](../demo-review/proof-demo-mobile.png).
 
 ## Handoff checks
 
-Run `python demo/smoke_http.py http://127.0.0.1:8080` against the started container. This exercises fresh generation and the mutation audit over HTTP. For browser regression, install Playwright and its Chromium build in a test environment, then run `python -m demo.browser_smoke --url http://127.0.0.1:8080 --screenshots demo-review`.
+Run `python demo/smoke_http.py http://127.0.0.1:8080` against the running container to test fresh generation and the mutation audit over HTTP. For browser checks, install Playwright and Chromium in a test environment and run `python -m demo.browser_smoke --url http://127.0.0.1:8080 --screenshots demo-review`.
 
-For AWS, use the [AWS runbook](AWS_RUNBOOK.md): push the Linux/amd64 image to ECR, deploy it as a CPU ECS/Fargate service on port `8080` with health path `/health`, and rerun the HTTP smoke against its HTTPS URL before sharing it. Restrict reviewer access and rate-limit generation requests. The bundle has been tested locally; no AWS resources were created.
+For AWS deployment, follow the [AWS runbook](AWS_RUNBOOK.md): push the Linux/amd64 image to ECR, deploy it as a CPU ECS/Fargate service on port `8080` with health check `/health`, and rerun the HTTP smoke test against the HTTPS URL before sharing. Restrict reviewer access and rate-limit generation endpoints. Everything has been tested locally; no AWS resources were created.
