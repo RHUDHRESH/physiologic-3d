@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "seconds": 29.764805832000093,
+  "under_90_seconds": true,
+  "seed": 42,
+  "triplets_requested": 12,
+  "cases": 40,
+  "mutants_killed": 20,
+  "mutants_total": 20,
+  "uncertified_gates": [
+    "G5"
+  ]
+}

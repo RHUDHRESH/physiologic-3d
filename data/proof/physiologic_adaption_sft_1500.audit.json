@@ -1,0 +1,274 @@
+{
+  "all_gates_passed": true,
+  "canonical_eval_sha256": "a5902c946eaa567c3058a7a17cf579588e9ffe686498c7a2eeb3bb1b614bc213",
+  "corpus_sha256": "ed5476133eab714ce6eb1ec176bc7fe0722b845e60765b3e86009ca0138c9bcf",
+  "counts_by_cell": {
+    "1:1": 75,
+    "1:2": 75,
+    "1:3": 75,
+    "1:4": 75,
+    "1:5": 75,
+    "2:1": 75,
+    "2:2": 75,
+    "2:3": 75,
+    "2:4": 75,
+    "2:5": 75,
+    "3:1": 75,
+    "3:2": 75,
+    "3:3": 75,
+    "3:4": 75,
+    "3:5": 75,
+    "4:1": 75,
+    "4:2": 75,
+    "4:3": 75,
+    "4:4": 75,
+    "4:5": 75
+  },
+  "diversity": {
+    "highest_pairs": [
+      {
+        "cosine": 0.9854608876734984,
+        "left": "recovery-sft-127976",
+        "right": "recovery-sft-117224"
+      },
+      {
+        "cosine": 0.9833172379103039,
+        "left": "recovery-sft-123614",
+        "right": "recovery-sft-118494"
+      },
+      {
+        "cosine": 0.9797890594339893,
+        "left": "recovery-sft-114036",
+        "right": "recovery-sft-110452"
+      },
+      {
+        "cosine": 0.9784370039595194,
+        "left": "recovery-sft-126585",
+        "right": "recovery-sft-124513"
+      },
+      {
+        "cosine": 0.9714984126707213,
+        "left": "recovery-sft-113425",
+        "right": "recovery-sft-129809"
+      },
+      {
+        "cosine": 0.9656343769211001,
+        "left": "recovery-sft-128055",
+        "right": "recovery-sft-128295"
+      },
+      {
+        "cosine": 0.9644458636078496,
+        "left": "recovery-sft-119221",
+        "right": "recovery-sft-116405"
+      },
+      {
+        "cosine": 0.964198025472817,
+        "left": "recovery-sft-111091",
+        "right": "recovery-sft-119011"
+      },
+      {
+        "cosine": 0.9628879666302396,
+        "left": "recovery-sft-124626",
+        "right": "recovery-sft-128714"
+      },
+      {
+        "cosine": 0.9623583083215941,
+        "left": "recovery-sft-112410",
+        "right": "recovery-sft-124674"
+      }
+    ],
+    "max": 0.9854608876734984,
+    "method": "scikit-learn default word-unigram TF-IDF; exact off-diagonal cosine, i<j, linear quantile",
+    "p99": 0.7024794963890293,
+    "pairs": 1124250,
+    "pairs_at_or_above_0_72": 8901
+  },
+  "failure_examples": {},
+  "frame_hashes": 5250,
+  "gates": [
+    {
+      "gate": "schema",
+      "passed": true,
+      "threshold": "exact schema with no metadata",
+      "value": 1.0
+    },
+    {
+      "gate": "row_count",
+      "passed": true,
+      "threshold": "= 1500",
+      "value": 1500.0
+    },
+    {
+      "gate": "seed_and_identifier",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "text_and_parameters",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "physical_label",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "frame_pairs",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "overlay_changes_pixels",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "row_frame_disjointness",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "recorded_target_exposure",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "prompt_options",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "full_supervision_recompile",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "completion",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "typed_recovery",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "signed_correction_against_scene_knob",
+      "passed": true,
+      "threshold": "0 violating rows",
+      "value": 0.0
+    },
+    {
+      "gate": "interleaving",
+      "passed": true,
+      "threshold": "0 mismatched positions",
+      "value": 0.0
+    },
+    {
+      "gate": "unique_ids",
+      "passed": true,
+      "threshold": "= 1500",
+      "value": 1500.0
+    },
+    {
+      "gate": "unique_seeds",
+      "passed": true,
+      "threshold": "= 1500",
+      "value": 1500.0
+    },
+    {
+      "gate": "unique_prompts",
+      "passed": true,
+      "threshold": "= 1500",
+      "value": 1500.0
+    },
+    {
+      "gate": "applicable_vectors",
+      "passed": true,
+      "threshold": "= 375 Pillar 4 rows",
+      "value": 375.0
+    },
+    {
+      "gate": "canonical_eval_population",
+      "passed": true,
+      "threshold": "= 500 unique seeds",
+      "value": 500.0
+    },
+    {
+      "gate": "canonical_eval_seed_overlap",
+      "passed": true,
+      "threshold": "= 0",
+      "value": 0.0
+    },
+    {
+      "gate": "canonical_eval_packed_frame_overlap",
+      "passed": true,
+      "threshold": "= 0",
+      "value": 0.0
+    },
+    {
+      "gate": "proof_eval_seed_overlap",
+      "passed": true,
+      "threshold": "= 0",
+      "value": 0.0
+    },
+    {
+      "gate": "proof_eval_allocation_overlap",
+      "passed": true,
+      "threshold": "= 0",
+      "value": 0.0
+    },
+    {
+      "gate": "tfidf_cosine_p99",
+      "passed": true,
+      "threshold": "< 0.72",
+      "value": 0.7024794963890293
+    },
+    {
+      "gate": "distinct_question_stems",
+      "passed": true,
+      "threshold": ">= 24",
+      "value": 50.0
+    },
+    {
+      "gate": "generation_reconciliation",
+      "passed": true,
+      "threshold": "= 20 cells",
+      "value": 20.0
+    },
+    {
+      "gate": "raw_scene_replay",
+      "passed": true,
+      "threshold": "= 13 exact CPU row replays before text compilation",
+      "value": 13.0
+    },
+    {
+      "gate": "min_seed",
+      "passed": true,
+      "threshold": ">= 110000",
+      "value": 110014.0
+    },
+    {
+      "gate": "max_seed",
+      "passed": true,
+      "threshold": "< 130000",
+      "value": 129980.0
+    }
+  ],
+  "proof_eval_manifest": "results/proof_seed42_release",
+  "rows": 1500,
+  "seed_max": 129980,
+  "seed_min": 110014
+}

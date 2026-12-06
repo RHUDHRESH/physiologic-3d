@@ -1,0 +1,24 @@
+# CPU Linux amd64, Python 3.12. Includes transitive runtime dependencies.
+absl-py==2.5.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+etils[epath]==1.15.0
+fastapi==0.163.2
+fsspec==2026.9.0
+glfw==2.11.0
+h11==0.16.0
+idna==3.21
+mujoco==3.3.7
+numpy==2.5.5
+opentelemetry-api==1.46.1
+Pillow==11.3.0
+pydantic==2.12.3
+pydantic-core==2.41.4
+PyOpenGL==3.1.10
+starlette==0.52.1
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.55.0
+zipp==4.1.2

@@ -1,0 +1,192 @@
+{
+  "answer_index": 0,
+  "called_shot_2d_shortcut": null,
+  "called_shot_chiral_mirror": 3,
+  "case_id": "triplet-000-critical_flip",
+  "choices": [
+    "A",
+    "CANNOT_DETERMINE",
+    "SAME_WITHIN_25_MM",
+    "B"
+  ],
+  "difficulty_level": 1,
+  "pillar_id": 1,
+  "process_state": "A",
+  "process_state_options": [
+    "A",
+    "B",
+    "unobservable"
+  ],
+  "process_state_query": "Return the label A or B of the marker whose center is higher along world +Z as a JSON string. Use \"unobservable\" if the evidence is missing.",
+  "proof": {
+    "centers_by_dt_m": {
+      "0.001": {
+        "A": [
+          0.1157438006,
+          0.0149337241,
+          0.25674879314325993
+        ],
+        "B": [
+          -0.1171610118,
+          -0.0154500144,
+          0.15174879314326006
+        ]
+      },
+      "0.002": {
+        "A": [
+          0.1157438006,
+          0.0149337241,
+          0.25674197149692424
+        ],
+        "B": [
+          -0.1171610118,
+          -0.0154500144,
+          0.15174197149692434
+        ]
+      }
+    },
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "labels_by_dt": {
+      "0.001": 0,
+      "0.002": 0
+    },
+    "margin_m": 0.18106195973452727,
+    "margin_px": 149.5770482487203,
+    "margins_by_dt_m": {
+      "0.001": 0.18106195973452727,
+      "0.002": 0.18106195973452727
+    },
+    "mirror_rule": "reverse_wrist_right_left",
+    "optical_centers": {
+      "exo": {
+        "A": {
+          "median_surface_residual_m": 4.392039978329265e-05,
+          "optical_m": [
+            0.11574761981997371,
+            -0.09474596522619332,
+            0.7607644777526886
+          ],
+          "radius_m": 0.031780267042083005,
+          "world_m": [
+            0.11574761981997371,
+            0.014956429574240981,
+            0.25682455443688323
+          ]
+        },
+        "B": {
+          "median_surface_residual_m": 4.396727656699739e-05,
+          "optical_m": [
+            -0.11716145870053121,
+            -0.009632360966318197,
+            0.8293260574996856
+          ],
+          "radius_m": 0.031761775492704626,
+          "world_m": [
+            -0.11716145870053121,
+            -0.015439246766612458,
+            0.15184303841004865
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "median_surface_residual_m": 4.820086455612979e-05,
+          "optical_m": [
+            0.0898653971737572,
+            -0.0750984010648171,
+            0.7265722872575551
+          ],
+          "radius_m": 0.03181792225854457,
+          "world_m": [
+            0.11571132296714481,
+            0.01497287111883161,
+            0.2567837650638889
+          ]
+        },
+        "B": {
+          "median_surface_residual_m": 4.7152148576708186e-05,
+          "optical_m": [
+            -0.0912087986837533,
+            -0.07490370164245026,
+            0.9093571521137219
+          ],
+          "radius_m": 0.03181921132734926,
+          "world_m": [
+            -0.1172038704437704,
+            -0.015417917718852758,
+            0.1517831852275111
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "height": {
+        "A": 0.22499999999999998,
+        "B": 0.12
+      },
+      "light_position": [
+        -0.33,
+        -0.28,
+        0.72
+      ],
+      "occluded": false,
+      "wrist_azimuth_deg": -43.0,
+      "xy": {
+        "A": [
+          0.1157438005920701,
+          0.014933724057324353
+        ],
+        "B": [
+          -0.11716101180409354,
+          -0.0154500144415604
+        ]
+      }
+    },
+    "pixel_answer_index": 0,
+    "pixel_margin_m": 0.1810741958575105,
+    "reference_pixels": {
+      "exo": {
+        "A": 2499,
+        "B": 2079
+      },
+      "wrist": {
+        "A": 2726,
+        "B": 1730
+      }
+    },
+    "route": "wrist_horizontal_order",
+    "run": {
+      "coarse_dt_s": 0.002,
+      "duration_s": 0.2,
+      "fine_dt_s": 0.001,
+      "steps": {
+        "0.001": 200,
+        "0.002": 100
+      }
+    },
+    "settled_contact_count": 2,
+    "shortcut_rule": "exo_centroid_x_right",
+    "target_ids": {
+      "A": 77,
+      "B": 78
+    },
+    "visible_pixels": {
+      "exo": {
+        "A": 2499,
+        "B": 2079
+      },
+      "wrist": {
+        "A": 2726,
+        "B": 1730
+      }
+    }
+  },
+  "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+  "seed": 200042,
+  "triplet_id": "triplet-000",
+  "variant": "critical_flip"
+}

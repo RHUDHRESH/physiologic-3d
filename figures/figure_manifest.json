@@ -1,0 +1,50 @@
+{
+  "accuracy_by_tier": {
+    "status": "exported",
+    "files": [
+      "accuracy_by_tier.png",
+      "accuracy_by_tier.pdf",
+      "accuracy_by_tier.svg"
+    ]
+  },
+  "yaw_occlusion_accuracy": {
+    "status": "exported",
+    "files": [
+      "yaw_occlusion_accuracy.png",
+      "yaw_occlusion_accuracy.pdf",
+      "yaw_occlusion_accuracy.svg"
+    ]
+  },
+  "validator_funnel": {
+    "status": "exported",
+    "files": [
+      "validator_funnel.png",
+      "validator_funnel.pdf",
+      "validator_funnel.svg"
+    ]
+  },
+  "sft_overlay_contrast": {
+    "status": "exported",
+    "files": [
+      "sft_overlay_contrast.png",
+      "sft_overlay_contrast.pdf",
+      "sft_overlay_contrast.svg"
+    ]
+  },
+  "qwen_accuracy_by_tier": {
+    "status": "exported",
+    "files": [
+      "qwen_accuracy_by_tier.png",
+      "qwen_accuracy_by_tier.pdf",
+      "qwen_accuracy_by_tier.svg"
+    ]
+  },
+  "qwen_yaw_occlusion_accuracy": {
+    "status": "exported",
+    "files": [
+      "qwen_yaw_occlusion_accuracy.png",
+      "qwen_yaw_occlusion_accuracy.pdf",
+      "qwen_yaw_occlusion_accuracy.svg"
+    ]
+  }
+}

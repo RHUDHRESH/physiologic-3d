@@ -1,0 +1,10 @@
+**
+!generator/
+!generator/*.py
+!proof/
+!proof/*.py
+!validator/
+!validator/*.py
+!judges/
+!judges/requirements-cpu.txt
+!judges/run_offline_check.py

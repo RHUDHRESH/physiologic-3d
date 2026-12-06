@@ -1,0 +1,46 @@
+{
+  "host_verifier_smoke": {
+    "kind": "host verifier smoke; not a Harbor run",
+    "tasks": 12,
+    "passed": true
+  },
+  "harbor": {
+    "oracle": {
+      "mean_reward": 1.0,
+      "tasks": 12,
+      "rewards": {
+        "physiologic-occluded-000": 1.0,
+        "physiologic-occluded-001": 1.0,
+        "physiologic-occluded-002": 1.0,
+        "physiologic-triplet-000-base": 1.0,
+        "physiologic-triplet-000-critical-flip": 1.0,
+        "physiologic-triplet-000-nuisance-keep": 1.0,
+        "physiologic-triplet-001-base": 1.0,
+        "physiologic-triplet-001-critical-flip": 1.0,
+        "physiologic-triplet-001-nuisance-keep": 1.0,
+        "physiologic-triplet-003-base": 1.0,
+        "physiologic-triplet-003-critical-flip": 1.0,
+        "physiologic-triplet-003-nuisance-keep": 1.0
+      }
+    },
+    "nop": {
+      "mean_reward": 0.0,
+      "tasks": 12,
+      "rewards": {
+        "physiologic-occluded-000": 0.0,
+        "physiologic-occluded-001": 0.0,
+        "physiologic-occluded-002": 0.0,
+        "physiologic-triplet-000-base": 0.0,
+        "physiologic-triplet-000-critical-flip": 0.0,
+        "physiologic-triplet-000-nuisance-keep": 0.0,
+        "physiologic-triplet-001-base": 0.0,
+        "physiologic-triplet-001-critical-flip": 0.0,
+        "physiologic-triplet-001-nuisance-keep": 0.0,
+        "physiologic-triplet-003-base": 0.0,
+        "physiologic-triplet-003-critical-flip": 0.0,
+        "physiologic-triplet-003-nuisance-keep": 0.0
+      }
+    },
+    "runtime_note": "Harbor 0.25.0 with Docker Compose host-network override; local verifier test, no isolation or model inference claimed."
+  }
+}

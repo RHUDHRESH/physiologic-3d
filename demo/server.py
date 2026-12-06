@@ -1,0 +1,142 @@
+"""Serve a bounded, same-origin demo of the actual PhysioLogic proof factory."""
+
+from base64 import b64encode
+import json
+import logging
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Lock
+from time import perf_counter
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
+
+from proof.generate import generate
+from validator.gates import validate_pack
+from validator.mutation_audit import run_mutations
+
+STATIC = Path(__file__).resolve().with_name('static')
+MAX_REQUEST_BYTES = 1_024
+RUN_LOCK = Lock()
+LOGGER = logging.getLogger('uvicorn.error')
+NOTES = {
+    'base': 'Reference geometry before an edit.',
+    'critical_flip': 'A physical parameter changed. The correct answer must reverse.',
+    'nuisance_keep': 'Only the lighting changed. The correct answer must stay the same.',
+    'unanswerable_occluded': 'The checker compares a second physical scene with a different hidden answer. Both produce the same public views.',
+}
+
+
+class RunInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    seed: Annotated[int, Field(strict=True, ge=0, le=999_999)]
+    audit: StrictBool = False
+
+
+app = FastAPI(title='PhysioLogic-3D demo', docs_url=None, redoc_url=None, openapi_url=None)
+app.mount('/static', StaticFiles(directory=STATIC, check_dir=False), name='static')
+
+
+@app.middleware('http')
+async def response_headers(request, call_next):
+    response = await call_next(request)
+    response.headers['Content-Security-Policy'] = (
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+        "object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+    )
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
+@app.get('/')
+def index():
+    return FileResponse(STATIC / 'index.html', media_type='text/html')
+
+
+@app.get('/showcase')
+def showcase():
+    path = STATIC / 'showcase.html'
+    if not path.is_file():
+        raise HTTPException(503, 'The presentation is not ready.')
+    return FileResponse(path, media_type='text/html')
+
+
+@app.get('/health')
+def health():
+    if not all((STATIC / name).is_file() for name in ('index.html', 'app.js', 'style.css')):
+        raise HTTPException(503, 'Demo interface is not ready.')
+    return {'status': 'ok'}
+
+
+def png_uri(path):
+    return 'data:image/png;base64,' + b64encode(path.read_bytes()).decode('ascii')
+
+
+def public_case(root, case_id, measured):
+    folder = root / case_id
+    task = json.loads((folder / 'task.json').read_text(encoding='utf-8'))
+    choices = task['choices']
+    margin_m = measured.get('optical_metric_margin_m')
+    measurements = {'visible_pixels': measured.get('visible_pixels', {}),
+                    'margin_mm': round(margin_m * 1_000, 2) if margin_m is not None else None,
+                    'margin_px': measured.get('native_pixel_margin_px')}
+    return {'id': task['case_id'], 'variant': task['variant'], 'question': task['question'],
+            'choices': choices, 'answer': choices[task['answer_index']],
+            'notes': NOTES[task['variant']], 'camera': png_uri(folder / 'view_3d_multiview.png'),
+            'blueprint': png_uri(folder / 'view_2d_blueprint.png'), 'measurements': measurements}
+
+
+def run_proof(spec):
+    if not RUN_LOCK.acquire(blocking=False):
+        raise HTTPException(429, 'The renderer is busy. Wait a few seconds and try again.',
+                            headers={'Retry-After': '3'})
+    try:
+        started = perf_counter()
+        with TemporaryDirectory(prefix='physiologic-demo-') as work:
+            root = Path(work)
+            # Every request generates and re-reads the artifacts from disk. No archived answer fallbacks.
+            case_ids = generate(root, spec.seed, 1)
+            if len(case_ids) != 4:
+                raise ValueError('The live pack must contain a full triplet and one occlusion case')
+            checked = validate_pack(root)
+            summary = {'passed': checked['passed'], 'cases': checked['n_cases'], 'gates': checked['gates'],
+                       'elapsed_seconds': round(perf_counter() - started, 3)}
+            mutation = None
+            if spec.audit and checked['passed']:
+                audit = run_mutations(root)
+                mutation = {key: audit[key] for key in ('passed', 'killed', 'executed', 'total')}
+                mutation['mutations'] = [{key: row[key] for key in ('mutant', 'killed', 'expected_gate')}
+                                         for row in audit['mutations']]
+                mutation['elapsed_seconds'] = round(perf_counter() - started, 3) - summary['elapsed_seconds']
+            cases = [public_case(root, case_id, checked['measurements'].get(case_id, {})) for case_id in case_ids]
+            LOGGER.info('proof seed=%d cases=%d gates_pass=%s mutations_killed=%s total_seconds=%.3f',
+                        spec.seed, len(cases), checked['passed'], mutation and mutation['killed'],
+                        perf_counter() - started)
+            return {'seed': spec.seed, 'cases': cases, 'summary': summary, 'mutation': mutation}
+    except Exception as error:
+        LOGGER.exception('Proof run failed (seed=%d)', spec.seed)
+        raise HTTPException(503, 'The server could not generate and check this seed. Try another seed.') from error
+    finally:
+        RUN_LOCK.release()
+
+
+@app.post('/api/run')
+async def run(request: Request):
+    if request.headers.get('content-type', '').split(';', 1)[0].strip().lower() != 'application/json':
+        raise HTTPException(415, 'Send an application/json body.')
+    payload = bytearray()
+    async for chunk in request.stream():
+        if len(payload) + len(chunk) > MAX_REQUEST_BYTES:
+            raise HTTPException(413, 'The request is too large.')
+        payload.extend(chunk)
+    try:
+        spec = RunInput.model_validate_json(payload)
+    except ValidationError as error:
+        raise HTTPException(422, 'Supply a whole-number seed from 0 to 999999 and an optional audit boolean.') from error
+    return await run_in_threadpool(run_proof, spec)

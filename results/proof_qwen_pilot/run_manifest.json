@@ -1,0 +1,14 @@
+{
+  "pack_sha256": "358a409c7467fbfc677c39bee52454eaa79d84cfddc117eee89f6b2168002c8a",
+  "scoring_version": 1,
+  "case_count": 7,
+  "cluster_count": 3,
+  "requests_per_runner": 84,
+  "occluded_count": 1,
+  "cyclic_shifts": true,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 42,
+  "backend": "local-qwen",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "revision": null
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysioLogic-3D · Visual Task Factory</title>
+  <link rel="stylesheet" href="/static/showcase.css">
+  <script src="/static/showcase.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the showcase</a>
+  <header class="masthead"><div class="wrap mast-inner">
+    <a class="brand" href="/showcase"><span class="mark" aria-hidden="true"></span> PHYSIOLOGIC-3D</a>
+    <a href="/" class="workbench">Open Geometry Proof Lab <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div><p class="eyebrow">TRACK 2 / VISUAL TASK FACTORY</p><h1>What changed the answer?</h1></div>
+      <p>Generate a physical scene, change what matters, then ask whether the answer still follows from the evidence.</p>
+    </div>
+    <nav class="chapters" aria-label="Showcase chapters">
+      <a href="#implementation"><small>01 · 25%</small><span>Working implementation</span></a>
+      <a href="#accuracy"><small>02 · 25%</small><span>Accuracy &amp; validation</span></a>
+      <a href="#variation"><small>03 · 20%</small><span>Meaningful variation</span></a>
+      <a href="#engineering"><small>04 · 15%</small><span>Originality &amp; engineering</span></a>
+      <a href="#impact"><small>05 · 15%</small><span>Practical impact &amp; clarity</span></a>
+    </nav>
+    <noscript><p class="notice">Enable JavaScript to run the proof or inspect saved experiment records.</p></noscript>
+
+    <section class="chapter" id="implementation" aria-labelledby="implementation-heading">
+      <header class="chapter-head"><div><span class="tag live">Live</span><h2 id="implementation-heading" tabindex="-1">Working implementation</h2></div><p>Run the seeded generator, verify the fresh output, and optionally test the checker with intentionally corrupted copies.</p></header>
+      <div class="split">
+        <div>
+          <form id="live-form" class="live-form">
+            <label class="seed-label" for="seed">Scene seed<input type="number" id="seed" min="0" max="999999" step="1" value="42" required></label>
+            <label class="check"><input type="checkbox" id="audit" checked> Include corruption audit</label>
+            <button class="primary" type="submit" id="run">Run live proof</button>
+          </form>
+          <p class="notice" id="live-status" role="status">Ready. No new run in this browser.</p>
+          <a href="/" id="open-run">Inspect live cases in Geometry Proof Lab</a>
+        </div>
+        <ol class="stages" id="live-stages" aria-label="Live proof stages">
+          <li><strong>Generate</strong><span id="stage-generate">Waiting for run</span></li>
+          <li><strong>Verify</strong><span id="stage-verify">Waiting for run</span></li>
+          <li><strong>Audit</strong><span id="stage-audit">Waiting for run</span></li>
+        </ol>
+      </div>
+      <div id="live-preview" class="sample" hidden>
+        <span id="preview-state" class="tag saved">Saved experiment</span>
+        <p id="live-case" class="eyebrow preview-caption"></p>
+        <div class="visual-pair" id="live-images"></div>
+      </div>
+      <aside class="annotation"><strong>Proof scope</strong> The checker verifies stationary sphere order and observation equality under occlusion. It does not run a vision model or certify dynamic contact.</aside>
+    </section>
+
+    <section class="chapter" id="accuracy" aria-labelledby="accuracy-heading">
+      <header class="chapter-head"><div><span class="tag saved">Saved experiment</span><h2 id="accuracy-heading" tabindex="-1">Accuracy &amp; validation</h2></div><p>Read the held-out legacy model scores separately from geometric checker outcomes. They answer different questions.</p></header>
+      <p class="snapshot-status notice" role="status">Loading saved evidence…</p>
+      <div class="snapshot-content" hidden>
+        <div class="split accuracy-split">
+          <div><h3>Legacy Qwen evaluation</h3><p id="accuracy-scope" class="muted"></p><div id="accuracy-bars"></div></div>
+          <aside class="annotation"><strong>How to read the gain</strong><p id="stack-finding"></p><p>The legacy caption-only row uses a scene description. The proof pilot’s question-only control has no scene description. Changes in pooled legacy accuracy do not alone show better visual grounding.</p></aside>
+        </div>
+        <details class="detail" id="accuracy-breakdown"><summary>See accuracy by family and tier</summary><div id="accuracy-tables"></div></details>
+        <details class="detail"><summary>See paired differences and intervals</summary><div id="paired"></div></details>
+        <div class="subsection"><h3>Proof validator and replay controls</h3><div id="validation"></div><p class="muted">Registered corruptions test known fault classes. Harbor oracle and no-op outcomes check verifier behavior, not model competence.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="variation" aria-labelledby="variation-heading">
+      <header class="chapter-head"><div><span class="tag saved">Saved experiment</span><h2 id="variation-heading" tabindex="-1">Meaningful variation</h2></div><p>The legacy gallery spans four task families and five difficulty tiers. The narrower proof gallery tests physical edits, lighting controls, and missing evidence.</p></header>
+      <p class="snapshot-status notice" role="status">Loading saved evidence…</p>
+      <div class="snapshot-content" hidden>
+        <h3>Legacy gallery</h3><p class="muted">One archived example per family and tier. Overlays are set-of-marks annotations; they are not engineering blueprints.</p>
+        <div id="gallery-picker"></div><div id="gallery-sample" class="sample" aria-live="polite"></div>
+        <div class="subsection"><h3>Verified geometric examples</h3><p class="muted">A critical edit changes the required answer. A lighting-only edit preserves it. For the occluded case, a different hidden world yields the same public observations.</p>
+          <div class="pickers" id="proof-picker" role="group" aria-label="Select a proof example"></div><div class="sample" id="proof-sample" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="engineering" aria-labelledby="engineering-heading">
+      <header class="chapter-head"><div><span class="tag saved">Saved experiment</span><h2 id="engineering-heading" tabindex="-1">Originality &amp; engineering</h2></div><p>The contribution is the combination of controllable physical edits, independently reconstructed geometry, and separately auditable model outputs.</p></header>
+      <ol class="pipeline" aria-label="Proof and evaluation pipeline">
+        <li><strong>Seed and edit</strong><span>Hold question and choices fixed within each triplet.</span></li>
+        <li><strong>Simulate and render</strong><span>Save paired RGB views, blueprints, native depth, segmentation, and calibration.</span></li>
+        <li><strong>Check independently</strong><span>Compare settled MuJoCo coordinates at two timesteps with sphere centers fit from depth.</span></li>
+        <li><strong>Score separately</strong><span>Track choice-order robustness, abstention, and reported intermediate states.</span></li>
+      </ol>
+      <h3>Research Foundations &amp; Design Alignment</h3>
+      <div class="comparison">
+        <article><h4><a href="https://innodata.com/visual-reasoning-vlm-benchmark/" target="_blank" rel="noopener">Innodata: Beyond the Caption</a></h4><p>Establishes integrity by construction and visual-grounding tests against text-shortcut fallacies. PhysioLogic-3D extends this to 3D MuJoCo physics, paired Exo/Wrist frames, and independent optical depth verification.</p></article>
+        <article><h4><a href="https://arxiv.org/html/2606.07872v1" target="_blank" rel="noopener">VisualFLIP</a></h4><p>Uses minimally edited answer-flipping pairs and an answer-preserving locality control. PhysioLogic-3D instantiates explicit physical-edit (`critical_flip`), lighting-only (`nuisance_keep`), and dual-world occlusion (`CANNOT_DETERMINE`) branches.</p></article>
+        <article><h4><a href="https://arxiv.org/abs/2307.06281" target="_blank" rel="noopener">MMBench (CircularEval)</a></h4><p>Rotates multiple-choice option order to expose placement bias. PhysioLogic-3D combines 4-way cyclic option rotations with strict JSON vs. fence-stripped parsing and independent intermediate process-state scoring.</p></article>
+      </div>
+      <aside class="annotation"><p>All ground-truth answers are computed deterministically from physics and optical geometry—0% LLM-written answers and 0% generative-AI pixels.</p></aside>
+    </section>
+
+    <section class="chapter" id="impact" aria-labelledby="impact-heading">
+      <header class="chapter-head"><div><span class="tag saved">Saved experiment</span><h2 id="impact-heading" tabindex="-1">Practical impact &amp; clarity</h2></div><p>A reviewer can separate a bad scene label, a malformed model response, and a model that guesses the majority verdict.</p></header>
+      <p class="snapshot-status notice" role="status">Loading saved evidence…</p>
+      <div class="snapshot-content" hidden><h3>Two-model proof pilot</h3><p class="muted">Identical requests across models. Repeated option rotations are not independent scenes. Strict structured scoring and post-hoc fence removal are shown separately.</p><div id="pilots"></div></div>
+      <div class="subsection"><h3>What is ready for review?</h3>
+        <dl class="readiness">
+          <div><dt><span class="tag live">Live</span> Generate and check a proof pack</dt><dd>Fresh cases, scoped checker outputs and the optional registered corruption audit.</dd></div>
+          <div><dt><span class="tag saved">Saved experiment</span> Model diagnostic baselines</dt><dd>Legacy held-out runs and the small two-model proof pilot, each under its own protocol.</dd></div>
+          <div><dt><span class="tag pending">Not yet verified</span> Better visual grounding</dt><dd>Needs matched view controls and more independent triplet clusters before drawing a model conclusion.</dd></div>
+          <div><dt><span class="tag pending">Not yet verified</span> Dynamic and recovery transfer</dt><dd>Needs an independent dynamic-contact checker, then recovery training and evaluation on untouched scenes.</dd></div>
+          <div><dt><span class="tag pending">Not yet verified</span> Strict network isolation</dt><dd>Recorded Docker replay used host networking. An isolated run must be checked on a host with working network namespaces.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="chapter-actions" id="chapter-actions" hidden><a id="prev-chapter" href="#implementation">← Previous chapter</a><a id="next-chapter" href="#accuracy">Next chapter →</a></div>
+    <footer class="foot"><span>PhysioLogic-3D · Geometric proof edition</span><a href="/static/evidence/evidence.json">Saved records and provenance</a><a href="https://hack2skill.com/event/innodata">Organizer rubric ↗</a></footer>
+  </main>
+</body>
+</html>

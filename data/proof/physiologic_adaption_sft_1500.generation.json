@@ -1,0 +1,139 @@
+{
+  "candidate_interval": [
+    110000,
+    130000
+  ],
+  "canonical_eval_seeds_in_interval": 0,
+  "cells": {
+    "1:1": {
+      "accepted": 75,
+      "attempts": 79,
+      "rejections": {
+        "direction_near_tie": 4
+      }
+    },
+    "1:2": {
+      "accepted": 75,
+      "attempts": 80,
+      "rejections": {
+        "direction_near_tie": 5
+      }
+    },
+    "1:3": {
+      "accepted": 75,
+      "attempts": 78,
+      "rejections": {
+        "direction_near_tie": 3
+      }
+    },
+    "1:4": {
+      "accepted": 75,
+      "attempts": 83,
+      "rejections": {
+        "direction_near_tie": 8
+      }
+    },
+    "1:5": {
+      "accepted": 75,
+      "attempts": 83,
+      "rejections": {
+        "direction_near_tie": 8
+      }
+    },
+    "2:1": {
+      "accepted": 75,
+      "attempts": 129,
+      "rejections": {
+        "stack_displacement_dead_zone": 2,
+        "target_low_legibility": 52
+      }
+    },
+    "2:2": {
+      "accepted": 75,
+      "attempts": 132,
+      "rejections": {
+        "stack_displacement_dead_zone": 2,
+        "target_low_legibility": 55
+      }
+    },
+    "2:3": {
+      "accepted": 75,
+      "attempts": 126,
+      "rejections": {
+        "stack_displacement_dead_zone": 4,
+        "target_low_legibility": 47
+      }
+    },
+    "2:4": {
+      "accepted": 75,
+      "attempts": 135,
+      "rejections": {
+        "stack_displacement_dead_zone": 8,
+        "target_low_legibility": 52
+      }
+    },
+    "2:5": {
+      "accepted": 75,
+      "attempts": 132,
+      "rejections": {
+        "stack_displacement_dead_zone": 8,
+        "target_low_legibility": 49
+      }
+    },
+    "3:1": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "3:2": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "3:3": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "3:4": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "3:5": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "4:1": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "4:2": {
+      "accepted": 75,
+      "attempts": 76,
+      "rejections": {
+        "rollout_failure_not_resolved": 1
+      }
+    },
+    "4:3": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    },
+    "4:4": {
+      "accepted": 75,
+      "attempts": 76,
+      "rejections": {
+        "rollout_failure_not_resolved": 1
+      }
+    },
+    "4:5": {
+      "accepted": 75,
+      "attempts": 75,
+      "rejections": {}
+    }
+  },
+  "master_seed": 42
+}

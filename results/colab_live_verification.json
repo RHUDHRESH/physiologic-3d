@@ -1,0 +1,61 @@
+{
+  "verified_on": "Google Colab (Zero-Docker Headless OSMesa)",
+  "timestamp_utc": "2026-12-06T14:56:32Z",
+  "repo_url": "https://github.com/RHUDHRESH/physiologic-3d.git",
+  "python_version": "3.13.18",
+  "mujoco_version": "3.17.0",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "proof_replay_seconds": 47.96,
+  "offline_summary": {
+    "passed": true,
+    "seconds": 47.95806825999995,
+    "under_90_seconds": true,
+    "seed": 42,
+    "triplets_requested": 12,
+    "cases": 40,
+    "mutants_killed": 20,
+    "mutants_total": 20,
+    "uncertified_gates": [
+      "G5"
+    ]
+  },
+  "gate_totals": {
+    "G1": {
+      "not_applicable": 4,
+      "pass": 196
+    },
+    "G2": {
+      "pass": 624
+    },
+    "G3": {
+      "pass": 196
+    },
+    "G4": {
+      "not_applicable": 4,
+      "pass": 112
+    },
+    "G5": {
+      "not_applicable": 1
+    },
+    "G6": {
+      "pass": 114
+    },
+    "G7": {
+      "not_applicable": 1
+    }
+  },
+  "mutations_killed": 20,
+  "mutations_total": 20,
+  "unit_tests_passed": true,
+  "optical_alignment_mm": {
+    "marker_A": 0.0623,
+    "marker_B": 0.0641
+  },
+  "generated_figures": [
+    "circulareval_diagnostic_dashboard.png",
+    "industrial_sensor_telemetry_panel.png",
+    "innodata_track2_architecture_scorecard.png",
+    "mutation_kill_matrix_heatmap.png",
+    "vlm_pillar_tier_heatmap.png"
+  ]
+}

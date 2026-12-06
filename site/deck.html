@@ -1,0 +1,2931 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysioLogic-3D · 10-Slide Judge Pitch Deck</title>
+  <meta name="description" content="PhysioLogic-3D: Counterfactual Physical AI Visual Task Factory, Dual-Route Independent Geometry Verifier & Anti-Shortcut VLM Evaluation Harness — Innodata AI Hackathon Track 2.">
+  <style>
+    /* =====================================================================
+       PHYSIOLOGIC-3D · EDITORIAL ENGINEERING PITCH DECK
+       Self-contained · Zero-dependency · Fixed 1920x1080 16:9 Stage
+       ===================================================================== */
+    :root {
+      --paper: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #64748B;
+      --line: #CBD5E1;
+      --line-soft: #E2E8F0;
+
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-wash: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      --orange: #C2410C;
+      --orange-wash: #FFF7ED;
+      --orange-border: #FED7AA;
+
+      --blue: #1D4ED8;
+      --blue-wash: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      --slate-dark: #0B1220;
+      --chrome-bg: rgba(15, 23, 42, 0.94);
+      --chrome-line: rgba(148, 163, 184, 0.22);
+
+      --font-sans: "Segoe UI Variable Display", "Avenir Next", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --stage-w: 1920px;
+      --stage-h: 1080px;
+      --scale: 1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--slate-dark);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* === TOP PROGRESS BAR === */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.2);
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #14B8A6, #0F766E);
+      transition: width 360ms var(--ease-out);
+    }
+
+    /* === PRESENTATION SHELL (TOP RAIL + SCALED STAGE + BOTTOM RAIL) === */
+    .deck-shell {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      grid-template-rows: 46px 1fr 48px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(15, 118, 110, 0.16), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(30, 64, 175, 0.12), transparent 45%),
+        var(--slate-dark);
+    }
+
+    /* Top Chrome Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--chrome-bg);
+      border-bottom: 1px solid var(--chrome-line);
+      color: #E2E8F0;
+      font-size: 13px;
+      z-index: 40;
+      gap: 12px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #F8FAFC;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .diamond-mark {
+      width: 11px;
+      height: 11px;
+      border: 2px solid #2DD4BF;
+      transform: rotate(45deg);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #94A3B8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .slide-counter strong { color: #F8FAFC; }
+
+    .chrome-btn, .showcase-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.72);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+      white-space: nowrap;
+    }
+    .chrome-btn:hover, .showcase-link:hover {
+      background: rgba(51, 65, 85, 0.92);
+      border-color: rgba(45, 212, 191, 0.55);
+      color: #FFFFFF;
+    }
+    .chrome-btn[aria-pressed="true"] {
+      background: var(--teal);
+      border-color: #2DD4BF;
+      color: #FFFFFF;
+    }
+    .showcase-link {
+      background: rgba(15, 118, 110, 0.28);
+      border-color: rgba(45, 212, 191, 0.45);
+      color: #CCFBF1;
+    }
+    .showcase-link:hover {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94A3B8;
+    }
+
+    /* Viewport Stage Wrapper */
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 14px 18px;
+    }
+    .stage-scaler {
+      position: relative;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      transform: scale(var(--scale));
+      transform-origin: center center;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(148, 163, 184, 0.22);
+      background: var(--paper);
+    }
+
+    /* Bottom Navigation Rail */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--chrome-bg);
+      border-top: 1px solid var(--chrome-line);
+      color: #CBD5E1;
+      z-index: 40;
+      gap: 16px;
+    }
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot-btn {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      transition: width 220ms var(--ease-out), background 180ms ease, border-color 180ms ease;
+    }
+    .dot-btn:hover {
+      border-color: #2DD4BF;
+      background: rgba(45, 212, 191, 0.35);
+    }
+    .dot-btn[aria-current="step"] {
+      width: 30px;
+      background: #14B8A6;
+      border-color: #2DD4BF;
+    }
+    .dot-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 150ms ease, transform 150ms ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .dot-btn:hover::after, .dot-btn:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .shortcut-strip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94A3B8;
+      white-space: nowrap;
+    }
+
+    /* === FIXED 1920x1080 SLIDE ENGINE (NO display:none SWITCHING) === */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      padding: 54px 72px 46px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(15, 118, 110, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 118, 110, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(28px);
+      transition: opacity 340ms var(--ease-out), transform 380ms var(--ease-out), visibility 0s linear 380ms;
+      overflow: hidden;
+    }
+    .slide.is-prev {
+      transform: translateX(-28px);
+    }
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+      transition: opacity 340ms var(--ease-out), transform 380ms var(--ease-out), visibility 0s linear 0s;
+      z-index: 5;
+    }
+
+    /* Subtle staggered entrance for slide elements */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 420ms var(--ease-out), transform 460ms var(--ease-out);
+    }
+    .slide.is-active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide.is-active .reveal.d1 { transition-delay: 60ms; }
+    .slide.is-active .reveal.d2 { transition-delay: 130ms; }
+    .slide.is-active .reveal.d3 { transition-delay: 200ms; }
+    .slide.is-active .reveal.d4 { transition-delay: 270ms; }
+
+    /* === COMMON SLIDE ANATOMY === */
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 26px;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 10px;
+    }
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+    .slide h1 {
+      margin: 0;
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .slide h2 {
+      margin: 0;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 1320px;
+    }
+    .head-meta {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.45;
+      flex-shrink: 0;
+    }
+    .head-meta strong { color: var(--ink); display: block; font-size: 15px; }
+
+    .slide-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .slide-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .slide-foot .foot-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+    .slide-foot .foot-brand i {
+      width: 8px;
+      height: 8px;
+      border: 1.5px solid var(--teal);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    /* === DESIGN SYSTEM PRIMITIVES === */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card-teal {
+      background: var(--teal-wash);
+      border-color: var(--teal-border);
+    }
+    .card-orange {
+      background: var(--orange-wash);
+      border-color: var(--orange-border);
+    }
+    .card-blue {
+      background: var(--blue-wash);
+      border-color: var(--blue-border);
+    }
+    .card-dark {
+      background: var(--ink);
+      border-color: #1E293B;
+      color: #F8FAFC;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-teal { background: var(--teal-wash); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+    .badge-orange { background: var(--orange-wash); color: var(--orange); border: 1px solid var(--orange-border); }
+    .badge-blue { background: var(--blue-wash); color: var(--blue); border: 1px solid var(--blue-border); }
+    .badge-slate { background: var(--surface-alt); color: var(--ink-soft); border: 1px solid var(--line); }
+    .badge-solid { background: var(--teal); color: #FFFFFF; border: 1px solid var(--teal); }
+    .badge-solid-orange { background: var(--orange); color: #FFFFFF; border: 1px solid var(--orange); }
+    .badge-solid-ink { background: var(--ink); color: #FFFFFF; border: 1px solid var(--ink); }
+
+    .figure-frame {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+      min-height: 0;
+    }
+    .figure-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    .figure-dots {
+      display: inline-flex;
+      gap: 6px;
+      margin-right: 6px;
+    }
+    .figure-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+    .figure-dots span:first-child { background: #94A3B8; }
+    .figure-img-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .figure-img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+    .figure-img-wrap.cover-top img {
+      object-fit: cover;
+      object-position: top center;
+    }
+    .figure-caption {
+      padding: 10px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--line-soft);
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.38;
+      flex-shrink: 0;
+    }
+    .figure-caption strong { color: var(--ink); }
+    .figure-frame.is-dark {
+      background: #0B1120;
+      border-color: #1E293B;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.22);
+    }
+    .figure-frame.is-dark .figure-chrome {
+      background: #0F172A;
+      border-bottom-color: #1E293B;
+      color: #CBD5E1;
+    }
+    .figure-frame.is-dark .figure-dots span { background: #334155; }
+    .figure-frame.is-dark .figure-dots span:first-child { background: #14B8A6; }
+    .figure-frame.is-dark .figure-img-wrap {
+      background: #0B1120;
+      padding: 6px;
+    }
+    .figure-frame.is-dark .figure-img-wrap img { object-fit: contain; }
+    .figure-frame.is-dark .figure-caption {
+      background: #0F172A;
+      border-top-color: #1E293B;
+      color: #CBD5E1;
+    }
+    .figure-frame.is-dark .figure-caption strong { color: #F8FAFC; }
+    .figure-frame.is-dark .figure-caption code { color: #5EEAD4; }
+
+    /* Compact Data Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 9px 12px;
+      border-bottom: 1.5px solid var(--line);
+      background: #F8FAFC;
+    }
+    table.data-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--font-mono); font-weight: 700; text-align: right; white-space: nowrap; }
+    .hi-teal { color: var(--teal); font-weight: 800; }
+    .hi-orange { color: var(--orange); font-weight: 800; }
+    .hi-blue { color: var(--blue); font-weight: 800; }
+
+    /* =====================================================================
+       SLIDE 1 · TITLE HERO
+       ===================================================================== */
+    .slide-1 {
+      padding: 0;
+      background: var(--paper);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-left {
+      padding: 64px 64px 52px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background-image:
+        linear-gradient(to right, rgba(15, 118, 110, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 118, 110, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--teal-wash);
+      border: 1px solid var(--teal-border);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      width: fit-content;
+    }
+    .hero-subtitle {
+      margin: 22px 0 0;
+      font-size: 26px;
+      line-height: 1.38;
+      color: var(--ink-soft);
+      font-weight: 500;
+      max-width: 780px;
+    }
+    .hero-pillars {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hero-pill span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 800;
+    }
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .hero-kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .hero-kpi .val {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .hero-kpi .lbl {
+      margin-top: 5px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-right {
+      background: var(--ink);
+      padding: 46px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 80% 15%, rgba(20, 184, 166, 0.22), transparent 48%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+    .hero-right-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94A3B8;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero-right-head strong { color: #5EEAD4; }
+    .hero-showcase-frame {
+      margin: 22px 0;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero-showcase-frame .figure-img-wrap {
+      padding: 10px;
+      background: #FFFFFF;
+    }
+    .hero-right-foot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .hero-dark-chip {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .hero-dark-chip small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #5EEAD4;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hero-dark-chip span {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    /* =====================================================================
+       SLIDE 2 · THE PROBLEM
+       ===================================================================== */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--orange);
+      border-radius: 14px;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .problem-card.c-blue { border-top-color: var(--blue); }
+    .problem-card.c-ink { border-top-color: var(--ink); }
+    .problem-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .problem-card h3 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .problem-card p {
+      margin: 0;
+      font-size: 18.5px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+    .problem-proof-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--line-soft);
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .problem-proof-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+    .problem-card.c-blue .problem-proof-box strong { color: var(--blue); }
+    .problem-card.c-ink .problem-proof-box strong { color: var(--teal); }
+    .thesis-banner {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 22px 30px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+    .thesis-banner p {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+      color: #E2E8F0;
+    }
+    .thesis-banner p strong { color: #5EEAD4; }
+
+    /* =====================================================================
+       SLIDE 3 · SOLUTION: DUAL-MODALITY & 3 CORE TESTS
+       ===================================================================== */
+    .split-solution {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .test-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+    .test-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 152px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .test-tag-col .verb {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .test-row h4 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .test-row p {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+    .modality-strip {
+      margin-top: auto;
+      background: var(--teal-wash);
+      border: 1px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .modality-strip h4 {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mod-chip {
+      padding: 6px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--teal-border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       SLIDE 4 · VISUAL PROOF: COUNTERFACTUAL TRIPLETS
+       ===================================================================== */
+    .locked-prompt-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--teal);
+      border-radius: 12px;
+      padding: 15px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+    .locked-prompt-bar .prompt-txt {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .locked-prompt-bar .prompt-txt small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .choice-pills {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .choice-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .triplet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .triplet-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .triplet-card.is-flip { border-color: var(--orange); box-shadow: 0 6px 22px rgba(194, 65, 12, 0.09); }
+    .triplet-card.is-keep { border-color: var(--teal); }
+    .triplet-head {
+      padding: 14px 20px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .triplet-head strong { font-size: 19px; color: var(--ink); }
+    .triplet-head code { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+    .triplet-img {
+      padding: 12px;
+      background: #0F172A;
+      aspect-ratio: 2 / 1;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .triplet-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .triplet-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1 1 auto;
+    }
+    .triplet-body p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+    .answer-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--teal-wash);
+      border: 1px solid var(--teal-border);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+    .triplet-card.is-flip .answer-strip {
+      background: var(--orange-wash);
+      border-color: var(--orange-border);
+      color: var(--orange);
+    }
+    .chirality-note {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ink);
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+    .chirality-note strong { color: var(--ink); }
+
+    /* =====================================================================
+       SLIDE 5 · PROVABLE EPISTEMIC ABSTENTION
+       ===================================================================== */
+    .occlusion-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .occlusion-visuals {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+      min-height: 0;
+    }
+    .proof-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+    .dual-world-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .world-card {
+      padding: 18px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .world-card small {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+    }
+    .world-card.alt small { color: var(--orange); }
+    .world-card h4 {
+      margin: 6px 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .world-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--ink-soft);
+    }
+    .eq-banner {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .eq-banner .eq-label {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-bottom: 8px;
+    }
+    .eq-banner .eq-formula {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.45;
+    }
+    .verdict-card {
+      margin-top: auto;
+      background: var(--blue-wash);
+      border: 1.5px solid var(--blue);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .verdict-card .verdict-code {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.01em;
+    }
+    .verdict-card p {
+      margin: 8px 0 0;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    /* =====================================================================
+       SLIDE 6 · 7-GATE VERIFIER & 20/20 MUTATION AUDIT
+       ===================================================================== */
+    .verifier-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 24px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .gate-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+      align-content: stretch;
+      grid-template-rows: repeat(6, 1fr);
+    }
+    .gate-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 136px;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .gate-row.is-route { border-left: 4px solid var(--teal); }
+    .gate-row.is-mut { border-left: 4px solid var(--blue); background: var(--blue-wash); border-color: var(--blue-border); }
+    .gate-id {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+    .gate-row.is-mut .gate-id { color: var(--blue); }
+    .gate-desc strong {
+      display: block;
+      font-size: 16.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .gate-desc span {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.32;
+    }
+    .gate-stat {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .gate-row.is-mut .gate-stat { color: var(--blue); }
+    .verifier-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+    .mutant-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mutant-chip {
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mutant-chip b { color: var(--teal); }
+
+    /* =====================================================================
+       SLIDE 7 · EMPIRICAL REALITY CHECK
+       ===================================================================== */
+    .empirical-grid {
+      display: grid;
+      grid-template-columns: 0.98fr 1.02fr;
+      gap: 22px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .empirical-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .empirical-left table.data-table { font-size: 14.5px; }
+    .empirical-left table.data-table th,
+    .empirical-left table.data-table td { padding: 8px 10px; }
+    .empirical-right {
+      display: grid;
+      grid-template-rows: 0.92fr 1.08fr;
+      gap: 14px;
+      min-height: 0;
+    }
+    .callout-shortcut {
+      background: var(--orange-wash);
+      border: 1px solid var(--orange-border);
+      border-left: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14.8px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .callout-shortcut strong { color: var(--orange); }
+
+    /* =====================================================================
+       SLIDE 8 · FOUR-PILLAR CORPUS & RLVR RECOVERY VECTORS
+       ===================================================================== */
+    .corpus-grid {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 26px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .pillar-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3.5px solid var(--teal);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .pillar-card small {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+    }
+    .pillar-card h4 {
+      margin: 4px 0 6px;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .rlvr-card {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: auto;
+    }
+    .rlvr-card h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #5EEAD4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rlvr-card p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.44;
+      color: #CBD5E1;
+    }
+    .rlvr-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .rlvr-metric {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .rlvr-metric b {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: #FFFFFF;
+    }
+    .rlvr-metric span {
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+
+    /* =====================================================================
+       SLIDE 9 · ENTERPRISE MULTI-DOMAIN USE CASES
+       ===================================================================== */
+    .enterprise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 22px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .usecase-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .usecase-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--teal);
+    }
+    .usecase-card.u2::before { background: var(--orange); }
+    .usecase-card.u3::before { background: var(--blue); }
+    .usecase-card.u4::before { background: var(--ink); }
+    .usecase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .usecase-card h3 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .usecase-card p {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+    .usecase-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+    .usecase-card.u2 .usecase-foot { color: var(--orange); }
+    .usecase-card.u3 .usecase-foot { color: var(--blue); }
+    .usecase-card.u4 .usecase-foot { color: var(--ink); }
+
+    /* =====================================================================
+       SLIDE 10 · LIVE DEMO & JUDGE REPRODUCIBILITY
+       ===================================================================== */
+    .repro-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 26px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .repro-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .repro-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .repro-step .num-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .repro-step h4 {
+      margin: 0 0 5px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .repro-step p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--ink-soft);
+    }
+    .repro-step code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--teal-dark);
+    }
+    .demo-cta-box {
+      margin-top: auto;
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .demo-cta-box strong { display: block; font-size: 18px; color: #FFFFFF; }
+    .demo-cta-box span { display: block; margin-top: 3px; font-size: 14px; color: #94A3B8; }
+    .cta-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      background: #14B8A6;
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 14.5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .cta-btn:hover { background: #2DD4BF; transform: translateY(-1px); }
+    .cta-btn.is-secondary {
+      background: rgba(30, 41, 59, 0.9);
+      color: #E2E8F0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .cta-btn.is-secondary:hover { background: #334155; color: #FFFFFF; }
+    .repro-screens {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1.05fr 0.95fr;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    /* =====================================================================
+       SPEAKER NOTES DRAWER (TOGGLED WITH 'N')
+       ===================================================================== */
+    .notes-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 60px;
+      width: min(560px, calc(100vw - 40px));
+      max-height: min(46vh, 380px);
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+      color: #E2E8F0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity 220ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s linear 240ms;
+    }
+    .notes-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 220ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s linear 0s;
+    }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: rgba(30, 41, 59, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #5EEAD4;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .notes-body {
+      padding: 15px 18px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.58;
+      color: #E2E8F0;
+    }
+    .notes-body .notes-cue {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(20, 184, 166, 0.18);
+      color: #99F6E4;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .notes-body ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .notes-body li { margin-bottom: 6px; }
+
+    /* === LIGHTBOX FOR CLICK-TO-INSPECT FIGURES === */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease, visibility 0s linear 200ms;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 200ms ease, visibility 0s linear 0s;
+    }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0B1120;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-cap {
+      margin-top: 14px;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* === ACCESSIBILITY & REDUCED MOTION === */
+    :focus-visible {
+      outline: 2px solid #2DD4BF;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide .reveal, .progress-fill, .notes-drawer, .dot-btn, .lightbox {
+        transition: none !important;
+        animation: none !important;
+      }
+      .slide, .slide.is-prev { transform: none !important; }
+      .slide .reveal { transform: none !important; opacity: 1 !important; }
+    }
+    @media (max-width: 720px) {
+      .shortcut-strip, .kbd-hint { display: none; }
+      .topbar, .bottombar { padding: 0 10px; }
+      .brand-lockup span.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Reading/Slide Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="deck-shell">
+    <!-- Top Controls Chrome -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand-lockup" href="#slide-1" aria-label="PhysioLogic-3D Pitch Deck Start">
+          <span class="diamond-mark" aria-hidden="true"></span>
+          <span>PHYSIOLOGIC-3D</span>
+          <span class="hide-sm" style="color:#64748B;font-weight:500;">· TRACK 2 PITCH DECK</span>
+        </a>
+        <span class="slide-counter" id="slideCounter" aria-live="polite"><strong>01</strong> / 10</span>
+      </div>
+      <div class="topbar-right">
+        <button class="chrome-btn" id="notesToggle" type="button" aria-pressed="false" aria-controls="notesDrawer" title="Toggle Speaker Notes (N)">
+          Notes <span class="kbd-hint">N</span>
+        </button>
+        <button class="chrome-btn" id="fsToggle" type="button" aria-pressed="false" title="Toggle Fullscreen (F)">
+          Fullscreen <span class="kbd-hint">F</span>
+        </button>
+        <a class="showcase-link" href="./index.html">5-Chapter Showcase ↗</a>
+      </div>
+    </header>
+
+    <!-- Uniformly Scaled Fixed 1920x1080 16:9 Stage -->
+    <main class="stage-viewport" id="stageViewport" aria-label="Presentation slides">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- ===============================================================
+             SLIDE 1 · TITLE
+             =============================================================== -->
+        <section class="slide slide-1 is-active" data-slide="1" data-title="Title · PhysioLogic-3D" aria-label="Slide 1: Title">
+          <div class="hero-grid">
+            <div class="hero-left">
+              <div>
+                <div class="hero-kicker reveal">
+                  <span class="diamond-mark" style="border-color:#0F766E;width:9px;height:9px;"></span>
+                  Innodata AI Hackathon 2026 · Track 2: Beyond the Caption
+                </div>
+                <h1 class="reveal d1" style="margin-top:26px;">PhysioLogic-3D</h1>
+                <p class="hero-subtitle reveal d2">
+                  Counterfactual Physical AI Visual Task Factory, Dual-Route Independent Geometry Verifier &amp; Anti-Shortcut VLM Evaluation Harness.
+                </p>
+                <div class="hero-pillars reveal d3">
+                  <div class="hero-pill"><span>01</span> Revise on Physics Flip</div>
+                  <div class="hero-pill"><span>02</span> Preserve on Nuisance</div>
+                  <div class="hero-pill"><span>03</span> Abstain on Occlusion</div>
+                </div>
+              </div>
+
+              <div class="hero-kpi-grid reveal d4">
+                <div class="hero-kpi">
+                  <div class="val">7 Gates · 1,242</div>
+                  <div class="lbl">Independent dual-route assertions passed (0 failed)</div>
+                </div>
+                <div class="hero-kpi">
+                  <div class="val">20 / 20 Killed</div>
+                  <div class="lbl">Preregistered adversarial corruptions caught live</div>
+                </div>
+                <div class="hero-kpi">
+                  <div class="val">2,000 + 40 Cases</div>
+                  <div class="lbl">MuJoCo 4-Pillar scenes + seed-42 Geometric Proof pack</div>
+                </div>
+                <div class="hero-kpi">
+                  <div class="val">Oracle 1.0 / 0.0</div>
+                  <div class="lbl">Harbor 0.25.0 harness verified across 12 tasks</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="hero-right-head">
+                <span>VERIFIED SEED-42 PROOF SUITE</span>
+                <strong>4-CASE COUNTERFACTUAL MATRIX</strong>
+              </div>
+              <div class="hero-showcase-frame reveal d2">
+                <div class="figure-chrome">
+                  <span><span class="figure-dots"><span></span><span></span><span></span></span>Base · Critical Flip · Nuisance Keep · Occluded</span>
+                  <span style="color:#0F766E;">LOCKED QUESTION &amp; CHOICES</span>
+                </div>
+                <div class="figure-img-wrap">
+                  <img src="./assets/live-comparison.png" alt="Side-by-side comparison of Base, Critical Flip, Nuisance Keep, and Occluded blueprint views showing answer transitions">
+                </div>
+              </div>
+              <div class="hero-right-foot reveal d3">
+                <div class="hero-dark-chip">
+                  <small>Physics Engine</small>
+                  <span>MuJoCo 2ms &amp; 1ms</span>
+                </div>
+                <div class="hero-dark-chip">
+                  <small>Independent Check</small>
+                  <span>Optical 3D Ray Fit</span>
+                </div>
+                <div class="hero-dark-chip">
+                  <small>Reproducibility</small>
+                  <span>Zero-Docker Colab</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 2 · THE PROBLEM
+             =============================================================== -->
+        <section class="slide" data-slide="2" data-title="The Problem · Shortcuts &amp; Silent Failures" aria-label="Slide 2: The Problem">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 02 · The Problem</p>
+              <h2>Static VLM benchmarks reward shortcuts, hide silent failures, and grade themselves.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>Beyond the Caption</strong>
+              Why pooled accuracy fails Physical AI
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="problem-grid">
+              <article class="problem-card reveal d1">
+                <div>
+                  <div class="problem-num"><span>FAILURE MODE 01</span><span class="badge badge-orange">Shortcut Bias</span></div>
+                  <h3>Text-Shortcut Fallacy</h3>
+                  <p>Pooled accuracy on static images cannot separate true 3D spatial grounding from language priors, option-position bias, or majority-class collapse.</p>
+                </div>
+                <div class="problem-proof-box">
+                  <strong>Observed in Our Audit</strong>
+                  4-bit QLoRA boosted Qwen2.5-VL-3B pooled accuracy by <strong>+18.0 pp</strong>—yet predicted the majority <code>≤ 20 mm</code> verdict on <strong>125 / 125</strong> stack scenes.
+                </div>
+              </article>
+
+              <article class="problem-card c-blue reveal d2">
+                <div>
+                  <div class="problem-num"><span>FAILURE MODE 02</span><span class="badge badge-blue">Epistemic Blindness</span></div>
+                  <h3>Silent Hallucinations</h3>
+                  <p>When a robot's wrist or table camera is occluded, standard benchmarks still force a guess—rewarding lucky guesses instead of calibrated abstention.</p>
+                </div>
+                <div class="problem-proof-box">
+                  <strong>Missing Safety Primitive</strong>
+                  Without provably undecidable occlusion pairs, reviewers cannot verify whether a VLA knows when visual evidence is missing.
+                </div>
+              </article>
+
+              <article class="problem-card c-ink reveal d3">
+                <div>
+                  <div class="problem-num"><span>FAILURE MODE 03</span><span class="badge badge-teal">Integrity Gap</span></div>
+                  <h3>Circular Self-Grading</h3>
+                  <p>Synthetic task generators routinely derive labels from the same simulator state they authored—letting camera flips, depth bugs, or broken renders pass silently.</p>
+                </div>
+                <div class="problem-proof-box">
+                  <strong>Verifier Requirement</strong>
+                  True QA demands an independent measurement route reconstructing 3D geometry strictly from rendered pixels, depth, and intrinsics.
+                </div>
+              </article>
+            </div>
+
+            <div class="thesis-banner reveal d4">
+              <span class="badge badge-solid">CORE THESIS</span>
+              <p>Physical AI data factories must pair <strong>causal counterfactual edits</strong> with <strong>provable occlusion abstention</strong> and an <strong>independent optical verifier</strong> that never reads simulator poses.</p>
+              <span style="font-family:var(--font-mono);font-size:14px;color:#94A3B8;white-space:nowrap;">TRACK 2 · VISUAL TASK FACTORY</span>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>02 / 10 · Problem Statement</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 3 · SOLUTION: DUAL-MODALITY SYNTHESIS & 3 CORE TESTS
+             =============================================================== -->
+        <section class="slide" data-slide="3" data-title="Solution · Dual-Modality &amp; 3 Core Tests" aria-label="Slide 3: Solution">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 03 · The Solution</p>
+              <h2>One settled MuJoCo state, two synchronized modalities, three core physical tests.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>Seed-Deterministic Factory</strong>
+              Exo+Wrist 3D + 2D Blueprint
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="split-solution">
+              <div class="test-stack">
+                <div class="test-row reveal d1" style="border-left:5px solid var(--orange);">
+                  <div class="test-tag-col">
+                    <span class="badge badge-orange">Test 01</span>
+                    <div class="verb">REVISE</div>
+                  </div>
+                  <div>
+                    <h4>Controlled Physical Edit (<code>base → critical_flip</code>)</h4>
+                    <p>Rotate wrist camera frame or shift geometry across the decision boundary while keeping prompt &amp; choices 100% locked. Grounded models must flip.</p>
+                  </div>
+                </div>
+
+                <div class="test-row reveal d2" style="border-left:5px solid var(--teal);">
+                  <div class="test-tag-col">
+                    <span class="badge badge-teal">Test 02</span>
+                    <div class="verb">PRESERVE</div>
+                  </div>
+                  <div>
+                    <h4>Appearance Nuisance (<code>base → nuisance_keep</code>)</h4>
+                    <p>Perturb lighting/appearance while locking exact 3D scene geometry and reference truth. Grounded models must preserve their verified answer.</p>
+                  </div>
+                </div>
+
+                <div class="test-row reveal d3" style="border-left:5px solid var(--blue);">
+                  <div class="test-tag-col">
+                    <span class="badge badge-blue">Test 03</span>
+                    <div class="verb">ABSTAIN</div>
+                  </div>
+                  <div>
+                    <h4>Provable Occlusion (<code>unanswerable_occluded</code>)</h4>
+                    <p>Hide a queried target behind an opaque barrier where two opposite latent worlds yield byte-identical public views → mandatory <code>CANNOT_DETERMINE</code>.</p>
+                  </div>
+                </div>
+
+                <div class="modality-strip reveal d4">
+                  <h4>Synchronized Per-Seed Outputs (Zero-Docker Headless OSMesa)</h4>
+                  <div class="chip-wrap">
+                    <span class="mod-chip">Exo + Wrist 3D RGB</span>
+                    <span class="mod-chip">2D World XY / XZ Blueprint</span>
+                    <span class="mod-chip">Axial Metric Depth</span>
+                    <span class="mod-chip">Integer Seg Masks</span>
+                    <span class="mod-chip">Camera Intrinsics</span>
+                    <span class="mod-chip">Set-of-Mark (SoM)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="figure-frame is-dark reveal d2">
+                <div class="figure-chrome">
+                  <span><span class="figure-dots"><span></span><span></span><span></span></span>6-Modal Industrial Sensor Telemetry · Seed 42 (triplet-000-base)</span>
+                  <span style="color:#2DD4BF;">G2 FIT: 0.062 / 0.064 mm</span>
+                </div>
+                <div class="figure-img-wrap" style="background:#0B1120;padding:6px;">
+                  <img src="./assets/industrial_sensor_telemetry_panel.png" style="object-fit:contain;" alt="PhysioLogic-3D 6-panel industrial sensor telemetry showing Exocentric RGB, Egocentric Wrist RGB, axial metric depth heatmap, integer segmentation masks, 2D engineering blueprint, and Gate G2 3D ray back-projection sphere fit with 0.062 mm and 0.064 mm fit error">
+                </div>
+                <div class="figure-caption">
+                  <strong>6 Synchronized Outputs + Sub-0.1 mm Optical Proof:</strong> Live Colab OSMesa capture renders Exo/Wrist RGB, axial depth, integer masks &amp; 2D blueprint—verified independently via Gate G2 3D ray sphere-fit (<code>0.062 mm</code> Marker A / <code>0.064 mm</code> Marker B vs. 1 ms replay).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>03 / 10 · Dual-Modality Architecture</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 4 · VISUAL PROOF: COUNTERFACTUAL TRIPLETS & CHIRALITY
+             =============================================================== -->
+        <section class="slide" data-slide="4" data-title="Visual Proof · Counterfactual Triplets" aria-label="Slide 4: Visual Proof">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 04 · Visual Proof · Seed-42 Triplet-000</p>
+              <h2>Minimal-pair counterfactual triplets with locked prompt &amp; 3D frame chirality.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>12 Matched Triplets (36 Cases)</strong>
+              18 Semantic A · 18 Semantic B
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="locked-prompt-bar reveal d1">
+              <div class="prompt-txt">
+                <small>100% Locked Question Across All 3 Triplet Branches</small>
+                “Which marker center is farther right along the horizontal axis (+X) of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if hidden.”
+              </div>
+              <div class="choice-pills">
+                <span class="choice-pill">A</span>
+                <span class="choice-pill">B</span>
+                <span class="choice-pill">SAME_WITHIN_25_MM</span>
+                <span class="choice-pill">CANNOT_DETERMINE</span>
+              </div>
+            </div>
+
+            <div class="triplet-grid">
+              <article class="triplet-card reveal d1">
+                <div class="triplet-head">
+                  <strong>1. Base</strong>
+                  <code>triplet-000-base</code>
+                </div>
+                <div class="triplet-img">
+                  <img src="./assets/triplet-000-base-3d.png" alt="Base triplet scene with exocentric and wrist 3D views">
+                </div>
+                <div class="triplet-body">
+                  <p>Reference settled MuJoCo geometry before intervention. Independent optical depth sphere-fit separation: <strong>136.63 mm</strong> / <strong>113.5 px</strong>.</p>
+                  <div class="answer-strip">
+                    <span>VERIFIED ANSWER</span>
+                    <span>B (Teal farther +X)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="triplet-card is-flip reveal d2">
+                <div class="triplet-head">
+                  <strong>2. Critical Flip</strong>
+                  <code>triplet-000-critical_flip</code>
+                </div>
+                <div class="triplet-img">
+                  <img src="./assets/triplet-000-critical-3d.png" alt="Critical flip triplet scene with rotated wrist camera reversing the answer">
+                </div>
+                <div class="triplet-body">
+                  <p>Single controlled <strong>wrist camera pose edit</strong> crosses the coordinate decision boundary. Prompt &amp; options stay fixed → model <strong>must revise</strong>.</p>
+                  <div class="answer-strip">
+                    <span>REQUIRED REVISION</span>
+                    <span>A (Orange farther +X)</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="triplet-card is-keep reveal d3">
+                <div class="triplet-head">
+                  <strong>3. Nuisance Keep</strong>
+                  <code>triplet-000-nuisance_keep</code>
+                </div>
+                <div class="triplet-img">
+                  <img src="./assets/triplet-000-nuisance-3d.png" alt="Nuisance keep triplet scene with shifted lighting preserving the physical answer">
+                </div>
+                <div class="triplet-body">
+                  <p><strong>Appearance-only nuisance edit</strong> (lighting shifted; 3D marker &amp; camera geometry locked). Prompt unchanged → model <strong>must preserve</strong>.</p>
+                  <div class="answer-strip">
+                    <span>REQUIRED INVARIANCE</span>
+                    <span>B (Unchanged truth)</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="chirality-note reveal d4">
+              <strong>3D Frame Chirality Enforcement:</strong> Because the Exocentric world view and Egocentric wrist view differ in handedness/yaw orientation, naive 2D left-to-right pixel shortcuts fail—while Gate G2 &amp; Mutation G7 explicitly reject any reflected camera basis.
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>04 / 10 · Minimal-Pair Counterfactual Triplets</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 5 · PROVABLE EPISTEMIC ABSTENTION
+             =============================================================== -->
+        <section class="slide" data-slide="5" data-title="Epistemic Abstention · Dual-World Occlusion" aria-label="Slide 5: Epistemic Abstention">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 05 · Provable Epistemic Abstention · Occluded-000</p>
+              <h2>Dual-world identical-observation proof certifies CANNOT_DETERMINE.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>4 Certified Occluded Cases</strong>
+              0 Visible Pixels · Both Cameras
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="occlusion-grid">
+              <div class="occlusion-visuals">
+                <div class="figure-frame reveal d1">
+                  <div class="figure-chrome">
+                    <span><span class="figure-dots"><span></span><span></span><span></span></span>3D Camera Pair · Exo &amp; Wrist (<code>occluded-000</code>)</span>
+                    <span style="color:#C2410C;">MARKER A: 0 VISIBLE PX</span>
+                  </div>
+                  <div class="figure-img-wrap" style="background:#0F172A;padding:8px;">
+                    <img src="./assets/occluded-000-3d.png" alt="Occluded 3D scene hiding marker A behind an opaque block in both exocentric and wrist cameras">
+                  </div>
+                </div>
+
+                <div class="figure-frame reveal d2">
+                  <div class="figure-chrome">
+                    <span><span class="figure-dots"><span></span><span></span><span></span></span>2D Orthographic Blueprint · Plan XY &amp; Elevation XZ</span>
+                    <span style="color:#1D4ED8;">OPAQUE VOLUME MASKED</span>
+                  </div>
+                  <div class="figure-img-wrap" style="background:#FFFFFF;padding:8px;">
+                    <img src="./assets/occluded-000-blueprint.png" alt="Occluded 2D engineering blueprint showing opaque volume hiding marker A">
+                  </div>
+                </div>
+              </div>
+
+              <div class="proof-panel">
+                <div class="dual-world-box reveal d1">
+                  <div class="world-card">
+                    <small>Latent World W₁</small>
+                    <h4>Hidden A &gt; B</h4>
+                    <p>Marker A rests higher inside the opaque enclosure. Public cameras record <strong>0 native segmentation pixels</strong> for Marker A.</p>
+                  </div>
+                  <div class="world-card alt">
+                    <small>Counterworld W₂</small>
+                    <h4>Hidden A &lt; B</h4>
+                    <p>Verifier replays a second MuJoCo world with the <strong>opposite hidden height order</strong> while keeping all public occluders fixed.</p>
+                  </div>
+                </div>
+
+                <div class="eq-banner reveal d2">
+                  <div class="eq-label">Gate G2 + G3 + G6 Machine-Verified Equality</div>
+                  <div class="eq-formula">
+                    Obs(W₁) ≡ Obs(W₂)<br>
+                    <span style="font-size:14.5px;font-weight:500;color:#CBD5E1;">Exact equality verified across public RGB, axial metric depth, integer segmentation IDs, camera calibration &amp; 2D blueprint pixels.</span>
+                  </div>
+                </div>
+
+                <div class="card reveal d3" style="padding:18px 22px;">
+                  <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Why This Matters for Embodied AI</div>
+                  <p style="margin:0;font-size:16.5px;line-height:1.45;color:var(--ink-soft);">
+                    Unlike heuristic “blurry” or “partially cropped” benchmarks, abstention is a <strong>mathematical property of the released sensor evidence</strong>—never subjective annotator opinion.
+                  </p>
+                </div>
+
+                <div class="verdict-card reveal d4">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="badge badge-blue">CERTIFIED REFERENCE VERDICT</span>
+                    <span style="font-family:var(--font-mono);font-size:13px;color:var(--blue);font-weight:700;">4 / 4 PASSED</span>
+                  </div>
+                  <div class="verdict-code" style="margin-top:8px;">CANNOT_DETERMINE</div>
+                  <p>Forces VLM &amp; VLA models to recognize unobservable physical states rather than hallucinating high-confidence guesses.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>05 / 10 · Dual-World Epistemic Abstention</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 6 · INTEGRITY BY CONSTRUCTION: 7-GATE VERIFIER
+             =============================================================== -->
+        <section class="slide" data-slide="6" data-title="7-Gate Verifier &amp; 20/20 Mutants Killed" aria-label="Slide 6: 7-Gate Verifier">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 06 · Integrity by Construction</p>
+              <h2>Dual-route independent 7-gate verifier &amp; 20/20 adversarial mutants killed.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>1,242 Passed Subchecks</strong>
+              0 Failed · 29.76 s Full Replay
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="verifier-grid">
+              <div class="gate-list reveal d1">
+                <div class="gate-row is-route">
+                  <div class="gate-id">G1</div>
+                  <div class="gate-desc">
+                    <strong>Route 1 · Dual-Timestep MuJoCo Replay (2 ms ∥ 1 ms)</strong>
+                    <span>Fresh physics replay verifies settled sphere centers, answer agreement &amp; gravity stability.</span>
+                  </div>
+                  <div class="gate-stat">196 passed</div>
+                </div>
+
+                <div class="gate-row is-route">
+                  <div class="gate-id">G2</div>
+                  <div class="gate-desc">
+                    <strong>Route 2 · Independent Optical Depth Back-Projection</strong>
+                    <span>Back-projects axial depth rays via intrinsics &amp; masks to fit 3D sphere centers (zero access to sim poses).</span>
+                  </div>
+                  <div class="gate-stat">624 passed</div>
+                </div>
+
+                <div class="gate-row">
+                  <div class="gate-id">G3</div>
+                  <div class="gate-desc">
+                    <strong>Visibility &amp; Silhouette Gate</strong>
+                    <span>≥ 250 native visible px &amp; ≥ 25% unoccluded silhouette; exactly 0 px for hidden occluded marker.</span>
+                  </div>
+                  <div class="gate-stat">196 passed</div>
+                </div>
+
+                <div class="gate-row">
+                  <div class="gate-id">G4</div>
+                  <div class="gate-desc">
+                    <strong>Physical &amp; Pixel Margin Separation</strong>
+                    <span>Enforces ≥ 25 mm 3D separation &amp; ≥ 12 px native centroid separation to eliminate ambiguous ties.</span>
+                  </div>
+                  <div class="gate-stat">112 passed</div>
+                </div>
+
+                <div class="gate-row">
+                  <div class="gate-id">G5–G6</div>
+                  <div class="gate-desc">
+                    <strong>Blind Prior Telemetry &amp; Matched Intervention Integrity</strong>
+                    <span>Audits option entropy (G5) and enforces locked question/choices, exact 1-axis edit &amp; counterworld equality (G6).</span>
+                  </div>
+                  <div class="gate-stat">114 passed</div>
+                </div>
+
+                <div class="gate-row is-mut">
+                  <div class="gate-id">G7</div>
+                  <div class="gate-desc">
+                    <strong>Adversarial Checker Self-Test (20 Preregistered Mutants)</strong>
+                    <span>Mutates clean accepted triplet with targeted physics, optical, mask, calibration &amp; prompt faults.</span>
+                  </div>
+                  <div class="gate-stat">20 / 20 killed</div>
+                </div>
+              </div>
+
+              <div class="verifier-right">
+                <div class="figure-frame is-dark reveal d2" style="flex:1 1 auto;">
+                  <div class="figure-chrome">
+                    <span><span class="figure-dots"><span></span><span></span><span></span></span>Gate G7 Adversarial Mutation Kill Matrix</span>
+                    <span style="color:#2DD4BF;">20 / 20 KILLED · 0 SURVIVORS</span>
+                  </div>
+                  <div class="figure-img-wrap" style="background:#0B1120;padding:6px;">
+                    <img src="./assets/mutation_kill_matrix_heatmap.png" style="object-fit:contain;" alt="Gate G7 Adversarial Mutation Kill Matrix heatmap showing all 20 preregistered corruptions killed with primary target gate detections and defense-in-depth co-triggers across Gates G1 through G6">
+                  </div>
+                  <div class="figure-caption">
+                    <strong>Defense-in-Depth Mutation Audit (G1–G6):</strong> All <strong>20 / 20</strong> preregistered corruptions are killed against a real passing triplet, with blue <strong>co-triggers</strong> proving redundant multi-gate coverage across physics, optical ray-fit, visibility, margins &amp; triplet integrity.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>06 / 10 · Dual-Route Independent Verification</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 7 · EMPIRICAL REALITY CHECK
+             =============================================================== -->
+        <section class="slide" data-slide="7" data-title="Empirical Reality Check · Grounding Gap &amp; Shortcut Audit" aria-label="Slide 7: Empirical Evaluation">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 07 · Empirical Reality Check</p>
+              <h2>+37.2 pp visual grounding gap, stack shortcut collapse &amp; 0/7 CircularEval.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>Transparent Diagnostics</strong>
+              500 Held-Out Scenes + Proof Pilot
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="empirical-grid">
+              <div class="empirical-left">
+                <div class="card reveal d1" style="padding:16px 18px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong style="font-size:16.5px;">A. Visual Grounding Gap &amp; Qwen2.5-VL-3B (500 Held-Out)</strong>
+                    <span class="badge badge-teal">L4 GPU · Constrained</span>
+                  </div>
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Condition</th>
+                        <th style="text-align:right;">Chance</th>
+                        <th style="text-align:right;">CPU Probe</th>
+                        <th style="text-align:right;">Qwen Base</th>
+                        <th style="text-align:right;">Qwen QLoRA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>A · Raw Camera Views</strong></td>
+                        <td class="num">25.2%</td>
+                        <td class="num hi-teal">80.0%</td>
+                        <td class="num">27.4%</td>
+                        <td class="num hi-blue">40.0% <small>(+12.6)</small></td>
+                      </tr>
+                      <tr>
+                        <td><strong>B · Caption-Only Control</strong></td>
+                        <td class="num">25.2%</td>
+                        <td class="num">42.8%</td>
+                        <td class="num">30.4%</td>
+                        <td class="num" style="color:var(--muted);">—</td>
+                      </tr>
+                      <tr>
+                        <td><strong>C · Set-of-Mark Overlays</strong></td>
+                        <td class="num">25.2%</td>
+                        <td class="num">76.4%</td>
+                        <td class="num">24.6%</td>
+                        <td class="num hi-blue">42.6% <small>(+18.0)</small></td>
+                      </tr>
+                      <tr style="background:#F0FDFA;">
+                        <td><strong>Grounding Gap (A − B)</strong></td>
+                        <td class="num">0.0 pp</td>
+                        <td class="num hi-teal">+37.2 pp</td>
+                        <td class="num hi-orange">−3.0 pp</td>
+                        <td class="num" style="color:var(--muted);">95% CI [+32.8,+41.4]</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="callout-shortcut reveal d2">
+                  <strong>Caught by Stack Shortcut Audit (<code>stack_shortcut_audit.json</code>):</strong>
+                  Despite a +18.0 pp pooled QLoRA gain, both tuned conditions predicted the majority <code>≤ 20 mm</code> verdict on <strong>125 / 125</strong> stack scenes (101/125 majority labels), while the 375 non-stack scenes barely moved (<code>100 → 99</code> Raw; <code>109 → 112</code> SoM).
+                </div>
+
+                <div class="card reveal d3" style="padding:16px 18px;margin-top:auto;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong style="font-size:16.5px;">B. Proof Pilot · CircularEval (4 Option Rotations · 84 Reqs Each)</strong>
+                    <span class="badge badge-orange">0 / 7 Consistent</span>
+                  </div>
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Model · Modality</th>
+                        <th style="text-align:right;">Strict JSON</th>
+                        <th style="text-align:right;">Post-Fence</th>
+                        <th style="text-align:right;">All 4 Rotations</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Qwen2.5-VL-3B (NF4)</strong> · Camera / Blueprint / Q-Only</td>
+                        <td class="num hi-orange">0 / 28</td>
+                        <td class="num">42.9% / 46.4% / 39.3%</td>
+                        <td class="num hi-orange">0 / 7</td>
+                      </tr>
+                      <tr>
+                        <td><strong>SmolVLM2-2.2B (BF16)</strong> · Camera / Blueprint / Q-Only</td>
+                        <td class="num hi-orange">0 · 1 / 28 · 0</td>
+                        <td class="num hi-orange">0.0% / 0.0% / 0.0%</td>
+                        <td class="num hi-orange">0 / 7</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="empirical-right">
+                <div class="figure-frame is-dark reveal d2">
+                  <div class="figure-chrome">
+                    <span>4-Pillar × 5-Tier Heatmap · +37.2 pp Gap &amp; 125/125 Collapse</span>
+                    <span style="color:#FB7185;">SHORTCUT TRAP</span>
+                  </div>
+                  <div class="figure-img-wrap" style="background:#0B1120;padding:6px;">
+                    <img src="./assets/vlm_pillar_tier_heatmap.png" style="object-fit:contain;" alt="Four-pillar by five-tier held-out accuracy heatmap highlighting the +37.2 pp visual grounding gap and the red-boxed 125/125 majority collapse (<=20mm) in Qwen2.5-VL-3B 4-bit QLoRA">
+                  </div>
+                </div>
+
+                <div class="figure-frame is-dark reveal d3">
+                  <div class="figure-chrome">
+                    <span>Counterfactual Proof Pilot · CircularEval Diagnostic Dashboard</span>
+                    <span style="color:#FBBF24;">0 / 7 ROBUST</span>
+                  </div>
+                  <div class="figure-img-wrap" style="background:#0B1120;padding:6px;">
+                    <img src="./assets/circulareval_diagnostic_dashboard.png" style="object-fit:contain;" alt="CircularEval diagnostic dashboard across Visual, Blueprint, and Blind modalities proving 0/7 four-rotation robustness for both Qwen2.5-VL-3B-Instruct and SmolVLM2-2.2B-Instruct">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>07 / 10 · Empirical Evaluation &amp; Anti-Shortcut Diagnostics</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 8 · FOUR-PILLAR PHYSICAL AI CORPUS & RLVR RECOVERY
+             =============================================================== -->
+        <section class="slide" data-slide="8" data-title="4-Pillar Corpus &amp; RLVR Recovery Vectors" aria-label="Slide 8: Four-Pillar Corpus">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 08 · Four-Pillar Physical AI Corpus &amp; RLVR</p>
+              <h2>2,000 seed-isolated MuJoCo scenes + 375 signed recovery vectors.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>500 Eval · 1,500 SFT</strong>
+              5 Difficulty Tiers · Raw + SoM
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="corpus-grid">
+              <div style="display:flex;flex-direction:column;gap:16px;min-height:0;">
+                <div class="pillar-cards reveal d1">
+                  <div class="pillar-card">
+                    <small>PILLAR 01</small>
+                    <h4>Exo-to-Ego Wrist Frame</h4>
+                    <p>3D coordinate projection across wrist yaw rotations with tie &amp; visual-inconsistency rejection.</p>
+                  </div>
+                  <div class="pillar-card">
+                    <small>PILLAR 02</small>
+                    <h4>Counterfactual Stack Stability</h4>
+                    <p>1-second MuJoCo prop-removal counterfactual branch vs. retained-prop control across overhang ratios.</p>
+                  </div>
+                  <div class="pillar-card">
+                    <small>PILLAR 03</small>
+                    <h4>Grasp Affordance &amp; Clearance</h4>
+                    <p>Sampled parallel-jaw finger contacts &amp; conservative obstacle clearance under clutter &amp; occlusion.</p>
+                  </div>
+                  <div class="pillar-card" style="border-top-color:var(--orange);">
+                    <small style="color:var(--orange);">PILLAR 04</small>
+                    <h4>Rollout Failure &amp; Recovery</h4>
+                    <p>4-checkpoint kinematic slip &amp; drawer diagnosis paired with exact mm-precision world-frame vectors.</p>
+                  </div>
+                </div>
+
+                <div class="rlvr-card reveal d2">
+                  <h4>
+                    <span>Seed-Isolated RLVR Recovery Corpus</span>
+                    <span class="badge" style="background:rgba(20,184,166,0.2);color:#5EEAD4;border:1px solid rgba(94,234,212,0.35);">30 / 30 GATES</span>
+                  </h4>
+                  <p>
+                    Upgraded Arrow struct exports signed <code>(dx_mm, dy_mm, dz_mm)</code> corrective translations with deterministic <code>recovery_reward.score_recovery()</code> (bounded linear reward decaying to 0 at 10 mm) for closed-loop post-training mitigation.
+                  </p>
+                  <div class="rlvr-metrics">
+                    <div class="rlvr-metric">
+                      <b>375 Vectors</b>
+                      <span>P4 signed mm targets</span>
+                    </div>
+                    <div class="rlvr-metric">
+                      <b>0.70248 p99</b>
+                      <span>TF-IDF cosine &lt; 0.72</span>
+                    </div>
+                    <div class="rlvr-metric">
+                      <b>0 Collisions</b>
+                      <span>Seeds 110k–129k isolated</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="figure-frame reveal d2">
+                <div class="figure-chrome">
+                  <span><span class="figure-dots"><span></span><span></span><span></span></span>4 × 4 Verification Grid · Pillars 1–4 × Tier 1 &amp; Tier 5</span>
+                  <span style="color:#0F766E;">RAW RGB ∥ SET-OF-MARK</span>
+                </div>
+                <div class="figure-img-wrap" style="padding:10px;">
+                  <img src="./assets/render_verification_grid.png" alt="4x4 Render verification grid across all four Physical AI pillars at Tier 1 and Tier 5 comparing raw RGB and Set-of-Mark annotated views">
+                </div>
+                <div class="figure-caption">
+                  <strong>Strict Leakage Controls:</strong> Zero shared seeds or decoded packed-frame collisions between the 1,500-row adaptation Parquet, 500-row eval Parquet, and seed-42 Proof Pack; 13/13 sampled CPU scenes replay byte-for-byte.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>08 / 10 · 4-Pillar Physical AI Corpus &amp; Recovery Supervision</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 9 · ENTERPRISE MULTI-DOMAIN USE CASES
+             =============================================================== -->
+        <section class="slide" data-slide="9" data-title="Enterprise Multi-Domain Use Cases" aria-label="Slide 9: Enterprise Use Cases">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 09 · Enterprise Impact &amp; Commercial Readiness</p>
+              <h2>Four high-leverage enterprise deployments across Physical AI &amp; Robotics.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>Production Data Engineering</strong>
+              Innodata Physical AI Pipeline Fit
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="enterprise-grid">
+              <article class="usecase-card reveal d1">
+                <div>
+                  <div class="usecase-top">
+                    <span class="badge badge-teal">Use Case 01 · Robotics Data QA</span>
+                    <span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">G2 OPTICAL + P1 CHIRALITY</span>
+                  </div>
+                  <h3>Humanoid &amp; Vicon MoCap Auditing</h3>
+                  <p>Run independent depth-to-3D back-projection and camera-chirality checks on synchronized exo/wrist teleoperation streams—catching extrinsic drift, depth swaps, and handedness bugs before expensive VLA pretraining.</p>
+                </div>
+                <div class="usecase-foot">
+                  <span>Eliminates silent sensor-label corruption</span>
+                  <span>Zero sim-metadata trust</span>
+                </div>
+              </article>
+
+              <article class="usecase-card u2 reveal d2">
+                <div>
+                  <div class="usecase-top">
+                    <span class="badge badge-orange">Use Case 02 · Manipulation QA</span>
+                    <span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">P3 GRASP + P4 RECOVERY</span>
+                  </div>
+                  <h3>Tabletop Grasp Affordance &amp; Recovery</h3>
+                  <p>Stress-test pick-and-place policies across parameterized clutter, jaw clearance, and yaw perturbations while supplying exact mm-precision signed <code>(dx, dy, dz)</code> recovery labels for closed-loop failure mitigation.</p>
+                </div>
+                <div class="usecase-foot">
+                  <span>Pre-hardware policy validation</span>
+                  <span>RLVR reward-ready schema</span>
+                </div>
+              </article>
+
+              <article class="usecase-card u3 reveal d3">
+                <div>
+                  <div class="usecase-top">
+                    <span class="badge badge-blue">Use Case 03 · Safety Certification</span>
+                    <span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">DUAL-WORLD OCCLUSION</span>
+                  </div>
+                  <h3>World Model &amp; VLA Safety Gating</h3>
+                  <p>Gate foundation world models and embodied agents on provably undecidable occlusion checks (<code>CANNOT_DETERMINE</code>) and lighting-nuisance invariance before deploying into warehouses, factories, or surgical bays.</p>
+                </div>
+                <div class="usecase-foot">
+                  <span>Prevents confident blind hallucinations</span>
+                  <span>Auditable abstention proof</span>
+                </div>
+              </article>
+
+              <article class="usecase-card u4 reveal d4">
+                <div>
+                  <div class="usecase-top">
+                    <span class="badge badge-slate">Use Case 04 · Eval Infrastructure</span>
+                    <span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">SEED-ISOLATED + CIRCULAREVAL</span>
+                  </div>
+                  <h3>Zero-Contamination Benchmark Factory</h3>
+                  <p>Mint private, deterministic evaluation packs from reserved seed ranges with CircularEval option rotation, strict JSON scoring, and automated majority-shortcut audits—keeping frontier VLM leaderboards uncontaminated.</p>
+                </div>
+                <div class="usecase-foot">
+                  <span>On-demand fresh private eval splits</span>
+                  <span>29.76 s full pack certification</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D</span>
+            <span>09 / 10 · Enterprise Physical AI Deployments</span>
+          </footer>
+        </section>
+
+        <!-- ===============================================================
+             SLIDE 10 · LIVE DEMO & JUDGE REPRODUCIBILITY
+             =============================================================== -->
+        <section class="slide" data-slide="10" data-title="Live Demo &amp; Judge Reproducibility" aria-label="Slide 10: Live Demo &amp; Reproducibility">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> 10 · Live Demo &amp; Judge Reproducibility</p>
+              <h2>1-click Zero-Docker Colab Lab, GitHub Pages Showcase &amp; Harbor 0.25.0.</h2>
+            </div>
+            <div class="head-meta">
+              <strong>100% Reproducible Today</strong>
+              No Local GPU · No Docker Needed
+            </div>
+          </div>
+
+          <div class="slide-body">
+            <div class="repro-grid">
+              <div class="repro-left">
+                <div class="repro-step reveal d1">
+                  <div class="num-badge">01</div>
+                  <div>
+                    <h4>Zero-Docker Google Colab Live Proof Lab</h4>
+                    <p>Free CPU notebook regenerates all <strong>40 seed-42 proof cases</strong>, executes <strong>7 gates (1,242 checks)</strong>, kills <strong>20/20 corruptions</strong> in <strong>47.96 s</strong> live on Google Colab Free CPU (<strong>29.76 s</strong> in Docker CPU), and opens a public HTTPS Proof Lab URL. Companion T4/L4 notebook runs live Qwen2.5-VL-3B &amp; 4-bit QLoRA.</p>
+                  </div>
+                </div>
+
+                <div class="repro-step reveal d2">
+                  <div class="num-badge" style="background:var(--blue);">02</div>
+                  <div>
+                    <h4>Harbor 0.25.0 Verifier Harness Verified</h4>
+                    <p>Plumbing verified across <strong>12 tasks</strong> with machine-readable <code>judges/harbor_verification.json</code>: <strong>Oracle reward = 1.0</strong> and <strong>No-Op reward = 0.0</strong>—proving deterministic grading separation before any VLM runs.</p>
+                  </div>
+                </div>
+
+                <div class="repro-step reveal d3">
+                  <div class="num-badge" style="background:var(--ink);">03</div>
+                  <div>
+                    <h4>90-Second Judge Live Walkthrough</h4>
+                    <p><code>0:00</code> Seed 42 Exo/Wrist + 2D Blueprint → <code>0:20</code> Base (<code>B</code>) vs. Critical Flip (<code>A</code>) vs. Nuisance Keep (<code>B</code>) → <code>0:45</code> Occluded 0 px → <code>CANNOT_DETERMINE</code> → <code>1:00</code> Live <strong>20/20 Corruption Audit</strong>.</p>
+                  </div>
+                </div>
+
+                <div class="demo-cta-box reveal d4">
+                  <div>
+                    <strong>Launch 1-Click Colab Proof Lab or Rubric Showcase</strong>
+                    <span>Zero-Docker Free CPU notebook · Full 5-chapter GitHub Pages evidence pack</span>
+                  </div>
+                  <div class="cta-btn-group">
+                    <a class="cta-btn" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
+                    <a class="cta-btn is-secondary" href="./index.html">Showcase ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="repro-screens reveal d2">
+                <div class="figure-frame is-dark">
+                  <div class="figure-chrome">
+                    <span>Innodata Track 2 Architecture &amp; Rubric Proof Scorecard</span>
+                    <span style="color:#2DD4BF;">48.0 s LIVE COLAB VERIFIED</span>
+                  </div>
+                  <div class="figure-img-wrap" style="background:#0B1120;padding:6px;">
+                    <img src="./assets/innodata_track2_architecture_scorecard.png" style="object-fit:contain;" alt="PhysioLogic-3D Innodata Track 2 visual task factory proof scorecard highlighting 1,242 assertions, 20/20 mutants killed, Harbor 0.25.0 Oracle 1.0/No-Op 0.0, +37.2 pp grounding gap, and 48.0 s live Colab replay across all five rubric tracks">
+                  </div>
+                </div>
+
+                <div class="figure-frame">
+                  <div class="figure-chrome">
+                    <span>Geometry Proof Lab (<code>/</code>) · Interactive Seed-42 Verification UI</span>
+                    <span style="color:#0F766E;">LIVE INTERACTIVE</span>
+                  </div>
+                  <div class="figure-img-wrap cover-top" style="padding:0;background:#F8FAFC;">
+                    <img src="./assets/proof-demo-desktop.png" alt="Live Geometry Proof Lab interface showing Seed 42 dual-modality views and G1-G7 gate verification">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="slide-foot">
+            <span class="foot-brand"><i></i> PhysioLogic-3D · Innodata AI Hackathon 2026 · Track 2: Beyond the Caption</span>
+            <span>10 / 10 · Press N for Demo Script · Click any figure to zoom</span>
+          </footer>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Bottom Controls Rail -->
+    <footer class="bottombar">
+      <div class="nav-cluster">
+        <button class="chrome-btn" id="prevBtn" type="button" aria-label="Previous slide">← Prev</button>
+        <button class="chrome-btn" id="nextBtn" type="button" aria-label="Next slide">Next →</button>
+      </div>
+
+      <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+
+      <div class="shortcut-strip">
+        ← / → / Space · 1–0 Jump · N Notes · F Fullscreen · Click figure to zoom
+      </div>
+    </footer>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes" aria-hidden="true">
+    <div class="notes-head">
+      <span id="notesTitle">Speaker Notes · Slide 01</span>
+      <button class="chrome-btn" id="notesClose" type="button" style="height:24px;padding:0 8px;font-size:11px;">Close (Esc)</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Figure Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure preview">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <script>
+    (() => {
+      /* ===================================================================
+         SPEAKER NOTES & TIMING CUES FOR ALL 10 SLIDES
+         =================================================================== */
+      const SPEAKER_NOTES = [
+        {
+          cue: "0:00 – 0:20 · Hook & Framing",
+          points: [
+            "Open with the core question: Can a visual model actually track physical changes—or is it just guessing from captions and class priors?",
+            "Introduce PhysioLogic-3D for Innodata Track 2 (Beyond the Caption): a deterministic MuJoCo Visual Task Factory, independent dual-route geometry verifier, and anti-shortcut VLM evaluation harness.",
+            "Point to the right-hand 4-case Seed-42 matrix: one locked question across Base, Critical Flip, Nuisance Keep, and Occluded, backed by 1,242 verified assertions, 20/20 mutants killed, and Harbor 0.25.0 Oracle 1.0 / No-Op 0.0."
+          ]
+        },
+        {
+          cue: "0:20 – 0:50 · Why Standard Benchmarks Fail Physical AI",
+          points: [
+            "Explain three structural flaws in static VLM/VLA benchmarks: (1) Text-Shortcut Fallacy—our own QLoRA run jumped +18.0 pp pooled accuracy merely by predicting the majority ≤20 mm verdict on 125/125 stack scenes.",
+            "(2) Silent Epistemic Failures—when a camera is occluded, models guess confidently instead of abstaining.",
+            "(3) Circular Self-Grading—generators that derive labels from simulator pose metadata cannot catch flipped camera bases, depth swaps, or rendering glitches."
+          ]
+        },
+        {
+          cue: "0:50 – 1:25 · Dual-Modality Factory & 3 Physical Tests",
+          points: [
+            "Walk through the solution: for any integer seed, MuJoCo settles a physical state and renders synchronized Exocentric + Wrist 3D views alongside a 2D world-frame Plan/Elevation Blueprint, metric depth, integer segmentation, and calibrated intrinsics.",
+            "Highlight the three core tests: Revise on a physical geometry flip (base → critical_flip), Preserve on a lighting-only nuisance (base → nuisance_keep), and Abstain on provable occlusion (unanswerable_occluded).",
+            "Point to the 6-panel Industrial Sensor Telemetry panel on the right—showing all 6 synchronized modalities plus Gate G2 independent 3D ray sphere-fit errors of 0.062 mm (Marker A) and 0.064 mm (Marker B), synthesized headless on CPU with zero Docker."
+          ]
+        },
+        {
+          cue: "1:25 – 2:00 · Live Visual Proof: Minimal-Pair Triplets",
+          points: [
+            "Read the locked question verbatim: 'Which marker center is farther right along the horizontal axis (+X) of the wrist camera coordinate frame?' Emphasize that the prompt and four choices NEVER change across the triplet.",
+            "Walk left-to-right: Base has 136.63 mm / 113.5 px depth-fit separation → Answer B (Teal). Critical Flip rotates the wrist camera across the boundary → Answer flips to A (Orange). Nuisance Keep shifts lighting only → Answer remains B.",
+            "Call out 3D Frame Chirality: exo vs. wrist coordinate transforms defeat 2D left/right pixel heuristics."
+          ]
+        },
+        {
+          cue: "2:00 – 2:30 · Provable Epistemic Abstention",
+          points: [
+            "Show both the 3D Exo+Wrist views and 2D Blueprint for occluded-000: Marker A has literally 0 visible pixels in both cameras.",
+            "Explain the mathematical proof: the verifier replays an alternate hidden world (Counterworld W2) with the opposite height order (A < B vs A > B) and proves byte-identical public RGB, axial depth, segmentation, calibration, and 2D blueprint.",
+            "Therefore CANNOT_DETERMINE is a certified property of the released observations—not an ambiguous human label."
+          ]
+        },
+        {
+          cue: "2:30 – 3:05 · Integrity by Construction (G1–G7)",
+          points: [
+            "Detail the Dual-Route Verifier: Route 1 (G1, 196 subchecks) replays MuJoCo freshly at both 2 ms and 1 ms timesteps; Route 2 (G2, 624 subchecks) back-projects axial depth rays via intrinsics and segmentation masks to fit 3D sphere centers with ZERO access to simulator poses.",
+            "Highlight G3 (≥250 px, ≥25% silhouette; 0 px for occlusion), G4 (≥25 mm & ≥12 px separation), G6 (114 triplet/counterworld checks), totaling 1,242 passed assertions.",
+            "Close on G7 Mutation Audit: we inject 20 preregistered corruptions (zero gravity, depth buffer swap, reflected camera basis, erased mask, physical tie, altered prompt) into a real triplet and kill 20/20."
+          ]
+        },
+        {
+          cue: "3:05 – 3:45 · Empirical Reality Check & Shortcut Audit",
+          points: [
+            "Be transparently scientific—separate legacy 500-scene held-out scores from the narrow proof pilot.",
+            "On the 500-scene held-out split, our CPU diagnostic probe shows a +37.2 pp Visual Grounding Gap (80.0% Raw vs 42.8% Caption-Only, 95% CI [+32.8, +41.4]). Base Qwen2.5-VL-3B sits at 27.4% Raw vs 30.4% Caption (−3.0 pp).",
+            "Point to the tier plot: 120-step NF4 QLoRA lifted Qwen to 42.6% (+18.0 pp), but our automated shortcut audit caught it predicting ≤20 mm on 125/125 stack scenes while non-stack accuracy stayed flat.",
+            "On the CircularEval proof pilot (4 cyclic option rotations), neither Qwen2.5-VL-3B nor SmolVLM2-2.2B solved even 1 of 7 scenes consistently across all four rotations (0/7)."
+          ]
+        },
+        {
+          cue: "3:45 – 4:15 · 2,000-Scene Physical AI Corpus & RLVR Recovery",
+          points: [
+            "Present the complementary 2,000-scene 4-Pillar Physical AI corpus (500 held-out eval + 1,500 adaptation SFT across 5 difficulty tiers, 46/46 integrity checks).",
+            "Walk through Pillars 1–4 shown in the 4×4 Raw vs. Set-of-Mark grid: Exo-to-Ego Wrist Frame, Counterfactual Stack Stability, Grasp Affordance & Clearance, and Rollout Failure & Recovery.",
+            "Highlight the seed-isolated RLVR Recovery Corpus (seeds 110,000–129,999, 30/30 audit gates, 0 collisions, TF-IDF p99 0.70248 < 0.72): 375 exact signed (dx_mm, dy_mm, dz_mm) world-frame corrective vectors with deterministic recovery_reward.score_recovery()."
+          ]
+        },
+        {
+          cue: "4:15 – 4:40 · Enterprise Multi-Domain Value",
+          points: [
+            "Connect directly to Innodata's frontier Physical AI data engineering practice across four immediate enterprise verticals:",
+            "(1) Humanoid & Vicon MoCap Auditing using G2 optical back-projection & P1 chirality checks; (2) Tabletop Grasp Affordance QA & signed recovery supervision before hardware rollout;",
+            "(3) World Model & VLA Safety Gating via dual-world CANNOT_DETERMINE abstention; (4) Zero-Contamination Benchmark Factory minting fresh private seed-isolated evaluation packs in under 30 seconds."
+          ]
+        },
+        {
+          cue: "4:40 – 5:00 · Live Demo & Judge Reproducibility",
+          points: [
+            "Summarize zero-friction judge verification: 1-click Zero-Docker Google Colab regenerates the 40-case proof pack, runs 7 gates & 20/20 mutation audit in 47.96 s live on Google Colab Free CPU (29.76 s in Docker CPU), and launches the live FastAPI Proof Lab.",
+            "Note Harbor 0.25.0 plumbing verification: Oracle 1.0 / No-Op 0.0 across 12 tasks (checking verifier determinism, not model competence).",
+            "Offer the 90-second live demo script right on screen and invite judges to click 'Open in Colab ↗' for the live notebook or 'Showcase ↗' for the full 5-Chapter rubric evidence pack."
+          ]
+        }
+      ];
+
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const totalSlides = slides.length;
+      const stageViewport = document.getElementById("stageViewport");
+      const stageScaler = document.getElementById("stageScaler");
+      const progressFill = document.getElementById("progressFill");
+      const slideCounter = document.getElementById("slideCounter");
+      const navDots = document.getElementById("navDots");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const notesToggle = document.getElementById("notesToggle");
+      const notesDrawer = document.getElementById("notesDrawer");
+      const notesClose = document.getElementById("notesClose");
+      const notesTitle = document.getElementById("notesTitle");
+      const notesBody = document.getElementById("notesBody");
+      const fsToggle = document.getElementById("fsToggle");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCap = document.getElementById("lightboxCap");
+
+      let currentIndex = 0;
+
+      /* === UNIFORM 16:9 STAGE SCALING (ZERO OVERFLOW, ZERO REFLOW) === */
+      function fitStage() {
+        const rect = stageViewport.getBoundingClientRect();
+        const availW = Math.max(240, rect.width - 36);
+        const availH = Math.max(135, rect.height - 28);
+        const scale = Math.min(availW / 1920, availH / 1080);
+        stageScaler.style.setProperty("--scale", scale.toFixed(5));
+      }
+      window.addEventListener("resize", fitStage, { passive: true });
+      fitStage();
+
+      /* === BUILD CLICKABLE NAVIGATION DOTS === */
+      const dotButtons = slides.map((slide, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dot-btn";
+        const title = slide.dataset.title || `Slide ${idx + 1}`;
+        btn.setAttribute("aria-label", `Go to slide ${idx + 1}: ${title}`);
+        btn.setAttribute("data-tooltip", `${String(idx + 1).padStart(2, "0")} · ${title}`);
+        btn.addEventListener("click", () => goTo(idx));
+        navDots.appendChild(btn);
+        return btn;
+      });
+
+      /* === RENDER SPEAKER NOTES FOR CURRENT SLIDE === */
+      function renderNotes(idx) {
+        const note = SPEAKER_NOTES[idx];
+        const title = slides[idx].dataset.title || `Slide ${idx + 1}`;
+        notesTitle.textContent = `Speaker Notes · ${String(idx + 1).padStart(2, "0")} / ${totalSlides} · ${title}`;
+        notesBody.innerHTML =
+          `<div class="notes-cue">${note.cue}</div>` +
+          `<ul>${note.points.map((p) => `<li>${p}</li>`).join("")}</ul>`;
+      }
+
+      /* === SLIDE NAVIGATION === */
+      function goTo(index, updateHash = true) {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, index));
+        currentIndex = clamped;
+
+        slides.forEach((s, i) => {
+          s.classList.toggle("is-active", i === clamped);
+          s.classList.toggle("is-prev", i < clamped);
+          s.setAttribute("aria-hidden", i === clamped ? "false" : "true");
+        });
+
+        dotButtons.forEach((dot, i) => {
+          if (i === clamped) {
+            dot.setAttribute("aria-current", "step");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+
+        const numStr = String(clamped + 1).padStart(2, "0");
+        slideCounter.innerHTML = `<strong>${numStr}</strong> / ${totalSlides}`;
+        progressFill.style.width = `${((clamped + 1) / totalSlides) * 100}%`;
+        prevBtn.disabled = clamped === 0;
+        nextBtn.disabled = clamped === totalSlides - 1;
+        prevBtn.style.opacity = clamped === 0 ? "0.45" : "1";
+        nextBtn.style.opacity = clamped === totalSlides - 1 ? "0.45" : "1";
+
+        renderNotes(clamped);
+
+        if (updateHash) {
+          const targetHash = `#slide-${clamped + 1}`;
+          if (location.hash !== targetHash) {
+            history.replaceState(null, "", targetHash);
+          }
+        }
+      }
+
+      function nextSlide() { if (currentIndex < totalSlides - 1) goTo(currentIndex + 1); }
+      function prevSlide() { if (currentIndex > 0) goTo(currentIndex - 1); }
+
+      prevBtn.addEventListener("click", prevSlide);
+      nextBtn.addEventListener("click", nextSlide);
+
+      /* === SPEAKER NOTES DRAWER === */
+      function setNotesOpen(open) {
+        notesDrawer.classList.toggle("is-open", open);
+        notesDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+        notesToggle.setAttribute("aria-pressed", open ? "true" : "false");
+      }
+      notesToggle.addEventListener("click", () => {
+        setNotesOpen(!notesDrawer.classList.contains("is-open"));
+      });
+      notesClose.addEventListener("click", () => setNotesOpen(false));
+
+      /* === FULLSCREEN TOGGLE === */
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (_) {
+          /* Ignore browser fullscreen restrictions */
+        }
+      }
+      fsToggle.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", () => {
+        const active = Boolean(document.fullscreenElement);
+        fsToggle.setAttribute("aria-pressed", active ? "true" : "false");
+        setTimeout(fitStage, 60);
+      });
+
+      /* === FIGURE LIGHTBOX ZOOM === */
+      document.querySelectorAll(".slide img").forEach((img) => {
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCap.textContent = img.alt || "PhysioLogic-3D figure preview";
+          lightbox.classList.add("is-open");
+        });
+      });
+      function closeLightbox() { lightbox.classList.remove("is-open"); }
+      lightbox.addEventListener("click", closeLightbox);
+
+      /* === KEYBOARD CONTROLS === */
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("is-open")) { closeLightbox(); return; }
+          if (notesDrawer.classList.contains("is-open")) { setNotesOpen(false); return; }
+          return;
+        }
+        if (lightbox.classList.contains("is-open")) return;
+
+        switch (e.key) {
+          case "ArrowRight":
+          case "ArrowDown":
+          case "PageDown":
+            e.preventDefault();
+            nextSlide();
+            break;
+          case " ":
+            e.preventDefault();
+            if (e.shiftKey) prevSlide(); else nextSlide();
+            break;
+          case "ArrowLeft":
+          case "ArrowUp":
+          case "PageUp":
+            e.preventDefault();
+            prevSlide();
+            break;
+          case "Home":
+            e.preventDefault();
+            goTo(0);
+            break;
+          case "End":
+            e.preventDefault();
+            goTo(totalSlides - 1);
+            break;
+          case "n":
+          case "N":
+            e.preventDefault();
+            setNotesOpen(!notesDrawer.classList.contains("is-open"));
+            break;
+          case "f":
+          case "F":
+            e.preventDefault();
+            toggleFullscreen();
+            break;
+          default:
+            if (/^[1-9]$/.test(e.key)) {
+              goTo(parseInt(e.key, 10) - 1);
+            } else if (e.key === "0") {
+              goTo(9);
+            }
+        }
+      });
+
+      /* === TOUCH SWIPE SUPPORT === */
+      let touchStartX = null;
+      stageViewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      stageViewport.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0) nextSlide(); else prevSlide();
+        }
+      }, { passive: true });
+
+      /* === HASH SYNC === */
+      function parseHash() {
+        const m = location.hash.match(/^#slide-(\d+)$/);
+        if (m) {
+          const n = parseInt(m[1], 10) - 1;
+          if (n >= 0 && n < totalSlides) return n;
+        }
+        return 0;
+      }
+      window.addEventListener("hashchange", () => goTo(parseHash(), false));
+
+      goTo(parseHash(), false);
+    })();
+  </script>
+</body>
+</html>

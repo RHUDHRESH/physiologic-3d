@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometry Proof Lab · Physiologic 3D</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to proof lab</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <span class="wordmark"><span class="mark" aria-hidden="true"></span> PHYSIOLOGIC 3D</span>
+      <nav class="view-links" aria-label="Demo views">
+        <a aria-current="page" href="/">Live lab</a>
+        <a href="/showcase">Judge showcase</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div>
+        <h1>Geometry Proof Lab</h1>
+        <p>Generate a scene set, compare what changes across cases, and check each reference answer against the geometric proof.</p>
+      </div>
+      <form id="run-form" class="controls" novalidate>
+        <div class="seed-field">
+          <label class="eyebrow" for="seed">SCENE SEED</label>
+          <input id="seed" name="seed" type="number" min="0" max="999999" step="1" value="42" required aria-describedby="seed-help">
+          <span id="seed-help" class="sr-only">Enter a whole number from 0 to 999999. Reuse a seed to regenerate the same scene set.</span>
+        </div>
+        <button id="generate" class="primary" type="submit">Generate &amp; verify</button>
+      </form>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Ready to generate a matched triplet and one occluded case.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <noscript><p class="error">Enable JavaScript to generate and inspect scenes in this demo.</p></noscript>
+    <section id="empty" class="empty" aria-labelledby="empty-title">
+      <span class="eyebrow">SCENE WORKBENCH</span>
+      <h2 id="empty-title">No scenes loaded</h2>
+      <p>Generate a set to compare the camera views and world-coordinate blueprint. Repeat a seed to replay the same set.</p>
+    </section>
+    <div id="results" hidden>
+      <div class="case-strip">
+        <div class="case-buttons" id="cases" role="group" aria-label="Select a scene case"></div>
+        <span id="case-id" class="eyebrow case-id"></span>
+      </div>
+      <section id="case-detail" aria-labelledby="question">
+        <div class="prompt">
+          <h2 id="question"></h2>
+          <ul id="choices" class="choices" aria-label="Answer choices"></ul>
+        </div>
+        <div class="observations">
+          <figure class="observation">
+            <figcaption><div><strong>Camera views</strong><span>Exocentric and wrist</span></div><button type="button" id="zoom-camera" aria-label="View camera image full size">Full size</button></figcaption>
+            <img id="camera" width="1024" height="512" alt="Paired exocentric and wrist camera views of the selected case.">
+            <p id="camera-error" class="image-error" hidden>Camera image could not be displayed.</p>
+          </figure>
+          <figure class="observation">
+            <figcaption><div><strong>Blueprint</strong><span>World XY and XZ projections</span></div><button type="button" id="zoom-blueprint" aria-label="View blueprint full size">Full size</button></figcaption>
+            <img id="blueprint" width="1024" height="512" alt="World XY and XZ views of the selected case.">
+            <p id="blueprint-error" class="image-error" hidden>Blueprint image could not be displayed.</p>
+          </figure>
+        </div>
+        <div class="answer-row">
+          <button id="reveal" type="button" aria-expanded="false" aria-controls="answer">Reveal reference answer</button>
+          <div id="answer" hidden>
+            <strong id="answer-value"></strong>
+            <p id="notes"></p>
+          </div>
+        </div>
+      </section>
+      <details class="live-comparison" id="live-comparison">
+        <summary>Compare all four cases side by side</summary>
+        <p>Live results from the current seed. Select one observation type to compare across edits.</p>
+        <div class="comparison-controls">
+          <label for="comparison-view">Observation</label>
+          <select id="comparison-view"><option value="camera">Camera views</option><option value="blueprint">Blueprints</option></select>
+          <button id="compare-reveal" type="button" aria-pressed="false" aria-controls="comparison-grid">Reveal comparison answers</button>
+        </div>
+        <div id="comparison-grid" class="comparison-grid"></div>
+      </details>
+      <details class="live-comparison" id="measurements-panel">
+        <summary>Inspect the validator’s measurements for this case</summary>
+        <p>Measured from the saved depth and segmentation buffers in this run. These are scene checks, not model scores.</p>
+        <dl id="optical-margins" class="optical-margins"></dl>
+        <table class="visibility-table">
+          <caption>Visible target pixels in native segmentation</caption>
+          <thead><tr><th scope="col">Camera</th><th scope="col">Marker A</th><th scope="col">Marker B</th></tr></thead>
+          <tbody id="visible-pixels"></tbody>
+        </table>
+      </details>
+      <section class="verification" aria-labelledby="verification-title">
+        <div>
+          <h2 id="verification-title">Verification</h2>
+          <p id="summary"></p>
+          <dl id="gates" class="gates"></dl>
+          <button id="download-run" class="download-run" type="button">Download verification JSON</button>
+        </div>
+        <div class="audit">
+          <h3>Corruption audit</h3>
+          <p>Run the checker against intentionally corrupted copies of the triplet.</p>
+          <button id="audit" type="button">Run corruption audit</button>
+          <div id="mutation" hidden>
+            <p id="mutation-summary"></p>
+            <details id="mutation-detail">
+              <summary>Registered corruptions</summary>
+              <ul id="mutation-rows"></ul>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="scope"><strong>Scope</strong> Stationary sphere-order comparisons and occlusion only. This demo does not evaluate a vision model or verify dynamic contact.</footer>
+  </main>
+  <dialog id="observation-dialog" aria-labelledby="observation-title" aria-describedby="observation-help">
+    <div class="dialog-heading">
+      <h2 id="observation-title"></h2>
+      <button type="button" id="close-observation" autofocus>Close</button>
+    </div>
+    <p id="observation-help">Scroll the image area to inspect details.</p>
+    <div class="observation-scroll" tabindex="0" role="region" aria-label="Full-size observation image">
+      <img id="observation-image" width="1024" height="512" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

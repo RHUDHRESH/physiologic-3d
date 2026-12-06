@@ -1,0 +1,14 @@
+{
+  "pack_sha256": "358a409c7467fbfc677c39bee52454eaa79d84cfddc117eee89f6b2168002c8a",
+  "scoring_version": 1,
+  "case_count": 7,
+  "cluster_count": 3,
+  "requests_per_runner": 84,
+  "occluded_count": 1,
+  "cyclic_shifts": true,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 42,
+  "backend": "local-smolvlm",
+  "model": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+  "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466"
+}

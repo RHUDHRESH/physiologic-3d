@@ -1,0 +1,63 @@
+{
+  "answer_counts": {
+    "A": 18,
+    "B": 18,
+    "CANNOT_DETERMINE": 4
+  },
+  "case_ids": [
+    "triplet-000-base",
+    "triplet-000-critical_flip",
+    "triplet-000-nuisance_keep",
+    "triplet-001-base",
+    "triplet-001-critical_flip",
+    "triplet-001-nuisance_keep",
+    "triplet-002-base",
+    "triplet-002-critical_flip",
+    "triplet-002-nuisance_keep",
+    "triplet-003-base",
+    "triplet-003-critical_flip",
+    "triplet-003-nuisance_keep",
+    "triplet-004-base",
+    "triplet-004-critical_flip",
+    "triplet-004-nuisance_keep",
+    "triplet-005-base",
+    "triplet-005-critical_flip",
+    "triplet-005-nuisance_keep",
+    "triplet-006-base",
+    "triplet-006-critical_flip",
+    "triplet-006-nuisance_keep",
+    "triplet-007-base",
+    "triplet-007-critical_flip",
+    "triplet-007-nuisance_keep",
+    "triplet-008-base",
+    "triplet-008-critical_flip",
+    "triplet-008-nuisance_keep",
+    "triplet-009-base",
+    "triplet-009-critical_flip",
+    "triplet-009-nuisance_keep",
+    "triplet-010-base",
+    "triplet-010-critical_flip",
+    "triplet-010-nuisance_keep",
+    "triplet-011-base",
+    "triplet-011-critical_flip",
+    "triplet-011-nuisance_keep",
+    "occluded-000",
+    "occluded-001",
+    "occluded-002",
+    "occluded-003"
+  ],
+  "counts": {
+    "accepted_occluded": 4,
+    "accepted_triplets": 12,
+    "occluded_attempts": 4,
+    "triplet_attempts": 12
+  },
+  "rejections": {},
+  "routes": {
+    "occluded_world_height_order": 4,
+    "world_height_order": 18,
+    "wrist_horizontal_order": 18
+  },
+  "schema_version": 1,
+  "seed": 42
+}

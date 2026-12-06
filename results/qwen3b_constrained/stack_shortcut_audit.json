@@ -1,0 +1,92 @@
+[
+  {
+    "condition": "A",
+    "population": "non_stack",
+    "n": 375,
+    "correct": 100,
+    "accuracy": 0.26666666666666666,
+    "stable_predicted": null,
+    "stable_reference": null
+  },
+  {
+    "condition": "A",
+    "population": "stack",
+    "n": 125,
+    "correct": 37,
+    "accuracy": 0.296,
+    "stable_predicted": 45,
+    "stable_reference": 101
+  },
+  {
+    "condition": "A1",
+    "population": "non_stack",
+    "n": 375,
+    "correct": 99,
+    "accuracy": 0.264,
+    "stable_predicted": null,
+    "stable_reference": null
+  },
+  {
+    "condition": "A1",
+    "population": "stack",
+    "n": 125,
+    "correct": 101,
+    "accuracy": 0.808,
+    "stable_predicted": 125,
+    "stable_reference": 101
+  },
+  {
+    "condition": "B",
+    "population": "non_stack",
+    "n": 375,
+    "correct": 114,
+    "accuracy": 0.304,
+    "stable_predicted": null,
+    "stable_reference": null
+  },
+  {
+    "condition": "B",
+    "population": "stack",
+    "n": 125,
+    "correct": 38,
+    "accuracy": 0.304,
+    "stable_predicted": 43,
+    "stable_reference": 101
+  },
+  {
+    "condition": "C0",
+    "population": "non_stack",
+    "n": 375,
+    "correct": 109,
+    "accuracy": 0.2906666666666667,
+    "stable_predicted": null,
+    "stable_reference": null
+  },
+  {
+    "condition": "C0",
+    "population": "stack",
+    "n": 125,
+    "correct": 14,
+    "accuracy": 0.112,
+    "stable_predicted": 7,
+    "stable_reference": 101
+  },
+  {
+    "condition": "C1",
+    "population": "non_stack",
+    "n": 375,
+    "correct": 112,
+    "accuracy": 0.2986666666666667,
+    "stable_predicted": null,
+    "stable_reference": null
+  },
+  {
+    "condition": "C1",
+    "population": "stack",
+    "n": 125,
+    "correct": 101,
+    "accuracy": 0.808,
+    "stable_predicted": 125,
+    "stable_reference": 101
+  }
+]

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "PhysioLogic-3D: Counterfactual Physical AI Visual Task Factory and Dual-Route Independent Geometry Verifier"
+message: "If you use PhysioLogic-3D, its dual-route optical verifier, or its counterfactual evaluation harness in your research, please cite it using the metadata below."
+type: software
+authors:
+  - alias: Rhudhresh
+repository-code: "https://github.com/RHUDHRESH/physiologic-3d"
+url: "https://rhudhresh.github.io/physiologic-3d/"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-06"
+keywords:
+  - physical-ai
+  - embodied-ai
+  - visual-task-factory
+  - mujoco
+  - counterfactual-evaluation
+  - optical-backprojection
+  - mutation-testing
+  - circulareval
+  - harbor

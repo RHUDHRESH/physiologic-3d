@@ -1,0 +1,192 @@
+{
+  "answer_index": 3,
+  "called_shot_2d_shortcut": null,
+  "called_shot_chiral_mirror": null,
+  "case_id": "triplet-005-base",
+  "choices": [
+    "A",
+    "SAME_WITHIN_25_MM",
+    "CANNOT_DETERMINE",
+    "B"
+  ],
+  "difficulty_level": 1,
+  "pillar_id": 1,
+  "process_state": "A",
+  "process_state_options": [
+    "A",
+    "B",
+    "unobservable"
+  ],
+  "process_state_query": "Return the label A or B of the marker whose center has the larger world +X coordinate as a JSON string. Use \"unobservable\" if the evidence is missing.",
+  "proof": {
+    "centers_by_dt_m": {
+      "0.001": {
+        "A": [
+          0.136805014,
+          -0.0184917595,
+          0.04674879314326001
+        ],
+        "B": [
+          -0.1428756381,
+          0.030013865,
+          0.15174879314326006
+        ]
+      },
+      "0.002": {
+        "A": [
+          0.136805014,
+          -0.0184917595,
+          0.046741971496924294
+        ],
+        "B": [
+          -0.1428756381,
+          0.030013865,
+          0.15174197149692434
+        ]
+      }
+    },
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "labels_by_dt": {
+      "0.001": 3,
+      "0.002": 3
+    },
+    "margin_m": 0.10500000000000004,
+    "margin_px": 151.46836620245702,
+    "margins_by_dt_m": {
+      "0.001": 0.10500000000000005,
+      "0.002": 0.10500000000000004
+    },
+    "mirror_rule": null,
+    "optical_centers": {
+      "exo": {
+        "A": {
+          "median_surface_residual_m": 4.2547063377605665e-05,
+          "optical_m": [
+            0.1368063464406178,
+            0.05308206098878472,
+            0.9135843969185177
+          ],
+          "radius_m": 0.03175404494583953,
+          "world_m": [
+            0.1368063464406178,
+            -0.018483295657279464,
+            0.04685113277378994
+          ]
+        },
+        "B": {
+          "median_surface_residual_m": 4.3880263566654226e-05,
+          "optical_m": [
+            -0.1428783087570639,
+            -0.04687576364385551,
+            0.8554123730826315
+          ],
+          "radius_m": 0.03176974419869276,
+          "world_m": [
+            -0.1428783087570639,
+            0.030031258602565503,
+            0.1518363178592158
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "median_surface_residual_m": 4.5805460864901254e-05,
+          "optical_m": [
+            0.10308055911243631,
+            0.10687287445565985,
+            0.8327665054056625
+          ],
+          "radius_m": 0.031791684411081114,
+          "world_m": [
+            0.13679137248344964,
+            -0.01846344653051668,
+            0.046811121519196974
+          ]
+        },
+        "B": {
+          "median_surface_residual_m": 4.84638545885166e-05,
+          "optical_m": [
+            -0.10167179111291792,
+            -0.09189892768875696,
+            0.9336196739663044
+          ],
+          "radius_m": 0.03181557310940732,
+          "world_m": [
+            -0.1429072682753052,
+            0.030049922984771382,
+            0.15178844857244556
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "height": {
+        "A": 0.015,
+        "B": 0.12
+      },
+      "light_position": [
+        -0.33,
+        -0.28,
+        0.72
+      ],
+      "occluded": false,
+      "wrist_azimuth_deg": -56.0,
+      "xy": {
+        "A": [
+          0.13680501404836953,
+          -0.018491759489528227
+        ],
+        "B": [
+          -0.14287563812678836,
+          0.03001386501792883
+        ]
+      }
+    },
+    "pixel_answer_index": 3,
+    "pixel_margin_m": 0.10498518508542587,
+    "reference_pixels": {
+      "exo": {
+        "A": 1713,
+        "B": 1966
+      },
+      "wrist": {
+        "A": 2082,
+        "B": 1647
+      }
+    },
+    "route": "world_height_order",
+    "run": {
+      "coarse_dt_s": 0.002,
+      "duration_s": 0.2,
+      "fine_dt_s": 0.001,
+      "steps": {
+        "0.001": 200,
+        "0.002": 100
+      }
+    },
+    "settled_contact_count": 2,
+    "shortcut_rule": "exo_centroid_y_up",
+    "target_ids": {
+      "A": 77,
+      "B": 78
+    },
+    "visible_pixels": {
+      "exo": {
+        "A": 1713,
+        "B": 1966
+      },
+      "wrist": {
+        "A": 2082,
+        "B": 1647
+      }
+    }
+  },
+  "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+  "seed": 200047,
+  "triplet_id": "triplet-005",
+  "variant": "base"
+}

@@ -1,0 +1,5 @@
+# Only for local oracle/nop verifier checks on a Docker host whose ordinary
+# container network namespace is broken. This does not provide isolation.
+services:
+  main:
+    network_mode: host

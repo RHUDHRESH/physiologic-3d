@@ -1,0 +1,175 @@
+{
+  "clean_failures": [],
+  "clean_passed": true,
+  "executed": 20,
+  "fixture": {
+    "base": "triplet-000-base",
+    "critical_flip": "triplet-000-critical_flip",
+    "nuisance_keep": "triplet-000-nuisance_keep"
+  },
+  "killed": 20,
+  "mutations": [
+    {
+      "executed": true,
+      "expected_gate": "G1.published_label",
+      "killed": true,
+      "mutant": "wrong_published_answer",
+      "observed_gate": "G1.published_label;G2.answer_agreement;G6.answer_bifurcation",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G1.step_agreement",
+      "killed": true,
+      "mutant": "wrong_fine_step_answer",
+      "observed_gate": "G1.physics_replay;G1.published_label;G1.step_agreement",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G1.step_agreement",
+      "killed": true,
+      "mutant": "wrong_coarse_step_answer",
+      "observed_gate": "G1.physics_replay;G1.published_label;G1.step_agreement",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G1.gravity",
+      "killed": true,
+      "mutant": "zero_gravity",
+      "observed_gate": "G1.gravity;G1.physics_replay",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G4.replayed_metric_margin",
+      "killed": true,
+      "mutant": "physical_near_tie",
+      "observed_gate": "G1.physics_replay;G4.replayed_metric_margin;G6.single_nuisance_edit",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G4.image_margin",
+      "killed": true,
+      "mutant": "pixel_near_tie",
+      "observed_gate": "G4.image_margin",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.sensor_wrist",
+      "killed": true,
+      "mutant": "blank_native_rgb",
+      "observed_gate": "G2.sensor_wrist;G3.visibility_wrist_A;G3.visibility_wrist_B",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.presentation_blueprint",
+      "killed": true,
+      "mutant": "blank_blueprint",
+      "observed_gate": "G2.presentation_blueprint",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.rgb_pair_alignment",
+      "killed": true,
+      "mutant": "mismatched_paired_rgb",
+      "observed_gate": "G2.rgb_pair_alignment",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.sensor_wrist",
+      "killed": true,
+      "mutant": "zero_camera_focal_length",
+      "observed_gate": "G2.sensor_wrist;G3.visibility_wrist_A;G3.visibility_wrist_B",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.sensor_wrist",
+      "killed": true,
+      "mutant": "offscreen_principal_point",
+      "observed_gate": "G2.sensor_wrist;G3.visibility_wrist_A;G3.visibility_wrist_B",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.camera_pose_wrist",
+      "killed": true,
+      "mutant": "reflected_camera_chirality",
+      "observed_gate": "G2.camera_pose_wrist",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.sphere_wrist_A",
+      "killed": true,
+      "mutant": "swapped_native_depth",
+      "observed_gate": "G2.sphere_wrist_A;G2.sphere_wrist_B",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.sensor_wrist",
+      "killed": true,
+      "mutant": "invalid_negative_depth",
+      "observed_gate": "G2.sensor_wrist;G3.visibility_wrist_A;G3.visibility_wrist_B",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G3.visibility_wrist_A",
+      "killed": true,
+      "mutant": "erased_target_mask",
+      "observed_gate": "G3.visibility_wrist_A",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G2.sensor_wrist",
+      "killed": true,
+      "mutant": "noninteger_segmentation",
+      "observed_gate": "G2.sensor_wrist;G3.visibility_wrist_A;G3.visibility_wrist_B",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G3.visibility_wrist_A",
+      "killed": true,
+      "mutant": "inflated_silhouette_denominator",
+      "observed_gate": "G3.visibility_wrist_A",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G6.case_identity",
+      "killed": true,
+      "mutant": "detached_case_identifier",
+      "observed_gate": "G6.case_identity",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G6.same_prompt",
+      "killed": true,
+      "mutant": "changed_critical_question",
+      "observed_gate": "G6.same_prompt",
+      "rejected": true
+    },
+    {
+      "executed": true,
+      "expected_gate": "G6.triplet_membership",
+      "killed": true,
+      "mutant": "misassigned_nuisance_role",
+      "observed_gate": "G6.triplet_membership",
+      "rejected": true
+    }
+  ],
+  "passed": true,
+  "total": 20
+}
