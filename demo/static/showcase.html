@@ -90,10 +90,10 @@
       <h3>Research Foundations &amp; Design Alignment</h3>
       <div class="comparison">
         <article><h4><a href="https://innodata.com/visual-reasoning-vlm-benchmark/" target="_blank" rel="noopener">Innodata: Beyond the Caption</a></h4><p>Establishes integrity by construction and visual-grounding tests against text-shortcut fallacies. PhysioLogic-3D extends this to 3D MuJoCo physics, paired Exo/Wrist frames, and independent optical depth verification.</p></article>
-        <article><h4><a href="https://arxiv.org/html/2606.07872v1" target="_blank" rel="noopener">VisualFLIP</a></h4><p>Uses minimally edited answer-flipping pairs and an answer-preserving locality control. PhysioLogic-3D instantiates explicit physical-edit (`critical_flip`), lighting-only (`nuisance_keep`), and dual-world occlusion (`CANNOT_DETERMINE`) branches.</p></article>
+        <article><h4><a href="https://arxiv.org/html/2606.07872v1" target="_blank" rel="noopener">VisualFLIP</a></h4><p>Uses minimally edited answer-flipping pairs and an answer-preserving locality control. PhysioLogic-3D instantiates explicit physical-edit (<code>critical_flip</code>), lighting-only (<code>nuisance_keep</code>), and dual-world occlusion (<code>CANNOT_DETERMINE</code>) branches.</p></article>
         <article><h4><a href="https://arxiv.org/abs/2307.06281" target="_blank" rel="noopener">MMBench (CircularEval)</a></h4><p>Rotates multiple-choice option order to expose placement bias. PhysioLogic-3D combines 4-way cyclic option rotations with strict JSON vs. fence-stripped parsing and independent intermediate process-state scoring.</p></article>
       </div>
-      <aside class="annotation"><p>All ground-truth answers are computed deterministically from physics and optical geometry—0% LLM-written answers and 0% generative-AI pixels.</p></aside>
+      <aside class="annotation"><p>All ground-truth answers are computed deterministically from physics and optical geometry: 0% LLM-written answers and 0% generative-AI pixels.</p></aside>
     </section>
 
     <section class="chapter" id="impact" aria-labelledby="impact-heading">

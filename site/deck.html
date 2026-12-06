@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PhysioLogic-3D · 10-Slide Judge Pitch Deck</title>
-  <meta name="description" content="PhysioLogic-3D: Counterfactual Physical AI Visual Task Factory, Dual-Route Independent Geometry Verifier & Anti-Shortcut VLM Evaluation Harness — Innodata AI Hackathon Track 2.">
+  <meta name="description" content="PhysioLogic-3D: Counterfactual Physical AI Visual Task Factory, Dual-Route Independent Geometry Verifier and Anti-Shortcut VLM Evaluation Harness | Innodata AI Hackathon Track 2.">
   <style>
     /* =====================================================================
        PHYSIOLOGIC-3D · EDITORIAL ENGINEERING PITCH DECK
@@ -1789,7 +1789,7 @@
                 </div>
                 <div class="problem-proof-box">
                   <strong>Observed in Our Audit</strong>
-                  4-bit QLoRA boosted Qwen2.5-VL-3B pooled accuracy by <strong>+18.0 pp</strong>—yet predicted the majority <code>≤ 20 mm</code> verdict on <strong>125 / 125</strong> stack scenes.
+                  4-bit QLoRA boosted Qwen2.5-VL-3B pooled accuracy by <strong>+18.0 pp</strong>, yet predicted the majority <code>≤ 20 mm</code> verdict on <strong>125 / 125</strong> stack scenes.
                 </div>
               </article>
 
@@ -1797,7 +1797,7 @@
                 <div>
                   <div class="problem-num"><span>FAILURE MODE 02</span><span class="badge badge-blue">Epistemic Blindness</span></div>
                   <h3>Silent Hallucinations</h3>
-                  <p>When a robot's wrist or table camera is occluded, standard benchmarks still force a guess—rewarding lucky guesses instead of calibrated abstention.</p>
+                  <p>When a robot's wrist or table camera is occluded, standard benchmarks still force a guess, rewarding lucky picks instead of calibrated abstention.</p>
                 </div>
                 <div class="problem-proof-box">
                   <strong>Missing Safety Primitive</strong>
@@ -1809,7 +1809,7 @@
                 <div>
                   <div class="problem-num"><span>FAILURE MODE 03</span><span class="badge badge-teal">Integrity Gap</span></div>
                   <h3>Circular Self-Grading</h3>
-                  <p>Synthetic task generators routinely derive labels from the same simulator state they authored—letting camera flips, depth bugs, or broken renders pass silently.</p>
+                  <p>Synthetic task generators routinely derive labels from the same simulator state they authored, letting camera flips, depth bugs, or broken renders pass silently.</p>
                 </div>
                 <div class="problem-proof-box">
                   <strong>Verifier Requirement</strong>
@@ -1904,7 +1904,7 @@
                   <img src="./assets/industrial_sensor_telemetry_panel.png" style="object-fit:contain;" alt="PhysioLogic-3D 6-panel industrial sensor telemetry showing Exocentric RGB, Egocentric Wrist RGB, axial metric depth heatmap, integer segmentation masks, 2D engineering blueprint, and Gate G2 3D ray back-projection sphere fit with 0.062 mm and 0.064 mm fit error">
                 </div>
                 <div class="figure-caption">
-                  <strong>6 Synchronized Outputs + Sub-0.1 mm Optical Proof:</strong> Live Colab OSMesa capture renders Exo/Wrist RGB, axial depth, integer masks &amp; 2D blueprint—verified independently via Gate G2 3D ray sphere-fit (<code>0.062 mm</code> Marker A / <code>0.064 mm</code> Marker B vs. 1 ms replay).
+                  <strong>6 Synchronized Outputs + Sub-0.1 mm Optical Proof:</strong> Live Colab OSMesa capture renders Exo/Wrist RGB, axial depth, integer masks, and a 2D blueprint, verified independently via Gate G2 3D ray sphere-fit (<code>0.062 mm</code> Marker A / <code>0.064 mm</code> Marker B vs. 1 ms replay).
                 </div>
               </div>
             </div>
@@ -1999,7 +1999,7 @@
             </div>
 
             <div class="chirality-note reveal d4">
-              <strong>3D Frame Chirality Enforcement:</strong> Because the Exocentric world view and Egocentric wrist view differ in handedness/yaw orientation, naive 2D left-to-right pixel shortcuts fail—while Gate G2 &amp; Mutation G7 explicitly reject any reflected camera basis.
+              <strong>3D Frame Chirality Enforcement:</strong> Because the Exocentric world view and Egocentric wrist view differ in handedness and yaw orientation, naive 2D left-to-right pixel shortcuts fail while Gate G2 and Mutation G7 reject any reflected camera basis.
             </div>
           </div>
 
@@ -2073,7 +2073,7 @@
                 <div class="card reveal d3" style="padding:18px 22px;">
                   <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Why This Matters for Embodied AI</div>
                   <p style="margin:0;font-size:16.5px;line-height:1.45;color:var(--ink-soft);">
-                    Unlike heuristic “blurry” or “partially cropped” benchmarks, abstention is a <strong>mathematical property of the released sensor evidence</strong>—never subjective annotator opinion.
+                    Unlike heuristic “blurry” or “partially cropped” benchmarks, abstention is a <strong>mathematical property of the released sensor evidence</strong>, not subjective annotator opinion.
                   </p>
                 </div>
 
@@ -2106,7 +2106,7 @@
             </div>
             <div class="head-meta">
               <strong>1,242 Passed Subchecks</strong>
-              0 Failed · 29.76 s Full Replay
+              0 Failed · 29.76 s Docker · 48.0 s Colab
             </div>
           </div>
 
@@ -2249,9 +2249,9 @@
                       <tr style="background:#F0FDFA;">
                         <td><strong>Grounding Gap (A − B)</strong></td>
                         <td class="num">0.0 pp</td>
-                        <td class="num hi-teal">+37.2 pp</td>
+                        <td class="num hi-teal">+37.2 pp <small>[+32.8,+41.4]</small></td>
                         <td class="num hi-orange">−3.0 pp</td>
-                        <td class="num" style="color:var(--muted);">95% CI [+32.8,+41.4]</td>
+                        <td class="num" style="color:var(--muted);">—</td>
                       </tr>
                     </tbody>
                   </table>
@@ -2279,13 +2279,13 @@
                     <tbody>
                       <tr>
                         <td><strong>Qwen2.5-VL-3B (NF4)</strong> · Camera / Blueprint / Q-Only</td>
-                        <td class="num hi-orange">0 / 28</td>
+                        <td class="num hi-orange">0/28 · 0/28 · 0/28</td>
                         <td class="num">42.9% / 46.4% / 39.3%</td>
                         <td class="num hi-orange">0 / 7</td>
                       </tr>
                       <tr>
                         <td><strong>SmolVLM2-2.2B (BF16)</strong> · Camera / Blueprint / Q-Only</td>
-                        <td class="num hi-orange">0 · 1 / 28 · 0</td>
+                        <td class="num hi-orange">0/28 · 1/28 · 0/28</td>
                         <td class="num hi-orange">0.0% / 0.0% / 0.0%</td>
                         <td class="num hi-orange">0 / 7</td>
                       </tr>
@@ -2308,10 +2308,10 @@
                 <div class="figure-frame is-dark reveal d3">
                   <div class="figure-chrome">
                     <span>Counterfactual Proof Pilot · CircularEval Diagnostic Dashboard</span>
-                    <span style="color:#FBBF24;">0 / 7 ROBUST</span>
+                    <span style="color:#FBBF24;">0 / 7 CONSISTENT</span>
                   </div>
                   <div class="figure-img-wrap" style="background:#0B1120;padding:6px;">
-                    <img src="./assets/circulareval_diagnostic_dashboard.png" style="object-fit:contain;" alt="CircularEval diagnostic dashboard across Visual, Blueprint, and Blind modalities proving 0/7 four-rotation robustness for both Qwen2.5-VL-3B-Instruct and SmolVLM2-2.2B-Instruct">
+                    <img src="./assets/circulareval_diagnostic_dashboard.png" style="object-fit:contain;" alt="CircularEval diagnostic dashboard across Visual, Blueprint, and Blind modalities showing 0/7 four-rotation consistency for Qwen2.5-VL-3B-Instruct and SmolVLM2-2.2B-Instruct">
                   </div>
                 </div>
               </div>
@@ -2418,7 +2418,7 @@
           <div class="slide-head">
             <div>
               <p class="eyebrow"><span class="dot"></span> 09 · Enterprise Impact &amp; Commercial Readiness</p>
-              <h2>Four high-leverage enterprise deployments across Physical AI &amp; Robotics.</h2>
+              <h2>Four enterprise deployments across Physical AI &amp; Robotics.</h2>
             </div>
             <div class="head-meta">
               <strong>Production Data Engineering</strong>
@@ -2435,7 +2435,7 @@
                     <span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">G2 OPTICAL + P1 CHIRALITY</span>
                   </div>
                   <h3>Humanoid &amp; Vicon MoCap Auditing</h3>
-                  <p>Run independent depth-to-3D back-projection and camera-chirality checks on synchronized exo/wrist teleoperation streams—catching extrinsic drift, depth swaps, and handedness bugs before expensive VLA pretraining.</p>
+                  <p>Run independent depth-to-3D back-projection and camera-chirality checks on synchronized exo/wrist teleoperation streams to catch extrinsic drift, depth swaps, and handedness bugs before VLA pretraining.</p>
                 </div>
                 <div class="usecase-foot">
                   <span>Eliminates silent sensor-label corruption</span>
@@ -2480,11 +2480,11 @@
                     <span style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">SEED-ISOLATED + CIRCULAREVAL</span>
                   </div>
                   <h3>Zero-Contamination Benchmark Factory</h3>
-                  <p>Mint private, deterministic evaluation packs from reserved seed ranges with CircularEval option rotation, strict JSON scoring, and automated majority-shortcut audits—keeping frontier VLM leaderboards uncontaminated.</p>
+                  <p>Mint private, deterministic evaluation packs from reserved seed ranges with CircularEval option rotation, strict JSON scoring, and automated majority-shortcut audits to keep frontier VLM leaderboards uncontaminated.</p>
                 </div>
                 <div class="usecase-foot">
                   <span>On-demand fresh private eval splits</span>
-                  <span>29.76 s full pack certification</span>
+                  <span>29.76 s Docker · 48.0 s Colab</span>
                 </div>
               </article>
             </div>
@@ -2526,7 +2526,7 @@
                   <div class="num-badge" style="background:var(--blue);">02</div>
                   <div>
                     <h4>Harbor 0.25.0 Verifier Harness Verified</h4>
-                    <p>Plumbing verified across <strong>12 tasks</strong> with machine-readable <code>judges/harbor_verification.json</code>: <strong>Oracle reward = 1.0</strong> and <strong>No-Op reward = 0.0</strong>—proving deterministic grading separation before any VLM runs.</p>
+                    <p>Plumbing verified across <strong>12 tasks</strong> with machine-readable <code>judges/harbor_verification.json</code>: <strong>Oracle reward = 1.0</strong> and <strong>No-Op reward = 0.0</strong>, confirming deterministic grading separation before any VLM runs.</p>
                   </div>
                 </div>
 
@@ -2622,7 +2622,7 @@
         {
           cue: "0:00 – 0:20 · Hook & Framing",
           points: [
-            "Open with the core question: Can a visual model actually track physical changes—or is it just guessing from captions and class priors?",
+            "Open with the core question: Can a visual model actually track physical changes, or is it guessing from captions and class priors?",
             "Introduce PhysioLogic-3D for Innodata Track 2 (Beyond the Caption): a deterministic MuJoCo Visual Task Factory, independent dual-route geometry verifier, and anti-shortcut VLM evaluation harness.",
             "Point to the right-hand 4-case Seed-42 matrix: one locked question across Base, Critical Flip, Nuisance Keep, and Occluded, backed by 1,242 verified assertions, 20/20 mutants killed, and Harbor 0.25.0 Oracle 1.0 / No-Op 0.0."
           ]
@@ -2630,9 +2630,9 @@
         {
           cue: "0:20 – 0:50 · Why Standard Benchmarks Fail Physical AI",
           points: [
-            "Explain three structural flaws in static VLM/VLA benchmarks: (1) Text-Shortcut Fallacy—our own QLoRA run jumped +18.0 pp pooled accuracy merely by predicting the majority ≤20 mm verdict on 125/125 stack scenes.",
-            "(2) Silent Epistemic Failures—when a camera is occluded, models guess confidently instead of abstaining.",
-            "(3) Circular Self-Grading—generators that derive labels from simulator pose metadata cannot catch flipped camera bases, depth swaps, or rendering glitches."
+            "Explain three structural flaws in static VLM/VLA benchmarks: (1) Text-Shortcut Fallacy: our own QLoRA run jumped +18.0 pp pooled accuracy by predicting the majority ≤20 mm verdict on 125/125 stack scenes.",
+            "(2) Silent Epistemic Failures: when a camera is occluded, models guess confidently instead of abstaining.",
+            "(3) Circular Self-Grading: generators that derive labels from simulator pose metadata cannot catch flipped camera bases, depth swaps, or rendering glitches."
           ]
         },
         {
@@ -2640,7 +2640,7 @@
           points: [
             "Walk through the solution: for any integer seed, MuJoCo settles a physical state and renders synchronized Exocentric + Wrist 3D views alongside a 2D world-frame Plan/Elevation Blueprint, metric depth, integer segmentation, and calibrated intrinsics.",
             "Highlight the three core tests: Revise on a physical geometry flip (base → critical_flip), Preserve on a lighting-only nuisance (base → nuisance_keep), and Abstain on provable occlusion (unanswerable_occluded).",
-            "Point to the 6-panel Industrial Sensor Telemetry panel on the right—showing all 6 synchronized modalities plus Gate G2 independent 3D ray sphere-fit errors of 0.062 mm (Marker A) and 0.064 mm (Marker B), synthesized headless on CPU with zero Docker."
+            "Point to the 6-panel Industrial Sensor Telemetry panel on the right, showing all 6 synchronized modalities plus Gate G2 independent 3D ray sphere-fit errors of 0.062 mm (Marker A) and 0.064 mm (Marker B), synthesized headless on CPU with zero Docker."
           ]
         },
         {
@@ -2654,9 +2654,9 @@
         {
           cue: "2:00 – 2:30 · Provable Epistemic Abstention",
           points: [
-            "Show both the 3D Exo+Wrist views and 2D Blueprint for occluded-000: Marker A has literally 0 visible pixels in both cameras.",
+            "Show both the 3D Exo+Wrist views and 2D Blueprint for occluded-000: Marker A has 0 visible pixels in both cameras.",
             "Explain the mathematical proof: the verifier replays an alternate hidden world (Counterworld W2) with the opposite height order (A < B vs A > B) and proves byte-identical public RGB, axial depth, segmentation, calibration, and 2D blueprint.",
-            "Therefore CANNOT_DETERMINE is a certified property of the released observations—not an ambiguous human label."
+            "Therefore CANNOT_DETERMINE is a certified property of the released observations, not an ambiguous human label."
           ]
         },
         {
@@ -2670,7 +2670,7 @@
         {
           cue: "3:05 – 3:45 · Empirical Reality Check & Shortcut Audit",
           points: [
-            "Be transparently scientific—separate legacy 500-scene held-out scores from the narrow proof pilot.",
+            "Keep the two experiments separate: the 500-scene held-out four-pillar benchmark and the narrow proof pilot measure different things.",
             "On the 500-scene held-out split, our CPU diagnostic probe shows a +37.2 pp Visual Grounding Gap (80.0% Raw vs 42.8% Caption-Only, 95% CI [+32.8, +41.4]). Base Qwen2.5-VL-3B sits at 27.4% Raw vs 30.4% Caption (−3.0 pp).",
             "Point to the tier plot: 120-step NF4 QLoRA lifted Qwen to 42.6% (+18.0 pp), but our automated shortcut audit caught it predicting ≤20 mm on 125/125 stack scenes while non-stack accuracy stayed flat.",
             "On the CircularEval proof pilot (4 cyclic option rotations), neither Qwen2.5-VL-3B nor SmolVLM2-2.2B solved even 1 of 7 scenes consistently across all four rotations (0/7)."
@@ -2689,7 +2689,7 @@
           points: [
             "Connect directly to Innodata's frontier Physical AI data engineering practice across four immediate enterprise verticals:",
             "(1) Humanoid & Vicon MoCap Auditing using G2 optical back-projection & P1 chirality checks; (2) Tabletop Grasp Affordance QA & signed recovery supervision before hardware rollout;",
-            "(3) World Model & VLA Safety Gating via dual-world CANNOT_DETERMINE abstention; (4) Zero-Contamination Benchmark Factory minting fresh private seed-isolated evaluation packs in under 30 seconds."
+            "(3) World Model & VLA Safety Gating via dual-world CANNOT_DETERMINE abstention; (4) Zero-Contamination Benchmark Factory minting fresh private seed-isolated evaluation packs in 29.76 s on Docker CPU (47.96 s on Colab Free CPU)."
           ]
         },
         {

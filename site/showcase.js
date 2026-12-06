@@ -254,13 +254,15 @@ function showProofExamples(items) {
 function showHumanQuiz(items) {
   const host = get("human-quiz");
   if (!host || !items?.length) return;
-  const quizItems = items.slice(0, 4);
+  const occluded = items.find((item) => item.variant === "unanswerable_occluded");
+  const quizItems = [...items.slice(0, 3), ...(occluded ? [occluded] : items.slice(3, 4))];
   let idx = 0;
   let score = 0;
   const answered = new Map();
 
   function render() {
     const item = quizItems[idx];
+    const expected = item.choices?.[item.answer_index];
     const picked = answered.get(idx);
     const body = node("div");
     const header = node("p", `Challenge ${idx + 1} of ${quizItems.length} · ${variantNames[item.variant] ?? human(item.variant)} · Your score: ${score}/${answered.size} (Qwen2.5-VL-3B 4-rotation score: 0/7)`, "eyebrow");
@@ -278,7 +280,7 @@ function showHumanQuiz(items) {
       btn.addEventListener("click", () => {
         if (answered.has(idx)) return;
         answered.set(idx, choice);
-        if (choice === item.answer) score += 1;
+        if (choice === expected) score += 1;
         render();
       });
       btnRow.append(btn);
@@ -297,12 +299,12 @@ function showHumanQuiz(items) {
 
     body.append(header, q, visuals, btnRow);
     if (picked != null) {
-      const ok = picked === item.answer;
+      const ok = picked === expected;
       const verdict = node(
         "p",
         ok
-          ? `Correct! Verified optical & physics ground truth is ${item.answer}.`
-          : `Incorrect (you picked ${picked}). Verified ground truth is ${item.answer} — ${item.variant === "unanswerable_occluded" ? "two opposite hidden worlds render identical public views." : "checked independently via Gate G2 depth back-projection."}`,
+          ? `Correct! Verified optical & physics ground truth is ${expected}.`
+          : `Incorrect (you picked ${picked}). Verified ground truth is ${expected}: ${item.variant === "unanswerable_occluded" ? "two opposite hidden worlds render identical public views." : "checked independently via Gate G2 depth back-projection."}`,
         "notice",
       );
       verdict.dataset.state = ok ? "passed" : "failed";
@@ -381,7 +383,9 @@ if (isStaticHost) {
   get("stage-generate").textContent = "40 Seed-42 cases verified (Colab CPU)";
   get("stage-verify").textContent = "1,242 / 1,242 checks passed · 47.96 s";
   get("stage-audit").textContent = "20 / 20 corruptions killed (100%)";
-  liveStatus("Static Showcase Mode — displaying verified Seed-42 Colab proof. Open the 1-Click Colab Proof Lab below to run arbitrary seeds live.", "passed");
+  get("seed").disabled = true;
+  get("audit").disabled = true;
+  liveStatus("Static Showcase Mode: displaying verified Seed-42 Colab proof. Open the 1-Click Colab Proof Lab below to run arbitrary seeds live.", "passed");
   get("run").textContent = "Open Live Proof Lab in Colab ↗";
 }
 
