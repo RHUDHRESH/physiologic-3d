@@ -26,4 +26,18 @@ Harbor 0.25.0 sample tasks test packaging and binary verifier behavior. A no-op 
 
 ## 5. Artifacts, limits, and reproduction
 
-Use the [judge quickstart](../JUDGES_START_HERE.md) for build commands and retained outputs. The root Dockerfile installs only the CPU proof dependencies, then runs a generation step, deterministic gates and the mutation suite. The proof paths are separate from the legacy Parquet splits, the legacy model outputs and adapter checkpoints. The [deck outline](JUDGE_DECK_OUTLINE.md) uses this same five-part organization; official participant-guide section names and slide templates are not assumed.
+Use the [judge quickstart](../JUDGES_START_HERE.md) for zero-Docker Colab, native Python CPU, and Docker reproduction commands. The root Dockerfile installs only the CPU proof dependencies, then runs generation, deterministic gates, and the 20-mutant audit. The proof paths are kept separate from the four-pillar Parquet splits and model outputs.
+
+## 6. Reused components, model choices, and declared tools
+
+- **Physics & rendering**: MuJoCo (`3.3.7` Docker CPU / `3.17.0` Colab CPU) with headless OSMesa (`libosmesa6`, `PyOpenGL`), Pillow, NumPy, and Matplotlib.
+- **Evaluated models & training stack**: `Qwen/Qwen2.5-VL-3B-Instruct` (4-bit NF4 via `bitsandbytes`, `transformers`, `peft`, `accelerate`), `HuggingFaceTB/SmolVLM2-2.2B-Instruct` (BF16), and a `scikit-learn` TF-IDF + pixel-feature logistic diagnostic probe.
+- **Verification & delivery interfaces**: Harbor `0.25.0` task packaging (`judges/harbor_sample/`), FastAPI + Uvicorn live Proof Lab (`demo/server.py`), Gradio 4-pillar explorer (`app_gradio.py`), and GitHub Actions CI (`.github/workflows/ci.yml`).
+- **Development tools**: Standard Python 3.12/3.13 toolchain, `unittest`, `git`, Google Colab, and AI coding assistants used for drafting, refactoring, test hardening, and documentation review; all ground-truth task labels, optical reconstructions, and evaluation metrics are computed deterministically by code without LLM judging.
+
+## 7. Failure cases and documented fixes
+
+1. **Majority-class collapse after QLoRA tuning**: On the 500-scene four-pillar benchmark, 120-step NF4 QLoRA raised Qwen2.5-VL-3B pooled accuracy by +18.0 pp (`24.6%` to `42.6%` on Set-of-Mark). Auditing per-pillar predictions (`results/qwen3b_constrained/stack_shortcut_audit.json`) revealed that both tuned visual conditions predicted the `<= 20 mm` majority stack label on `125/125` stack scenes while non-stack accuracy stayed flat (`109` to `112` on SoM; `100` to `99` on Raw). **Fix**: Built the balanced Counterfactual Proof Edition (`proof/`) with locked-prompt `base`/`critical_flip`/`nuisance_keep` triplets and 4-way cyclic option rotations (`CircularEval`) so class-prior collapse cannot inflate scores.
+2. **Markdown-fenced JSON output fragility**: In the structured proof pilot, Qwen2.5-VL-3B wrapped all `84/84` JSON responses in outer Markdown code fences, yielding `0/28` strict JSON validity. **Fix**: Separated strict schema scoring (`model_metrics.json`) from a post-hoc single outer-fence sensitivity audit (`evaluator/audit_proof_format.py`, `fence_sensitivity.json`) so formatting failures and geometric reasoning errors are reported independently.
+3. **Candidate scene rejections during generation**: In the four-pillar benchmark, `113/613` eval attempts and `308/1,808` SFT attempts failed visibility, stability, or separation gates (`figures/validator_funnel.png`) and were rejected automatically before release.
+4. **Docker network-namespace restriction**: On the original container test host, `--network=none` failed at container startup even on an unmodified Python image. **Fix**: Recorded `--network=host` transparently in `judges/container_verification.json` and `judges/harbor_verification.json` (zero runtime API calls) and added verified GitHub Actions CI + zero-Docker Google Colab replay (`47.96 s`).
