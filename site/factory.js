@@ -199,6 +199,7 @@ function fromLive(body, recipe) {
     route: c.route || (c.variant === "unanswerable_occluded" ? "occluded_world_height_order" : null),
     triplet_id: c.triplet_id || null, tier: c.tier, seed: c.seed,
     parameters: c.parameters || null,
+    sensors: c.sensors || null,
   }));
   const m = body.mutation;
   recipe = normalizeRecipe(recipe);
@@ -222,6 +223,8 @@ function fromLive(body, recipe) {
       : null,
     jsonl: jsonlRows(cases),
     manifest: body.harbor_manifest || null,
+    // Pixels each edit changed and hidden-world comparisons; present when the engine was asked for sensors.
+    sensorSummary: body.sensor_summary || null,
   };
 }
 
@@ -460,11 +463,15 @@ async function build(recipe) {
   state.timer = setInterval(tick, 100);
 
   try {
-    const res = await fetch(API.engine, {
+    // Ask for depth / segmentation previews too. An engine from before that option rejects unknown
+    // fields with 422, so retry once with the plain request rather than failing the build.
+    const post = (extra) => fetch(API.engine, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(requestBody(recipe)),
+      body: JSON.stringify({ ...requestBody(recipe), ...extra }),
     });
+    let res = await post({ include_sensors: true });
+    if (res.status === 422) res = await post({});
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       const reason =
@@ -1156,7 +1163,7 @@ window.PL3D = {
   get models() { return state.models; },
   API, VARIANTS, ROUTES, GATES,
   el, s, fmt, toast, download, sumGates, plural, readRecipe, humanise, C,
-  requestBody, recipeKey, normalizeRecipe,
+  requestBody, recipeKey, normalizeRecipe, openTask,
 };
 
 document.addEventListener("DOMContentLoaded", init);

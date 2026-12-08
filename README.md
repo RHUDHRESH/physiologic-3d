@@ -61,6 +61,37 @@ The web app is in [`site/`](site/); its engine is [`demo/server.py`](demo/server
 | <img src="docs/screenshots/live-build.png" alt="A live build of seed 777 at difficulty 5 testing which ball is higher, with one hidden-ball puzzle: 4 puzzles, 120 checks passed, 20 of 20 caught in 17.3 seconds" width="100%"> | <img src="docs/screenshots/model-scores.png" alt="Model score grid for Claude Sonnet 4.6, Claude Haiku 4.5, Qwen2.5-VL 3B and SmolVLM2 2.2B, with a readable-replies count per model" width="100%"> |
 | **Build your own.** Choose the seed, the skill, the difficulty and the number of hidden-ball puzzles. Here seed 777 at difficulty 5 (balls 49 mm apart) built, checked and audited in 17.3 s on a laptop CPU. The generation log lists any scene the factory rejected. | **Four models, scored the same way.** A model whose replies could not be read (SmolVLM2: 0 of 28) shows "no readable replies" instead of a misleading 0%. |
 
+### The Data Lab: every picture, every number, and the seed behind them
+
+Under every batch, the site has a **Data Lab** with four tabs. It works on the example batch and on any batch you build live.
+
+| | |
+|---|---|
+| <img src="docs/screenshots/data-lab-pictures.png" alt="Data Lab pictures tab: the photo, depth map, object map, checker overlay and blueprint of one puzzle, each labelled with whether the model sees it, then pixel-difference maps for each edit" width="100%"> | <img src="docs/screenshots/data-lab-hidden-ball.png" alt="Hidden-ball puzzle: a box hides ball A; the second world with the opposite stand height differs from this one in 0 pixels of photo, depth and objects in both cameras" width="100%"> |
+| **Pictures.** Each puzzle has 5 pictures per camera: the photo and the blueprint (the only things a model gets), plus the depth map, the object map and the checker's sphere fit, which only the checker uses. Magenta maps show what each edit changed. The lighting edit changes 0 depth and 0 object pixels, as the rules require. | **Two worlds, one set of pictures.** For a hidden-ball puzzle the factory builds a second scene in which the hidden stand has the opposite height (15 mm vs 225 mm), so the answer is reversed. It differs from the first in **0 pixels** of photo, depth and objects for both cameras, which is why "cannot tell" is the only honest answer. |
+| <img src="docs/screenshots/data-lab-table.png" alt="Data Lab table: 40 puzzles with filters, column groups, sortable columns, thumbnails, and CSV, JSON, data dictionary and pandas buttons" width="100%"> | <img src="docs/screenshots/data-lab-seed.png" alt="What the seed means: a seven-step trace from batch seed 42 to the scene seed, the answer shuffle, the stand positions, the difficulty, the edited versions and the accept-or-retry step" width="100%"> |
+| **Table.** The table has 40 rows and 34 columns: question, answer, recipe, scene geometry, checker measurements and shortcut traps. You can filter, sort, and download it as CSV or JSON. A data dictionary explains every column, and a button copies pandas code to load it. | **What the seed means.** This tab traces one seed number to every random draw. Scene seed = batch seed + set + 200000 + 4001 × (try − 1). It then shows which random stream shuffles the answers and places the stands, and which choices are deliberately *not* random so the answers stay balanced. |
+
+<p align="center"><img src="docs/screenshots/data-lab-code.png" alt="Use it in code tab: links to the raw files, a pandas snippet, a curl call to the live engine with include_sensors, a numpy sphere-fit re-measurement, and Hugging Face export and scoring commands" width="80%"></p>
+
+**Use it in code.** Each snippet on this tab was run as printed before it went into the page:
+
+```python
+import pandas as pd
+df = pd.read_csv("https://<your-deployment>/evidence/datalab/table.csv")   # 40 rows x 34 columns
+df.groupby("variant")["margin_mm"].describe()
+```
+
+```bash
+# Live engine: add include_sensors to get depth, object and checker previews plus exact pixel-change counts
+curl -s https://<your-deployment>/api/mujoco -H 'content-type: application/json' \
+  -d '{"action":"factory","seed":42,"triplets":4,"audit":false,"include_images":true,"include_sensors":true}' -o batch.json
+```
+
+The page also includes a numpy snippet that re-measures a ball from the raw `depth.npy` and `seg_id.npy`. It finds 2,499 pixels and a centre at (115.7, 15.0, 256.8) mm with a radius of 31.8 mm. The checker gives the same centre, and physics gives (115.7, 14.9, 256.7) mm.
+
+The static files are in [`site/evidence/datalab/`](site/evidence/datalab/): 561 files, 7.5 MB, each with a sha256 hash in `index.json`. [`scripts/build_data_lab.py`](scripts/build_data_lab.py) rebuilds seed 42 from scratch and stops unless every ID, answer, choice order, parameter and margin equals the published pack. Rebuilt photos differ from the published ones in at most 0.31% of pixels (renderer), and the table numbers are copied from the published files. The drawing helpers are in [`proof/sensor_views.py`](proof/sensor_views.py) and are tested in [`tests/test_sensor_views.py`](tests/test_sensor_views.py).
+
 
 <p align="center">
   <img src="figures/physiologic3d_demo_walkthrough.gif" alt="Auto-playing 8-frame walkthrough of PhysioLogic-3D showing Seed 42 Base, Critical Flip, Nuisance Keep, Occluded CANNOT_DETERMINE, Gate G2 Optical Depth Back-Projection, 20/20 Mutation Kill Matrix, and QLoRA Stack Collapse Heatmap" width="96%">

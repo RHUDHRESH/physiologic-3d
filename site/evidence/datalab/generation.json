@@ -1,0 +1,1381 @@
+{
+ "recipe": {
+  "seed": 42,
+  "triplets": 12,
+  "routes": [
+   "wrist_horizontal_order",
+   "world_height_order"
+  ],
+  "tier": null,
+  "occluded": 4
+ },
+ "default_recipe": true,
+ "rejections": {
+  "total": 0,
+  "by_route_and_reason": {},
+  "by_reason": {},
+  "descriptions": {}
+ },
+ "attempts": {
+  "triplets": [
+   {
+    "triplet_id": "triplet-000",
+    "route": "wrist_horizontal_order",
+    "attempts": 1,
+    "tier": 1,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-001",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 2,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-002",
+    "route": "wrist_horizontal_order",
+    "attempts": 1,
+    "tier": 3,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-003",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 4,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-004",
+    "route": "wrist_horizontal_order",
+    "attempts": 1,
+    "tier": 5,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-005",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 1,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-006",
+    "route": "wrist_horizontal_order",
+    "attempts": 1,
+    "tier": 2,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-007",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 3,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-008",
+    "route": "wrist_horizontal_order",
+    "attempts": 1,
+    "tier": 4,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-009",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 5,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-010",
+    "route": "wrist_horizontal_order",
+    "attempts": 1,
+    "tier": 1,
+    "rejected": []
+   },
+   {
+    "triplet_id": "triplet-011",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 2,
+    "rejected": []
+   }
+  ],
+  "occluded": [
+   {
+    "case_id": "occluded-000",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 1,
+    "rejected": []
+   },
+   {
+    "case_id": "occluded-001",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 2,
+    "rejected": []
+   },
+   {
+    "case_id": "occluded-002",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 3,
+    "rejected": []
+   },
+   {
+    "case_id": "occluded-003",
+    "route": "world_height_order",
+    "attempts": 1,
+    "tier": 4,
+    "rejected": []
+   }
+  ],
+  "total": 16,
+  "accepted": 16
+ },
+ "parameters": {
+  "triplet-000-base": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200042,
+   "ordinal": 0,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.1157438005920701,
+     0.014933724057324353
+    ],
+    "B": [
+     -0.11716101180409354,
+     -0.0154500144415604
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.22499999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.10499999999999998,
+   "wrist_azimuth_deg": 43.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-000"
+  },
+  "triplet-000-critical_flip": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200042,
+   "ordinal": 0,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.1157438005920701,
+     0.014933724057324353
+    ],
+    "B": [
+     -0.11716101180409354,
+     -0.0154500144415604
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.22499999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.10499999999999998,
+   "wrist_azimuth_deg": -43.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-000"
+  },
+  "triplet-000-nuisance_keep": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200042,
+   "ordinal": 0,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.1157438005920701,
+     0.014933724057324353
+    ],
+    "B": [
+     -0.11716101180409354,
+     -0.0154500144415604
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.22499999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.10499999999999998,
+   "wrist_azimuth_deg": 43.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-000"
+  },
+  "triplet-001-base": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200043,
+   "ordinal": 1,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.1426504840044338,
+     0.030012647496182127
+    ],
+    "B": [
+     -0.11411945791407271,
+     -0.02056992071770835
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-001"
+  },
+  "triplet-001-critical_flip": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200043,
+   "ordinal": 1,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.1426504840044338,
+     0.030012647496182127
+    ],
+    "B": [
+     -0.11411945791407271,
+     -0.02056992071770835
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.211,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-001"
+  },
+  "triplet-001-nuisance_keep": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200043,
+   "ordinal": 1,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.1426504840044338,
+     0.030012647496182127
+    ],
+    "B": [
+     -0.11411945791407271,
+     -0.02056992071770835
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-001"
+  },
+  "triplet-002-base": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 200044,
+   "ordinal": 2,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.12594333303821065,
+     0.023156482975390125
+    ],
+    "B": [
+     0.11556123417125755,
+     -0.019554700180370206
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.043,
+    "B": 0.12
+   },
+   "height_gap_m": 0.077,
+   "wrist_azimuth_deg": 35.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-002"
+  },
+  "triplet-002-critical_flip": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 200044,
+   "ordinal": 2,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.12594333303821065,
+     0.023156482975390125
+    ],
+    "B": [
+     0.11556123417125755,
+     -0.019554700180370206
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.043,
+    "B": 0.12
+   },
+   "height_gap_m": 0.077,
+   "wrist_azimuth_deg": -35.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-002"
+  },
+  "triplet-002-nuisance_keep": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 200044,
+   "ordinal": 2,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.12594333303821065,
+     0.023156482975390125
+    ],
+    "B": [
+     0.11556123417125755,
+     -0.019554700180370206
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.043,
+    "B": 0.12
+   },
+   "height_gap_m": 0.077,
+   "wrist_azimuth_deg": 35.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-002"
+  },
+  "triplet-003-base": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 200045,
+   "ordinal": 3,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.13172198467799556,
+     0.010340406745080915
+    ],
+    "B": [
+     0.11213584107098563,
+     -0.013238545830212858
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.183,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-003"
+  },
+  "triplet-003-critical_flip": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 200045,
+   "ordinal": 3,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.13172198467799556,
+     0.010340406745080915
+    ],
+    "B": [
+     0.11213584107098563,
+     -0.013238545830212858
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.056999999999999995,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-003"
+  },
+  "triplet-003-nuisance_keep": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 200045,
+   "ordinal": 3,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.13172198467799556,
+     0.010340406745080915
+    ],
+    "B": [
+     0.11213584107098563,
+     -0.013238545830212858
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.183,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-003"
+  },
+  "triplet-004-base": {
+   "tier": 5,
+   "attempt": 1,
+   "attempt_seed": 200046,
+   "ordinal": 4,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.11422873188329355,
+     0.020428874173560808
+    ],
+    "B": [
+     -0.11120544191185222,
+     -0.02607388196585541
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.16899999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.04899999999999999,
+   "wrist_azimuth_deg": -27.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-004"
+  },
+  "triplet-004-critical_flip": {
+   "tier": 5,
+   "attempt": 1,
+   "attempt_seed": 200046,
+   "ordinal": 4,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.11422873188329355,
+     0.020428874173560808
+    ],
+    "B": [
+     -0.11120544191185222,
+     -0.02607388196585541
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.16899999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.04899999999999999,
+   "wrist_azimuth_deg": 27.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-004"
+  },
+  "triplet-004-nuisance_keep": {
+   "tier": 5,
+   "attempt": 1,
+   "attempt_seed": 200046,
+   "ordinal": 4,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.11422873188329355,
+     0.020428874173560808
+    ],
+    "B": [
+     -0.11120544191185222,
+     -0.02607388196585541
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.16899999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.04899999999999999,
+   "wrist_azimuth_deg": -27.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-004"
+  },
+  "triplet-005-base": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200047,
+   "ordinal": 5,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.13680501404836953,
+     -0.018491759489528227
+    ],
+    "B": [
+     -0.14287563812678836,
+     0.03001386501792883
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.015,
+    "B": 0.12
+   },
+   "height_gap_m": 0.105,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-005"
+  },
+  "triplet-005-critical_flip": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200047,
+   "ordinal": 5,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.13680501404836953,
+     -0.018491759489528227
+    ],
+    "B": [
+     -0.14287563812678836,
+     0.03001386501792883
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.22499999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.10499999999999998,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-005"
+  },
+  "triplet-005-nuisance_keep": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200047,
+   "ordinal": 5,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.13680501404836953,
+     -0.018491759489528227
+    ],
+    "B": [
+     -0.14287563812678836,
+     0.03001386501792883
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.015,
+    "B": 0.12
+   },
+   "height_gap_m": 0.105,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-005"
+  },
+  "triplet-006-base": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200048,
+   "ordinal": 6,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.13578231025819754,
+     0.010144331478785382
+    ],
+    "B": [
+     0.13622000211021373,
+     -0.012312840015627094
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -39.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-006"
+  },
+  "triplet-006-critical_flip": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200048,
+   "ordinal": 6,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.13578231025819754,
+     0.010144331478785382
+    ],
+    "B": [
+     0.13622000211021373,
+     -0.012312840015627094
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": 39.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-006"
+  },
+  "triplet-006-nuisance_keep": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200048,
+   "ordinal": 6,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.13578231025819754,
+     0.010144331478785382
+    ],
+    "B": [
+     0.13622000211021373,
+     -0.012312840015627094
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -39.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-006"
+  },
+  "triplet-007-base": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 200049,
+   "ordinal": 7,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.11350859721017681,
+     0.023328227850377452
+    ],
+    "B": [
+     0.13045624499521874,
+     -0.02118884337601937
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.197,
+    "B": 0.12
+   },
+   "height_gap_m": 0.07700000000000001,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-007"
+  },
+  "triplet-007-critical_flip": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 200049,
+   "ordinal": 7,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.11350859721017681,
+     0.023328227850377452
+    ],
+    "B": [
+     0.13045624499521874,
+     -0.02118884337601937
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.04299999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.07700000000000001,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-007"
+  },
+  "triplet-007-nuisance_keep": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 200049,
+   "ordinal": 7,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.11350859721017681,
+     0.023328227850377452
+    ],
+    "B": [
+     0.13045624499521874,
+     -0.02118884337601937
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.197,
+    "B": 0.12
+   },
+   "height_gap_m": 0.07700000000000001,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-007"
+  },
+  "triplet-008-base": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 200050,
+   "ordinal": 8,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.12596389598797397,
+     0.02653989999787648
+    ],
+    "B": [
+     -0.14189447677583816,
+     -0.026051927045496588
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.183,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": 31.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-008"
+  },
+  "triplet-008-critical_flip": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 200050,
+   "ordinal": 8,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.12596389598797397,
+     0.02653989999787648
+    ],
+    "B": [
+     -0.14189447677583816,
+     -0.026051927045496588
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.183,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": -31.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-008"
+  },
+  "triplet-008-nuisance_keep": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 200050,
+   "ordinal": 8,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     0.12596389598797397,
+     0.02653989999787648
+    ],
+    "B": [
+     -0.14189447677583816,
+     -0.026051927045496588
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.183,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": 31.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-008"
+  },
+  "triplet-009-base": {
+   "tier": 5,
+   "attempt": 1,
+   "attempt_seed": 200051,
+   "ordinal": 9,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.11848864026794052,
+     -0.017194256456715313
+    ],
+    "B": [
+     -0.13800082879661899,
+     0.021735959208321873
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.07100000000000001,
+    "B": 0.12
+   },
+   "height_gap_m": 0.04899999999999999,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-009"
+  },
+  "triplet-009-critical_flip": {
+   "tier": 5,
+   "attempt": 1,
+   "attempt_seed": 200051,
+   "ordinal": 9,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.11848864026794052,
+     -0.017194256456715313
+    ],
+    "B": [
+     -0.13800082879661899,
+     0.021735959208321873
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.16899999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.04899999999999999,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-009"
+  },
+  "triplet-009-nuisance_keep": {
+   "tier": 5,
+   "attempt": 1,
+   "attempt_seed": 200051,
+   "ordinal": 9,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.11848864026794052,
+     -0.017194256456715313
+    ],
+    "B": [
+     -0.13800082879661899,
+     0.021735959208321873
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.07100000000000001,
+    "B": 0.12
+   },
+   "height_gap_m": 0.04899999999999999,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-009"
+  },
+  "triplet-010-base": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200052,
+   "ordinal": 10,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.13362120530033236,
+     0.0199820669586312
+    ],
+    "B": [
+     0.12421109610995378,
+     -0.021194662569869953
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.015,
+    "B": 0.12
+   },
+   "height_gap_m": 0.105,
+   "wrist_azimuth_deg": 43.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-010"
+  },
+  "triplet-010-critical_flip": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200052,
+   "ordinal": 10,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.13362120530033236,
+     0.0199820669586312
+    ],
+    "B": [
+     0.12421109610995378,
+     -0.021194662569869953
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.015,
+    "B": 0.12
+   },
+   "height_gap_m": 0.105,
+   "wrist_azimuth_deg": -43.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-010"
+  },
+  "triplet-010-nuisance_keep": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 200052,
+   "ordinal": 10,
+   "route": "wrist_horizontal_order",
+   "xy_m": {
+    "A": [
+     -0.13362120530033236,
+     0.0199820669586312
+    ],
+    "B": [
+     0.12421109610995378,
+     -0.021194662569869953
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.015,
+    "B": 0.12
+   },
+   "height_gap_m": 0.105,
+   "wrist_azimuth_deg": 43.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-010"
+  },
+  "triplet-011-base": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200053,
+   "ordinal": 11,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.12643073384920447,
+     -0.012298039805734885
+    ],
+    "B": [
+     0.13117138158269734,
+     0.029702772608425174
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.211,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "base",
+   "triplet_id": "triplet-011"
+  },
+  "triplet-011-critical_flip": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200053,
+   "ordinal": 11,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.12643073384920447,
+     -0.012298039805734885
+    ],
+    "B": [
+     0.13117138158269734,
+     0.029702772608425174
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": false,
+   "variant": "critical_flip",
+   "triplet_id": "triplet-011"
+  },
+  "triplet-011-nuisance_keep": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 200053,
+   "ordinal": 11,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.12643073384920447,
+     -0.012298039805734885
+    ],
+    "B": [
+     0.13117138158269734,
+     0.029702772608425174
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.211,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    0.31,
+    0.25,
+    0.67
+   ],
+   "occluded": false,
+   "variant": "nuisance_keep",
+   "triplet_id": "triplet-011"
+  },
+  "occluded-000": {
+   "tier": 1,
+   "attempt": 1,
+   "attempt_seed": 400042,
+   "ordinal": 0,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.13325980551185487,
+     0.009040806771958936
+    ],
+    "B": [
+     -0.11231035772292358,
+     -0.0307257062956983
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.015,
+    "B": 0.12
+   },
+   "height_gap_m": 0.105,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": true,
+   "variant": "unanswerable_occluded",
+   "triplet_id": null
+  },
+  "occluded-001": {
+   "tier": 2,
+   "attempt": 1,
+   "attempt_seed": 400043,
+   "ordinal": 1,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     0.14016469096268608,
+     0.01540102504805332
+    ],
+    "B": [
+     -0.1315048609153154,
+     -0.025420337391841474
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.028999999999999998,
+    "B": 0.12
+   },
+   "height_gap_m": 0.091,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": true,
+   "variant": "unanswerable_occluded",
+   "triplet_id": null
+  },
+  "occluded-002": {
+   "tier": 3,
+   "attempt": 1,
+   "attempt_seed": 400044,
+   "ordinal": 2,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.12900649309668077,
+     -0.014691391442029588
+    ],
+    "B": [
+     0.14250349175901297,
+     0.007080252378266879
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.197,
+    "B": 0.12
+   },
+   "height_gap_m": 0.07700000000000001,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": true,
+   "variant": "unanswerable_occluded",
+   "triplet_id": null
+  },
+  "occluded-003": {
+   "tier": 4,
+   "attempt": 1,
+   "attempt_seed": 400045,
+   "ordinal": 3,
+   "route": "world_height_order",
+   "xy_m": {
+    "A": [
+     -0.12689208176030237,
+     -0.01604459263380296
+    ],
+    "B": [
+     0.13571438072513942,
+     0.017265534364968135
+    ]
+   },
+   "pedestal_height_m": {
+    "A": 0.183,
+    "B": 0.12
+   },
+   "height_gap_m": 0.063,
+   "wrist_azimuth_deg": -56.0,
+   "light_position_m": [
+    -0.33,
+    -0.28,
+    0.72
+   ],
+   "occluded": true,
+   "variant": "unanswerable_occluded",
+   "triplet_id": null
+  }
+ }
+}

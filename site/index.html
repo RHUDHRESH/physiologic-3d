@@ -14,7 +14,9 @@
   <link rel="stylesheet" href="./modules/inspector.css">
   <link rel="stylesheet" href="./modules/scale.css">
   <link rel="stylesheet" href="./modules/exports.css">
+  <link rel="stylesheet" href="./modules/datalab.css">
   <script src="./factory.js" defer></script>
+  <script src="./modules/datalab.js" defer></script>
   <script src="./modules/insights.js" defer></script>
   <script src="./modules/inspector.js" defer></script>
   <script src="./modules/scale.js" defer></script>
@@ -161,6 +163,8 @@
           <p class="hint">Each chart answers one question a sceptic would ask. Hover any mark for the exact number.</p>
         </div>
         <section class="stats" id="stats" aria-label="Batch statistics"></section>
+
+        <section id="datalab-mount" aria-label="The data behind this batch"></section>
 
         <section id="insights-mount" aria-live="polite"></section>
         <section id="scale-mount"></section>

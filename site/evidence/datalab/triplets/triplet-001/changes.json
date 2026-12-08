@@ -1,0 +1,30 @@
+{
+ "triplet_id": "triplet-001",
+ "pixels_per_picture": 262144,
+ "changed_pixels": {
+  "critical_flip": {
+   "exo": {
+    "rgb": 13163,
+    "depth": 13984,
+    "segmentation": 10343
+   },
+   "wrist": {
+    "rgb": 17261,
+    "depth": 18746,
+    "segmentation": 14443
+   }
+  },
+  "nuisance_keep": {
+   "exo": {
+    "rgb": 251821,
+    "depth": 0,
+    "segmentation": 0
+   },
+   "wrist": {
+    "rgb": 197632,
+    "depth": 0,
+    "segmentation": 0
+   }
+  }
+ }
+}

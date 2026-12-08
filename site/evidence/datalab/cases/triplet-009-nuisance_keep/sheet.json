@@ -1,0 +1,246 @@
+{
+ "case_id": "triplet-009-nuisance_keep",
+ "views": {
+  "exo": {
+   "stats": {
+    "depth_range": {
+     "near_m": 0.7981,
+     "far_m": 1.3677
+    },
+    "segments": [
+     {
+      "name": "table",
+      "pixels": 221360,
+      "colour": "#2c3440"
+     },
+     {
+      "name": "grid line",
+      "pixels": 24418,
+      "colour": "#545e6e"
+     },
+     {
+      "name": "pedestal_B",
+      "pixels": 7143,
+      "colour": "#7ab0de"
+     },
+     {
+      "name": "pedestal_A",
+      "pixels": 5331,
+      "colour": "#b096d6"
+     },
+     {
+      "name": "marker_B (ball B)",
+      "pixels": 1986,
+      "colour": "#138a8a"
+     },
+     {
+      "name": "marker_A (ball A)",
+      "pixels": 1906,
+      "colour": "#d9731a"
+     }
+    ],
+    "visible_pixels": {
+     "A": 1906,
+     "B": 1986
+    },
+    "sphere_fits": {
+     "A": {
+      "centre_world_mm": [
+       118.49,
+       -17.18,
+       102.84
+      ],
+      "radius_mm": 31.76,
+      "surface_residual_mm": 0.042
+     },
+     "B": {
+      "centre_world_mm": [
+       -138.0,
+       21.75,
+       151.84
+      ],
+      "radius_mm": 31.77,
+      "surface_residual_mm": 0.042
+     }
+    },
+    "size_px": [
+     512,
+     512
+    ]
+   },
+   "camera": {
+    "K": [
+     [
+      666.9028005616133,
+      0.0,
+      256.0
+     ],
+     [
+      0.0,
+      666.9028005616133,
+      256.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "depth_convention": "positive_optical_z",
+    "depth_unit": "m",
+    "height_px": 512,
+    "pixel_center": "index_plus_0.5",
+    "width_px": 512,
+    "world_from_optical": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.8191520442696125,
+      0.5735764363787226,
+      -0.4990114996
+     ],
+     [
+      0.0,
+      -0.5735764363787226,
+      -0.8191520442696125,
+      0.8256622785
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  "wrist": {
+   "stats": {
+    "depth_range": {
+     "near_m": 0.6935,
+     "far_m": 1.8769
+    },
+    "segments": [
+     {
+      "name": "table",
+      "pixels": 189534,
+      "colour": "#2c3440"
+     },
+     {
+      "name": "empty space",
+      "pixels": 33133,
+      "colour": "#181e24"
+     },
+     {
+      "name": "grid line",
+      "pixels": 21155,
+      "colour": "#545e6e"
+     },
+     {
+      "name": "pedestal_B",
+      "pixels": 7496,
+      "colour": "#7ab0de"
+     },
+     {
+      "name": "pedestal_A",
+      "pixels": 6974,
+      "colour": "#b096d6"
+     },
+     {
+      "name": "marker_A (ball A)",
+      "pixels": 2181,
+      "colour": "#d9731a"
+     },
+     {
+      "name": "marker_B (ball B)",
+      "pixels": 1671,
+      "colour": "#138a8a"
+     }
+    ],
+    "visible_pixels": {
+     "A": 2181,
+     "B": 1671
+    },
+    "sphere_fits": {
+     "A": {
+      "centre_world_mm": [
+       118.47,
+       -17.16,
+       102.8
+      ],
+      "radius_mm": 31.8,
+      "surface_residual_mm": 0.046
+     },
+     "B": {
+      "centre_world_mm": [
+       -138.04,
+       21.78,
+       151.78
+      ],
+      "radius_mm": 31.82,
+      "surface_residual_mm": 0.048
+     }
+    },
+    "size_px": [
+     512,
+     512
+    ]
+   },
+   "camera": {
+    "K": [
+     [
+      666.9028005616133,
+      0.0,
+      256.0
+     ],
+     [
+      0.0,
+      666.9028005616133,
+      256.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "depth_convention": "positive_optical_z",
+    "depth_unit": "m",
+    "height_px": 512,
+    "pixel_center": "index_plus_0.5",
+    "width_px": 512,
+    "world_from_optical": [
+     [
+      0.8290375725555388,
+      0.32073987281125715,
+      -0.4580640100250606,
+      0.3985156887
+     ],
+     [
+      0.5591929034700103,
+      -0.4755164164766219,
+      0.6791078223448849,
+      -0.5908238054
+     ],
+     [
+      -2.7755575615628914e-17,
+      -0.8191520442813108,
+      -0.5735764363620159,
+      0.6120114996
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ }
+}

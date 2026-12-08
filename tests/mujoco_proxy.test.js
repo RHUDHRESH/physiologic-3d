@@ -41,3 +41,10 @@ test("only whitelisted fields are forwarded", () => {
   const { payload } = buildPayload({ action: "factory", seed: 1, difficulty: 3, __proto__x: 1, include_images: false });
   assert.deepEqual(Object.keys(payload).sort(), ["audit", "include_images", "seed", "triplets"]);
 });
+
+test("include_sensors is forwarded only when it is exactly true", () => {
+  assert.equal(buildPayload({ action: "factory", seed: 3, include_sensors: true }).payload.include_sensors, true);
+  assert.equal("include_sensors" in buildPayload({ action: "factory", seed: 3 }).payload, false);
+  assert.equal("include_sensors" in buildPayload({ action: "factory", seed: 3, include_sensors: "yes" }).payload, false);
+  assert.equal("include_sensors" in buildPayload({ action: "run", seed: 3, include_sensors: true }).payload, false);
+});

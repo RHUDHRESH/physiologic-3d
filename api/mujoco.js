@@ -117,6 +117,9 @@ function buildPayload(body) {
     audit: Boolean(body.audit),
     include_images: body.include_images !== false,
   };
+  // Small depth / segmentation / checker previews per puzzle. Sent only when asked for, so older engines
+  // (which reject unknown fields) keep working for every other caller.
+  if (body.include_sensors === true) payload.include_sensors = true;
   if (body.routes !== undefined) {
     const routes = body.routes;
     if (

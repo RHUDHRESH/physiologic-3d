@@ -18,7 +18,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError, field_validator
 
-from proof.generate import ROUTES, build_pack, default_occluded, generate, height_gap_m, wrist_turn_deg
+from proof import scenes, sensor_views
+from proof.generate import ROUTES, VARIANTS, build_pack, default_occluded, generate, height_gap_m, wrist_turn_deg
 from validator.gates import validate_pack
 from validator.mutation_audit import run_mutations
 
@@ -53,6 +54,8 @@ class FactoryInput(BaseModel):
     triplets: Annotated[int, Field(strict=True, ge=1, le=4)] = 2
     audit: StrictBool = False
     include_images: StrictBool = True
+    # Small depth, segmentation and checker pictures per camera, plus what each edit changed. Off by default.
+    include_sensors: StrictBool = False
     # Skills to test, in rotation order: triplet i asks routes[i % len(routes)].
     routes: Annotated[list[Route], Field(min_length=1, max_length=2)] = list(ROUTES)
     # None cycles difficulty 1-5 across scenes; 1 (easiest) to 5 (hardest) fixes it.
@@ -209,9 +212,22 @@ def public_generation(generation, case_ids):
             'tier_guide': TIER_GUIDE}
 
 
+def sensor_summary(root, case_ids):
+    """Pixels each edit changed per camera (the checker needs 0 depth and 0 segmentation changes for a
+    lighting edit), and for hidden-ball puzzles how many pixels differ from the second world (must be 0)."""
+    triplets, hidden = {}, {}
+    for case_id in case_ids:
+        if case_id.endswith('-base'):
+            triplet_id = case_id[:-len('-base')]
+            triplets[triplet_id] = sensor_views.triplet_change_counts({v: root / f'{triplet_id}-{v}' for v in VARIANTS})
+        elif case_id.startswith('occluded-'):
+            hidden[case_id] = sensor_views.hidden_world_match(root / case_id)
+    return {'pixels_per_picture': 512 * 512, 'triplet_changes': triplets, 'hidden_world_differing_pixels': hidden}
+
+
 def run_factory(spec: FactoryInput):
     recipe = spec.recipe()
-    cache_key = ('factory', spec.seed, spec.triplets, spec.audit, spec.include_images,
+    cache_key = ('factory', spec.seed, spec.triplets, spec.audit, spec.include_images, spec.include_sensors,
                  tuple(recipe['routes']), recipe['tier'], recipe['occluded'])
     cached = _cache_get(cache_key)
     if cached is not None:
@@ -249,6 +265,9 @@ def run_factory(spec: FactoryInput):
                 if not spec.include_images:
                     row.pop('camera', None)
                     row.pop('blueprint', None)
+                if spec.include_sensors:
+                    names = sensor_views.geom_names(scenes.model_for(task['proof']['parameters']))
+                    row['sensors'] = sensor_views.preview(folder, task, names)
                 cases.append(row)
                 jsonl_rows.append({
                     'case_id': case_id, 'triplet_id': task.get('triplet_id'), 'seed': task.get('seed'),
@@ -268,6 +287,8 @@ def run_factory(spec: FactoryInput):
             result = {'seed': spec.seed, 'triplets': spec.triplets, 'recipe': recipe, 'cases': cases,
                       'summary': summary, 'mutation': mutation, 'generation': public_generation(generation, case_ids),
                       'harbor_manifest': harbor_manifest, 'eval_jsonl_rows': jsonl_rows}
+            if spec.include_sensors:
+                result['sensor_summary'] = sensor_summary(root, case_ids)
             _cache_put(cache_key, result)
             return result
     except Exception as error:
@@ -305,7 +326,7 @@ async def factory(request: Request):
     try:
         spec = FactoryInput.model_validate_json(payload)
     except ValidationError as error:
-        raise HTTPException(422, 'Supply seed (0-999999), triplets (1-4), optional audit/include_images booleans, '
+        raise HTTPException(422, 'Supply seed (0-999999), triplets (1-4), optional audit/include_images/include_sensors booleans, '
                                  'routes (one or both of wrist_horizontal_order, world_height_order, no repeats), '
                                  'tier (null or 1-5) and occluded (null or 0-4).') from error
     return await run_in_threadpool(run_factory, spec)

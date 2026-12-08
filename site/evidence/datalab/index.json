@@ -1,0 +1,2260 @@
+{
+ "what": "Data Lab files for the example batch: seed 42, 12 question sets, 40 puzzles.",
+ "command": "python -m scripts.build_data_lab",
+ "rebuilt_with": {
+  "mujoco": "3.17.0",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "MUJOCO_GL": "glfw"
+ },
+ "published_pack": "results/proof_seed42_release",
+ "comparison_with_published": {
+  "puzzles_compared": 40,
+  "ids_choices_answers_parameters_margins": "identical",
+  "photo_pixels_differing_max_fraction": 0.00311,
+  "photo_mean_abs_difference_max": 0.0039
+ },
+ "note": "Table numbers are copied from the published task.json files. Pictures come from the rebuild. Physics, answers and checks do not depend on the renderer; photo pixels can differ slightly between OpenGL back ends, as recorded above.",
+ "files": {
+  "cases/occluded-000/blueprint.webp": {
+   "bytes": 18826,
+   "sha256": "81404e6926617d91befce14036664ef1ff76effe95c63025b08a658b5670c188"
+  },
+  "cases/occluded-000/exo-checker.webp": {
+   "bytes": 12330,
+   "sha256": "f76aec3f3ac800fe3c612f0001c3b37c7447e691c3dc68b8fddd98dba06b6cb0"
+  },
+  "cases/occluded-000/exo-depth.webp": {
+   "bytes": 3394,
+   "sha256": "4cbf7c02515b3992a47f995b05852a1a521fd506387c91cf410c8f4192d3487e"
+  },
+  "cases/occluded-000/exo-rgb.webp": {
+   "bytes": 17852,
+   "sha256": "e83129862b6ad6c6e7b469616c068f56d274fcadbbc81f6a9bfd71aace757355"
+  },
+  "cases/occluded-000/exo-segmentation.webp": {
+   "bytes": 3088,
+   "sha256": "0f1a1798c4295b3dad9e12714720b6a6182e3945c5b663be889354730f404447"
+  },
+  "cases/occluded-000/sheet.json": {
+   "bytes": 3788,
+   "sha256": "2c881ff5ebf34f54ec89323ccf7fc936a94b7c8bf6065e511bb81973f5ed133c"
+  },
+  "cases/occluded-000/wrist-checker.webp": {
+   "bytes": 15432,
+   "sha256": "9167a7fdb4fd12f008b869de0f4bc7fdc83025945f73537453a531c14b5804c0"
+  },
+  "cases/occluded-000/wrist-depth.webp": {
+   "bytes": 4636,
+   "sha256": "a7d0b9631925b987f18f3dd7583f4df6fd2e4f8dc48ab196b80d0d8829461dd2"
+  },
+  "cases/occluded-000/wrist-rgb.webp": {
+   "bytes": 26400,
+   "sha256": "c812e6902d5c4ee03045c7f4ba68c0040fc917b41da258a6df9413fe6f4f10f1"
+  },
+  "cases/occluded-000/wrist-segmentation.webp": {
+   "bytes": 8816,
+   "sha256": "760569348b6ba13784373bdafc1d6f219f3c8f381ad33b12d34584961089c962"
+  },
+  "cases/occluded-001/blueprint.webp": {
+   "bytes": 18658,
+   "sha256": "ff9eaffd372b5dbf804d385d0862d9703998504c8bbc73dfd23899eeb30fee36"
+  },
+  "cases/occluded-001/exo-checker.webp": {
+   "bytes": 12436,
+   "sha256": "18e53daa472ec2fe27e96b0c8258833619e43efe7ae1b38de5f85fece1811f9c"
+  },
+  "cases/occluded-001/exo-depth.webp": {
+   "bytes": 3358,
+   "sha256": "5954d1b5dc4055f2a346f9562f337f0db5ca76af49c4fc81405545b49d66b796"
+  },
+  "cases/occluded-001/exo-rgb.webp": {
+   "bytes": 17934,
+   "sha256": "792ec0329a16ce5ba6ca3f3798ac1e6941076def49b4fa1ecf111fb8dbfe2a84"
+  },
+  "cases/occluded-001/exo-segmentation.webp": {
+   "bytes": 3066,
+   "sha256": "dc6034ba384781b8e9a490e6a4d1b6901b56f13480d0d949e8c35638d29d6ce2"
+  },
+  "cases/occluded-001/sheet.json": {
+   "bytes": 3787,
+   "sha256": "7ca807112a9cdd4e3ac05b9119c3b0d4a474eee1bbb333dfad89b1d8caeff07a"
+  },
+  "cases/occluded-001/wrist-checker.webp": {
+   "bytes": 15574,
+   "sha256": "35110598738d86e3f97d872f3e3ccb5af067fd7183fc106fdaf1719a634faa94"
+  },
+  "cases/occluded-001/wrist-depth.webp": {
+   "bytes": 4512,
+   "sha256": "462ea0c3018670a0b03074984912f86684cb2978e632b619c02f1306f3093443"
+  },
+  "cases/occluded-001/wrist-rgb.webp": {
+   "bytes": 26554,
+   "sha256": "39af79b2584cb8add14110301b38b7e0e22835d9f7870970368183b00410a5be"
+  },
+  "cases/occluded-001/wrist-segmentation.webp": {
+   "bytes": 8758,
+   "sha256": "424ded2c222f4634c3c6e41b47e74406024f734c551f4e0863b0bb942e62ff05"
+  },
+  "cases/occluded-002/blueprint.webp": {
+   "bytes": 18694,
+   "sha256": "ea7c14b7f46afbf3cd8dc3c64b032762a7e30712706cfd3063b3ae20e1f8ce7f"
+  },
+  "cases/occluded-002/exo-checker.webp": {
+   "bytes": 12110,
+   "sha256": "2745069ff3c7fa70217774f275087654a2b176284c797389f1905c3eaee25f07"
+  },
+  "cases/occluded-002/exo-depth.webp": {
+   "bytes": 3352,
+   "sha256": "f4ddaaba75e0764e98b61ba3598ceae4945ef0dd39158855572229f1320fcc48"
+  },
+  "cases/occluded-002/exo-rgb.webp": {
+   "bytes": 17366,
+   "sha256": "e264f69d94afd9a39eefa3020dee6bd8dd34a8bf12b765ab54f455b61c21bad7"
+  },
+  "cases/occluded-002/exo-segmentation.webp": {
+   "bytes": 3040,
+   "sha256": "b2e9a97b5b76b0de9bb66361228223aea9bde8807a2c0d257be5d12c29fa89c8"
+  },
+  "cases/occluded-002/sheet.json": {
+   "bytes": 3780,
+   "sha256": "e2ddf4e6d962833b3fbeb9a195536b77d6297eb8fd3b34464d6346f406df0359"
+  },
+  "cases/occluded-002/wrist-checker.webp": {
+   "bytes": 16632,
+   "sha256": "1f916405ac3dc5fc222fc8c7c779fdd6f569aa3640da9e2e286cfbde5478949e"
+  },
+  "cases/occluded-002/wrist-depth.webp": {
+   "bytes": 4696,
+   "sha256": "eab16703f7c5a28d13c5e6671e96d507427a8571e09052e48c219fde544f928c"
+  },
+  "cases/occluded-002/wrist-rgb.webp": {
+   "bytes": 27918,
+   "sha256": "6c3e184c105c387c717c679b420c6860dcf19411eacb561675e2f24050971135"
+  },
+  "cases/occluded-002/wrist-segmentation.webp": {
+   "bytes": 9058,
+   "sha256": "fc2ed6d4989caec999d22aa80d4681785cd39575762f00e46ab7a15da0690c58"
+  },
+  "cases/occluded-003/blueprint.webp": {
+   "bytes": 18864,
+   "sha256": "90925d972470c0d8214dca437f2c93ee4e54c13bbef67c4d25d1725361cd1f1d"
+  },
+  "cases/occluded-003/exo-checker.webp": {
+   "bytes": 12202,
+   "sha256": "0f77526033b9853f5082a0e9ff221e967b0ecb0199dbfe4e916abb760001ff44"
+  },
+  "cases/occluded-003/exo-depth.webp": {
+   "bytes": 3352,
+   "sha256": "20ed1b3ce34f9c5374f753063e32a210b4e213c4a72254b2b9c7ba3e29c6f5dc"
+  },
+  "cases/occluded-003/exo-rgb.webp": {
+   "bytes": 17390,
+   "sha256": "75f995c443df35e13fef67ce8525d432752911ec9ec804e3e5d8203f9e360156"
+  },
+  "cases/occluded-003/exo-segmentation.webp": {
+   "bytes": 3026,
+   "sha256": "66a732556d329464e485ddf0840eb4ad4d2c7372bfd9bcc84ceddaec6a7c8e27"
+  },
+  "cases/occluded-003/sheet.json": {
+   "bytes": 3782,
+   "sha256": "e73c42cd5c43da9cd47077631458c3edb4290e8978ad0a9d46fd1283bab1b70c"
+  },
+  "cases/occluded-003/wrist-checker.webp": {
+   "bytes": 16774,
+   "sha256": "725cf026a010c91647c27305d0ca72e1b1c9a4f8455cdd8682d776c4ba55e1cf"
+  },
+  "cases/occluded-003/wrist-depth.webp": {
+   "bytes": 4786,
+   "sha256": "9fbc4b0dc04095d7a9f32396999cfa93aeea5ce6cd006d09c29831fd2a6520e5"
+  },
+  "cases/occluded-003/wrist-rgb.webp": {
+   "bytes": 27618,
+   "sha256": "1dfbabba1cc0d1799e9bb218c4ce3f03828ae69e55f071f0acba96c7d25aa772"
+  },
+  "cases/occluded-003/wrist-segmentation.webp": {
+   "bytes": 8868,
+   "sha256": "d4e5900dd941ff1c73cb66f1f981529844d974ae3df6ffb5a8c21dc086cf1e79"
+  },
+  "cases/triplet-000-base/blueprint.webp": {
+   "bytes": 20616,
+   "sha256": "cf824051a2daf2ae770f4ac800eb65887124e85997c17f6c5083b5feffc4f2f2"
+  },
+  "cases/triplet-000-base/exo-checker.webp": {
+   "bytes": 14724,
+   "sha256": "332b8f2cd362b00c2fce326f5b50d5064dec247e7b955cbd5f7c6a39a40411fd"
+  },
+  "cases/triplet-000-base/exo-depth.webp": {
+   "bytes": 3684,
+   "sha256": "cd1d0350345b99f257eb6c47bf1bd579b9987a2dea2d5d23e9cfb4917b206d0c"
+  },
+  "cases/triplet-000-base/exo-rgb.webp": {
+   "bytes": 20590,
+   "sha256": "a9976fa13a78711b129dd53e3d067ae56a85e7089449f1bcf518a4344e7e6c49"
+  },
+  "cases/triplet-000-base/exo-segmentation.webp": {
+   "bytes": 3430,
+   "sha256": "626776c89b6e311dbdcb678f23fd4d96b0d7de3361a00334d7ce184531c9f61d"
+  },
+  "cases/triplet-000-base/sheet.json": {
+   "bytes": 3910,
+   "sha256": "c1fa1f3bb8efa3d08dd7e22983ea12b049eff76a09e41de278ee1bb857103ff7"
+  },
+  "cases/triplet-000-base/wrist-checker.webp": {
+   "bytes": 17716,
+   "sha256": "6a2c3762644a2fd0c8102a0e795acebfd99bf8be7ecc82fe21ed21d88b3f3c14"
+  },
+  "cases/triplet-000-base/wrist-depth.webp": {
+   "bytes": 4158,
+   "sha256": "0b8692a9656f6ff1b1c39a9c45a01ecb8017f38da059ed0a0e0c097728414888"
+  },
+  "cases/triplet-000-base/wrist-rgb.webp": {
+   "bytes": 28186,
+   "sha256": "3e5155e684f9aa657aa3f0faaf87d02249360c69d222f23a31210f34b6be45e5"
+  },
+  "cases/triplet-000-base/wrist-segmentation.webp": {
+   "bytes": 9152,
+   "sha256": "86624344b9691cabdcd4bbbd8a0e168c4a9ba7a83f54afdd3bbefa615135e6f6"
+  },
+  "cases/triplet-000-critical_flip/blueprint.webp": {
+   "bytes": 20636,
+   "sha256": "5f253cbe8bca536bbf674ee6b139f007d7fb01d93649f1bc5959b86bd2dc13f8"
+  },
+  "cases/triplet-000-critical_flip/exo-checker.webp": {
+   "bytes": 14724,
+   "sha256": "332b8f2cd362b00c2fce326f5b50d5064dec247e7b955cbd5f7c6a39a40411fd"
+  },
+  "cases/triplet-000-critical_flip/exo-depth.webp": {
+   "bytes": 3684,
+   "sha256": "cd1d0350345b99f257eb6c47bf1bd579b9987a2dea2d5d23e9cfb4917b206d0c"
+  },
+  "cases/triplet-000-critical_flip/exo-rgb.webp": {
+   "bytes": 20590,
+   "sha256": "a9976fa13a78711b129dd53e3d067ae56a85e7089449f1bcf518a4344e7e6c49"
+  },
+  "cases/triplet-000-critical_flip/exo-segmentation.webp": {
+   "bytes": 3430,
+   "sha256": "626776c89b6e311dbdcb678f23fd4d96b0d7de3361a00334d7ce184531c9f61d"
+  },
+  "cases/triplet-000-critical_flip/sheet.json": {
+   "bytes": 3922,
+   "sha256": "349c38f1a24706015186f63b0ba1f4030f322e6b42681371f3f0e2d59cce2f73"
+  },
+  "cases/triplet-000-critical_flip/wrist-checker.webp": {
+   "bytes": 18146,
+   "sha256": "210c9b0714ffa07a01e97d449b7487f126daf35cae4c15309dfee72c08a4907e"
+  },
+  "cases/triplet-000-critical_flip/wrist-depth.webp": {
+   "bytes": 4224,
+   "sha256": "710a7a85d0c091e4465273046d9106287cee39a1c06bc73c050d550ede72f8ad"
+  },
+  "cases/triplet-000-critical_flip/wrist-rgb.webp": {
+   "bytes": 29798,
+   "sha256": "e972e8864f0535bf3e30c29ecb06ac073d9a790d2224724dcdf81a705c93747b"
+  },
+  "cases/triplet-000-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9234,
+   "sha256": "f8a40179a08fc90b57c117b1e2ac1fb87c48ecc414f252f29b9b29da9700f8af"
+  },
+  "cases/triplet-000-nuisance_keep/blueprint.webp": {
+   "bytes": 20616,
+   "sha256": "cf824051a2daf2ae770f4ac800eb65887124e85997c17f6c5083b5feffc4f2f2"
+  },
+  "cases/triplet-000-nuisance_keep/exo-checker.webp": {
+   "bytes": 14492,
+   "sha256": "284849305a1bbc818a2fce0e4a5c2396594a2e9bcda7d5b5e4b77f6751ea7d21"
+  },
+  "cases/triplet-000-nuisance_keep/exo-depth.webp": {
+   "bytes": 3684,
+   "sha256": "cd1d0350345b99f257eb6c47bf1bd579b9987a2dea2d5d23e9cfb4917b206d0c"
+  },
+  "cases/triplet-000-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20180,
+   "sha256": "2cdfcb278fcd7d551ff281c1224934f5568717c8c26bfa652d6d5692f5a0615f"
+  },
+  "cases/triplet-000-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3430,
+   "sha256": "626776c89b6e311dbdcb678f23fd4d96b0d7de3361a00334d7ce184531c9f61d"
+  },
+  "cases/triplet-000-nuisance_keep/sheet.json": {
+   "bytes": 3919,
+   "sha256": "04581bf66bc95b00e40aa52f39e6db150de98881211401d3fffea2c362dbbe7f"
+  },
+  "cases/triplet-000-nuisance_keep/wrist-checker.webp": {
+   "bytes": 18090,
+   "sha256": "519b202e909151c3458b38a55da52cfbfeee3f7e7e41aad7e4b488889e59b1dc"
+  },
+  "cases/triplet-000-nuisance_keep/wrist-depth.webp": {
+   "bytes": 4158,
+   "sha256": "0b8692a9656f6ff1b1c39a9c45a01ecb8017f38da059ed0a0e0c097728414888"
+  },
+  "cases/triplet-000-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 29538,
+   "sha256": "c15ba3f2bea0400f3893a8ece237213a98b04a8e2581036b63779bae20b7ae94"
+  },
+  "cases/triplet-000-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9152,
+   "sha256": "86624344b9691cabdcd4bbbd8a0e168c4a9ba7a83f54afdd3bbefa615135e6f6"
+  },
+  "cases/triplet-001-base/blueprint.webp": {
+   "bytes": 20754,
+   "sha256": "6c4d8eb2eea53d46d618dffa9696794881b3be4c0322edfd7bb2d172b862c665"
+  },
+  "cases/triplet-001-base/exo-checker.webp": {
+   "bytes": 14924,
+   "sha256": "a84c1d35fcb29d3adaad42529895b57aa013d8ab5da5b716236c6efbcb2ed4ca"
+  },
+  "cases/triplet-001-base/exo-depth.webp": {
+   "bytes": 3112,
+   "sha256": "2c2b3cd61991c466c2c2d5fdc9be5e27213428ed492590b03e9a03198b5d5cc5"
+  },
+  "cases/triplet-001-base/exo-rgb.webp": {
+   "bytes": 21466,
+   "sha256": "080e5ef2f02669d3044df4bec9023975de9ad1769e7fd68b88d6217b7a39d036"
+  },
+  "cases/triplet-001-base/exo-segmentation.webp": {
+   "bytes": 3346,
+   "sha256": "0ebbfc6d5a46c3339f5e4a1bc162cf7b1b83c4fcc37d8033d3b242e82dda2414"
+  },
+  "cases/triplet-001-base/sheet.json": {
+   "bytes": 3932,
+   "sha256": "ffa88fb703d0d1daecf9ce69ee3efe5ba1f04d29658d4fdb96557a3df8727d0d"
+  },
+  "cases/triplet-001-base/wrist-checker.webp": {
+   "bytes": 20074,
+   "sha256": "2e520f9a88125749376e0376094c2ec98cc59b3c1ae1b7973b4358af69348e19"
+  },
+  "cases/triplet-001-base/wrist-depth.webp": {
+   "bytes": 3082,
+   "sha256": "0b9351d36993f74e4c2f3d04a4371be2486e4afcf55b1fdda19d6e1ae805cdad"
+  },
+  "cases/triplet-001-base/wrist-rgb.webp": {
+   "bytes": 32686,
+   "sha256": "3b63f26c6f911717fd0e181aa0ae43fc974d2247792eac7c1bd06ad3f311ca58"
+  },
+  "cases/triplet-001-base/wrist-segmentation.webp": {
+   "bytes": 9738,
+   "sha256": "6d4586fd7c1201af2adc1e7b106b570d451a0312eff2c2e6a690e74b86c327fd"
+  },
+  "cases/triplet-001-critical_flip/blueprint.webp": {
+   "bytes": 20592,
+   "sha256": "ba5c09bb63ac06f859fd5a616859c1d6336dd474002e1abfa68ffb84d92be4ed"
+  },
+  "cases/triplet-001-critical_flip/exo-checker.webp": {
+   "bytes": 14436,
+   "sha256": "e120bb4be48433c1eb68ced604f1e4d590aec0e6c1c794f6c4701c9246f1e687"
+  },
+  "cases/triplet-001-critical_flip/exo-depth.webp": {
+   "bytes": 4018,
+   "sha256": "d562f893b0bf17333c6c23ff053ded9bb923ac51de21d974db5123a929c23890"
+  },
+  "cases/triplet-001-critical_flip/exo-rgb.webp": {
+   "bytes": 20524,
+   "sha256": "50f682d774d700b70f9b566df6c84fc405ad18661d79aa20f470fdbdfa869bad"
+  },
+  "cases/triplet-001-critical_flip/exo-segmentation.webp": {
+   "bytes": 3452,
+   "sha256": "44992cf640bdc8f075dbb9056f252c6add974d9ee3f350870ea71998cc2b2e3c"
+  },
+  "cases/triplet-001-critical_flip/sheet.json": {
+   "bytes": 3945,
+   "sha256": "d3e14ea8bd43d5e28c188648751fb24f2969ee9d6da1240f5d046d194ca06a98"
+  },
+  "cases/triplet-001-critical_flip/wrist-checker.webp": {
+   "bytes": 18876,
+   "sha256": "629d303b4cc42c05bd04deb937eed863af26043cc90309964420a88ecda11dcf"
+  },
+  "cases/triplet-001-critical_flip/wrist-depth.webp": {
+   "bytes": 4178,
+   "sha256": "7ea742ea6ce54a9d1731e7b4c80f6b70915afb7ab965982aa8d2f44658bbc83c"
+  },
+  "cases/triplet-001-critical_flip/wrist-rgb.webp": {
+   "bytes": 30550,
+   "sha256": "096de626090eb814a027b82af18d59c89574777e4bcfdde66e965b4deb2e8d0c"
+  },
+  "cases/triplet-001-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9656,
+   "sha256": "1422ffac1d2fa0bb4f96749279f9babc9eba6ef6e0a40a110adc1a9495938b45"
+  },
+  "cases/triplet-001-nuisance_keep/blueprint.webp": {
+   "bytes": 20754,
+   "sha256": "6c4d8eb2eea53d46d618dffa9696794881b3be4c0322edfd7bb2d172b862c665"
+  },
+  "cases/triplet-001-nuisance_keep/exo-checker.webp": {
+   "bytes": 14884,
+   "sha256": "2db6735217b9ae4177488347ee2bbb4b1b77dfd0d248bab36b744d5652a83ad2"
+  },
+  "cases/triplet-001-nuisance_keep/exo-depth.webp": {
+   "bytes": 3112,
+   "sha256": "2c2b3cd61991c466c2c2d5fdc9be5e27213428ed492590b03e9a03198b5d5cc5"
+  },
+  "cases/triplet-001-nuisance_keep/exo-rgb.webp": {
+   "bytes": 21354,
+   "sha256": "263b74c2691f0b15cdeb1efbf7ee389d36ac514e6ce32b5ad151332dde2700c1"
+  },
+  "cases/triplet-001-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3346,
+   "sha256": "0ebbfc6d5a46c3339f5e4a1bc162cf7b1b83c4fcc37d8033d3b242e82dda2414"
+  },
+  "cases/triplet-001-nuisance_keep/sheet.json": {
+   "bytes": 3941,
+   "sha256": "1604affd5b8555a39e1a0dff6efd9ba793accdc47372259340f44e8e1edd68e1"
+  },
+  "cases/triplet-001-nuisance_keep/wrist-checker.webp": {
+   "bytes": 20396,
+   "sha256": "c7ed39937b7825bbbab48018e1fa536da2113d89bcc891074ed1921ee1f1d30b"
+  },
+  "cases/triplet-001-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3082,
+   "sha256": "0b9351d36993f74e4c2f3d04a4371be2486e4afcf55b1fdda19d6e1ae805cdad"
+  },
+  "cases/triplet-001-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 32466,
+   "sha256": "d809820bb4484c2241abd49128f0a789957a7207d8a6d3d4e210774cde371fe2"
+  },
+  "cases/triplet-001-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9738,
+   "sha256": "6d4586fd7c1201af2adc1e7b106b570d451a0312eff2c2e6a690e74b86c327fd"
+  },
+  "cases/triplet-002-base/blueprint.webp": {
+   "bytes": 20864,
+   "sha256": "043b4b6e182c0183a374a0a43a52cf2b35ae0b912f390d2270d0b0a1ce7b9db2"
+  },
+  "cases/triplet-002-base/exo-checker.webp": {
+   "bytes": 15034,
+   "sha256": "8216e610b0dd295b34bd03fb8f091da073cef32e247144ffae5af1265cd3df3b"
+  },
+  "cases/triplet-002-base/exo-depth.webp": {
+   "bytes": 3192,
+   "sha256": "d7e65d0e50533e0a5bf6301fda648f9e4a4d75b2b5997ff275dcc34a0bd40d90"
+  },
+  "cases/triplet-002-base/exo-rgb.webp": {
+   "bytes": 21424,
+   "sha256": "b10b19031fc85d5924fd0ef2e5ee9d06d6c794d1a582e401488572675079d7f9"
+  },
+  "cases/triplet-002-base/exo-segmentation.webp": {
+   "bytes": 3346,
+   "sha256": "58df6ba8ba544d4cf63c984ed6df9e155cb755f0e789d738bf878e13ab325f38"
+  },
+  "cases/triplet-002-base/sheet.json": {
+   "bytes": 3927,
+   "sha256": "25190707dc91d684a83dadf087c806ab2a081dc407bfd3250980525621158cec"
+  },
+  "cases/triplet-002-base/wrist-checker.webp": {
+   "bytes": 20070,
+   "sha256": "1fb3f9f2b37de98efeedadc460d15d8fc083897d0d971439fd556a26d8025053"
+  },
+  "cases/triplet-002-base/wrist-depth.webp": {
+   "bytes": 3468,
+   "sha256": "7f4cec3dae2088227dd5869c6c52572c31ac09c99e5cc12cbc28c9a96d3ef680"
+  },
+  "cases/triplet-002-base/wrist-rgb.webp": {
+   "bytes": 32202,
+   "sha256": "81d5fc7a9154eb7c1d9410cc4bdadaadaa09f394a44e89a94c8ab93cd177dece"
+  },
+  "cases/triplet-002-base/wrist-segmentation.webp": {
+   "bytes": 9368,
+   "sha256": "b9bcd00bfd4ce55190f67b70400a25fcb07b5a7bcfeff3ccb08769a65aa766f8"
+  },
+  "cases/triplet-002-critical_flip/blueprint.webp": {
+   "bytes": 20790,
+   "sha256": "6fc318e71adb9f47b7633feed7151e02d2f10f9d2006dabd5008cd50c8790774"
+  },
+  "cases/triplet-002-critical_flip/exo-checker.webp": {
+   "bytes": 15034,
+   "sha256": "8216e610b0dd295b34bd03fb8f091da073cef32e247144ffae5af1265cd3df3b"
+  },
+  "cases/triplet-002-critical_flip/exo-depth.webp": {
+   "bytes": 3192,
+   "sha256": "d7e65d0e50533e0a5bf6301fda648f9e4a4d75b2b5997ff275dcc34a0bd40d90"
+  },
+  "cases/triplet-002-critical_flip/exo-rgb.webp": {
+   "bytes": 21424,
+   "sha256": "b10b19031fc85d5924fd0ef2e5ee9d06d6c794d1a582e401488572675079d7f9"
+  },
+  "cases/triplet-002-critical_flip/exo-segmentation.webp": {
+   "bytes": 3346,
+   "sha256": "58df6ba8ba544d4cf63c984ed6df9e155cb755f0e789d738bf878e13ab325f38"
+  },
+  "cases/triplet-002-critical_flip/sheet.json": {
+   "bytes": 3935,
+   "sha256": "65d80fccc0cdce0032431cf5ff6ac5a48c84099c7cd0a6b5094be91a2024819a"
+  },
+  "cases/triplet-002-critical_flip/wrist-checker.webp": {
+   "bytes": 20150,
+   "sha256": "fb6fe0148b60b5e499cb41f8e0009ea11ebe87858e34627262342a85ba00f441"
+  },
+  "cases/triplet-002-critical_flip/wrist-depth.webp": {
+   "bytes": 3498,
+   "sha256": "7d1e7e9e569cf233bd85bd43256e0227a8e70872dced5b8d8cf187ab53a4dcbb"
+  },
+  "cases/triplet-002-critical_flip/wrist-rgb.webp": {
+   "bytes": 32180,
+   "sha256": "0e6e3a9f0367cc19a941858b1bd1b351fcf93536d7770fb0b63f7b00b44ab0f2"
+  },
+  "cases/triplet-002-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9342,
+   "sha256": "189cde099ffc6275e70c3cd7f0965c6c388db631bb03d859daad9b6afe2a96ee"
+  },
+  "cases/triplet-002-nuisance_keep/blueprint.webp": {
+   "bytes": 20864,
+   "sha256": "043b4b6e182c0183a374a0a43a52cf2b35ae0b912f390d2270d0b0a1ce7b9db2"
+  },
+  "cases/triplet-002-nuisance_keep/exo-checker.webp": {
+   "bytes": 14968,
+   "sha256": "e1809504eaabe52577e8a9f1a0564cc1e1228626e6689acdd0cdeb7c9960b776"
+  },
+  "cases/triplet-002-nuisance_keep/exo-depth.webp": {
+   "bytes": 3192,
+   "sha256": "d7e65d0e50533e0a5bf6301fda648f9e4a4d75b2b5997ff275dcc34a0bd40d90"
+  },
+  "cases/triplet-002-nuisance_keep/exo-rgb.webp": {
+   "bytes": 21012,
+   "sha256": "3e0042901f9b00561def895ff03ea5441347699306feb1402b7d55557c9e9a63"
+  },
+  "cases/triplet-002-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3346,
+   "sha256": "58df6ba8ba544d4cf63c984ed6df9e155cb755f0e789d738bf878e13ab325f38"
+  },
+  "cases/triplet-002-nuisance_keep/sheet.json": {
+   "bytes": 3936,
+   "sha256": "8a2e77d1e49073078a526b2503b5e331b67ccae240122533b2daeddf6e49a2a2"
+  },
+  "cases/triplet-002-nuisance_keep/wrist-checker.webp": {
+   "bytes": 19974,
+   "sha256": "3c0fafb775dcce3c47d898441e2a491d18965ba9cbf337a4328453b4d1f624e9"
+  },
+  "cases/triplet-002-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3468,
+   "sha256": "7f4cec3dae2088227dd5869c6c52572c31ac09c99e5cc12cbc28c9a96d3ef680"
+  },
+  "cases/triplet-002-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 32592,
+   "sha256": "504bf858d68a9c20e06e3eeedd80ffde981f5ccb67da838b95f67b8b34a4f048"
+  },
+  "cases/triplet-002-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9368,
+   "sha256": "b9bcd00bfd4ce55190f67b70400a25fcb07b5a7bcfeff3ccb08769a65aa766f8"
+  },
+  "cases/triplet-003-base/blueprint.webp": {
+   "bytes": 20736,
+   "sha256": "e1345fec53edda519077c0eb0259f160c8d59f2a1f8e6421b36956c4d472ccfe"
+  },
+  "cases/triplet-003-base/exo-checker.webp": {
+   "bytes": 14438,
+   "sha256": "0248cd6430cfde1ccbb88d6920f35e145b44e08849c237911b7440f2bee02782"
+  },
+  "cases/triplet-003-base/exo-depth.webp": {
+   "bytes": 3982,
+   "sha256": "5528c2efddda8c27c884c0532223a0d5d4cd8f2cbb2fed5e4a1ea5b3f3f512ba"
+  },
+  "cases/triplet-003-base/exo-rgb.webp": {
+   "bytes": 20868,
+   "sha256": "23872952de67b2818cfe185c4a69b5621f065f60d21549f69b596a8fe947724f"
+  },
+  "cases/triplet-003-base/exo-segmentation.webp": {
+   "bytes": 3428,
+   "sha256": "32056df0b2e7ec754b605279f6870413310304d9f920bd48c77e98fec7d1cfdd"
+  },
+  "cases/triplet-003-base/sheet.json": {
+   "bytes": 3933,
+   "sha256": "6987b8a0638aa89404f272f1748c47ac10cf26779ed6ad7e16db3f6a6efac2cf"
+  },
+  "cases/triplet-003-base/wrist-checker.webp": {
+   "bytes": 18938,
+   "sha256": "b48331625eeb53a9b84b2ffd5641e0bcac534f8f7cf4d85561bf006168dc2c17"
+  },
+  "cases/triplet-003-base/wrist-depth.webp": {
+   "bytes": 3796,
+   "sha256": "351c07b25dabf00252ff7e07e6f300c27c3ebc76783537d8f0f826d2919d7116"
+  },
+  "cases/triplet-003-base/wrist-rgb.webp": {
+   "bytes": 31132,
+   "sha256": "458b6f679e4f4f696a417f6ed367725f060bde6457c8b1d6c0c816cd091e773e"
+  },
+  "cases/triplet-003-base/wrist-segmentation.webp": {
+   "bytes": 9626,
+   "sha256": "ec61d0616c520f37d57b26c9e98b28c81cbe9d78a3af20f422aea640934933b1"
+  },
+  "cases/triplet-003-critical_flip/blueprint.webp": {
+   "bytes": 20722,
+   "sha256": "f62f40b3a8cdb196201288ce3e79508f23f89e7f5bfd9e0738d66f28333f7380"
+  },
+  "cases/triplet-003-critical_flip/exo-checker.webp": {
+   "bytes": 14854,
+   "sha256": "d2a7976390e7194efbc0f629675b0cccee31a4233d9a466ccc2e0e862d4dd01b"
+  },
+  "cases/triplet-003-critical_flip/exo-depth.webp": {
+   "bytes": 3228,
+   "sha256": "57f3e9f5d02e8e9af0494a83e79b34ed38d3516d519b73d43eb70845b812b57c"
+  },
+  "cases/triplet-003-critical_flip/exo-rgb.webp": {
+   "bytes": 21414,
+   "sha256": "98096ae48f3c39f130f0ccc5abff50f17c62b8a0c14789aaf6be2b1a121166f2"
+  },
+  "cases/triplet-003-critical_flip/exo-segmentation.webp": {
+   "bytes": 3374,
+   "sha256": "cf011d734e17b77ad5cbfbd21d5a0b13a4d8b19dc175e004acc0c4aab588e025"
+  },
+  "cases/triplet-003-critical_flip/sheet.json": {
+   "bytes": 3938,
+   "sha256": "d3d958c8c72934c89b526c2a318d8c87f274b6927820270ad62c7c13956aa7dc"
+  },
+  "cases/triplet-003-critical_flip/wrist-checker.webp": {
+   "bytes": 19822,
+   "sha256": "cf5d2c83b297705671a5f8e62cdfc7b4ae80126907aef1914f0f852393b5aef4"
+  },
+  "cases/triplet-003-critical_flip/wrist-depth.webp": {
+   "bytes": 3442,
+   "sha256": "965a2a18090535bc048195cedf740c3d1a97b4f4fcbbd49b69609ee50034e966"
+  },
+  "cases/triplet-003-critical_flip/wrist-rgb.webp": {
+   "bytes": 32386,
+   "sha256": "41934e83b1516f4aff16318c0ef11694fff83cf9f057b1dd647efee907aa3c02"
+  },
+  "cases/triplet-003-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9714,
+   "sha256": "e4a9158fcd55cf3dac4170f3f5c55ec2ae36aaa87de5473ac38965f92b40885d"
+  },
+  "cases/triplet-003-nuisance_keep/blueprint.webp": {
+   "bytes": 20736,
+   "sha256": "e1345fec53edda519077c0eb0259f160c8d59f2a1f8e6421b36956c4d472ccfe"
+  },
+  "cases/triplet-003-nuisance_keep/exo-checker.webp": {
+   "bytes": 14418,
+   "sha256": "7adde7bb6681c19bc46463f0d9968d75d6c5c0837d2457af87291562e2ce2950"
+  },
+  "cases/triplet-003-nuisance_keep/exo-depth.webp": {
+   "bytes": 3982,
+   "sha256": "5528c2efddda8c27c884c0532223a0d5d4cd8f2cbb2fed5e4a1ea5b3f3f512ba"
+  },
+  "cases/triplet-003-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20572,
+   "sha256": "5fce13dada3771b48ad6f13d25e7e0eeb0d9fd08040cf46ccf6a5f4d1aae0cf2"
+  },
+  "cases/triplet-003-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3428,
+   "sha256": "32056df0b2e7ec754b605279f6870413310304d9f920bd48c77e98fec7d1cfdd"
+  },
+  "cases/triplet-003-nuisance_keep/sheet.json": {
+   "bytes": 3942,
+   "sha256": "8d78f7220cfbf9e37437c2a8a593226a75edbd79aab5a19f9b3be0b4a06959c2"
+  },
+  "cases/triplet-003-nuisance_keep/wrist-checker.webp": {
+   "bytes": 18804,
+   "sha256": "0cb891a2f4cd52f3a9f67d65e5a4e214b5b6dc218349af6756cb96ad7286c4ac"
+  },
+  "cases/triplet-003-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3796,
+   "sha256": "351c07b25dabf00252ff7e07e6f300c27c3ebc76783537d8f0f826d2919d7116"
+  },
+  "cases/triplet-003-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 30772,
+   "sha256": "0b9a95d91aff1bfd3ee1566cd1ba17029bcb013c39232a05f9d0192ff241a87f"
+  },
+  "cases/triplet-003-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9626,
+   "sha256": "ec61d0616c520f37d57b26c9e98b28c81cbe9d78a3af20f422aea640934933b1"
+  },
+  "cases/triplet-004-base/blueprint.webp": {
+   "bytes": 20710,
+   "sha256": "4e8dbfed2f82c82f9b6cffc447ec3cf8eab66a080033f9b0be986b0e474d3b10"
+  },
+  "cases/triplet-004-base/exo-checker.webp": {
+   "bytes": 14704,
+   "sha256": "26b70a8bc42f3f704739665835dd59f7c005b99efaab4179e37ce8de59f9518b"
+  },
+  "cases/triplet-004-base/exo-depth.webp": {
+   "bytes": 3936,
+   "sha256": "623c826ca11e5e0dcac72bab881b336cbfd7f12bd7f805a92ed11fabdf3be76f"
+  },
+  "cases/triplet-004-base/exo-rgb.webp": {
+   "bytes": 20908,
+   "sha256": "31bbdc0371e87951a20e385c1f75ba4926201b1c7eeea32195275c92b2271933"
+  },
+  "cases/triplet-004-base/exo-segmentation.webp": {
+   "bytes": 3398,
+   "sha256": "48511ee98ebeb9be7e9cbdcc63f78a83bbf105dc28cf781c9786041a9f326f80"
+  },
+  "cases/triplet-004-base/sheet.json": {
+   "bytes": 3934,
+   "sha256": "1e9c10b9c8a7d2f2c9d555e82ed9cd8a2d1d7d3b2b4eb57379ccceaed03c962e"
+  },
+  "cases/triplet-004-base/wrist-checker.webp": {
+   "bytes": 19188,
+   "sha256": "314812a898b4177feeed36284b8a42c4b677bca0bc1e3b20f963224d6d49f417"
+  },
+  "cases/triplet-004-base/wrist-depth.webp": {
+   "bytes": 3908,
+   "sha256": "9075b7d8c7980c0147baf7bcea20b9c397f0262a3da252a9649500d210662562"
+  },
+  "cases/triplet-004-base/wrist-rgb.webp": {
+   "bytes": 30712,
+   "sha256": "3d9064f487ec07595883f86d963d8bf055bc8528ff5eccd5ce8f484ce849f85e"
+  },
+  "cases/triplet-004-base/wrist-segmentation.webp": {
+   "bytes": 9336,
+   "sha256": "58ed6bdb627633e11dc36787c8605a6b597e946127ea691eb463d0c62c615386"
+  },
+  "cases/triplet-004-critical_flip/blueprint.webp": {
+   "bytes": 20668,
+   "sha256": "107eab44f18abe98d8c98872470b8de4ecefdb083595459dc8d51cdae4ecd32b"
+  },
+  "cases/triplet-004-critical_flip/exo-checker.webp": {
+   "bytes": 14704,
+   "sha256": "26b70a8bc42f3f704739665835dd59f7c005b99efaab4179e37ce8de59f9518b"
+  },
+  "cases/triplet-004-critical_flip/exo-depth.webp": {
+   "bytes": 3936,
+   "sha256": "623c826ca11e5e0dcac72bab881b336cbfd7f12bd7f805a92ed11fabdf3be76f"
+  },
+  "cases/triplet-004-critical_flip/exo-rgb.webp": {
+   "bytes": 20908,
+   "sha256": "31bbdc0371e87951a20e385c1f75ba4926201b1c7eeea32195275c92b2271933"
+  },
+  "cases/triplet-004-critical_flip/exo-segmentation.webp": {
+   "bytes": 3398,
+   "sha256": "48511ee98ebeb9be7e9cbdcc63f78a83bbf105dc28cf781c9786041a9f326f80"
+  },
+  "cases/triplet-004-critical_flip/sheet.json": {
+   "bytes": 3940,
+   "sha256": "8a23c2464547f56f3fb1b9e519469e471d6e4857bf728411900f8d22aaca729b"
+  },
+  "cases/triplet-004-critical_flip/wrist-checker.webp": {
+   "bytes": 19784,
+   "sha256": "7de1187eb4c27acbfcbd04580d7e40255c321f04e508850cef63b24a67d699de"
+  },
+  "cases/triplet-004-critical_flip/wrist-depth.webp": {
+   "bytes": 3750,
+   "sha256": "9378996d3ed2242e2c665d37d47b01b5f6d2fb052664a32fbbc38a4bba0bb9d8"
+  },
+  "cases/triplet-004-critical_flip/wrist-rgb.webp": {
+   "bytes": 31108,
+   "sha256": "6bde6d3f2ae1b4ccdb47178ba20fb24a43d44cceedb43b55325a6a09cd3a0318"
+  },
+  "cases/triplet-004-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9216,
+   "sha256": "14497a3102348c44241fac7a32acc1cae69fd5f3fbd60e2214fcdb405b00bc9f"
+  },
+  "cases/triplet-004-nuisance_keep/blueprint.webp": {
+   "bytes": 20710,
+   "sha256": "4e8dbfed2f82c82f9b6cffc447ec3cf8eab66a080033f9b0be986b0e474d3b10"
+  },
+  "cases/triplet-004-nuisance_keep/exo-checker.webp": {
+   "bytes": 14550,
+   "sha256": "c2d754504af0a89cd302fe7bb81e638ada547f83af149239d6fb7e9bdcb48305"
+  },
+  "cases/triplet-004-nuisance_keep/exo-depth.webp": {
+   "bytes": 3936,
+   "sha256": "623c826ca11e5e0dcac72bab881b336cbfd7f12bd7f805a92ed11fabdf3be76f"
+  },
+  "cases/triplet-004-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20506,
+   "sha256": "e494dceec02bea5f33adc60c24b0dc30f5dda32d49422d7778052929f1cc9cec"
+  },
+  "cases/triplet-004-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3398,
+   "sha256": "48511ee98ebeb9be7e9cbdcc63f78a83bbf105dc28cf781c9786041a9f326f80"
+  },
+  "cases/triplet-004-nuisance_keep/sheet.json": {
+   "bytes": 3943,
+   "sha256": "0e7adf923b3a6fd78d48602f99c9d550b585933da3de3ab97fe69d7f59ec9164"
+  },
+  "cases/triplet-004-nuisance_keep/wrist-checker.webp": {
+   "bytes": 19082,
+   "sha256": "a2d3b3fc8598751d6e92d0acdeef27cd83143b70ede6721a45ba37ee61a5306e"
+  },
+  "cases/triplet-004-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3908,
+   "sha256": "9075b7d8c7980c0147baf7bcea20b9c397f0262a3da252a9649500d210662562"
+  },
+  "cases/triplet-004-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 31340,
+   "sha256": "8b2de7334880c26066c075dd14ca66fcf0905f4bdb941950e05ff1d6b696845a"
+  },
+  "cases/triplet-004-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9336,
+   "sha256": "58ed6bdb627633e11dc36787c8605a6b597e946127ea691eb463d0c62c615386"
+  },
+  "cases/triplet-005-base/blueprint.webp": {
+   "bytes": 20696,
+   "sha256": "ea6ae92c6e4b7c8e303df73e20f1d1ff90af52083a25202ac60a393644311737"
+  },
+  "cases/triplet-005-base/exo-checker.webp": {
+   "bytes": 14840,
+   "sha256": "2940c99f35fbd0513db3c04b3852e1b525af8a39f2d0cbb76a565fb1dc3e166d"
+  },
+  "cases/triplet-005-base/exo-depth.webp": {
+   "bytes": 2972,
+   "sha256": "dc4e130df248ab3fc1df3bfbae47bc3c340cb0150600ae3bf86fbbf89b9694bf"
+  },
+  "cases/triplet-005-base/exo-rgb.webp": {
+   "bytes": 21396,
+   "sha256": "a872915017440d07978f9361c71462f1db0a994595158364ddcdd68c0d161e41"
+  },
+  "cases/triplet-005-base/exo-segmentation.webp": {
+   "bytes": 3328,
+   "sha256": "3eca2938896c2d3362664daac2d578bb20ad9f0869ab5274047eee2a1438e5b6"
+  },
+  "cases/triplet-005-base/sheet.json": {
+   "bytes": 3932,
+   "sha256": "592a97dac18da52d822b124eb71f362e302488265b52899de0dc9d446f7cb24b"
+  },
+  "cases/triplet-005-base/wrist-checker.webp": {
+   "bytes": 19896,
+   "sha256": "e98fd9806e02350fbc1fb005a1d2a25b732cccc9cff2ef326ff4e93ab62b75ff"
+  },
+  "cases/triplet-005-base/wrist-depth.webp": {
+   "bytes": 3046,
+   "sha256": "ab6e484c96410219e5be089fe2bda9cb976c1b40eb840ec607d61b5f75c347aa"
+  },
+  "cases/triplet-005-base/wrist-rgb.webp": {
+   "bytes": 32820,
+   "sha256": "3569026ba1cf619854d1d66a94b3f4279f8b009633a829f7771f5fd8a89e97dd"
+  },
+  "cases/triplet-005-base/wrist-segmentation.webp": {
+   "bytes": 9526,
+   "sha256": "638f964db82a829717c025a223e4c0719bd0e7ea150104e0b2c06555395d1e01"
+  },
+  "cases/triplet-005-critical_flip/blueprint.webp": {
+   "bytes": 20640,
+   "sha256": "c03f873b28e6d9d4407f360d8fab0bdb6120b35034dea87ed9c8f2d153af6fe7"
+  },
+  "cases/triplet-005-critical_flip/exo-checker.webp": {
+   "bytes": 14522,
+   "sha256": "db6262099ce74b4551afcda9263b1c4fb65fa0628e74d5e75ffcef733c0d9efa"
+  },
+  "cases/triplet-005-critical_flip/exo-depth.webp": {
+   "bytes": 3616,
+   "sha256": "0ba4a575f7d3ebcecfa97c897215bc689c9b13f326db02a0fc355f5981ae37a9"
+  },
+  "cases/triplet-005-critical_flip/exo-rgb.webp": {
+   "bytes": 20264,
+   "sha256": "3f54089e7de911ee433b616865f63575552a1c8ad519abfc2475b059eec2e4f4"
+  },
+  "cases/triplet-005-critical_flip/exo-segmentation.webp": {
+   "bytes": 3424,
+   "sha256": "17e8156a42f32d01a2a76e899d479e934df57f05e6a3f1af0207d860591e22ce"
+  },
+  "cases/triplet-005-critical_flip/sheet.json": {
+   "bytes": 3944,
+   "sha256": "6f4044b0f7ae7aafb566615fdda3641ac97693c561e715e8a91837c07a260961"
+  },
+  "cases/triplet-005-critical_flip/wrist-checker.webp": {
+   "bytes": 18540,
+   "sha256": "210a9347027bf49febea704f8f414881a0ccbc92638f56c5a9eef22c18e5dec8"
+  },
+  "cases/triplet-005-critical_flip/wrist-depth.webp": {
+   "bytes": 4170,
+   "sha256": "b068ddabf55d20db62c38ee638d2d37e317f618dbcb71de27ecf52bc0e17850e"
+  },
+  "cases/triplet-005-critical_flip/wrist-rgb.webp": {
+   "bytes": 30066,
+   "sha256": "00aca574d31711a5745b680aa61a3fe06bc6ed8fac833e3fdc7c0f9ab93ea80d"
+  },
+  "cases/triplet-005-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9280,
+   "sha256": "0c91418ad6b802beff47a97dd3b2ebc6c2cf92979f274a9efc9a05f48a1e540d"
+  },
+  "cases/triplet-005-nuisance_keep/blueprint.webp": {
+   "bytes": 20696,
+   "sha256": "ea6ae92c6e4b7c8e303df73e20f1d1ff90af52083a25202ac60a393644311737"
+  },
+  "cases/triplet-005-nuisance_keep/exo-checker.webp": {
+   "bytes": 14960,
+   "sha256": "17bed417da70699148473dc80110a10e1783f65f27910341bd5f55d92b37a1dc"
+  },
+  "cases/triplet-005-nuisance_keep/exo-depth.webp": {
+   "bytes": 2972,
+   "sha256": "dc4e130df248ab3fc1df3bfbae47bc3c340cb0150600ae3bf86fbbf89b9694bf"
+  },
+  "cases/triplet-005-nuisance_keep/exo-rgb.webp": {
+   "bytes": 21392,
+   "sha256": "e289113ca951e57d6e5a38db5056ead1a45e6715154ddfd3ed2ec0b8cc434d59"
+  },
+  "cases/triplet-005-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3328,
+   "sha256": "3eca2938896c2d3362664daac2d578bb20ad9f0869ab5274047eee2a1438e5b6"
+  },
+  "cases/triplet-005-nuisance_keep/sheet.json": {
+   "bytes": 3941,
+   "sha256": "26f114fda0773dfb18838be11b60c4a8d9682c17bc6577be11691c6e53ec88ff"
+  },
+  "cases/triplet-005-nuisance_keep/wrist-checker.webp": {
+   "bytes": 20100,
+   "sha256": "8cefe387fb68ebf426c60d12e3d5069c5420d277d2a7970199e0b366dc123659"
+  },
+  "cases/triplet-005-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3046,
+   "sha256": "ab6e484c96410219e5be089fe2bda9cb976c1b40eb840ec607d61b5f75c347aa"
+  },
+  "cases/triplet-005-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 32662,
+   "sha256": "5ffabb9d6955a4e64eb449e3af75374369529c9d44096744908865b3d8bff18a"
+  },
+  "cases/triplet-005-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9526,
+   "sha256": "638f964db82a829717c025a223e4c0719bd0e7ea150104e0b2c06555395d1e01"
+  },
+  "cases/triplet-006-base/blueprint.webp": {
+   "bytes": 20816,
+   "sha256": "299faf31ba5b9c7496a891a5a29090101630eaaa0088292f920f9a39c9ff559d"
+  },
+  "cases/triplet-006-base/exo-checker.webp": {
+   "bytes": 14964,
+   "sha256": "6105bbdac12cd198b87d8acbd0a3213f8b1095c1d7cf7d242507e44d4a9990bf"
+  },
+  "cases/triplet-006-base/exo-depth.webp": {
+   "bytes": 3102,
+   "sha256": "b1ff67906789bbdad5d02c0ea195f4ded5e2f7cb2f45f1115bdb12985e891eaa"
+  },
+  "cases/triplet-006-base/exo-rgb.webp": {
+   "bytes": 21452,
+   "sha256": "25776d3cf79c3d24ca92ed7152d0c16276caed76d66d25194577105c1b7157dc"
+  },
+  "cases/triplet-006-base/exo-segmentation.webp": {
+   "bytes": 3344,
+   "sha256": "d0a649b5edba464e42b883cd9345f3e0eb0a983d4e28e583e85d00b29ff2bfca"
+  },
+  "cases/triplet-006-base/sheet.json": {
+   "bytes": 3930,
+   "sha256": "7606189a8c7fbfd13edc89dcf3c8244885787a668625d2e56176cc9034ec712d"
+  },
+  "cases/triplet-006-base/wrist-checker.webp": {
+   "bytes": 19814,
+   "sha256": "82524f261b23b82c16bf956540a527b76989238c714f0d029cff8513cd734cd4"
+  },
+  "cases/triplet-006-base/wrist-depth.webp": {
+   "bytes": 3406,
+   "sha256": "dab362b07ffba601d533a0fc6ff87bdc06c9cb36339c0c77d5cc21dcb02c070c"
+  },
+  "cases/triplet-006-base/wrist-rgb.webp": {
+   "bytes": 32290,
+   "sha256": "1f2fa58cbd46d0a0bdf6f20e78da7d573fb6821a72c30252814db1410037cb18"
+  },
+  "cases/triplet-006-base/wrist-segmentation.webp": {
+   "bytes": 9452,
+   "sha256": "b43efdc31ff5a5dd383fa3744b7436c4c46834e8b4d50adcf8b1309506851f45"
+  },
+  "cases/triplet-006-critical_flip/blueprint.webp": {
+   "bytes": 20800,
+   "sha256": "c58a6baac6f9e39ff3ecfbfca38b512a6ed3e5376ed6f070c46e6122298fa06f"
+  },
+  "cases/triplet-006-critical_flip/exo-checker.webp": {
+   "bytes": 14964,
+   "sha256": "6105bbdac12cd198b87d8acbd0a3213f8b1095c1d7cf7d242507e44d4a9990bf"
+  },
+  "cases/triplet-006-critical_flip/exo-depth.webp": {
+   "bytes": 3102,
+   "sha256": "b1ff67906789bbdad5d02c0ea195f4ded5e2f7cb2f45f1115bdb12985e891eaa"
+  },
+  "cases/triplet-006-critical_flip/exo-rgb.webp": {
+   "bytes": 21452,
+   "sha256": "25776d3cf79c3d24ca92ed7152d0c16276caed76d66d25194577105c1b7157dc"
+  },
+  "cases/triplet-006-critical_flip/exo-segmentation.webp": {
+   "bytes": 3344,
+   "sha256": "d0a649b5edba464e42b883cd9345f3e0eb0a983d4e28e583e85d00b29ff2bfca"
+  },
+  "cases/triplet-006-critical_flip/sheet.json": {
+   "bytes": 3937,
+   "sha256": "adbf0397fe74aeff1cf5c01f4b58a3aa294f51352c620920f5800702d384d9e4"
+  },
+  "cases/triplet-006-critical_flip/wrist-checker.webp": {
+   "bytes": 20250,
+   "sha256": "66ec2ad267df21036db9b2ec3d2b00164af3122aec95f1bfac1748bf2558cf98"
+  },
+  "cases/triplet-006-critical_flip/wrist-depth.webp": {
+   "bytes": 3374,
+   "sha256": "7c72b086f4c515235f7ce34fcf0ff5a214c1ae4918902ff5e59c3c41b9a7a0ed"
+  },
+  "cases/triplet-006-critical_flip/wrist-rgb.webp": {
+   "bytes": 32368,
+   "sha256": "dc75c5c657226a125fa4eb02b820c91503bf3916dac75c15bdd18f1f0a541945"
+  },
+  "cases/triplet-006-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9644,
+   "sha256": "715bc3642fa7f2a26d2105b0ae5d66a77fa6fed2a0a17dabf9e013f904db2ce5"
+  },
+  "cases/triplet-006-nuisance_keep/blueprint.webp": {
+   "bytes": 20816,
+   "sha256": "299faf31ba5b9c7496a891a5a29090101630eaaa0088292f920f9a39c9ff559d"
+  },
+  "cases/triplet-006-nuisance_keep/exo-checker.webp": {
+   "bytes": 14788,
+   "sha256": "1abc39ba94ab512ecba2d07314a67388d2a50395504be082c077c65c0fad336c"
+  },
+  "cases/triplet-006-nuisance_keep/exo-depth.webp": {
+   "bytes": 3102,
+   "sha256": "b1ff67906789bbdad5d02c0ea195f4ded5e2f7cb2f45f1115bdb12985e891eaa"
+  },
+  "cases/triplet-006-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20964,
+   "sha256": "5e3cea06652cfa0dc4899d20094c7df5b96b0af51de930b13e4bec10ef06f7e7"
+  },
+  "cases/triplet-006-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3344,
+   "sha256": "d0a649b5edba464e42b883cd9345f3e0eb0a983d4e28e583e85d00b29ff2bfca"
+  },
+  "cases/triplet-006-nuisance_keep/sheet.json": {
+   "bytes": 3939,
+   "sha256": "10e0b331e39788b9be3fd052afec84c98a212b9553a6e8b55ccfc304a6fcd4e7"
+  },
+  "cases/triplet-006-nuisance_keep/wrist-checker.webp": {
+   "bytes": 19960,
+   "sha256": "290f7bbd4e63c6d1408a999c58f94529839b07a1e75d21fc2a0619e73a131878"
+  },
+  "cases/triplet-006-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3406,
+   "sha256": "dab362b07ffba601d533a0fc6ff87bdc06c9cb36339c0c77d5cc21dcb02c070c"
+  },
+  "cases/triplet-006-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 32600,
+   "sha256": "8b155a76742609d9c72f14968b1fd5b8bf371581fa3b7ad8c3dc5e791c264a8f"
+  },
+  "cases/triplet-006-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9452,
+   "sha256": "b43efdc31ff5a5dd383fa3744b7436c4c46834e8b4d50adcf8b1309506851f45"
+  },
+  "cases/triplet-007-base/blueprint.webp": {
+   "bytes": 20944,
+   "sha256": "53ee731449be328f03c7c1a19ff2aac31329843130e5388305bf53a8702c3fef"
+  },
+  "cases/triplet-007-base/exo-checker.webp": {
+   "bytes": 14560,
+   "sha256": "c5cb29934f7c35a1e1f7873ebc6676ac7b5d5c6ca127d6f9984aa0e44b2fca83"
+  },
+  "cases/triplet-007-base/exo-depth.webp": {
+   "bytes": 4072,
+   "sha256": "d17eb80f7fb813355bb0a7af185c24de5239eb3241b52b8f5ea9108a7611ff26"
+  },
+  "cases/triplet-007-base/exo-rgb.webp": {
+   "bytes": 20732,
+   "sha256": "d6d27e5ad9751fb500f305cea9197bb6a1ae693cd1f5ba2cc1099018024ffe99"
+  },
+  "cases/triplet-007-base/exo-segmentation.webp": {
+   "bytes": 3434,
+   "sha256": "8c60702ba43c18a5bfe7c4d65bfe52d9d1a97e46f718ec2520092f9245ed35c7"
+  },
+  "cases/triplet-007-base/sheet.json": {
+   "bytes": 3933,
+   "sha256": "2caeb11a39ab3d7bfdbe9f2389e7bd37f2224f135377b5008ede192dedb730e3"
+  },
+  "cases/triplet-007-base/wrist-checker.webp": {
+   "bytes": 19152,
+   "sha256": "e3f924f7b26ec5a0f9c1caf4514574a7f3858e31a5353a5b786bd8008fb4a58b"
+  },
+  "cases/triplet-007-base/wrist-depth.webp": {
+   "bytes": 3898,
+   "sha256": "06bda8f5b5be075555388cf5276095d903e30adfa9232c3357de44efb8d0dfa7"
+  },
+  "cases/triplet-007-base/wrist-rgb.webp": {
+   "bytes": 30974,
+   "sha256": "02b8899b0550781465bd80400abb8d6eec133072092e37a12ca5671c7d40f728"
+  },
+  "cases/triplet-007-base/wrist-segmentation.webp": {
+   "bytes": 9402,
+   "sha256": "825ccacd054d174743e8dae438a4a04f81024c26ac6937b4b7e43bbfdbbd393a"
+  },
+  "cases/triplet-007-critical_flip/blueprint.webp": {
+   "bytes": 20954,
+   "sha256": "89a358f026f4b25318a3ccb6749ad318ae646f64f49d0c7398f2670ba49f7d93"
+  },
+  "cases/triplet-007-critical_flip/exo-checker.webp": {
+   "bytes": 15100,
+   "sha256": "b762ac41fb862d1b14ad86d623518b35175048078b4d91052a044438cf77d11e"
+  },
+  "cases/triplet-007-critical_flip/exo-depth.webp": {
+   "bytes": 3150,
+   "sha256": "7e398a260f9f398caa5d72feb658bf6391e16cf3761936a279c5d85a34382b93"
+  },
+  "cases/triplet-007-critical_flip/exo-rgb.webp": {
+   "bytes": 21248,
+   "sha256": "534cb5b13ef587da0b7e77c0405f4d03deaae2f5ff165ee9276f82068cb19a42"
+  },
+  "cases/triplet-007-critical_flip/exo-segmentation.webp": {
+   "bytes": 3346,
+   "sha256": "3646e71f4829fab8bc14b543d1d30d276806597ba3104c9baddc2654b978be79"
+  },
+  "cases/triplet-007-critical_flip/sheet.json": {
+   "bytes": 3940,
+   "sha256": "1f2730c15c47304fdb6d7ee0f454a0ffff384a0891c8ddaf545edb930fddfa26"
+  },
+  "cases/triplet-007-critical_flip/wrist-checker.webp": {
+   "bytes": 19876,
+   "sha256": "626dd622fb0b9d0d144c5594ee692f14c63f0f5f90cdfe9e824496c889cb0923"
+  },
+  "cases/triplet-007-critical_flip/wrist-depth.webp": {
+   "bytes": 3480,
+   "sha256": "7ab79d65fe7270f5e43c7e43c8b45d6b96f0f23eacfeb7f94729311cfbcf8db1"
+  },
+  "cases/triplet-007-critical_flip/wrist-rgb.webp": {
+   "bytes": 32498,
+   "sha256": "8bd13de1ccf5f6d86eabbe4ba0d1b17dfc0f63fa88583f6168352f47e792c294"
+  },
+  "cases/triplet-007-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9584,
+   "sha256": "60c81e3823e470a7a39c355c9f3142c2318c7a6506f7320272f5a420695d301a"
+  },
+  "cases/triplet-007-nuisance_keep/blueprint.webp": {
+   "bytes": 20944,
+   "sha256": "53ee731449be328f03c7c1a19ff2aac31329843130e5388305bf53a8702c3fef"
+  },
+  "cases/triplet-007-nuisance_keep/exo-checker.webp": {
+   "bytes": 14588,
+   "sha256": "fd7daf483e2d7be814c356be7067a69edf5e4b7e462ffd00a0173a2b757b3704"
+  },
+  "cases/triplet-007-nuisance_keep/exo-depth.webp": {
+   "bytes": 4072,
+   "sha256": "d17eb80f7fb813355bb0a7af185c24de5239eb3241b52b8f5ea9108a7611ff26"
+  },
+  "cases/triplet-007-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20554,
+   "sha256": "44a7461b7aca645f6e0a2cb0c3475251c0af58911451bd350bbf42694a83cdfb"
+  },
+  "cases/triplet-007-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3434,
+   "sha256": "8c60702ba43c18a5bfe7c4d65bfe52d9d1a97e46f718ec2520092f9245ed35c7"
+  },
+  "cases/triplet-007-nuisance_keep/sheet.json": {
+   "bytes": 3942,
+   "sha256": "089bc9e52b5fe7dcb5468de589d29e1cf711f2666de894b1c3f410583e7fbf1f"
+  },
+  "cases/triplet-007-nuisance_keep/wrist-checker.webp": {
+   "bytes": 18872,
+   "sha256": "cc74714b31e32470aa6750160dc6dffea9cb66336a7b070b022a621ee368bcba"
+  },
+  "cases/triplet-007-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3898,
+   "sha256": "06bda8f5b5be075555388cf5276095d903e30adfa9232c3357de44efb8d0dfa7"
+  },
+  "cases/triplet-007-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 30532,
+   "sha256": "69e313103cd544764aa3162ff306ba4a6102743931e92f8eb66760c4463fd6a5"
+  },
+  "cases/triplet-007-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9402,
+   "sha256": "825ccacd054d174743e8dae438a4a04f81024c26ac6937b4b7e43bbfdbbd393a"
+  },
+  "cases/triplet-008-base/blueprint.webp": {
+   "bytes": 20686,
+   "sha256": "c826606202992914a7a159abcb737de7178402feaaf1b459949e804aad16332e"
+  },
+  "cases/triplet-008-base/exo-checker.webp": {
+   "bytes": 14376,
+   "sha256": "ad3aee4af8fd07268020d0ac7fe66223e0b57031964283ef8f7d15b474b1aa95"
+  },
+  "cases/triplet-008-base/exo-depth.webp": {
+   "bytes": 4008,
+   "sha256": "6d07a1e75837199854235249ef9503013a6623f2c8e49e402e43b0f6ee4b8c9e"
+  },
+  "cases/triplet-008-base/exo-rgb.webp": {
+   "bytes": 20772,
+   "sha256": "3918490fe4a3faee25560eb9ee29fec2d1faba8641492e460154b4712d297624"
+  },
+  "cases/triplet-008-base/exo-segmentation.webp": {
+   "bytes": 3446,
+   "sha256": "ad72e5212c8d09f2ce20f0acf37b636514cfedf8f3753a315bba296edd09656c"
+  },
+  "cases/triplet-008-base/sheet.json": {
+   "bytes": 3914,
+   "sha256": "2dc063282c693efd8c4f99f619beb775749921b7849c43c8d4e753fa7b135f82"
+  },
+  "cases/triplet-008-base/wrist-checker.webp": {
+   "bytes": 19138,
+   "sha256": "7f74cae41420096ffe641bac61b262c0fc983cc6251198d7a64d2fa21cfef06a"
+  },
+  "cases/triplet-008-base/wrist-depth.webp": {
+   "bytes": 4002,
+   "sha256": "914ef39dde3d56f828e3adfffea9bf55056fb6edbcfb0778c1fb12761d1b73ff"
+  },
+  "cases/triplet-008-base/wrist-rgb.webp": {
+   "bytes": 30200,
+   "sha256": "4d23b807d5296e37595ceec43dd451ea6829b24a83173f922bbd2169bf6be423"
+  },
+  "cases/triplet-008-base/wrist-segmentation.webp": {
+   "bytes": 9074,
+   "sha256": "f89f09f526beff41726142b1e626d7f2bb7cf2ab7b653993c4e60fda7f06b099"
+  },
+  "cases/triplet-008-critical_flip/blueprint.webp": {
+   "bytes": 20662,
+   "sha256": "c478e18b3f0f7118aaa2394bb13437fccc5cdd7c3a518367eb12bcfb2c1d80c5"
+  },
+  "cases/triplet-008-critical_flip/exo-checker.webp": {
+   "bytes": 14376,
+   "sha256": "ad3aee4af8fd07268020d0ac7fe66223e0b57031964283ef8f7d15b474b1aa95"
+  },
+  "cases/triplet-008-critical_flip/exo-depth.webp": {
+   "bytes": 4008,
+   "sha256": "6d07a1e75837199854235249ef9503013a6623f2c8e49e402e43b0f6ee4b8c9e"
+  },
+  "cases/triplet-008-critical_flip/exo-rgb.webp": {
+   "bytes": 20772,
+   "sha256": "3918490fe4a3faee25560eb9ee29fec2d1faba8641492e460154b4712d297624"
+  },
+  "cases/triplet-008-critical_flip/exo-segmentation.webp": {
+   "bytes": 3446,
+   "sha256": "ad72e5212c8d09f2ce20f0acf37b636514cfedf8f3753a315bba296edd09656c"
+  },
+  "cases/triplet-008-critical_flip/sheet.json": {
+   "bytes": 3923,
+   "sha256": "4918236e97b0b15519e7455ec9316c4f0220e1d920153b84bbcf663229f6c379"
+  },
+  "cases/triplet-008-critical_flip/wrist-checker.webp": {
+   "bytes": 19274,
+   "sha256": "233a51480aee70e315a005c55c048b23e77f12cc4ba713a9bfea15e1dea8629a"
+  },
+  "cases/triplet-008-critical_flip/wrist-depth.webp": {
+   "bytes": 4006,
+   "sha256": "aa3d550875f9e33ae750a411b3193aaa081e08106f1859a73df4ead13ea267c0"
+  },
+  "cases/triplet-008-critical_flip/wrist-rgb.webp": {
+   "bytes": 30652,
+   "sha256": "b348ee4c72c3d9338058f67ab7fb94aa8381e3c815534e06961872a6764adb19"
+  },
+  "cases/triplet-008-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9286,
+   "sha256": "d3529c67a10c84bc5494497fe1f1af74d2c3abdc7ab543e13c2bf9d846a301ae"
+  },
+  "cases/triplet-008-nuisance_keep/blueprint.webp": {
+   "bytes": 20686,
+   "sha256": "c826606202992914a7a159abcb737de7178402feaaf1b459949e804aad16332e"
+  },
+  "cases/triplet-008-nuisance_keep/exo-checker.webp": {
+   "bytes": 14568,
+   "sha256": "cb99efb8bab0ff8d4bc0556905ed96ca9941eec869a4ded66f60eeb722f30b5e"
+  },
+  "cases/triplet-008-nuisance_keep/exo-depth.webp": {
+   "bytes": 4008,
+   "sha256": "6d07a1e75837199854235249ef9503013a6623f2c8e49e402e43b0f6ee4b8c9e"
+  },
+  "cases/triplet-008-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20296,
+   "sha256": "bc291001312d8be128e1e28365765e5a1e6d8fe21cb75d0f4a4d4313ddd95924"
+  },
+  "cases/triplet-008-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3446,
+   "sha256": "ad72e5212c8d09f2ce20f0acf37b636514cfedf8f3753a315bba296edd09656c"
+  },
+  "cases/triplet-008-nuisance_keep/sheet.json": {
+   "bytes": 3923,
+   "sha256": "e019ac4ece1f5aa188fc291e2d023da36e451e80ac98bb2f8acc048c96d45a50"
+  },
+  "cases/triplet-008-nuisance_keep/wrist-checker.webp": {
+   "bytes": 20160,
+   "sha256": "47c11d78fec1bb3546b1150f08b1c0acad3efb34d4ed8dcfa9694c3d11bb60da"
+  },
+  "cases/triplet-008-nuisance_keep/wrist-depth.webp": {
+   "bytes": 4002,
+   "sha256": "914ef39dde3d56f828e3adfffea9bf55056fb6edbcfb0778c1fb12761d1b73ff"
+  },
+  "cases/triplet-008-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 31178,
+   "sha256": "6ad5b0400867b1313f3fbe9efb5664ef823ee49da4e131198f29b2a288648d5b"
+  },
+  "cases/triplet-008-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9074,
+   "sha256": "f89f09f526beff41726142b1e626d7f2bb7cf2ab7b653993c4e60fda7f06b099"
+  },
+  "cases/triplet-009-base/blueprint.webp": {
+   "bytes": 20744,
+   "sha256": "a7e840549c2c2244268e5915c5c6e35567dc197052d531315f41b97b9ba146d2"
+  },
+  "cases/triplet-009-base/exo-checker.webp": {
+   "bytes": 14632,
+   "sha256": "c9681d7afb36f537fadacb21615e40082cde4456c61b7d21a6e99102e57436c9"
+  },
+  "cases/triplet-009-base/exo-depth.webp": {
+   "bytes": 3218,
+   "sha256": "8f17fc0b2eaa55d66aa0923939f5da3d5522a0253acda766abd47638ec929d46"
+  },
+  "cases/triplet-009-base/exo-rgb.webp": {
+   "bytes": 21062,
+   "sha256": "53e07f305ab647a36da04bc02e53d4ae287e8fae3647ef354c220df24f0e64a3"
+  },
+  "cases/triplet-009-base/exo-segmentation.webp": {
+   "bytes": 3350,
+   "sha256": "1cb6ebb52e7e76258795f7547ac40b9bfc1916ad5512869fe148fda0ed279c3c"
+  },
+  "cases/triplet-009-base/sheet.json": {
+   "bytes": 3931,
+   "sha256": "9cf4ff3c57b5ae8f0ce17e2328db48b878826893f2b812b1b7885291ccf17d3d"
+  },
+  "cases/triplet-009-base/wrist-checker.webp": {
+   "bytes": 19864,
+   "sha256": "306e2f00ebf60a49cfd2ea8afe3fd2cfdd7d9e3987c90b2563f26b34fff3aa9e"
+  },
+  "cases/triplet-009-base/wrist-depth.webp": {
+   "bytes": 3342,
+   "sha256": "937bef2b0ce2336e743cec9ce524d44c69f55f264463c7b24eb2e1fe4c0895a8"
+  },
+  "cases/triplet-009-base/wrist-rgb.webp": {
+   "bytes": 32284,
+   "sha256": "f145d18e7ea2a441a39f97c109c6a0c63791669472d892ae6f55fb47d6e90084"
+  },
+  "cases/triplet-009-base/wrist-segmentation.webp": {
+   "bytes": 9456,
+   "sha256": "26441b6aa8a839bc5b7488aa3f1e7dea7af7131623758d3126d83036fe7e1cb7"
+  },
+  "cases/triplet-009-critical_flip/blueprint.webp": {
+   "bytes": 20612,
+   "sha256": "f4e787b9b123e36c5a1a0fbcec1906960162d49e4308aa16102e27edc9979db0"
+  },
+  "cases/triplet-009-critical_flip/exo-checker.webp": {
+   "bytes": 14706,
+   "sha256": "9b0f8c610c47b12082bdfda3c4fd76757788f5c5f35537f75c47321c7c2558af"
+  },
+  "cases/triplet-009-critical_flip/exo-depth.webp": {
+   "bytes": 3742,
+   "sha256": "039967f862a781a5ef1f260c375407067830356c5d1abb56334a0c07023f7921"
+  },
+  "cases/triplet-009-critical_flip/exo-rgb.webp": {
+   "bytes": 20902,
+   "sha256": "10c06b619e54c5953eba8fcb8fbbaf857b1e9aa031f7de67a43b9f8644fcd161"
+  },
+  "cases/triplet-009-critical_flip/exo-segmentation.webp": {
+   "bytes": 3384,
+   "sha256": "2aeaf39cb1f53a65892534a46de306270870c09df7e7bf279dbc8c422bcb6cee"
+  },
+  "cases/triplet-009-critical_flip/sheet.json": {
+   "bytes": 3942,
+   "sha256": "e00fa6945a6c74c386b3d33dea39158b45fb6f053843fdb14cb2db600201a220"
+  },
+  "cases/triplet-009-critical_flip/wrist-checker.webp": {
+   "bytes": 19306,
+   "sha256": "91aa60999d9fa0d9ba80f752c735af61f07829936dcd14e8a61def9be1fd8bae"
+  },
+  "cases/triplet-009-critical_flip/wrist-depth.webp": {
+   "bytes": 3880,
+   "sha256": "31c7320011576a9e98936f5519a40a319bf458fb6bf4821b96297dc189d059ff"
+  },
+  "cases/triplet-009-critical_flip/wrist-rgb.webp": {
+   "bytes": 30678,
+   "sha256": "aeb52fcfcd8d28055ac5dafc2bb0d5363b182ade1a6a8584503bacd877e66f18"
+  },
+  "cases/triplet-009-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9590,
+   "sha256": "3fcb9bc08dd657842464775e2c850c26694f0b873aedf61148499d36663bd925"
+  },
+  "cases/triplet-009-nuisance_keep/blueprint.webp": {
+   "bytes": 20744,
+   "sha256": "a7e840549c2c2244268e5915c5c6e35567dc197052d531315f41b97b9ba146d2"
+  },
+  "cases/triplet-009-nuisance_keep/exo-checker.webp": {
+   "bytes": 14844,
+   "sha256": "ff032764712b3e5733d7deb0203631c393b269dc1e3b7c87e6bacb8f05c4409e"
+  },
+  "cases/triplet-009-nuisance_keep/exo-depth.webp": {
+   "bytes": 3218,
+   "sha256": "8f17fc0b2eaa55d66aa0923939f5da3d5522a0253acda766abd47638ec929d46"
+  },
+  "cases/triplet-009-nuisance_keep/exo-rgb.webp": {
+   "bytes": 21018,
+   "sha256": "84c7b41e5884885bc184ab3775e5e39c2a9a38349c37f287049b430046c77b37"
+  },
+  "cases/triplet-009-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3350,
+   "sha256": "1cb6ebb52e7e76258795f7547ac40b9bfc1916ad5512869fe148fda0ed279c3c"
+  },
+  "cases/triplet-009-nuisance_keep/sheet.json": {
+   "bytes": 3940,
+   "sha256": "d5b074225d5dc68b4d19e84c301b36019258a2de3bc14af555c7ce791fdc3827"
+  },
+  "cases/triplet-009-nuisance_keep/wrist-checker.webp": {
+   "bytes": 19636,
+   "sha256": "abdd5e0365cc4a84103520017b991e988c6ad6c2b7ff0178e26ae1a429f2c2ee"
+  },
+  "cases/triplet-009-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3342,
+   "sha256": "937bef2b0ce2336e743cec9ce524d44c69f55f264463c7b24eb2e1fe4c0895a8"
+  },
+  "cases/triplet-009-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 31864,
+   "sha256": "1627b55171f15991a78a3c3d88fbf09e33ee5088e4ef5c762d100637f18f487b"
+  },
+  "cases/triplet-009-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9456,
+   "sha256": "26441b6aa8a839bc5b7488aa3f1e7dea7af7131623758d3126d83036fe7e1cb7"
+  },
+  "cases/triplet-010-base/blueprint.webp": {
+   "bytes": 20934,
+   "sha256": "b965a8295f5f3ed5f1ad96182aef50d2b05e53fa6165f086f153032190f33175"
+  },
+  "cases/triplet-010-base/exo-checker.webp": {
+   "bytes": 14828,
+   "sha256": "95cfa04711ca9240be010c153009363c63f16691707b015c9862fabba282b716"
+  },
+  "cases/triplet-010-base/exo-depth.webp": {
+   "bytes": 3072,
+   "sha256": "20a7422ef36a5e05961c8cf3f997c5ff84910680f6f6b744ab980f7ee705ce30"
+  },
+  "cases/triplet-010-base/exo-rgb.webp": {
+   "bytes": 21330,
+   "sha256": "655c9befb5aa33dce7261d7f95716a00f7b23a1806628787e19d8c0b4aaedd34"
+  },
+  "cases/triplet-010-base/exo-segmentation.webp": {
+   "bytes": 3352,
+   "sha256": "6aedcda4a043c3a8dec966ae157bafb8bcd14b3c29e2489506b6041e6903e49a"
+  },
+  "cases/triplet-010-base/sheet.json": {
+   "bytes": 3906,
+   "sha256": "035c2aac4269da78e75e68109dc3841456c0e911d9a2a5af3934c95be3aeb320"
+  },
+  "cases/triplet-010-base/wrist-checker.webp": {
+   "bytes": 19874,
+   "sha256": "eeb3ffef316c35b007decbd2add9f942d3780d6db72dc2b024c8747ce679d2b2"
+  },
+  "cases/triplet-010-base/wrist-depth.webp": {
+   "bytes": 3432,
+   "sha256": "1bf57a061f21f969a42670d411af2510f150d9bb507d9b757d4069b5cdd087c5"
+  },
+  "cases/triplet-010-base/wrist-rgb.webp": {
+   "bytes": 32362,
+   "sha256": "80f1644d0c38ce67ef3048b0d61425a58a12d0b83925d0ba80f99adf5daacdc5"
+  },
+  "cases/triplet-010-base/wrist-segmentation.webp": {
+   "bytes": 9620,
+   "sha256": "a2611abfc03528d1e4b3ae528c87ce795a6241fbb34827417ac11955c60f3554"
+  },
+  "cases/triplet-010-critical_flip/blueprint.webp": {
+   "bytes": 20990,
+   "sha256": "52a0f0cf6fed27730f406e48a39683280b3c4878dbb97dcc1f139c737b97c672"
+  },
+  "cases/triplet-010-critical_flip/exo-checker.webp": {
+   "bytes": 14828,
+   "sha256": "95cfa04711ca9240be010c153009363c63f16691707b015c9862fabba282b716"
+  },
+  "cases/triplet-010-critical_flip/exo-depth.webp": {
+   "bytes": 3072,
+   "sha256": "20a7422ef36a5e05961c8cf3f997c5ff84910680f6f6b744ab980f7ee705ce30"
+  },
+  "cases/triplet-010-critical_flip/exo-rgb.webp": {
+   "bytes": 21330,
+   "sha256": "655c9befb5aa33dce7261d7f95716a00f7b23a1806628787e19d8c0b4aaedd34"
+  },
+  "cases/triplet-010-critical_flip/exo-segmentation.webp": {
+   "bytes": 3352,
+   "sha256": "6aedcda4a043c3a8dec966ae157bafb8bcd14b3c29e2489506b6041e6903e49a"
+  },
+  "cases/triplet-010-critical_flip/sheet.json": {
+   "bytes": 3917,
+   "sha256": "39f47e329f5b4988f68843ec1c003d294371fbc65e532179c62145b8b479eeda"
+  },
+  "cases/triplet-010-critical_flip/wrist-checker.webp": {
+   "bytes": 19778,
+   "sha256": "fc8dbf1558d007e9a07fcffd1b94eb3e136bdf9068dd552d1280042cb75a6474"
+  },
+  "cases/triplet-010-critical_flip/wrist-depth.webp": {
+   "bytes": 3418,
+   "sha256": "ec2867ea86a15e137d9c0df6731237c485772e15f37aa3fa29c3e20355d9ebad"
+  },
+  "cases/triplet-010-critical_flip/wrist-rgb.webp": {
+   "bytes": 32400,
+   "sha256": "bf8b58595e0efd8237b038284a9b4adc2de7a1d37ea196fdec92cf0e28541568"
+  },
+  "cases/triplet-010-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9596,
+   "sha256": "7bc80d4c5f64e4802d47d9cd919ea75a5cce73b108ced5cd29bf2424bd900d85"
+  },
+  "cases/triplet-010-nuisance_keep/blueprint.webp": {
+   "bytes": 20934,
+   "sha256": "b965a8295f5f3ed5f1ad96182aef50d2b05e53fa6165f086f153032190f33175"
+  },
+  "cases/triplet-010-nuisance_keep/exo-checker.webp": {
+   "bytes": 14864,
+   "sha256": "6e96d694ee0c74d729cb124a64abe0da9815b85b89ba29665e1f3500fad96cf3"
+  },
+  "cases/triplet-010-nuisance_keep/exo-depth.webp": {
+   "bytes": 3072,
+   "sha256": "20a7422ef36a5e05961c8cf3f997c5ff84910680f6f6b744ab980f7ee705ce30"
+  },
+  "cases/triplet-010-nuisance_keep/exo-rgb.webp": {
+   "bytes": 21124,
+   "sha256": "5f293e46852924d973d105cd049ac63a31bb005700a2f014bf36cc2343d902c1"
+  },
+  "cases/triplet-010-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3352,
+   "sha256": "6aedcda4a043c3a8dec966ae157bafb8bcd14b3c29e2489506b6041e6903e49a"
+  },
+  "cases/triplet-010-nuisance_keep/sheet.json": {
+   "bytes": 3915,
+   "sha256": "06c1e4d0973eabad2ebaf60338a580aa063bd56548a781a408a74fd54e08cc0d"
+  },
+  "cases/triplet-010-nuisance_keep/wrist-checker.webp": {
+   "bytes": 19658,
+   "sha256": "2bab62079d9223506c6d4e7410580eba41b23b388314bfa407d9111fac3ba35d"
+  },
+  "cases/triplet-010-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3432,
+   "sha256": "1bf57a061f21f969a42670d411af2510f150d9bb507d9b757d4069b5cdd087c5"
+  },
+  "cases/triplet-010-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 32476,
+   "sha256": "a93357fab09e7336e9558c39006f49f36acdd517082b8ab4d3d461005bb68789"
+  },
+  "cases/triplet-010-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9620,
+   "sha256": "a2611abfc03528d1e4b3ae528c87ce795a6241fbb34827417ac11955c60f3554"
+  },
+  "cases/triplet-011-base/blueprint.webp": {
+   "bytes": 20530,
+   "sha256": "28c66f97ab3df4d58265955111fa53518c5190bc11dbb0b00baf425ee7efcaf5"
+  },
+  "cases/triplet-011-base/exo-checker.webp": {
+   "bytes": 14414,
+   "sha256": "28ac64d0aa00f701f8b1220dc08c2b596b641bf9056ac20c45a1ff1c8f8b35f6"
+  },
+  "cases/triplet-011-base/exo-depth.webp": {
+   "bytes": 3618,
+   "sha256": "fa49a2cd57cf0450351732e18dae47acd8741d17369deacad2ea2e44ffa57027"
+  },
+  "cases/triplet-011-base/exo-rgb.webp": {
+   "bytes": 20474,
+   "sha256": "deffbd4c47a0146bc0933cee65179a2c2c2532881c85e663b18c3c70968074af"
+  },
+  "cases/triplet-011-base/exo-segmentation.webp": {
+   "bytes": 3428,
+   "sha256": "a23140a204144efe143fc22eff31676880d8be4d4cf5aa698d4d9b5905d00b2b"
+  },
+  "cases/triplet-011-base/sheet.json": {
+   "bytes": 3936,
+   "sha256": "b5899cdbd2a1077dc5618aaa4d3f91b5a658c06148655cd2e130ed2099cdc7ca"
+  },
+  "cases/triplet-011-base/wrist-checker.webp": {
+   "bytes": 19148,
+   "sha256": "405b1b9ccc6192f826e5ccc13a1a352e926819b6a18435af8e02927812409f5c"
+  },
+  "cases/triplet-011-base/wrist-depth.webp": {
+   "bytes": 3894,
+   "sha256": "1a03cb2ef1b7cab4593eca993e0148d5d1b820eadc69e6051429246c0898641a"
+  },
+  "cases/triplet-011-base/wrist-rgb.webp": {
+   "bytes": 31058,
+   "sha256": "ade63fd0569271ff1e46b6098c7fa944d05c4a7ad6bc2adae58e605eb4b50c00"
+  },
+  "cases/triplet-011-base/wrist-segmentation.webp": {
+   "bytes": 9422,
+   "sha256": "c2a962a1b4574a4d795a76b8cb3b4973b92a55fee8894d3ad275a8898bc74bc6"
+  },
+  "cases/triplet-011-critical_flip/blueprint.webp": {
+   "bytes": 20804,
+   "sha256": "7adce7db4f46ab18cc0e3a4fab17d0325031aa4daaa5e71bf798afa09a741e14"
+  },
+  "cases/triplet-011-critical_flip/exo-checker.webp": {
+   "bytes": 14880,
+   "sha256": "7b45abdd5169cfb783419c1676a20bab59be2d9057ca84a8060fd6796a96495f"
+  },
+  "cases/triplet-011-critical_flip/exo-depth.webp": {
+   "bytes": 2946,
+   "sha256": "b624e0dd9cf2ed79c9731a13aa4a1721aeb7fe69302a0be9ff7cd221d87c05d6"
+  },
+  "cases/triplet-011-critical_flip/exo-rgb.webp": {
+   "bytes": 21392,
+   "sha256": "54603f2d0ba416234c410f1203d5445550071b3e87af451677d62e36193a20e8"
+  },
+  "cases/triplet-011-critical_flip/exo-segmentation.webp": {
+   "bytes": 3342,
+   "sha256": "98e4bc3b2615b2769d1e25f4dc470b401d8bbe4be326d4fe3b0b0ca59f5b0750"
+  },
+  "cases/triplet-011-critical_flip/sheet.json": {
+   "bytes": 3939,
+   "sha256": "651a705acf0d7d81ce5b2af8f3b36009e45a7c71153f0875d246a1e3eb95d5ee"
+  },
+  "cases/triplet-011-critical_flip/wrist-checker.webp": {
+   "bytes": 19922,
+   "sha256": "0aee48c2e3f7d604b51a22bf4af12d6983c9ae93c895d449f5e931fd8b7dcf1a"
+  },
+  "cases/triplet-011-critical_flip/wrist-depth.webp": {
+   "bytes": 3302,
+   "sha256": "491fc0e94b2e9b0f9609e31a38638f87c7cd86b9f98f1e4779a165ce61d2691e"
+  },
+  "cases/triplet-011-critical_flip/wrist-rgb.webp": {
+   "bytes": 32716,
+   "sha256": "0436487363136a43e72d3f968f1b30f4fc32735cb4bdf5c0d09a9fe3d0839ca8"
+  },
+  "cases/triplet-011-critical_flip/wrist-segmentation.webp": {
+   "bytes": 9766,
+   "sha256": "cb24b3e1d01852961c488d9db1842b7b31bda88e52614e6e1121f0c72e90a2f1"
+  },
+  "cases/triplet-011-nuisance_keep/blueprint.webp": {
+   "bytes": 20530,
+   "sha256": "28c66f97ab3df4d58265955111fa53518c5190bc11dbb0b00baf425ee7efcaf5"
+  },
+  "cases/triplet-011-nuisance_keep/exo-checker.webp": {
+   "bytes": 14464,
+   "sha256": "d7cfb02c3abd617c9c9c61e5bd210ee9cdca5038bd890ebfa565db0167ccbeb6"
+  },
+  "cases/triplet-011-nuisance_keep/exo-depth.webp": {
+   "bytes": 3618,
+   "sha256": "fa49a2cd57cf0450351732e18dae47acd8741d17369deacad2ea2e44ffa57027"
+  },
+  "cases/triplet-011-nuisance_keep/exo-rgb.webp": {
+   "bytes": 20184,
+   "sha256": "3e6d19110cb61adda3e21e7d316e7a595f1f959143cfe6ea3cc4a8d33e9f7746"
+  },
+  "cases/triplet-011-nuisance_keep/exo-segmentation.webp": {
+   "bytes": 3428,
+   "sha256": "a23140a204144efe143fc22eff31676880d8be4d4cf5aa698d4d9b5905d00b2b"
+  },
+  "cases/triplet-011-nuisance_keep/sheet.json": {
+   "bytes": 3945,
+   "sha256": "b55744f69cad810063afd882c16603af73a35d43307542e1921a4d61509babe2"
+  },
+  "cases/triplet-011-nuisance_keep/wrist-checker.webp": {
+   "bytes": 19142,
+   "sha256": "9fea3c6005089d504dd15d08708e50157412a5afca0d92820b42f43826475851"
+  },
+  "cases/triplet-011-nuisance_keep/wrist-depth.webp": {
+   "bytes": 3894,
+   "sha256": "1a03cb2ef1b7cab4593eca993e0148d5d1b820eadc69e6051429246c0898641a"
+  },
+  "cases/triplet-011-nuisance_keep/wrist-rgb.webp": {
+   "bytes": 30550,
+   "sha256": "ba6101a7e81b198635c1783f360e717e595c1f4f156e18527334b5b9f6c51af9"
+  },
+  "cases/triplet-011-nuisance_keep/wrist-segmentation.webp": {
+   "bytes": 9422,
+   "sha256": "c2a962a1b4574a4d795a76b8cb3b4973b92a55fee8894d3ad275a8898bc74bc6"
+  },
+  "dictionary.csv": {
+   "bytes": 4388,
+   "sha256": "47762fa1599acf49fb35d3b5f4e5424e8fc2fbbb07f8d229f8840c540f4b30de"
+  },
+  "generation.json": {
+   "bytes": 25604,
+   "sha256": "0c87a4a35724d8a95e8aabe80aae426e2ff4eaf52ba36ed3629e0657b2b49340"
+  },
+  "table.csv": {
+   "bytes": 20802,
+   "sha256": "756611a7898d1e6888b6b63b916771039a5a6b05796bc1debb6d7517ae362610"
+  },
+  "table.json": {
+   "bytes": 56018,
+   "sha256": "be2c82fedea33820ceb9daecedd4bb12a33c78a898b8a2a19c4fbb7b3aeeb7a5"
+  },
+  "triplets/triplet-000/changes.json": {
+   "bytes": 446,
+   "sha256": "e9facc0c2149a5d1942a658ac021c13f0948f80059bbaee5f17b8c034341298c"
+  },
+  "triplets/triplet-000/critical_flip-exo-depth.webp": {
+   "bytes": 11800,
+   "sha256": "9f1721612433e6230a42eb4ee1a747f34c547620277e8541daf7f745aa33d011"
+  },
+  "triplets/triplet-000/critical_flip-exo-rgb.webp": {
+   "bytes": 10478,
+   "sha256": "290e4e75a46f85dd2f66ce204c11714bf0816bf3e2e74e86c9c6209448ed96ea"
+  },
+  "triplets/triplet-000/critical_flip-exo-segmentation.webp": {
+   "bytes": 11800,
+   "sha256": "9f1721612433e6230a42eb4ee1a747f34c547620277e8541daf7f745aa33d011"
+  },
+  "triplets/triplet-000/critical_flip-wrist-depth.webp": {
+   "bytes": 3440,
+   "sha256": "735506338feb7139929a4d97a7b0a4703b6d3f8c144d707189f6d2c068a443d7"
+  },
+  "triplets/triplet-000/critical_flip-wrist-rgb.webp": {
+   "bytes": 48846,
+   "sha256": "1a207ff257a35a5bbeec8390a80a0a7b9e18129fca8b59fc1c42367c83482393"
+  },
+  "triplets/triplet-000/critical_flip-wrist-segmentation.webp": {
+   "bytes": 17394,
+   "sha256": "6a61cb1faa597d646d749fdc215fcbb8a05af44ff96ca2d40e6ab3e3f7927b92"
+  },
+  "triplets/triplet-000/nuisance_keep-exo-depth.webp": {
+   "bytes": 11800,
+   "sha256": "9f1721612433e6230a42eb4ee1a747f34c547620277e8541daf7f745aa33d011"
+  },
+  "triplets/triplet-000/nuisance_keep-exo-rgb.webp": {
+   "bytes": 13746,
+   "sha256": "688c3c33f000ae8da312d3abae45e390af028800bc6019e9adbec4bfb49d4a7d"
+  },
+  "triplets/triplet-000/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11800,
+   "sha256": "9f1721612433e6230a42eb4ee1a747f34c547620277e8541daf7f745aa33d011"
+  },
+  "triplets/triplet-000/nuisance_keep-wrist-depth.webp": {
+   "bytes": 19990,
+   "sha256": "671e2b99bf3618bc954b048562ad67aede00ffa42d6cd5791398f29155cb50a1"
+  },
+  "triplets/triplet-000/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 16926,
+   "sha256": "546030fc587a1df999bc75588cbdd1fd67d8a1c808fec8f430ef7f9e2bffe41e"
+  },
+  "triplets/triplet-000/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 19990,
+   "sha256": "671e2b99bf3618bc954b048562ad67aede00ffa42d6cd5791398f29155cb50a1"
+  },
+  "triplets/triplet-001/changes.json": {
+   "bytes": 456,
+   "sha256": "09a5f6bd12fa43e98d96d3a4eef32770c4d994df10f79faa692b3546ac284a35"
+  },
+  "triplets/triplet-001/critical_flip-exo-depth.webp": {
+   "bytes": 10894,
+   "sha256": "6b9a273fa2e0f2290e0ba1dac9c28fc99b58303c9bc8bcfe22524b770591881b"
+  },
+  "triplets/triplet-001/critical_flip-exo-rgb.webp": {
+   "bytes": 12830,
+   "sha256": "3533ddd3372c50fabe810cfe232c358776cb4888dfc150d559ca0838f6a49c6d"
+  },
+  "triplets/triplet-001/critical_flip-exo-segmentation.webp": {
+   "bytes": 11218,
+   "sha256": "65be7bbfcef2766efd6feb943ae32019f67ed075dd9b2299ee49e92f8c48f358"
+  },
+  "triplets/triplet-001/critical_flip-wrist-depth.webp": {
+   "bytes": 21120,
+   "sha256": "79c3a7abc702ba323c7685d2b069814b96570cc39d3f62d2e2be362d52f625c2"
+  },
+  "triplets/triplet-001/critical_flip-wrist-rgb.webp": {
+   "bytes": 18408,
+   "sha256": "8028205f86903c05344af0cba96650a685e139df128248c8132b071c10f8c538"
+  },
+  "triplets/triplet-001/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21324,
+   "sha256": "2155cbf1e927c2e9d29a81d49c8033fbbbc008ebfc7497b8de9b03e2214b6b42"
+  },
+  "triplets/triplet-001/nuisance_keep-exo-depth.webp": {
+   "bytes": 11596,
+   "sha256": "7b004589628709e3cdaf3b067bbc04ebbb8c10aeab783e743f97102629344784"
+  },
+  "triplets/triplet-001/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14650,
+   "sha256": "dbd7bfc63d000904aa01e2f3672243587f25a62e8f2c84e8a656d16683b1dd35"
+  },
+  "triplets/triplet-001/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11596,
+   "sha256": "7b004589628709e3cdaf3b067bbc04ebbb8c10aeab783e743f97102629344784"
+  },
+  "triplets/triplet-001/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22722,
+   "sha256": "299b204aea1c0cee89bfb6d36508e66ac035c8535d77e9c0634a829e8ef88fbc"
+  },
+  "triplets/triplet-001/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 20848,
+   "sha256": "c217a3032e0dc991701dd39d9c0b98d3b9fc44f2d81934c652bce2f9eff0db67"
+  },
+  "triplets/triplet-001/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22722,
+   "sha256": "299b204aea1c0cee89bfb6d36508e66ac035c8535d77e9c0634a829e8ef88fbc"
+  },
+  "triplets/triplet-002/changes.json": {
+   "bytes": 446,
+   "sha256": "141114478aa56a0912270d7874696dfcfc21ba489b3e931157ec6cf88ca3983d"
+  },
+  "triplets/triplet-002/critical_flip-exo-depth.webp": {
+   "bytes": 11672,
+   "sha256": "a60a8f36bf789f1459d870e45b11835e06c31d0a15898c86329427bfc75f01a8"
+  },
+  "triplets/triplet-002/critical_flip-exo-rgb.webp": {
+   "bytes": 11190,
+   "sha256": "cccf644f59fcea72f243903f0b604c8664e461ee75ed9ba4584bb4be65308a74"
+  },
+  "triplets/triplet-002/critical_flip-exo-segmentation.webp": {
+   "bytes": 11672,
+   "sha256": "a60a8f36bf789f1459d870e45b11835e06c31d0a15898c86329427bfc75f01a8"
+  },
+  "triplets/triplet-002/critical_flip-wrist-depth.webp": {
+   "bytes": 3366,
+   "sha256": "613bb8b28cac0a893eb3de8a68eecbff7f2c10246506ba4518c75957711e8455"
+  },
+  "triplets/triplet-002/critical_flip-wrist-rgb.webp": {
+   "bytes": 53512,
+   "sha256": "6613a521d4c7b4662d269f95b0515fd93249c988bb4856b33aec4f3a218b6c70"
+  },
+  "triplets/triplet-002/critical_flip-wrist-segmentation.webp": {
+   "bytes": 20736,
+   "sha256": "aafdc40cd12194e691b5bb756b5bb47b241d25d195d863283f558d70a3f00aa5"
+  },
+  "triplets/triplet-002/nuisance_keep-exo-depth.webp": {
+   "bytes": 11672,
+   "sha256": "a60a8f36bf789f1459d870e45b11835e06c31d0a15898c86329427bfc75f01a8"
+  },
+  "triplets/triplet-002/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14288,
+   "sha256": "f45611924bfc887953bf82ccbef84bb54e77c9f34f90e9058cf0cb85d0801df1"
+  },
+  "triplets/triplet-002/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11672,
+   "sha256": "a60a8f36bf789f1459d870e45b11835e06c31d0a15898c86329427bfc75f01a8"
+  },
+  "triplets/triplet-002/nuisance_keep-wrist-depth.webp": {
+   "bytes": 21962,
+   "sha256": "2540406fd61913cf3af0a2d9132f668ce10d6435e9ea46fe38b0360e5044fa0a"
+  },
+  "triplets/triplet-002/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 20006,
+   "sha256": "8959d81ef2eaa6a7b426b7baec53d91c586399f818ec9b3c68727170d5a9bda1"
+  },
+  "triplets/triplet-002/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 21962,
+   "sha256": "2540406fd61913cf3af0a2d9132f668ce10d6435e9ea46fe38b0360e5044fa0a"
+  },
+  "triplets/triplet-003/changes.json": {
+   "bytes": 454,
+   "sha256": "66f33bda603ebfbf282e738df9459f1b2d451927e08e1cc56e17bc5694802493"
+  },
+  "triplets/triplet-003/critical_flip-exo-depth.webp": {
+   "bytes": 10874,
+   "sha256": "cd081f278f849c515784c8e2a0aa5b17a9ca2cba484fd2f3b959485fd51faaad"
+  },
+  "triplets/triplet-003/critical_flip-exo-rgb.webp": {
+   "bytes": 12500,
+   "sha256": "1359d1007514c1b3caf3baee2fd1a71477ebf899fad050aa22f16d214d2002e2"
+  },
+  "triplets/triplet-003/critical_flip-exo-segmentation.webp": {
+   "bytes": 11234,
+   "sha256": "99951f285ba3dc175b8a72f9f31af44b5c26b8de280f96f49fa8e3f8cbc17ad7"
+  },
+  "triplets/triplet-003/critical_flip-wrist-depth.webp": {
+   "bytes": 21652,
+   "sha256": "42ff3f991f9acad23cb205dcac470e8ac58c6a34d06cb9d4c80a53fc68ba0ad9"
+  },
+  "triplets/triplet-003/critical_flip-wrist-rgb.webp": {
+   "bytes": 17106,
+   "sha256": "2832896aa02aede19372aabcdc6ffc4c80653464586542294a6b8db64b03a2a0"
+  },
+  "triplets/triplet-003/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21826,
+   "sha256": "54a40ee0d1c1cfa57381fd24d4a72b1d5a44c5a2bae0d6859fbf6c571915612b"
+  },
+  "triplets/triplet-003/nuisance_keep-exo-depth.webp": {
+   "bytes": 11752,
+   "sha256": "67380f755f05e8ea7d0e580b6a037fa1a532206288cf93cd4627d882f35b9f1e"
+  },
+  "triplets/triplet-003/nuisance_keep-exo-rgb.webp": {
+   "bytes": 13846,
+   "sha256": "008814f521ccd163242ee643b3ee203a0ba423de560e4a87b6a68167f08a1d93"
+  },
+  "triplets/triplet-003/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11752,
+   "sha256": "67380f755f05e8ea7d0e580b6a037fa1a532206288cf93cd4627d882f35b9f1e"
+  },
+  "triplets/triplet-003/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22474,
+   "sha256": "311a03e62aedf4bc84a04a5c05cf5fd3232198a8aed65698301f6393f59edba7"
+  },
+  "triplets/triplet-003/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 19918,
+   "sha256": "dd1701404cdba464fa8e8e9192f273b8c5bd93ffc1ef129977b7791028ec56a0"
+  },
+  "triplets/triplet-003/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22474,
+   "sha256": "311a03e62aedf4bc84a04a5c05cf5fd3232198a8aed65698301f6393f59edba7"
+  },
+  "triplets/triplet-004/changes.json": {
+   "bytes": 446,
+   "sha256": "8fdf18a15dfbb0af1299d467231af77bacaf25074ec12149cf3d5ed61ee04d3e"
+  },
+  "triplets/triplet-004/critical_flip-exo-depth.webp": {
+   "bytes": 11726,
+   "sha256": "80bc6bfbc12f96e94296b144989d4fbc67d9f82068456342f78ddb8eb54d42dc"
+  },
+  "triplets/triplet-004/critical_flip-exo-rgb.webp": {
+   "bytes": 10956,
+   "sha256": "b414197cb90cbb16ad44e4f8843adcd6e68d8931f70a2939fb355b2572a83c64"
+  },
+  "triplets/triplet-004/critical_flip-exo-segmentation.webp": {
+   "bytes": 11726,
+   "sha256": "80bc6bfbc12f96e94296b144989d4fbc67d9f82068456342f78ddb8eb54d42dc"
+  },
+  "triplets/triplet-004/critical_flip-wrist-depth.webp": {
+   "bytes": 3444,
+   "sha256": "e5a953e8ab0896652544d582c0cd554649c61f12bcbcd6fac433f962bf7ca2c0"
+  },
+  "triplets/triplet-004/critical_flip-wrist-rgb.webp": {
+   "bytes": 55570,
+   "sha256": "087789ea16f8c229f907d1cb06230dfa898d64783f365d0cd0730ebd5cc106ac"
+  },
+  "triplets/triplet-004/critical_flip-wrist-segmentation.webp": {
+   "bytes": 20340,
+   "sha256": "240b7ca4f0d5caef8e54499ef9e84866129ba1bd82204cc199db870eccb72f63"
+  },
+  "triplets/triplet-004/nuisance_keep-exo-depth.webp": {
+   "bytes": 11726,
+   "sha256": "80bc6bfbc12f96e94296b144989d4fbc67d9f82068456342f78ddb8eb54d42dc"
+  },
+  "triplets/triplet-004/nuisance_keep-exo-rgb.webp": {
+   "bytes": 13902,
+   "sha256": "2de6a534b20001bfc16f2f0a3da010a1c6c06ad15dff756f193a691d0b049be9"
+  },
+  "triplets/triplet-004/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11726,
+   "sha256": "80bc6bfbc12f96e94296b144989d4fbc67d9f82068456342f78ddb8eb54d42dc"
+  },
+  "triplets/triplet-004/nuisance_keep-wrist-depth.webp": {
+   "bytes": 21420,
+   "sha256": "48940682b64c9b488dd4facfc96ed07368624bd54806fef1cc8ef8dc79bbef04"
+  },
+  "triplets/triplet-004/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 19704,
+   "sha256": "41fb9cedc23a5c39b7ec28cdea613fdb5b5ddbb91af8d90d665bed82cdbb8789"
+  },
+  "triplets/triplet-004/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 21420,
+   "sha256": "48940682b64c9b488dd4facfc96ed07368624bd54806fef1cc8ef8dc79bbef04"
+  },
+  "triplets/triplet-005/changes.json": {
+   "bytes": 456,
+   "sha256": "262b8fd2d7748576d8c238ccd2dab1dcfcdb640d3589328c5b0fa5124cfff43e"
+  },
+  "triplets/triplet-005/critical_flip-exo-depth.webp": {
+   "bytes": 10858,
+   "sha256": "33a4a1ea278ed88a724d47f5e493fbbf70304df970a0543a1b0d6253a2dde2a7"
+  },
+  "triplets/triplet-005/critical_flip-exo-rgb.webp": {
+   "bytes": 12942,
+   "sha256": "1172f6e98d95116096b70e364951d2c22b13a0f5d96be9ad53b5a89e267fe413"
+  },
+  "triplets/triplet-005/critical_flip-exo-segmentation.webp": {
+   "bytes": 11138,
+   "sha256": "539a80b6b38aa522f41d4b3fa798c7237e8cce2a2b372d491d08a504c81f8a7f"
+  },
+  "triplets/triplet-005/critical_flip-wrist-depth.webp": {
+   "bytes": 21068,
+   "sha256": "cf01e6f261356b4d64f59e57ad9c09558c29cb0a19c928f3f4444dff590c2363"
+  },
+  "triplets/triplet-005/critical_flip-wrist-rgb.webp": {
+   "bytes": 19716,
+   "sha256": "f07da0df5f1578d08e7cf16608e986ccb443fe1d9736f97ea8290202d2417665"
+  },
+  "triplets/triplet-005/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21272,
+   "sha256": "7e83e35500ac312fdd2fd56b296d4af871d70e70c0fe0c53b924be6d16e4138b"
+  },
+  "triplets/triplet-005/nuisance_keep-exo-depth.webp": {
+   "bytes": 11676,
+   "sha256": "6bb2b6709338d4519bcf822627ce61fe6d689232b7728a1fdea89ff7a17ce0b8"
+  },
+  "triplets/triplet-005/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14378,
+   "sha256": "553da7a00f569ff56cbf7f708f5693499c0dfaeef37190f28ae06821871ebe8c"
+  },
+  "triplets/triplet-005/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11676,
+   "sha256": "6bb2b6709338d4519bcf822627ce61fe6d689232b7728a1fdea89ff7a17ce0b8"
+  },
+  "triplets/triplet-005/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22970,
+   "sha256": "24afb5089f4b846fb1e4837c03520bd388574c2f9500ebc60fd5fe18ecba95dc"
+  },
+  "triplets/triplet-005/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 21064,
+   "sha256": "7f68c39244deae2851b20d44f8791565cd9f103be4483cef49b508060553ac54"
+  },
+  "triplets/triplet-005/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22970,
+   "sha256": "24afb5089f4b846fb1e4837c03520bd388574c2f9500ebc60fd5fe18ecba95dc"
+  },
+  "triplets/triplet-006/changes.json": {
+   "bytes": 446,
+   "sha256": "1e57849f150ede0df888977961a62e8471f4443ccae3145874974c96a5b543e2"
+  },
+  "triplets/triplet-006/critical_flip-exo-depth.webp": {
+   "bytes": 11644,
+   "sha256": "29393f615e58376567fb2b43f545924b67cdc60bbfe06a5eb95b010898bbd607"
+  },
+  "triplets/triplet-006/critical_flip-exo-rgb.webp": {
+   "bytes": 10980,
+   "sha256": "c0bfd20adf3363e63c39352b82e54d573ab79fff05ba7c9eff6f4b40ae022788"
+  },
+  "triplets/triplet-006/critical_flip-exo-segmentation.webp": {
+   "bytes": 11644,
+   "sha256": "29393f615e58376567fb2b43f545924b67cdc60bbfe06a5eb95b010898bbd607"
+  },
+  "triplets/triplet-006/critical_flip-wrist-depth.webp": {
+   "bytes": 4006,
+   "sha256": "7d79f2fa8d9194eb83d4e332b798e9d06f436b380e6be29e11ecba74e2eccd67"
+  },
+  "triplets/triplet-006/critical_flip-wrist-rgb.webp": {
+   "bytes": 52370,
+   "sha256": "42e9b41b2f3a8f640650d8bbb666f27b1cf758e0af24d8fe5856e139da8fa1fe"
+  },
+  "triplets/triplet-006/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21478,
+   "sha256": "d0cc1b2c1ef8cb5fd681c5490e9dfe0bbf40be4bd82697ac425cee5725712f7f"
+  },
+  "triplets/triplet-006/nuisance_keep-exo-depth.webp": {
+   "bytes": 11644,
+   "sha256": "29393f615e58376567fb2b43f545924b67cdc60bbfe06a5eb95b010898bbd607"
+  },
+  "triplets/triplet-006/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14110,
+   "sha256": "32532122a21a4243627f5f650c00f534e8f65d6cc4ecf6a918a5ec3848819683"
+  },
+  "triplets/triplet-006/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11644,
+   "sha256": "29393f615e58376567fb2b43f545924b67cdc60bbfe06a5eb95b010898bbd607"
+  },
+  "triplets/triplet-006/nuisance_keep-wrist-depth.webp": {
+   "bytes": 23496,
+   "sha256": "87d492b362a5e1660cb818b0df67dea6f0e6cb1307a4f486948e5b44ed552d82"
+  },
+  "triplets/triplet-006/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 21096,
+   "sha256": "e74448d78ed14d503affa1630b2f031c245cf6455751ee1a3145fac219ad3d6d"
+  },
+  "triplets/triplet-006/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 23496,
+   "sha256": "87d492b362a5e1660cb818b0df67dea6f0e6cb1307a4f486948e5b44ed552d82"
+  },
+  "triplets/triplet-007/changes.json": {
+   "bytes": 454,
+   "sha256": "3e2bffc28d81ee029aad00109bf1a1cf9cb5416b7424ee7b33b7a1dacd94f386"
+  },
+  "triplets/triplet-007/critical_flip-exo-depth.webp": {
+   "bytes": 10762,
+   "sha256": "c641dd8db63cc939e7868224cd4dccffdc09da4178941150129b1fef349214f4"
+  },
+  "triplets/triplet-007/critical_flip-exo-rgb.webp": {
+   "bytes": 12552,
+   "sha256": "071b8ed9771dccad11261eb29e81025c74f09529e7b709029454263214004cbe"
+  },
+  "triplets/triplet-007/critical_flip-exo-segmentation.webp": {
+   "bytes": 11076,
+   "sha256": "362b32678968d6f78162a0d3cc6c3ce703931a1c289880dc86af3ec6d4c7f997"
+  },
+  "triplets/triplet-007/critical_flip-wrist-depth.webp": {
+   "bytes": 21584,
+   "sha256": "81b6d01b586edcb4c34d7769a865416317c89bdebc476b843b2cf427a0b2358e"
+  },
+  "triplets/triplet-007/critical_flip-wrist-rgb.webp": {
+   "bytes": 17730,
+   "sha256": "78f3c8490b2077d093c02c56e072222b311db03a5b0cfdf4d73475e3048d66ab"
+  },
+  "triplets/triplet-007/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21704,
+   "sha256": "cc235f47ad39d4852e232a197c60f50dc965e362089fb10ae217f465719edc15"
+  },
+  "triplets/triplet-007/nuisance_keep-exo-depth.webp": {
+   "bytes": 11750,
+   "sha256": "b9d1bf4097d28a865e25d06c524787e838b722a5186150a6285fa37988ac370a"
+  },
+  "triplets/triplet-007/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14100,
+   "sha256": "f549d173c4d9a2848e98997bc7d895275d13d9a3606c2a00068fb6247aa2d62f"
+  },
+  "triplets/triplet-007/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11750,
+   "sha256": "b9d1bf4097d28a865e25d06c524787e838b722a5186150a6285fa37988ac370a"
+  },
+  "triplets/triplet-007/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22318,
+   "sha256": "6bada6eb73aa2ee1d72cdc11f9f07afb991191a26d796f812c9f45e4209046de"
+  },
+  "triplets/triplet-007/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 20100,
+   "sha256": "68646b9ece30416338c9fed6a42687aeeca1eba0472c3227b9f113d6571583da"
+  },
+  "triplets/triplet-007/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22318,
+   "sha256": "6bada6eb73aa2ee1d72cdc11f9f07afb991191a26d796f812c9f45e4209046de"
+  },
+  "triplets/triplet-008/changes.json": {
+   "bytes": 446,
+   "sha256": "475209c27e31a387a2bc331014fc52d1bc3cd69e6e46cfbce542cdf6b330c169"
+  },
+  "triplets/triplet-008/critical_flip-exo-depth.webp": {
+   "bytes": 11744,
+   "sha256": "78ff7678c6df478e904dbb68cbad4ad2f39bb53236ebe09ac388684927617405"
+  },
+  "triplets/triplet-008/critical_flip-exo-rgb.webp": {
+   "bytes": 10748,
+   "sha256": "c97e387f6c9f62a99625eb5a5a6e62d397b331c69504e4bba2d7d30e29de6ad1"
+  },
+  "triplets/triplet-008/critical_flip-exo-segmentation.webp": {
+   "bytes": 11744,
+   "sha256": "78ff7678c6df478e904dbb68cbad4ad2f39bb53236ebe09ac388684927617405"
+  },
+  "triplets/triplet-008/critical_flip-wrist-depth.webp": {
+   "bytes": 3152,
+   "sha256": "39a63f6d731c8c3fcfe00293cdcc4232f78353e6a2f3b2d5ce87de4f8ab4fbca"
+  },
+  "triplets/triplet-008/critical_flip-wrist-rgb.webp": {
+   "bytes": 54026,
+   "sha256": "fca911d57a205a85f1d1f55fc1af762743bc8338e3859d3ce2d801eb4251e2b2"
+  },
+  "triplets/triplet-008/critical_flip-wrist-segmentation.webp": {
+   "bytes": 18488,
+   "sha256": "e27360698d7504c982cc03d060c31ca58851d2feb601f30d649987e786a054b9"
+  },
+  "triplets/triplet-008/nuisance_keep-exo-depth.webp": {
+   "bytes": 11744,
+   "sha256": "78ff7678c6df478e904dbb68cbad4ad2f39bb53236ebe09ac388684927617405"
+  },
+  "triplets/triplet-008/nuisance_keep-exo-rgb.webp": {
+   "bytes": 13992,
+   "sha256": "a95fa859d44181df9aef6c0ee15e5100ac832319d9b326612b164baa47b42f0b"
+  },
+  "triplets/triplet-008/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11744,
+   "sha256": "78ff7678c6df478e904dbb68cbad4ad2f39bb53236ebe09ac388684927617405"
+  },
+  "triplets/triplet-008/nuisance_keep-wrist-depth.webp": {
+   "bytes": 20488,
+   "sha256": "4fa29b9dc0c61924ad4829d773f4e89b14f258db97c57df10e8ef6dd965b6902"
+  },
+  "triplets/triplet-008/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 18426,
+   "sha256": "6a5e39f241defe1f1d2e1310f764ab1e1cee9b7e15a70e8db7e7e1be9831cf21"
+  },
+  "triplets/triplet-008/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 20488,
+   "sha256": "4fa29b9dc0c61924ad4829d773f4e89b14f258db97c57df10e8ef6dd965b6902"
+  },
+  "triplets/triplet-009/changes.json": {
+   "bytes": 453,
+   "sha256": "5781601a1a02012b83ac5ecb6b070872510e1c8fc09ae01d41fc19813c330472"
+  },
+  "triplets/triplet-009/critical_flip-exo-depth.webp": {
+   "bytes": 11032,
+   "sha256": "1a2cfb7b00b03301ffc86a911636f7a6b546510746cc2669e3d7dc3f8e080954"
+  },
+  "triplets/triplet-009/critical_flip-exo-rgb.webp": {
+   "bytes": 12638,
+   "sha256": "4b72bf2ed7068ccc5c90957e76a5c01c93ddb7f13cbd468f8e7f27bad1b9cc09"
+  },
+  "triplets/triplet-009/critical_flip-exo-segmentation.webp": {
+   "bytes": 11368,
+   "sha256": "154d93fe8ded199ac5e7c60cfb67c373da8f4f2aad973475e282e508280b09b5"
+  },
+  "triplets/triplet-009/critical_flip-wrist-depth.webp": {
+   "bytes": 21462,
+   "sha256": "20972b38c3d639f69a1baa6247c378eaf5f7770b46b39349eca31afab6b17746"
+  },
+  "triplets/triplet-009/critical_flip-wrist-rgb.webp": {
+   "bytes": 16754,
+   "sha256": "332840bb0219452c6f579571212a99c98b6ee08868abb7c95506341a1adfcda2"
+  },
+  "triplets/triplet-009/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21660,
+   "sha256": "258d18179c0eed0ac4ef698f9183c8144d4c94ed5f8246cff84bb0540ae75c70"
+  },
+  "triplets/triplet-009/nuisance_keep-exo-depth.webp": {
+   "bytes": 11686,
+   "sha256": "75d13503c8da78915f75008f161315ba7ef6ea5f8d53970131facacde42df751"
+  },
+  "triplets/triplet-009/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14514,
+   "sha256": "4cb82bbb6534aa53a0608143ee29b83dab1e8429cc26e1fa9a58b12ad9fc4f9b"
+  },
+  "triplets/triplet-009/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11686,
+   "sha256": "75d13503c8da78915f75008f161315ba7ef6ea5f8d53970131facacde42df751"
+  },
+  "triplets/triplet-009/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22774,
+   "sha256": "b4faa6cd0690d84c0464793e5f6790468ed6e8b010f6331d1ff55b39dc3d257d"
+  },
+  "triplets/triplet-009/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 20922,
+   "sha256": "8cb37f5baf20b3e963f5f1c60a42080ee86468dc07f7bb43a5080127296f95d8"
+  },
+  "triplets/triplet-009/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22774,
+   "sha256": "b4faa6cd0690d84c0464793e5f6790468ed6e8b010f6331d1ff55b39dc3d257d"
+  },
+  "triplets/triplet-010/changes.json": {
+   "bytes": 446,
+   "sha256": "aecdd2e37b5e7e16232e092f495848609a75dca4280c9b9f39c4809c84db7bba"
+  },
+  "triplets/triplet-010/critical_flip-exo-depth.webp": {
+   "bytes": 11642,
+   "sha256": "dffe91af1d6eb6b0c4cf58c4c13577ce43bb2454d8af002dfb76a29013f7cc0e"
+  },
+  "triplets/triplet-010/critical_flip-exo-rgb.webp": {
+   "bytes": 11148,
+   "sha256": "1b1c63cba49d9e5c9353d353747a06c1394c768191cd506c277da66795f711bd"
+  },
+  "triplets/triplet-010/critical_flip-exo-segmentation.webp": {
+   "bytes": 11642,
+   "sha256": "dffe91af1d6eb6b0c4cf58c4c13577ce43bb2454d8af002dfb76a29013f7cc0e"
+  },
+  "triplets/triplet-010/critical_flip-wrist-depth.webp": {
+   "bytes": 3604,
+   "sha256": "db6c4fe1bef7930747178a45c12f3de74f0c64bf719da41d55991dc4584a1f34"
+  },
+  "triplets/triplet-010/critical_flip-wrist-rgb.webp": {
+   "bytes": 50988,
+   "sha256": "ba51f7a754c095eeac292282c5122fd06c660230e1487a5739c20a5aeb7636f5"
+  },
+  "triplets/triplet-010/critical_flip-wrist-segmentation.webp": {
+   "bytes": 19814,
+   "sha256": "dde660ababd3eaa303ef52b26c785ab4a462f46f211f5b370cc24bbaca195903"
+  },
+  "triplets/triplet-010/nuisance_keep-exo-depth.webp": {
+   "bytes": 11642,
+   "sha256": "dffe91af1d6eb6b0c4cf58c4c13577ce43bb2454d8af002dfb76a29013f7cc0e"
+  },
+  "triplets/triplet-010/nuisance_keep-exo-rgb.webp": {
+   "bytes": 14074,
+   "sha256": "a22134250182b7ec9e69411f3d543040504ecaaa76c616911c26a0f0d060b76b"
+  },
+  "triplets/triplet-010/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11642,
+   "sha256": "dffe91af1d6eb6b0c4cf58c4c13577ce43bb2454d8af002dfb76a29013f7cc0e"
+  },
+  "triplets/triplet-010/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22082,
+   "sha256": "39c54c7ea6cf651dc8761195840c31f452b5eda3fa8d67cc0369b938325dbdab"
+  },
+  "triplets/triplet-010/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 20196,
+   "sha256": "885b0083328b6ea64ec0dd19dc49c9ee80ea1fe64d8333aacd6d73e91ef8b1cd"
+  },
+  "triplets/triplet-010/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22082,
+   "sha256": "39c54c7ea6cf651dc8761195840c31f452b5eda3fa8d67cc0369b938325dbdab"
+  },
+  "triplets/triplet-011/changes.json": {
+   "bytes": 456,
+   "sha256": "8f9c5e2884fa6e0b09f3e63d6bf4164f58354b3d74be9b5a4efa61b526a12d62"
+  },
+  "triplets/triplet-011/critical_flip-exo-depth.webp": {
+   "bytes": 10718,
+   "sha256": "3c60dbe461377dd112cf817a4df9689d450fce4627ec1119ff95f0f0c04a9cb1"
+  },
+  "triplets/triplet-011/critical_flip-exo-rgb.webp": {
+   "bytes": 12722,
+   "sha256": "9301afbe07c454c79f8b10d461f1be93321e1a82df6d9e2d0920a030c80f630c"
+  },
+  "triplets/triplet-011/critical_flip-exo-segmentation.webp": {
+   "bytes": 11036,
+   "sha256": "5fd1f292e69b909f09149dc8cb56905cac550281c685e7d6a6b94a5ab0732b67"
+  },
+  "triplets/triplet-011/critical_flip-wrist-depth.webp": {
+   "bytes": 21396,
+   "sha256": "10972caa2153d63a6875feecce57e6f0c658df092a48280c3e884de41d38fca2"
+  },
+  "triplets/triplet-011/critical_flip-wrist-rgb.webp": {
+   "bytes": 17846,
+   "sha256": "c85304a48f5c18ca925fb778a3803da9d8730db8d329ac725fd01562796796bc"
+  },
+  "triplets/triplet-011/critical_flip-wrist-segmentation.webp": {
+   "bytes": 21546,
+   "sha256": "dfcd076b93437a98e609122d9277dc2858df7a05c07e875a15300ad0ba47b7b7"
+  },
+  "triplets/triplet-011/nuisance_keep-exo-depth.webp": {
+   "bytes": 11734,
+   "sha256": "85e836d4e6d57513f410e27955f75be816cfa69ec5a4e1657618d13bc3f1c83f"
+  },
+  "triplets/triplet-011/nuisance_keep-exo-rgb.webp": {
+   "bytes": 13854,
+   "sha256": "b530e30b4946a6e513591eeccfbbf5612e312ccfc293d261512bfa84e00d2649"
+  },
+  "triplets/triplet-011/nuisance_keep-exo-segmentation.webp": {
+   "bytes": 11734,
+   "sha256": "85e836d4e6d57513f410e27955f75be816cfa69ec5a4e1657618d13bc3f1c83f"
+  },
+  "triplets/triplet-011/nuisance_keep-wrist-depth.webp": {
+   "bytes": 22290,
+   "sha256": "f10ecd941a61dde224b451930d5134b77d8819605249e299433bbafb49fd48b8"
+  },
+  "triplets/triplet-011/nuisance_keep-wrist-rgb.webp": {
+   "bytes": 19968,
+   "sha256": "028651c59af90d3b5db1837b99361d0f45cad11c7e2180242eb528d571efa5e2"
+  },
+  "triplets/triplet-011/nuisance_keep-wrist-segmentation.webp": {
+   "bytes": 22290,
+   "sha256": "f10ecd941a61dde224b451930d5134b77d8819605249e299433bbafb49fd48b8"
+  }
+ }
+}
