@@ -1,0 +1,7 @@
+{"case_id": "triplet-000-base", "answer": "B", "answer_index": 3, "variant": "base", "triplet_id": "triplet-000", "route": "wrist_horizontal_order"}
+{"case_id": "triplet-000-critical_flip", "answer": "A", "answer_index": 0, "variant": "critical_flip", "triplet_id": "triplet-000", "route": "wrist_horizontal_order"}
+{"case_id": "triplet-000-nuisance_keep", "answer": "B", "answer_index": 3, "variant": "nuisance_keep", "triplet_id": "triplet-000", "route": "wrist_horizontal_order"}
+{"case_id": "triplet-003-base", "answer": "A", "answer_index": 1, "variant": "base", "triplet_id": "triplet-003", "route": "world_height_order"}
+{"case_id": "triplet-003-critical_flip", "answer": "B", "answer_index": 0, "variant": "critical_flip", "triplet_id": "triplet-003", "route": "world_height_order"}
+{"case_id": "triplet-003-nuisance_keep", "answer": "A", "answer_index": 1, "variant": "nuisance_keep", "triplet_id": "triplet-003", "route": "world_height_order"}
+{"case_id": "occluded-001", "answer": "CANNOT_DETERMINE", "answer_index": 3, "variant": "unanswerable_occluded", "triplet_id": null, "route": "occluded_world_height_order"}

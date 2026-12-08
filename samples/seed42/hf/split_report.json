@@ -1,0 +1,43 @@
+{
+  "source": "site/evidence/workspace.json",
+  "fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "salt": "physiologic-3d-v1",
+  "leakage_problems": [],
+  "splits": {
+    "train": {
+      "cases": 26,
+      "groups": [
+        "occluded-000",
+        "occluded-003",
+        "triplet-001",
+        "triplet-002",
+        "triplet-004",
+        "triplet-005",
+        "triplet-006",
+        "triplet-007",
+        "triplet-008",
+        "triplet-009"
+      ]
+    },
+    "validation": {
+      "cases": 7,
+      "groups": [
+        "occluded-002",
+        "triplet-010",
+        "triplet-011"
+      ]
+    },
+    "test": {
+      "cases": 7,
+      "groups": [
+        "occluded-001",
+        "triplet-000",
+        "triplet-003"
+      ]
+    }
+  }
+}

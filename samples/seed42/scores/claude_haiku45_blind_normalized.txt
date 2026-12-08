@@ -1,0 +1,27 @@
+Accuracy: 16/160 = 0.100 (95% Wilson 0.062 to 0.156)
+
+By variant:
+  base                             0/48 = 0.000 (95% Wilson 0.000 to 0.074)
+  critical_flip                    0/48 = 0.000 (95% Wilson 0.000 to 0.074)
+  nuisance_keep                    0/48 = 0.000 (95% Wilson 0.000 to 0.074)
+  unanswerable_occluded            16/16 = 1.000 (95% Wilson 0.806 to 1.000)
+
+By route:
+  occluded_world_height_order      16/16 = 1.000 (95% Wilson 0.806 to 1.000)
+  world_height_order               0/72 = 0.000 (95% Wilson 0.000 to 0.051)
+  wrist_horizontal_order           0/72 = 0.000 (95% Wilson 0.000 to 0.051)
+
+Triplet consistency (48 complete triplet runs, 0 incomplete):
+  all three correct                0/48 = 0.000 (95% Wilson 0.000 to 0.074)
+  flips on flip, holds on lighting 0/48 = 0.000 (95% Wilson 0.000 to 0.074)
+
+Hidden-ball puzzles: abstained 16/16 = 1.000 (95% Wilson 0.806 to 1.000); guessed A or B 0; other or invalid 0
+False abstention on answerable puzzles: 144/144 = 1.000 (95% Wilson 0.974 to 1.000)
+
+Invalid answers: 0; unknown case IDs: 0; key cases with no prediction: 0
+Answer distribution: {'CANNOT_DETERMINE': 160}
+
+Check against stored runner metrics:
+  accuracy                       match  ours [16, 160] stored [16, 160]  (results/frontier_claude_haiku45_40case/fence_sensitivity.json)
+  occluded_explicit_abstention   match  ours [16, 16] stored [16, 16]  (results/frontier_claude_haiku45_40case/fence_sensitivity.json)
+  valid_json_rate                match  ours [160, 160] stored [160, 160]  (results/frontier_claude_haiku45_40case/fence_sensitivity.json)

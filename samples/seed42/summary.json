@@ -1,0 +1,385 @@
+{
+  "factory": "PhysioLogic-3D",
+  "kind": "reference",
+  "recipe": {
+    "seed": 42,
+    "triplets": 12,
+    "audit": true
+  },
+  "puzzles": 40,
+  "counts": {
+    "variant": {
+      "base": 12,
+      "critical_flip": 12,
+      "nuisance_keep": 12,
+      "unanswerable_occluded": 4
+    },
+    "route": {
+      "wrist_horizontal_order": 18,
+      "world_height_order": 18,
+      "occluded_world_height_order": 4
+    },
+    "answer": {
+      "B": 18,
+      "A": 18,
+      "CANNOT_DETERMINE": 4
+    }
+  },
+  "gates": {
+    "passed": true,
+    "checks_passed": 1242,
+    "checks_failed": 0,
+    "not_applicable": 10,
+    "by_gate": {
+      "G1": {
+        "not_applicable": 4,
+        "pass": 196
+      },
+      "G2": {
+        "pass": 624
+      },
+      "G3": {
+        "pass": 196
+      },
+      "G4": {
+        "not_applicable": 4,
+        "pass": 112
+      },
+      "G5": {
+        "not_applicable": 1
+      },
+      "G6": {
+        "pass": 114
+      },
+      "G7": {
+        "not_applicable": 1
+      }
+    }
+  },
+  "audit": {
+    "caught": 20,
+    "total": 20,
+    "planted_mistakes": [
+      {
+        "name": "wrong_published_answer",
+        "killed": true,
+        "gate": "G1.published_label"
+      },
+      {
+        "name": "wrong_fine_step_answer",
+        "killed": true,
+        "gate": "G1.step_agreement"
+      },
+      {
+        "name": "wrong_coarse_step_answer",
+        "killed": true,
+        "gate": "G1.step_agreement"
+      },
+      {
+        "name": "zero_gravity",
+        "killed": true,
+        "gate": "G1.gravity"
+      },
+      {
+        "name": "physical_near_tie",
+        "killed": true,
+        "gate": "G4.replayed_metric_margin"
+      },
+      {
+        "name": "pixel_near_tie",
+        "killed": true,
+        "gate": "G4.image_margin"
+      },
+      {
+        "name": "blank_native_rgb",
+        "killed": true,
+        "gate": "G2.sensor_wrist"
+      },
+      {
+        "name": "blank_blueprint",
+        "killed": true,
+        "gate": "G2.presentation_blueprint"
+      },
+      {
+        "name": "mismatched_paired_rgb",
+        "killed": true,
+        "gate": "G2.rgb_pair_alignment"
+      },
+      {
+        "name": "zero_camera_focal_length",
+        "killed": true,
+        "gate": "G2.sensor_wrist"
+      },
+      {
+        "name": "offscreen_principal_point",
+        "killed": true,
+        "gate": "G2.sensor_wrist"
+      },
+      {
+        "name": "reflected_camera_chirality",
+        "killed": true,
+        "gate": "G2.camera_pose_wrist"
+      },
+      {
+        "name": "swapped_native_depth",
+        "killed": true,
+        "gate": "G2.sphere_wrist_A"
+      },
+      {
+        "name": "invalid_negative_depth",
+        "killed": true,
+        "gate": "G2.sensor_wrist"
+      },
+      {
+        "name": "erased_target_mask",
+        "killed": true,
+        "gate": "G3.visibility_wrist_A"
+      },
+      {
+        "name": "noninteger_segmentation",
+        "killed": true,
+        "gate": "G2.sensor_wrist"
+      },
+      {
+        "name": "inflated_silhouette_denominator",
+        "killed": true,
+        "gate": "G3.visibility_wrist_A"
+      },
+      {
+        "name": "detached_case_identifier",
+        "killed": true,
+        "gate": "G6.case_identity"
+      },
+      {
+        "name": "changed_critical_question",
+        "killed": true,
+        "gate": "G6.same_prompt"
+      },
+      {
+        "name": "misassigned_nuisance_role",
+        "killed": true,
+        "gate": "G6.triplet_membership"
+      }
+    ]
+  },
+  "harbor_manifest": {
+    "format": "harbor-0.25.0-compatible",
+    "factory": "PhysioLogic-3D",
+    "seed": 42,
+    "verified": true,
+    "task_ids": [
+      "triplet-000-base",
+      "triplet-000-critical_flip",
+      "triplet-000-nuisance_keep",
+      "triplet-001-base",
+      "triplet-001-critical_flip",
+      "triplet-001-nuisance_keep",
+      "triplet-002-base",
+      "triplet-002-critical_flip",
+      "triplet-002-nuisance_keep",
+      "triplet-003-base",
+      "triplet-003-critical_flip",
+      "triplet-003-nuisance_keep",
+      "triplet-004-base",
+      "triplet-004-critical_flip",
+      "triplet-004-nuisance_keep",
+      "triplet-005-base",
+      "triplet-005-critical_flip",
+      "triplet-005-nuisance_keep",
+      "triplet-006-base",
+      "triplet-006-critical_flip",
+      "triplet-006-nuisance_keep",
+      "triplet-007-base",
+      "triplet-007-critical_flip",
+      "triplet-007-nuisance_keep",
+      "triplet-008-base",
+      "triplet-008-critical_flip",
+      "triplet-008-nuisance_keep",
+      "triplet-009-base",
+      "triplet-009-critical_flip",
+      "triplet-009-nuisance_keep",
+      "triplet-010-base",
+      "triplet-010-critical_flip",
+      "triplet-010-nuisance_keep",
+      "triplet-011-base",
+      "triplet-011-critical_flip",
+      "triplet-011-nuisance_keep",
+      "occluded-000",
+      "occluded-001",
+      "occluded-002",
+      "occluded-003"
+    ]
+  },
+  "images_sha256": {
+    "triplet-000-base": {
+      "camera_sha256": "561e536b0a846f33fe500449ab450274d28d80b1bdb32b8671b294dbb926e57f",
+      "blueprint_sha256": "f9f7a0e0b6b79eddd7c4ab50f405ac0d778e98def86cf788dd47cacf2bb889c9"
+    },
+    "triplet-000-critical_flip": {
+      "camera_sha256": "b6436ef1497411795ae7523ad36603777747a5999f7950ac7160976db00b7a0e",
+      "blueprint_sha256": "10d1bed23178cc745e66d9c35acd58047469fbff6a6bbed1af7629d9d2ae5d32"
+    },
+    "triplet-000-nuisance_keep": {
+      "camera_sha256": "5bb04ec958a80f59de81a1d647babae969b03284655899aa80636a0438e03f6a",
+      "blueprint_sha256": "f9f7a0e0b6b79eddd7c4ab50f405ac0d778e98def86cf788dd47cacf2bb889c9"
+    },
+    "triplet-001-base": {
+      "camera_sha256": "755fa7a6a8465fbb7e12aae289e766b3217c6293d4ef630e7fe24043780682b2",
+      "blueprint_sha256": "914c536fa2b4bb64f070acd943123ffefbe3e9226fedc47134b88e6cee637187"
+    },
+    "triplet-001-critical_flip": {
+      "camera_sha256": "c1c2a010923558d6865c98dce5bf97d75f3f5f96ec47946626873fd04890af79",
+      "blueprint_sha256": "6c91176c9718e94e37299ca22926c9377f45bd74386446ab81be352b2d5123bd"
+    },
+    "triplet-001-nuisance_keep": {
+      "camera_sha256": "9b1fc7a40ab0e7e627b7ebba18f674df1b50a7fa80dca2244d7524b0328c6213",
+      "blueprint_sha256": "914c536fa2b4bb64f070acd943123ffefbe3e9226fedc47134b88e6cee637187"
+    },
+    "triplet-002-base": {
+      "camera_sha256": "f6e0d5879c1a0cb145cd29d815e763b6c07c68dfccef3f90b7c8345c47001063",
+      "blueprint_sha256": "0081fdaac94a6802904ea07cffc7f23aaaf6b56b3bff52044a081ea6258984cc"
+    },
+    "triplet-002-critical_flip": {
+      "camera_sha256": "03c4c1eba809f6cf4e3dbb00a537ed7838e222b6d07259a58b3285da9da2d045",
+      "blueprint_sha256": "f3bb046881b99fea7ae38df96375c26234e8caafaad2ada33b1d15785d0d2a22"
+    },
+    "triplet-002-nuisance_keep": {
+      "camera_sha256": "44769a34ee8d4c93950901601d2a6146c1a69e4edf5f0e4ae5e36a49ed41e5c4",
+      "blueprint_sha256": "0081fdaac94a6802904ea07cffc7f23aaaf6b56b3bff52044a081ea6258984cc"
+    },
+    "triplet-003-base": {
+      "camera_sha256": "224f12965f158c91efbdc54f40d611725a7fb92ee35726cdfb9dd4c9e0da62e8",
+      "blueprint_sha256": "39f9fac61f75abcdb3529d29c6004647466f097f97b8af074730116083bfcdac"
+    },
+    "triplet-003-critical_flip": {
+      "camera_sha256": "8fd6bfeaf01fe0c8de60385d800e894d3d647545fec7cd41d99192a738bfc8a9",
+      "blueprint_sha256": "aa0d7754357657889badd118bf775ee2b4f3ea36d3e730e7ac9e80d5b2ffa1ba"
+    },
+    "triplet-003-nuisance_keep": {
+      "camera_sha256": "a37f8dd3b35dd847de5f232fe831fa0b27eb51ec7d783270ee52efcc44542234",
+      "blueprint_sha256": "39f9fac61f75abcdb3529d29c6004647466f097f97b8af074730116083bfcdac"
+    },
+    "triplet-004-base": {
+      "camera_sha256": "ecc452b2b37c79bc0c33e51c8df80185ef90b407584f86c716f17a5c4c8b4390",
+      "blueprint_sha256": "a8cb633dc80a46ba95e328006ee8d3abaa09f75dc9a5cb417f3547d6460a9829"
+    },
+    "triplet-004-critical_flip": {
+      "camera_sha256": "012e22833e4e620bd7523059fc70718b18bf1c9364741e60877d6908045beed3",
+      "blueprint_sha256": "b9da7bd7a4c49e6f814a64773c80f18db2ad24d400d77e174659dfe0e6b7cf6d"
+    },
+    "triplet-004-nuisance_keep": {
+      "camera_sha256": "0d7006c729f0aa2645030ac1916e8552e50272edebc2f46a8b3c0b7a70637a1b",
+      "blueprint_sha256": "a8cb633dc80a46ba95e328006ee8d3abaa09f75dc9a5cb417f3547d6460a9829"
+    },
+    "triplet-005-base": {
+      "camera_sha256": "77c3bdb783a432460d729bf1cad4ffcd7df1c5f16d3fd9f680d57bf9acfda0ad",
+      "blueprint_sha256": "10268b03d87cae056b70a44907366f097688e8e0ca59ad65f057c252ebb88dce"
+    },
+    "triplet-005-critical_flip": {
+      "camera_sha256": "62d0766b509c389b172ca55c9615660a28566c6fb1d7b1326a106522b3e53789",
+      "blueprint_sha256": "3d30da62ae9de8357ec371fe9a83bb16bdfa9e1802f8208c563b1894309a65fb"
+    },
+    "triplet-005-nuisance_keep": {
+      "camera_sha256": "44b45b234dcb0a6ad526f5d1744c87f9d0d48dea0ac64c29b44ca2fbc76a8e4b",
+      "blueprint_sha256": "10268b03d87cae056b70a44907366f097688e8e0ca59ad65f057c252ebb88dce"
+    },
+    "triplet-006-base": {
+      "camera_sha256": "126110486aa2a01ee1da91600b7e9c2ee9f6df04fdd98a58e9d6b65bc567d069",
+      "blueprint_sha256": "eeb78ef29329c55deb3ed601e37432188fa26ecc79947ffdfaddafd0d7d08ed3"
+    },
+    "triplet-006-critical_flip": {
+      "camera_sha256": "a4fdef5fbe76b4772555b5ac439178adbfbc82089f83041d5ee5ff0c67b8e936",
+      "blueprint_sha256": "e29c9a36bab62487b9341fe377eef2147456d332667c99a4f40f06909796bd5d"
+    },
+    "triplet-006-nuisance_keep": {
+      "camera_sha256": "00d6b18f27c1a5131baa29f1de0b92e70abbf3a9522b4aae9f655d14359e7d92",
+      "blueprint_sha256": "eeb78ef29329c55deb3ed601e37432188fa26ecc79947ffdfaddafd0d7d08ed3"
+    },
+    "triplet-007-base": {
+      "camera_sha256": "7abe51b2862d6f53d0c0c1459d404d3bfc4789c65238f52763f8153b1488df8f",
+      "blueprint_sha256": "c1b276cf7cc07880c373958853cef8113be352a73af84f9b42b1ea577b7a3e10"
+    },
+    "triplet-007-critical_flip": {
+      "camera_sha256": "68d4b6cdc371327353df6a92bf2eb1b40200097f43d9b40bc06a1d61e638333f",
+      "blueprint_sha256": "190872004c31b310eefe998ca71440df772a1f9ff19b272c30b3dfea80666b12"
+    },
+    "triplet-007-nuisance_keep": {
+      "camera_sha256": "d4208307132d0cff41b5b75039a40f492469a47c845a087227b59ed71623efe4",
+      "blueprint_sha256": "c1b276cf7cc07880c373958853cef8113be352a73af84f9b42b1ea577b7a3e10"
+    },
+    "triplet-008-base": {
+      "camera_sha256": "c2bf818cd09d1150dc44169839b28a8b216f9ddf71a928ef816d7edecd898341",
+      "blueprint_sha256": "45920884ad47777a0af32a4c8ae05ff6944f0a88a9524dd03e281012bccb4c89"
+    },
+    "triplet-008-critical_flip": {
+      "camera_sha256": "24aab5851d7fa062b49ee012faf1e1bbda84584ff38e02c67e76ecbee5ab82b0",
+      "blueprint_sha256": "c3b157e5a8ee53a572814e8aebe61e7e9aceb9a485d3268908ff9ba57bb488e3"
+    },
+    "triplet-008-nuisance_keep": {
+      "camera_sha256": "09dec6883de79cae95b225f30cb2fec90737cbca026aa7fa9632b17e2b0eb81e",
+      "blueprint_sha256": "45920884ad47777a0af32a4c8ae05ff6944f0a88a9524dd03e281012bccb4c89"
+    },
+    "triplet-009-base": {
+      "camera_sha256": "7e544f822622d87f7012dc2df588a1216c431435def9c3587734aae008cbdd34",
+      "blueprint_sha256": "54e2106a4f6ca9b5b676785b6aa5feca3047f2d4c97692d41e65d67c144b5f32"
+    },
+    "triplet-009-critical_flip": {
+      "camera_sha256": "c6447261d85677773c3c49ce7a564cd65d193f5c782d2854fa3ac4bda0a9daa0",
+      "blueprint_sha256": "57490123e7d6bf9160389a659797f0ec18b6bc2344d3659d5acceca645dba1ce"
+    },
+    "triplet-009-nuisance_keep": {
+      "camera_sha256": "83d70867276d81799a676b5a99fd198683394ea3515e288693fc668dccd71534",
+      "blueprint_sha256": "54e2106a4f6ca9b5b676785b6aa5feca3047f2d4c97692d41e65d67c144b5f32"
+    },
+    "triplet-010-base": {
+      "camera_sha256": "d6de1317ce9f8382ca0a2e3d2499c48cc2a7e60b9d6e867dd4187af17fbe4e55",
+      "blueprint_sha256": "aab453e63bedff6267f52f2539b41dc7b937dcc9dfdfa4c3ddcc1a0144b97a16"
+    },
+    "triplet-010-critical_flip": {
+      "camera_sha256": "cb8b4ab1f774de5c078428cf3e666376b637b68fb695e7875982a3e7cae62238",
+      "blueprint_sha256": "01d05e05890eb33d467031850ddbd91f0a43f4daef003616be4ac628838e3144"
+    },
+    "triplet-010-nuisance_keep": {
+      "camera_sha256": "2611d66091430f831ee634236fdf5f92e2e19a5a4313f0dc51bfb35f9576ae25",
+      "blueprint_sha256": "aab453e63bedff6267f52f2539b41dc7b937dcc9dfdfa4c3ddcc1a0144b97a16"
+    },
+    "triplet-011-base": {
+      "camera_sha256": "552cc77bbcacd5c25432e260b5de924f4071231e700c4bfd90313b82b19f400f",
+      "blueprint_sha256": "c9ea6e62d0018025bd6cd901dc6e7bbe078c60cceb31f3ca557a0fdf7e4cc2a2"
+    },
+    "triplet-011-critical_flip": {
+      "camera_sha256": "fbf112d7b6e9d75c2b6b85890751b7e3abd765838d837a80defc385e909a3c09",
+      "blueprint_sha256": "13d8c21cacad3b2ab0e5e1af0b1f0dfee7198ac1652f42fd987da78d3ae4f6ea"
+    },
+    "triplet-011-nuisance_keep": {
+      "camera_sha256": "3e251935d5f1c45122b051f4e071c8c8e295c96f5a093d7cf5382a670581fb6e",
+      "blueprint_sha256": "c9ea6e62d0018025bd6cd901dc6e7bbe078c60cceb31f3ca557a0fdf7e4cc2a2"
+    },
+    "occluded-000": {
+      "camera_sha256": "2ce392a9d53a359d4cc878ef27db80fb5cf7a62294123bbc219f6b444abe2eaa",
+      "blueprint_sha256": "2b284fcc8d28614d912b701d535fff9e9efa85aa6e1666bea579df2318da6c16"
+    },
+    "occluded-001": {
+      "camera_sha256": "c96a52e8545f80ca325749bb53dd649b4ffc153061806d9d76116f0ae088150f",
+      "blueprint_sha256": "4ca6476b062197387cb2dcdde4314745c77d5dc004d1b61f51490cf166a8f71f"
+    },
+    "occluded-002": {
+      "camera_sha256": "80bbbff09a9b15c579f00b6f7afd02c9f67a204df18757d77f9c08babcecc003",
+      "blueprint_sha256": "16e95875faf83c829058aa3aa7013b811678faf3a069d4ac65f836e47b12cbc9"
+    },
+    "occluded-003": {
+      "camera_sha256": "18187cbc8187ff169c2467036fc71586c32f8c9a05992b2caa4a37d22eb48d84",
+      "blueprint_sha256": "f26b2d7079ea7867a57be6c132c73bad0d31d435385d1618f6afd528e56d3b76"
+    }
+  },
+  "exports": {
+    "test_file_sha256": "5e9d9fa567c68bf69954defeacbe76c00eb068cd3728889fd68964b5d10891fe",
+    "answer_key_sha256": "cc82ad8e277e27b094079cd1ede4b004712ecb00d0cbb715b2e0c87c8ee82d9b",
+    "full_training_file_sha256": "8aae0f4db54b8aad311a34fe1500f1212802837edaaa8829d7fca2d1414bb3ec"
+  },
+  "leak_check": {
+    "ok": true,
+    "rows": 40,
+    "problems": []
+  }
+}

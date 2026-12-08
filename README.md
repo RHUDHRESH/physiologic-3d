@@ -7,7 +7,7 @@
 **Innodata AI Hackathon 2026 | Track 2: Visual Task Factory | *Beyond the Caption* for Physical AI**
 
 [![Open In Colab](https://img.shields.io/badge/Open_in_Colab-Zero--Docker_Live_Demo-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)
-[![Live Showcase](https://img.shields.io/badge/Live_Web_Demo-5--Chapter_Showcase_+_Quiz-0284C7?style=for-the-badge)](https://rhudhresh.github.io/physiologic-3d/)
+[![Live Factory](https://img.shields.io/badge/Live_Web_Demo-Visual_Task_Factory-0284C7?style=for-the-badge)](https://rhudhresh.github.io/physiologic-3d/)
 [![Interactive Pitch Deck](https://img.shields.io/badge/Live_Pitch_Deck-10_Interactive_Slides-0EA5E9?style=for-the-badge)](https://rhudhresh.github.io/physiologic-3d/deck.html)
 [![CI Verification](https://img.shields.io/github/actions/workflow/status/RHUDHRESH/physiologic-3d/ci.yml?style=for-the-badge&label=CI%20Proof%20%26%20Tests)](https://github.com/RHUDHRESH/physiologic-3d/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-15803D?style=for-the-badge)](LICENSE)
@@ -15,6 +15,33 @@
 [See the Demo](#see-the-live-demo) · [How It Works (4 Pictures)](#the-core-test-revise-preserve-or-abstain) · [Zero-Randomness Proof](#deterministic-engineering-and-testing-0-ai-generated) · [Our Evaluations](#our-evaluations-what-we-tested-and-what-we-caught) · [Innodata Rubric](#innodata-judging-rubric-alignment-100-mapped) · [Run in Colab](#run-it-yourself-zero-docker-google-colab) · [Files](#repository-structure-and-documentation)
 
 </div>
+
+## How this answers the brief
+
+Challenge 02, Visual Task Factory: generate visual tasks, verify the answers independently, and use them to show where multimodal models succeed or struggle.
+
+| The brief asks for | Where it is | Live feature |
+|---|---|---|
+| 1. A pipeline that generates synthetic images and visual questions | [`proof/generate.py`](proof/generate.py) builds MuJoCo scenes, renders two camera views and a blueprint, and writes the question and shuffled choices | Factory page ([`site/index.html`](site/index.html)): pick a seed, build a batch through [`api/mujoco.js`](api/mujoco.js) |
+| 2. Verified answers to evaluate model responses | [`validator/gates.py`](validator/gates.py) re-checks every answer by physics replay at 2 ms and 1 ms and by an independent re-measurement from depth and segmentation ([`validator/sensor_geometry.py`](validator/sensor_geometry.py)); [`validator/mutation_audit.py`](validator/mutation_audit.py) plants mistakes to test the checker. Seed 42: 1,242 checks passed, 0 failed ([`results/proof_gate_report.json`](results/proof_gate_report.json)); 20 of 20 planted mistakes caught ([`results/proof_mutation_report.json`](results/proof_mutation_report.json)) | Check report and planted-mistake audit under every batch; "Recipe and rebuild" lists the fixed thresholds |
+| 3. A testing framework that shows where models succeed or struggle | [`scripts/score_answers.py`](scripts/score_answers.py) scores any model's answers by variant, question family and triplet, with abstention on unanswerable puzzles; recorded runs in [`results/frontier_claude_sonnet46_40case/`](results/frontier_claude_sonnet46_40case/) and [`results/frontier_claude_haiku45_40case/`](results/frontier_claude_haiku45_40case/). Example: Claude Sonnet 4.6 with camera images scores 40/48 on base scenes but 25/48 when one thing changes so the answer flips ([`samples/seed42/scores/`](samples/seed42/scores/)) | "How real AI models score" on the example batch; "Ask model" on any puzzle |
+
+| Scoring criterion | Evidence |
+|---|---|
+| Working implementation (25%) | Factory page and engine; local rebuild `MUJOCO_GL=egl python -m proof.generate --output out --seed 42 --triplets 12`; five downloads (test file without answers, answer key, full training file, Harbor bundle, summary) from [`site/modules/exports.js`](site/modules/exports.js) |
+| Accuracy and validation (25%) | Gate and mutation reports above; [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md); the scorer reproduces the stored accuracy of all four recorded model runs exactly ([`tests/test_score_and_hf.py`](tests/test_score_and_hf.py)) |
+| Meaningful variation (20%) | Each scene comes as a triplet (original, one physical change that flips the answer, lighting-only change that keeps it) plus hidden-ball puzzles whose only right answer is CANNOT_DETERMINE; parameter spec in [`docs/DATA_SCIENTIST_GUIDE.md`](docs/DATA_SCIENTIST_GUIDE.md#3-parameter-spec); measured distributions in [`samples/seed42/hf/DATASET_CARD.md`](samples/seed42/hf/DATASET_CARD.md) |
+| Originality and engineering (15%) | Answers checked by a second, independent method instead of the generator's own metadata; the checker is itself tested with planted mistakes; unanswerable puzzles are proved unanswerable by building a second scene with the opposite answer and identical pictures |
+| Practical impact and clarity (15%) | Leak-checked test file and separate answer key, Hugging Face export with triplet-safe splits ([`scripts/to_hf_dataset.py`](scripts/to_hf_dataset.py)), Harbor tasks, and a [data scientist guide](docs/DATA_SCIENTIST_GUIDE.md) |
+
+Submission checklist
+
+- [x] Source code: this repository ([`proof/`](proof/), [`validator/`](validator/), [`evaluator/`](evaluator/), [`scripts/`](scripts/), [`site/`](site/))
+- [x] Setup instructions: [Run it yourself](#run-it-yourself-zero-docker-google-colab), [`proof/README.md`](proof/README.md), [`JUDGES_START_HERE.md`](JUDGES_START_HERE.md)
+- [x] Sample outputs: [`samples/seed42/`](samples/seed42/), the 40-puzzle pack [`results/proof_seed42_release/`](results/proof_seed42_release/), Harbor tasks [`judges/harbor_sample/`](judges/harbor_sample/)
+- [x] Validation evidence: [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md), [`results/proof_gate_report.json`](results/proof_gate_report.json), [`results/proof_mutation_report.json`](results/proof_mutation_report.json), [`tests/`](tests/)
+- [x] Technical explanation: [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md)
+
 
 <p align="center">
   <img src="figures/physiologic3d_demo_walkthrough.gif" alt="Auto-playing 8-frame walkthrough of PhysioLogic-3D showing Seed 42 Base, Critical Flip, Nuisance Keep, Occluded CANNOT_DETERMINE, Gate G2 Optical Depth Back-Projection, 20/20 Mutation Kill Matrix, and QLoRA Stack Collapse Heatmap" width="96%">
@@ -36,7 +63,7 @@ Vision-Language Models (VLMs), Vision-Language-Action (VLA) policies, and World 
 
 ## See the Live Demo
 
-Try it right now with zero installs via our **[Live 5-Chapter Judge Showcase & Beat-the-VLM Quiz](https://rhudhresh.github.io/physiologic-3d/)**, step through our **[Live 10-Slide Interactive Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**, or launch the **[1-Click Google Colab Live Proof Lab](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** to generate new seeds and run the 20/20 corruption audit live.
+Try it right now with zero installs via the **[Live Visual Task Factory](https://rhudhresh.github.io/physiologic-3d/)** (the 5-Chapter Judge Showcase and Beat-the-VLM Quiz are served by `demo/server.py` at `/showcase`), step through our **[Live 10-Slide Interactive Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**, or launch the **[1-Click Google Colab Live Proof Lab](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** to generate new seeds and run the 20/20 corruption audit live.
 
 ### Interactive Geometry Proof Lab (`demo/server.py` → `/`)
 Type any seed to synthesize a fresh counterfactual triplet and occluded case on the fly, toggle **Exocentric/Wrist 3D views** against **2D Plan/Elevation Blueprints**, inspect the **independent depth and segmentation measurements**, and click **Run corruption audit** to watch all 20 verifier self-tests execute live.
@@ -82,7 +109,7 @@ Across **all 144 independent sphere fits** (36 visible cases × 2 cameras × 2 m
 - **Optical-vs-Physics 3D precision**: median error **`0.074 mm`**, worst-case max **`0.103 mm`**.
 - **Dual-timestep MuJoCo convergence (`2 ms` vs `1 ms`)**: max position delta **`6.8 µm`**.
 - **Gate `G4` zero-ambiguity separation**: smallest margin in the pack is **`49.0 mm`** (nearly double the `25.0 mm` hard floor; zero near-ties).
-- **Automated testing & verification receipts**: **`1,242 / 1,242`** gate assertions passed (`0` failed), **`30 / 30`** automated unit tests passing on GitHub Actions CI + Google Colab, **`47.96 s`** live Colab Free CPU replay (`29.76 s` Docker CPU), and **Harbor 0.25.0** verified at **Oracle `1.0` / No-Op `0.0`** across 12 tasks.
+- **Automated testing & verification receipts**: **`1,242 / 1,242`** gate assertions passed (`0` failed), the unit tests in `tests/` (run by GitHub Actions CI on every push), **`47.96 s`** live Colab Free CPU replay (`29.76 s` Docker CPU), and **Harbor 0.25.0** verified at **Oracle `1.0` / No-Op `0.0`** across 12 tasks.
 
 <p align="center">
   <img src="figures/determinism_and_ci_verification_board.png" alt="4-panel deterministic engineering proof board showing 144-fit optical error histogram (0.074mm median, 0.103mm max), Gate G4 separation margins (49.0mm min vs 25mm floor), 1,242 passed gate assertions, and CI/Colab/Docker/Harbor verification receipts" width="98%">
@@ -100,8 +127,8 @@ Passing a static checklist is easy if the checker is buggy. We attack our own va
 ## Our Evaluations: What We Tested and What We Caught
 
 We built three strictly seed-isolated suites (**3,540 audited rows total**) so training, evaluation, and verification claims never leak into one another:
-1. **40-Case Geometric Proof Kernel**: 12 matched counterfactual triplets + 4 dual-world occluded cases (Seeds `200k–210k`), certified by `G1–G7` optical back-projection and `20/20` mutation kills.
-2. **2,000-Scene Four-Pillar Physical AI Benchmark**: `500` held-out evaluation scenes (`0k–100k`) + `1,500` SFT scenes (`100k–110k`), `46/46` dataset audit checks passed, TF-IDF prompt diversity `p99 = 0.7027 < 0.72`.
+1. **40-Case Geometric Proof Kernel**: 12 matched counterfactual triplets + 4 dual-world occluded cases (triplet seeds from `200k`, occluded seeds from `400k`), certified by gates `G1–G4` and `G6` (`1,242` checks) and `20/20` mutation kills (`G7`).
+2. **2,000-Scene Four-Pillar Physical AI Benchmark**: `500` held-out evaluation scenes (seeds `10k–110k`) + `1,500` SFT scenes (seeds `0–10k`), `46/46` dataset audit checks passed, TF-IDF prompt diversity `p99 = 0.7027 < 0.72`.
 3. **1,500-Row Seed-Isolated RLVR Recovery Corpus**: `30/30` audit checks passed (`110k–130k`, `0` seed/frame collisions), including `375` Pillar-4 rollout rows with mm-precision signed world-frame recovery vectors and a deterministic bounded Euclidean RLVR reward scorer (`recovery_reward.py`).
 
 ### A. Paired Bootstrap Forest Plot, Shortcut Decomposition & Zero-Contamination Architecture
@@ -168,11 +195,11 @@ Across **Exo-to-Ego Wrist Frame** (`P1`), **Counterfactual Stack Contact Dynamic
 
 | Official Rubric Criterion | Weight | PhysioLogic-3D Verified Implementation | Machine-Readable Evidence |
 | :--- | :---: | :--- | :--- |
-| **1. Implementation and Repeatability** | **25%** | Seed-deterministic MuJoCo OSMesa factory regenerates **40 proof cases + 7-gate checks + 20/20 mutation audit** in **47.96 s live on Google Colab Free CPU** (**29.76 s** Docker CPU) with **zero benchmark contamination**; **30/30** unit tests passing on GitHub Actions CI; **Harbor 0.25.0** (`task.toml`, `instruction.md`, `tests/`, `solution/`) verified (**Oracle `1.0` / No-op `0.0`** on 12 tasks); FastAPI + Gradio live UIs. | [`results/colab_live_verification.json`](results/colab_live_verification.json) · [`judges/harbor_verification.json`](judges/harbor_verification.json) · [Live CI](https://github.com/RHUDHRESH/physiologic-3d/actions/workflows/ci.yml) |
-| **2. Validity and Validation Evidence** | **25%** | **Integrity by construction via dual-route verification**: fresh MuJoCo replay at **2 ms & 1 ms** (`G1`, `6.8 µm` max delta, `196` checks) cross-checked against **independent 3D optical sphere back-projection** (`G2`, `0.074 mm` median / `0.103 mm` max across `144` fits, `624` checks, zero simulator poses), visibility (`G3`, `196`), separation margins (`G4`, `49.0 mm` min, `112`), triplet integrity (`G6`, `114`), and **20/20 corruptions killed** (`G7`). Four-pillar corpus passes **46/46** checks; recovery corpus passes **30/30**. | [`results/proof_gate_report.json`](results/proof_gate_report.json) · [`results/proof_mutation_report.json`](results/proof_mutation_report.json) · [`data/dataset_audit.json`](data/dataset_audit.json) · [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md) |
+| **1. Working Implementation** | **25%** | Seed-deterministic MuJoCo OSMesa factory regenerates **40 proof cases + gate checks + 20/20 mutation audit** in **47.96 s live on Google Colab Free CPU** (**29.76 s** Docker CPU) with **zero benchmark contamination**; unit tests in `tests/` run by GitHub Actions CI; **Harbor 0.25.0** (`task.toml`, `instruction.md`, `tests/`, `solution/`) verified (**Oracle `1.0` / No-op `0.0`** on 12 tasks); FastAPI + Gradio live UIs. | [`results/colab_live_verification.json`](results/colab_live_verification.json) · [`judges/harbor_verification.json`](judges/harbor_verification.json) · [Live CI](https://github.com/RHUDHRESH/physiologic-3d/actions/workflows/ci.yml) |
+| **2. Accuracy & Validation** | **25%** | **Integrity by construction via dual-route verification**: fresh MuJoCo replay at **2 ms & 1 ms** (`G1`, `6.8 µm` max delta, `196` checks) cross-checked against **independent 3D optical sphere back-projection** (`G2`, `0.074 mm` median / `0.103 mm` max across `144` fits, `624` checks, zero simulator poses), visibility (`G3`, `196`), separation margins (`G4`, `49.0 mm` min, `112`), triplet integrity (`G6`, `114`), and **20/20 corruptions killed** (`G7`). Four-pillar corpus passes **46/46** checks; recovery corpus passes **30/30**. | [`results/proof_gate_report.json`](results/proof_gate_report.json) · [`results/proof_mutation_report.json`](results/proof_mutation_report.json) · [`data/dataset_audit.json`](data/dataset_audit.json) · [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md) |
 | **3. Meaningful Variation** | **20%** | **3,540 audited rows** across locked minimal-pair `base` / `critical_flip` / `nuisance_keep` triplets (**3D frame chirality** & height), dual-world byte-identical **epistemic occlusion**, paired **3D Camera + 2D Blueprint** modalities, and a **2,000-scene 4-pillar × 5-tier** Physical AI corpus (TF-IDF prompt diversity `p99 = 0.7027 < 0.72`). | [`results/proof_seed42_release/manifest.json`](results/proof_seed42_release/manifest.json) · [`figures/render_verification_grid.png`](figures/render_verification_grid.png) · [`figures/validator_funnel.png`](figures/validator_funnel.png) |
-| **4. Original Approach and Engineering Judgement** | **15%** | **Independent 3D optical auditing** breaks circular self-grading and eliminates **2D pixel-grid approximation error**; **counterworld replay** certifies `CANNOT_DETERMINE` mathematically; **4-rotation `CircularEval`** exposes placement bias; **Stack Majority-Shortcut Auditing** catches hidden silent failures instead of inflating headline accuracy. | [`validator/sensor_geometry.py`](validator/sensor_geometry.py) · [`validator/mutation_audit.py`](validator/mutation_audit.py) · [`results/qwen3b_constrained/stack_shortcut_audit.json`](results/qwen3b_constrained/stack_shortcut_audit.json) |
-| **5. Practical Impact and Communication** | **15%** | Closes the full **Physical AI / Embodied AI post-training lifecycle** (*eval → failure-mode analysis → targeted data mitigation → SFT/RLVR post-training → re-evaluation*) with `375` mm-precision signed recovery vectors + deterministic `recovery_reward.py`, plus a live 5-Chapter Showcase, Beat-the-VLM Quiz, and 10-Slide Web Pitch Deck. | [`PROOF_EDITION_REPORT.md`](PROOF_EDITION_REPORT.md) · [`SUBMISSION_REPORT.md`](SUBMISSION_REPORT.md) · [`docs/RECOVERY_CORPUS.md`](docs/RECOVERY_CORPUS.md) · [Live Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html) |
+| **4. Originality & Engineering** | **15%** | **Independent 3D optical auditing** breaks circular self-grading and eliminates **2D pixel-grid approximation error**; **counterworld replay** certifies `CANNOT_DETERMINE` mathematically; **4-rotation `CircularEval`** exposes placement bias; **Stack Majority-Shortcut Auditing** catches hidden silent failures instead of inflating headline accuracy. | [`validator/sensor_geometry.py`](validator/sensor_geometry.py) · [`validator/mutation_audit.py`](validator/mutation_audit.py) · [`results/qwen3b_constrained/stack_shortcut_audit.json`](results/qwen3b_constrained/stack_shortcut_audit.json) |
+| **5. Practical Impact & Clarity** | **15%** | Closes the full **Physical AI / Embodied AI post-training lifecycle** (*eval → failure-mode analysis → targeted data mitigation → SFT/RLVR post-training → re-evaluation*) with `375` mm-precision signed recovery vectors + deterministic `recovery_reward.py`, plus a live 5-Chapter Showcase, Beat-the-VLM Quiz, and 10-Slide Web Pitch Deck. | [`PROOF_EDITION_REPORT.md`](PROOF_EDITION_REPORT.md) · [`SUBMISSION_REPORT.md`](SUBMISSION_REPORT.md) · [`docs/RECOVERY_CORPUS.md`](docs/RECOVERY_CORPUS.md) · [Live Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html) |
 
 ### How PhysioLogic-3D Compares Against Existing Visual Task Factories
 
@@ -183,7 +210,7 @@ Across **Exo-to-Ego Wrist Frame** (`P1`), **Counterfactual Stack Contact Dynamic
 | **Executable Adversarial Self-Test** | Static gate checklist | Static gate checklist | **Live `20/20` Mutation Audit (`G7`: gravity off, depth swap, reflected chirality)** |
 | **Certified Epistemic Abstention** | None or heuristic blur/cloud | Heuristic occlusion filter | **Dual-World Counterworld Replay (`0` px + Byte-Identical Public Views)** |
 | **Anti-Shortcut VLM Harness + Post-Training Loop** | Single-pass accuracy | Dataset only | **4-Rotation `CircularEval` + QLoRA Shortcut Audit + 375 RLVR Recovery Vectors** |
-| **Packaging & Live Judge Access** | CLI or static repo | Dataset card only | **Harbor 0.25.0 (`1.0`/`0.0`) + Green CI + Zero-Docker Colab Lab + Live Web Showcase** |
+| **Packaging & Live Judge Access** | CLI or static repo | Dataset card only | **Harbor 0.25.0 (`1.0`/`0.0`) + CI + Zero-Docker Colab Lab + Live Web Factory** |
 
 ---
 
@@ -194,8 +221,8 @@ No Docker, no local GPU, and no Linux OpenGL setup required.
 ### Option 1: Live Proof Lab, 20/20 Mutation Audit & Public Web Demo (FREE Colab CPU)
 1. Click **[Open in Google Colab: Live Proof Lab & Demo](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** (`REPO_URL` is pre-configured).
 2. Press **Runtime → Run all** (or run Cells 1–4):
-   - **Cell 1** (~15 s): Clones the repo and installs headless `libosmesa6` and Python packages.
-   - **Cell 2** (~48 s on Colab Free CPU): Regenerates the **40-case Seed-42 Proof Pack**, runs all **7 verification gates (`1,242` checks)**, and kills **20/20 adversarial corruptions** live.
+   - **Cell 1**: Clones the repo and installs headless `libosmesa6` and Python packages.
+   - **Cell 2** (~48 s on Colab Free CPU): Regenerates the **40-case Seed-42 Proof Pack**, runs the verification gates (`1,242` checks across `G1–G4` and `G6`), and kills **20/20 adversarial corruptions** live.
    - **Cell 3**: Renders `Base`, `Critical Flip`, `Nuisance Keep`, and `Occluded` 3D views plus 2D blueprints inline.
    - **Cell 4**: Starts the **FastAPI Geometry Proof Lab + 5-Chapter Judge Showcase** with a public HTTPS URL (`https://<random>.trycloudflare.com/showcase` and `/`).
 3. *(Optional)* Set `LAUNCH_GRADIO_EXPLORER = True` in **Cell 5** to open the **Gradio 4-Pillar Explorer** (`share=True`).
@@ -211,7 +238,7 @@ MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa python -m judges.run_offline_check --o
 # Expected output (~30-48 s): ALL APPLICABLE GATES & 20/20 MUTANTS PASSED
 ```
 
-> **Artifact Availability & Deterministic Regeneration**: Large binary artifacts (`*.parquet` splits and raw `*.npy` depth/segmentation arrays) are excluded from git so cloning on Colab stays fast (< 45 MB). Running `judges.run_offline_check` regenerates all 40 proof cases and `.npy` buffers in **47.96 s on Colab CPU** (`29.76 s` Docker CPU); `generate_benchmark.py --seed 42 --num-tasks 500 --split both` and `export_recovery.py` deterministically regenerate the 2,000-scene and 1,500-row Parquet splits. Verified environments: GitHub Actions / Docker CPU (`Python 3.12`, `mujoco 3.3.7`) and Google Colab Free CPU (`Python 3.13`, `mujoco 3.17.0`).
+> **Artifact Availability & Deterministic Regeneration**: Large binary artifacts (`*.parquet` splits and raw `*.npy` depth/segmentation arrays) are excluded from git so cloning on Colab stays fast. Running `judges.run_offline_check` regenerates all 40 proof cases and `.npy` buffers in **47.96 s on Colab CPU** (`29.76 s` Docker CPU); `generate_benchmark.py --seed 42 --num-tasks 500 --split both` and `export_recovery.py` deterministically regenerate the 2,000-scene and 1,500-row Parquet splits. Recorded run: Google Colab Free CPU (`Python 3.13`, `mujoco 3.17.0`, [`results/colab_live_verification.json`](results/colab_live_verification.json)). CI and the Docker image are configured for Python 3.12 (`.github/workflows/ci.yml`, `Dockerfile`).
 
 ### 90-Second Live Hackathon Demo Script
 1. **`0:00–0:20` · Dual-Modality Synthesis**: Open the live **Geometry Proof Lab** (`/`), enter **Seed `42`**, and click **Generate & verify**. Point to the paired **Exocentric + Wrist 3D views** and matching **2D Plan/Elevation Blueprint**.
@@ -264,7 +291,7 @@ flowchart LR
 │   ├── Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb   # Zero-Docker Colab CPU live demo, 7-gate proof & 20/20 audit
 │   └── Colab_GPU_VLM_Eval_and_QLoRA.ipynb              # Colab T4/L4 GPU VLM evaluation, CircularEval & 4-bit NF4 QLoRA
 ├── site/
-│   ├── index.html                                      # Live GitHub Pages 5-Chapter Judge Showcase + Beat-the-VLM Quiz
+│   ├── index.html                                      # Live GitHub Pages Visual Task Factory (build, check, download batches)
 │   └── deck.html                                       # Live GitHub Pages 10-Slide Interactive HTML Pitch Deck
 ├── proof/                      # Minimal-pair counterfactual triplet & dual-world occlusion MuJoCo generator + optical renderer
 ├── validator/                  # 7-gate independent verifier (G1-G7), depth sphere-fit back-projection & 20-mutant audit
@@ -276,7 +303,7 @@ flowchart LR
 ├── figures/                    # 300-DPI verification grids, sensor telemetry, heatmaps, forest plots & walkthrough GIF
 ├── demo-review/                # Verified desktop & mobile screenshots of the live interactive demos
 ├── docs/                       # Technical explanation, validation evidence, recovery corpus & deck outline
-├── tests/                      # 30 automated unit tests (CI-verified on every push)
+├── tests/                      # Automated unit tests (run by CI on every push)
 ├── app_gradio.py               # Interactive Gradio 4-Pillar Physical AI scene & prediction explorer
 ├── JUDGES_START_HERE.md        # Concise judge quickstart & verification checklist
 ├── PROOF_EDITION_REPORT.md     # Geometric Proof Edition technical report & scope bounds
@@ -289,4 +316,5 @@ flowchart LR
 - **[Validation Evidence (`docs/VALIDATION_EVIDENCE.md`)](docs/VALIDATION_EVIDENCE.md)**: Exact assertion counts (`1,242` passed subchecks across `G1–G6`), depth sphere-fit formulation, and `20/20` mutation breakdown.
 - **[Technical Explanation (`docs/TECHNICAL_EXPLANATION.md`)](docs/TECHNICAL_EXPLANATION.md)**: Dual-route verification design and scope boundaries.
 - **[Proof Edition Report (`PROOF_EDITION_REPORT.md`)](PROOF_EDITION_REPORT.md)** & **[Four-Pillar Report (`SUBMISSION_REPORT.md`)](SUBMISSION_REPORT.md)**: Full empirical findings, paired bootstrap intervals, and experimental limits.
-- **[Live 5-Chapter Showcase](https://rhudhresh.github.io/physiologic-3d/)** & **[Live 10-Slide Interactive Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**: Zero-install judge walkthrough and slides.
+- **[Live Visual Task Factory](https://rhudhresh.github.io/physiologic-3d/)** & **[Live 10-Slide Interactive Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**: Zero-install factory and slides.
+- **[Data Scientist Guide (`docs/DATA_SCIENTIST_GUIDE.md`)](docs/DATA_SCIENTIST_GUIDE.md)**: Fields, parameter spec, scoring a model and leakage-safe splits.
