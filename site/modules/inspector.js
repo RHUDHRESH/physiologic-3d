@@ -45,6 +45,34 @@
   };
 
   const src = (caseId, entry, name) => (entry.files[name] ? BASE + entry.files[name].path : null);
+  const OBJECTS = [["A", "Ball A"], ["B", "Ball B"], ["pedestal", "Posts"], ["sleeve", "Hiding block"], ["table", "Table and grid"], ["background", "Empty background"]];
+  const PARAMS = {
+    wrist_azimuth_deg: ["Wrist camera direction", (v) => `${fmt(v, 0)}°`],
+    "height.A": ["Height of ball A's post", (v) => `${fmt(v * 1000, 0)} mm`],
+    "height.B": ["Height of ball B's post", (v) => `${fmt(v * 1000, 0)} mm`],
+    light_position: ["Light position", (v) => xyz(v, 2, " m")],
+    "xy.A": ["Ball A position on the table", (v) => xyz(v.map((x) => x * 1000), 0, " mm")],
+    "xy.B": ["Ball B position on the table", (v) => xyz(v.map((x) => x * 1000), 0, " mm")],
+    occluded: ["Ball A hidden", (v) => (v ? "Yes" : "No")],
+  };
+
+  function fmt(n, digits) { return window.PL3D.fmt(n, digits); }
+  function xyz(v, digits, unit = "") {
+    return v ? `(${v.map((x) => fmt(x, digits)).join(", ")})${unit}` : "n/a";
+  }
+  const pct = (v) => (v === null || v === undefined ? "n/a" : v === 0 ? "0%" : `${fmt(v, v > 0 && v < 1 ? 2 : 1)}%`);
+
+  // A small definition list of numbers. rows = [[label, value, tip?], ...]
+  function dataList(rows) {
+    const { el } = window.PL3D;
+    return el("dl", { class: "insp-data" }, rows.filter(Boolean).flatMap(([k, v, tip]) => [
+      el("dt", { text: k }), el("dd", { text: v, "data-tip": tip || null }),
+    ]));
+  }
+  function fileRow(entry, name) {
+    const f = entry.files[name];
+    return f ? ["Image file", `${f.path.split("/").pop()}, ${fmt(f.bytes / 1024, 1)} KB, sha256 ${f.sha256.slice(0, 12)}`, `Full sha256: ${f.sha256}`] : null;
+  }
 
   function note(text) {
     const { el } = window.PL3D;
@@ -63,6 +91,7 @@
       alt: "The scene rendered from an extra angle around the table", width: "384", height: "384",
     });
     const where = el("span", { class: "insp-where" });
+    const numbers = el("div", { class: "insp-numbers" });
     const slider = el("input", {
       type: "range", min: "0", max: String(ORBIT.length - 1), step: "1", value: "0",
       "aria-label": "Angle around the table",
@@ -92,6 +121,16 @@
       slider.disabled = top;
       above.setAttribute("aria-pressed", String(top));
       above.textContent = top ? "Back to the side views" : "View from above";
+      const spec = views.find((v) => v.id === name) || {};
+      const pose = index.orbit?.gl_poses?.[name];
+      numbers.replaceChildren(dataList([
+        ["Turn around the table", spec.turn_deg === null || spec.turn_deg === undefined ? "Above" : `${fmt(spec.turn_deg, 0)}°`, "0° is the room camera's side of the table"],
+        ["Looking down by", `${fmt(-spec.elevation_deg, 1)}°`],
+        ["Distance to the table centre", `${fmt(spec.distance_m, 2)} m`, `Aimed at ${xyz(index.orbit?.lookat_m, 2, " m")}`],
+        ["Camera position (x, y, z)", pose ? xyz(pose.pos, 3, " m") : "n/a"],
+        ["Field of view", `${fmt(index.orbit?.fovy_deg, 0)}°`],
+        fileRow(entry, name),
+      ]));
     }
     function turn(step) {
       top = false;
@@ -133,6 +172,7 @@
       stage,
       el("div", { class: "insp-controls" }, [slider, above]),
       el("p", { class: "insp-caption" }, [where, ". Extra views of the same settled scene. The AI model never sees these, they are here so you can check the scene yourself."]),
+      numbers,
     ]);
   }
 
@@ -167,12 +207,114 @@
     ]);
   }
 
+  function layerRows(entry, camera, layer) {
+    const st = entry.picture_stats?.[camera];
+    const fit = entry.fit?.[camera] || {};
+    const cam = entry.cameras?.[camera];
+    if (!st) return [];
+    const balls = [["A", "Ball A"], ["B", "Ball B"]];
+    const hidden = (tag) => !fit[tag]?.visible;
+    let rows = [];
+    if (layer === "rgb") {
+      rows = [
+        ["Picture size", `${st.resolution_px.join(" × ")} px, shown at 384`],
+        ["Average brightness", `${fmt(st.mean_luminance, 1)} of 255`, `Average red, green, blue: ${st.mean_rgb.map((x) => fmt(x, 1)).join(", ")}`],
+        ...balls.map(([t, n]) => [`${n} brightness`, hidden(t) ? "Hidden" : `${fmt(st.ball_mean_luminance[t], 1)} of 255`]),
+        ["Light position (x, y, z)", entry.scene ? xyz(entry.scene.parameters.light_position, 2, " m") : "n/a"],
+        ["Camera position (x, y, z)", xyz(st.camera_position_m, 3, " m")],
+        ["Focal length", `${fmt(st.focal_px, 1)} px`],
+      ];
+    } else if (layer === "depth") {
+      rows = [
+        ["Colour scale, nearest", `${fmt(st.depth_colour_range_m.near_m, 3)} m`, "Brightest yellow"],
+        ["Colour scale, farthest", `${fmt(st.depth_colour_range_m.far_m, 3)} m`, "Darkest blue"],
+        ...balls.map(([t, n]) => [`${n} surface, median distance`, hidden(t) ? "Hidden" : `${fmt(st.ball_surface_depth_median_m[t], 4)} m`]),
+        ...balls.map(([t, n]) => [`${n} centre, fitted distance`, hidden(t) ? "Hidden" : `${fmt(fit[t].fitted_distance_from_camera_m, 4)} m`,
+          "From the sphere fitted to the depth pixels. About one radius (32 mm) farther than the surface."]),
+      ];
+    } else if (layer === "seg") {
+      rows = OBJECTS.filter(([k]) => st.pixels_by_object[k] > 0 || k === "A" || k === "B").map(([k, n]) =>
+        [n, `${fmt(st.pixels_by_object[k])} px, ${pct(st.share_by_object_pct[k])}`]);
+      rows.push(...balls.map(([t, n]) => [`${n} centre of its pixels`, hidden(t) ? "Hidden" : xyz(st.ball_centroid_px[t], 1, " px"), "Column, row in the 512 px picture"]));
+    } else {
+      rows = balls.flatMap(([t, n]) => hidden(t) ? [[n, "Hidden, not measured"]] : [
+        [`${n} from the pictures (x, y, z)`, xyz(fit[t].fitted_world_m.map((x) => x * 1000), 2, " mm")],
+        [`${n} from physics (x, y, z)`, xyz(fit[t].physics_world_m.map((x) => x * 1000), 2, " mm")],
+        [`${n} gap`, `${fmt(fit[t].error_mm, 4)} mm, ${fmt(fit[t].gap_px, 3)} px`, `Against the 1 ms physics re-run: ${fmt(fit[t].error_vs_1ms_replay_mm, 4)} mm`],
+        [`${n} fitted radius`, `${fmt(fit[t].fitted_radius_mm, 3)} mm, true ${fmt(fit[t].true_radius_mm, 0)} mm`, `Typical distance of a surface point from the fitted sphere: ${fmt(fit[t].surface_residual_mm, 4)} mm`],
+      ]);
+    }
+    return [...rows, fileRow(entry, `${camera}_${layer}`)];
+  }
+
+  function differences(index, rows) {
+    const { el } = window.PL3D;
+    const changed = (e) => {
+      const list = e.vs_original?.changed_parameters || [];
+      if (!e.vs_original) return "Nothing, this is the original";
+      return list.map((c) => {
+        const [label, f] = PARAMS[c.name] || [c.name, (v) => String(v)];
+        return `${label}: from ${f(c.original)} to ${f(c.this)}`;
+      }).join("; ") || "Nothing";
+    };
+    const cell = (e, view, key) => {
+      if (!e.vs_original) return "0%";
+      return pct(e.vs_original.pictures[view][`${key}_changed_pct`]);
+    };
+    const tip = (e, view, key) => {
+      const d = e.vs_original?.pictures?.[view];
+      if (!d) return null;
+      const extra = key === "depth" ? `, largest change ${fmt(d.depth_max_change_mm, 1)} mm` : key === "rgb" ? `, average change ${fmt(d.rgb_mean_abs_diff, 2)} of 255` : "";
+      return `${fmt(d[`${key}_changed_px`])} of ${fmt(512 * 512)} pixels changed${extra}`;
+    };
+    const head = el("tr", {}, [
+      el("th", { scope: "col", text: "Version" }),
+      el("th", { scope: "col", text: "What changed" }),
+      el("th", { scope: "col", text: "Answer" }),
+      ...[["Colour", "rgb"], ["Depth", "depth"], ["Outlines", "outline"]].map(([what]) =>
+        el("th", { scope: "col", class: "num", text: `${what} changed, room / wrist` })),
+    ]);
+    const body = rows.map(([cid, label]) => {
+      const e = index.cases[cid];
+      return el("tr", {}, [
+        el("th", { scope: "row", text: label }),
+        el("td", { class: "insp-what", text: changed(e) }),
+        el("td", { text: e.scene?.answer?.replace(/_/g, " ") ?? "n/a" }),
+        ...["rgb", "depth", "outline"].map((key) => el("td", { class: "num" }, CAMERAS.flatMap(([view], i) => [
+          i ? " / " : null, el("span", { text: cell(e, view, key), "data-tip": tip(e, view, key) }),
+        ]))),
+      ]);
+    });
+    return el("div", { class: "insp-scroll" }, el("table", { class: "insp-table insp-diff" }, [
+      el("caption", { text: "The three versions in numbers: share of pixels that differ from the original" }),
+      el("thead", {}, head),
+      el("tbody", {}, body),
+    ]));
+  }
+
+  function downloads(task, entry, index) {
+    const { el, download, toast } = window.PL3D;
+    const save = () => {
+      const data = {
+        case_id: task.id, ...entry,
+        orbit: index.orbit, image: index.image, match_method: index.match_method, fit_method: index.fit_method, reproduce: index.reproduce,
+      };
+      download(`physiologic3d-${task.id}-scene-data.json`, JSON.stringify(data, null, 2), "application/json");
+      if (toast) toast("Downloaded this puzzle's data");
+    };
+    return el("div", { class: "insp-downloads" }, [
+      el("button", { type: "button", class: "btn-secondary", onclick: save, "data-tip": "Every number on this panel, plus camera matrices, file hashes and the reproduce command" }, "Download this puzzle's data"),
+      el("a", { class: "btn-quiet", href: BASE + "measurements.csv", download: "physiologic3d-seed42-measurements.csv", "data-tip": "One row per puzzle, camera and ball: 160 rows, ready for a dataframe" }, "All 40 puzzles as CSV"),
+    ]);
+  }
+
   function layerViewer(caseId, entry) {
     const { el } = window.PL3D;
     let camera = "exo";
     let layer = "rgb";
     const img = el("img", { class: "insp-img", loading: "lazy", decoding: "async", width: "384", height: "384" });
     const caption = el("p", { class: "insp-caption" });
+    const numbers = el("div", { class: "insp-numbers" });
     const name = `insp-layer-${caseId}`;
     const camName = `insp-cam-${caseId}`;
 
@@ -183,6 +325,7 @@
       const [, short, text] = LAYERS.find(([k]) => k === layer);
       img.alt = `${short}, ${camLabel}`;
       caption.textContent = text;
+      numbers.replaceChildren(dataList(layerRows(entry, camera, layer)));
     }
     const radios = (group, options, current, onPick) =>
       el("div", { class: "insp-seg", role: "radiogroup" }, options.map(([value, text]) =>
@@ -198,6 +341,7 @@
       radios(name, LAYERS.map(([k, t]) => [k, t]), layer, (v) => { layer = v; show(); }),
       img,
       caption,
+      numbers,
       gapTable(entry),
     ]);
   }
@@ -228,6 +372,8 @@
       el("summary", {}, el("h3", { text: "Same scene, many angles" })),
       el("p", { class: "insp-caption", text: `The three versions of set ${Number(tripletId.slice(8)) + 1}, each from three angles. ${CHANGE[route] || ""} In the lighting-only version nothing moved, so the answer stays the same.` }),
       grid,
+      differences(index, rows),
+      el("p", { class: "insp-caption", text: "Colour can change while depth and outlines stay at 0%: that means the lights changed and nothing moved. Hover a number for the exact pixel count." }),
     ]);
   }
 
@@ -261,6 +407,7 @@
       orbitViewer(task.id, entry, index),
       layerViewer(task.id, entry),
       strip(index, task),
+      downloads(task, entry, index),
       el("p", { class: "insp-repro", "data-tip": "Run from the repository root. Add --check to compare against the published files without writing." }, [
         "Rebuild these images: ", el("code", { text: index.reproduce }),
       ]),

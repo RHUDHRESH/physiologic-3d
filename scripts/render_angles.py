@@ -12,7 +12,9 @@ For each case in site/evidence/workspace.json this script:
    sphere fitted by proof.optical (depth + segmentation only) next to the physics centre
    projected into the image.
 
-Output: site/evidence/angles/<case_id>/*.webp (384 px) and site/evidence/angles/index.json.
+Output: site/evidence/angles/<case_id>/*.webp (384 px), site/evidence/angles/index.json (every number per picture,
+plus how each edited version differs from its original) and site/evidence/angles/measurements.csv (one row per
+case, camera and ball).
 
 Reproduce:
     MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa python scripts/render_angles.py
@@ -115,9 +117,9 @@ def depth_image(depth, seg):
     return Image.fromarray(rgb.round().astype(np.uint8)), {"near_m": float(near), "far_m": float(far)}
 
 
-def seg_image(model, seg):
-    rgb = np.empty(seg.shape + (3,), np.uint8)
-    rgb[:] = SEG_COLOURS["background"]
+def classify(model, seg):
+    """Map every segmentation pixel to one object class: A, B, pedestal, sleeve, table or background."""
+    labels = np.full(seg.shape, "background", dtype=object)
     names = {gid: (mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, gid) or "") for gid in np.unique(seg) if gid >= 0}
     for gid, name in names.items():
         if name == "marker_A":
@@ -130,7 +132,15 @@ def seg_image(model, seg):
             key = "sleeve"
         else:
             key = "table"  # table plane and painted grid strokes
-        rgb[seg == gid] = SEG_COLOURS[key]
+        labels[seg == gid] = key
+    return labels
+
+
+def seg_image(model, seg):
+    labels = classify(model, seg)
+    rgb = np.empty(seg.shape + (3,), np.uint8)
+    for key, colour in SEG_COLOURS.items():
+        rgb[labels == key] = colour
     image = Image.fromarray(rgb)
     # Thin white outline around each ball so the shape reads at small size.
     for tag in ("A", "B"):
@@ -195,6 +205,62 @@ def fit_overlay(rgb, camera, fits, physics, hidden):
     return base.resize((OUT_PX, OUT_PX), Image.LANCZOS)
 
 
+def view_stats(model, rgb, seg, depth, camera, depth_range, observed):
+    """Numbers that describe one original camera picture, all read from the rendered sensors."""
+    labels = classify(model, seg)
+    total = seg.size
+    pixels = {key: int(np.count_nonzero(labels == key)) for key in SEG_COLOURS}
+    luma = rgb.astype(np.float64) @ np.array([.2126, .7152, .0722])
+    ball_depth = {}
+    for tag in ("A", "B"):
+        mask = labels == tag
+        ball_depth[tag] = round(float(np.median(depth[mask])), 5) if mask.any() else None
+    T = np.asarray(camera["world_from_optical"], float)
+    return {"resolution_px": [int(rgb.shape[1]), int(rgb.shape[0])],
+            "pixels_by_object": pixels, "share_by_object_pct": {k: round(100 * v / total, 3) for k, v in pixels.items()},
+            "mean_rgb": [round(float(x), 2) for x in rgb.reshape(-1, 3).mean(axis=0)],
+            "mean_luminance": round(float(luma.mean()), 2),
+            "ball_mean_luminance": {tag: (round(float(luma[labels == tag].mean()), 2) if pixels[tag] else None) for tag in ("A", "B")},
+            "depth_colour_range_m": {k: round(v, 5) for k, v in depth_range.items()},
+            "ball_surface_depth_median_m": ball_depth,
+            "ball_centroid_px": {tag: [round(x, 3) for x in xy] for tag, xy in observed.items()},
+            "camera_position_m": [round(float(x), 5) for x in T[:3, 3]],
+            "focal_px": round(float(camera["K"][0][0]), 4)}
+
+
+def compare_captures(base, other):
+    """How many pixels differ between two versions of a scene, per camera and per sensor."""
+    result = {}
+    for view in optical.VIEWS:
+        (rgb_a, seg_a, depth_a, _), (rgb_b, seg_b, depth_b, _) = base[view], other[view]
+        total = seg_a.size
+        rgb_changed = int(np.count_nonzero(np.any(rgb_a != rgb_b, axis=2)))
+        # Sky pixels hold the far-clip value, so compare depth only where both versions see geometry;
+        # a pixel that gains or loses geometry counts as changed.
+        solid_a, solid_b = seg_a >= 0, seg_b >= 0
+        both = solid_a & solid_b
+        depth_delta = np.where(both, np.abs(depth_a.astype(np.float64) - depth_b.astype(np.float64)), 0.)
+        depth_changed = int(np.count_nonzero((depth_delta > 0) | (solid_a != solid_b)))
+        seg_changed = int(np.count_nonzero(seg_a != seg_b))
+        result[view] = {"rgb_changed_px": rgb_changed, "rgb_changed_pct": round(100 * rgb_changed / total, 3),
+                        "rgb_mean_abs_diff": round(float(np.abs(rgb_a.astype(np.int16) - rgb_b.astype(np.int16)).mean()), 4),
+                        "depth_changed_px": depth_changed, "depth_changed_pct": round(100 * depth_changed / total, 3),
+                        "depth_max_change_mm": round(float(depth_delta.max()) * 1000, 3),
+                        "outline_changed_px": seg_changed, "outline_changed_pct": round(100 * seg_changed / total, 3)}
+    return result
+
+
+def flatten(params, prefix=""):
+    out = {}
+    for key, value in params.items():
+        name = f"{prefix}{key}"
+        if isinstance(value, dict):
+            out.update(flatten(value, name + "."))
+        else:
+            out[name] = [round(float(x), 6) for x in value] if isinstance(value, list) else (round(float(value), 6) if isinstance(value, float) else value)
+    return out
+
+
 def free_camera(spec):
     cam = mujoco.MjvCamera()
     cam.type = mujoco.mjtCamera.mjCAMERA_FREE
@@ -228,7 +294,7 @@ def render_case(case):
     entry = {"seed": case["seed"], "ordinal": recipe["ordinal"], "route": recipe["route"], "variant": case["variant"],
              "triplet_id": case.get("triplet_id"), "match": match, "files": {}}
     if not (match["exact"] and match["choices_match"]):
-        return entry, {}
+        return entry, {}, None
 
     optical_route = "occluded_world_height_order" if params.get("occluded") else recipe["route"]
     pixel = optical.reconstruct(capture, optical_route, target_ids, recipe["choices"])
@@ -237,7 +303,7 @@ def render_case(case):
     fine = scenes.center_measurements(fine_model, scenes.settle(fine_model))  # the 1 ms replay the pack telemetry uses
     match["answer_matches_pack"] = recipe["choices"][pixel["answer_index"]] == case["answer_text"]
 
-    files, fit, cams = {}, {}, {}
+    files, fit, cams, stats = {}, {}, {}, {}
     for view in optical.VIEWS:
         rgb, seg, depth, camera = capture[view]
         hidden = [t for t in ("A", "B") if t not in pixel["centers"][view]]
@@ -252,6 +318,8 @@ def render_case(case):
             (pu, pv), _ = project(camera, physics[tag])
             c["error_mm"] = err
             fit[view][tag] = {"visible": True, "visible_pixels": pixel["visible_pixels"][view][tag],
+                              "surface_residual_mm": round(c["median_surface_residual_m"] * 1000, 4),
+                              "fitted_distance_from_camera_m": round(float(np.linalg.norm(c["optical_m"])), 5),
                               "fitted_world_m": [round(x, 7) for x in c["world_m"]],
                               "physics_world_m": [round(float(x), 7) for x in physics[tag]],
                               "fitted_radius_mm": round(c["radius_m"] * 1000, 4), "true_radius_mm": scenes.RADIUS * 1000,
@@ -266,6 +334,7 @@ def render_case(case):
         files[f"{view}_fit"] = (encode(fit_overlay(rgb, camera, pixel["centers"][view], physics, hidden)), False)
         cams[view] = {"K": camera["K"], "world_from_optical": [[round(x, 7) for x in row] for row in camera["world_from_optical"]],
                       "depth_colour_range_m": {k: round(v, 5) for k, v in depth_range.items()}}
+        stats[view] = view_stats(model, rgb, seg, depth, camera, depth_range, pixel["observed_xy_px"][view])
 
     renderer = mujoco.Renderer(model, height=scenes.SIZE, width=scenes.SIZE)
     poses = {}
@@ -277,9 +346,43 @@ def render_case(case):
     finally:
         renderer.close()
 
-    entry.update({"fit": fit, "cameras": cams, "orbit_gl_poses": poses,
-                  "margin_mm": None if pixel["margin_m"] is None else round(pixel["margin_m"] * 1000, 3)})
-    return entry, files
+    entry.update({"fit": fit, "cameras": cams, "orbit_gl_poses": poses, "picture_stats": stats,
+                  "margin_mm": None if pixel["margin_m"] is None else round(pixel["margin_m"] * 1000, 3),
+                  "scene": {"parameters": flatten(params), "answer": case["answer_text"], "choices": recipe["choices"],
+                            "physics_centres_m": {tag: [round(float(x), 7) for x in physics[tag]] for tag in ("A", "B")},
+                            "contacts": int(data.ncon), "settle_steps": int(round(.2 / model.opt.timestep))}})
+    return entry, files, capture
+
+
+CSV_COLUMNS = ["case_id", "triplet_id", "variant", "route", "answer", "camera", "ball", "visible", "visible_pixels",
+               "fitted_x_m", "fitted_y_m", "fitted_z_m", "physics_x_m", "physics_y_m", "physics_z_m", "error_mm",
+               "error_vs_1ms_replay_mm", "gap_px", "fitted_radius_mm", "surface_residual_mm", "surface_depth_median_m",
+               "ball_mean_luminance", "picture_mean_luminance", "rgb_changed_vs_original_pct",
+               "depth_changed_vs_original_pct", "outline_changed_vs_original_pct"]
+
+
+def measurements_csv(index):
+    """One row per case, camera and ball: every number the inspector shows, ready for a dataframe."""
+    rows = [",".join(CSV_COLUMNS)]
+    for cid, e in index["cases"].items():
+        if "fit" not in e:
+            continue
+        for view in optical.VIEWS:
+            st = e["picture_stats"][view]
+            diff = e.get("vs_original", {}).get("pictures", {}).get(view)
+            for tag in ("A", "B"):
+                f = e["fit"][view][tag]
+                fitted = f.get("fitted_world_m", [None] * 3)
+                phys = e["scene"]["physics_centres_m"][tag]
+                values = [cid, e["triplet_id"], e["variant"], e["route"], e["scene"]["answer"], view, tag, f["visible"],
+                          f["visible_pixels"], *fitted, *phys, f.get("error_mm"), f.get("error_vs_1ms_replay_mm"), f.get("gap_px"),
+                          f.get("fitted_radius_mm"), f.get("surface_residual_mm"), st["ball_surface_depth_median_m"][tag],
+                          st["ball_mean_luminance"][tag], st["mean_luminance"],
+                          diff["rgb_changed_pct"] if diff else (0 if e["variant"] == "base" else None),
+                          diff["depth_changed_pct"] if diff else (0 if e["variant"] == "base" else None),
+                          diff["outline_changed_pct"] if diff else (0 if e["variant"] == "base" else None)]
+                rows.append(",".join("" if v is None else str(v).lower() if isinstance(v, bool) else str(v) for v in values))
+    return "\n".join(rows) + "\n"
 
 
 def main():
@@ -304,9 +407,22 @@ def main():
         OUT.mkdir(parents=True)
     total, matched = 0, 0
     errors = []
+    bases = {}
     for case in cases:
-        entry, files = render_case(case)
+        entry, files, capture = render_case(case)
         cid = case["case_id"]
+        if capture is not None and entry["triplet_id"]:
+            if entry["variant"] == "base":
+                bases[entry["triplet_id"]] = (capture, entry)
+            elif entry["triplet_id"] in bases:
+                base_capture, base_entry = bases[entry["triplet_id"]]
+                before, after = base_entry["scene"]["parameters"], entry["scene"]["parameters"]
+                entry["vs_original"] = {
+                    "case_id": f"{entry['triplet_id']}-base",
+                    "changed_parameters": [{"name": k, "original": before.get(k), "this": after.get(k)}
+                                           for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)],
+                    "answer_original": base_entry["scene"]["answer"], "answer_this": entry["scene"]["answer"],
+                    "pictures": compare_captures(base_capture, capture)}
         matched += entry["match"]["exact"] and entry["match"]["choices_match"]
         for name, (blob, lossless) in sorted(files.items()):
             rel = f"{cid}/{name}.webp"
@@ -327,16 +443,21 @@ def main():
     index["summary"] = {"cases": len(cases), "matched": matched, "files": sum(len(e["files"]) for e in index["cases"].values()),
                         "bytes": total, "fit_error_mm": {"min": min(errors), "max": max(errors)} if errors else None}
     text = json.dumps(index, indent=1, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"
+    table = measurements_csv(index)
     print(json.dumps(index["summary"]))
     if args.check:
+        same_index = (OUT / "index.json").read_text() == text
+        same_csv = (OUT / "measurements.csv").read_text() == table
+        print("index.json", "identical" if same_index else "differs", "/ measurements.csv", "identical" if same_csv else "differs")
         old = json.loads((OUT / "index.json").read_text())
         bad = [cid for cid, e in index["cases"].items()
                if {k: f["sha256"] for k, f in e["files"].items()} != {k: f["sha256"] for k, f in old["cases"].get(cid, {}).get("files", {}).items()}]
         on_disk = [f"{cid}/{k}" for cid, e in old["cases"].items() for k, f in e["files"].items()
                    if not (OUT / f["path"]).exists() or sha256((OUT / f["path"]).read_bytes()) != f["sha256"]]
         print("check:", "identical" if not bad and not on_disk else f"differs in {bad} / on disk {on_disk}")
-        sys.exit(1 if bad or on_disk else 0)
+        sys.exit(1 if bad or on_disk or not same_index or not same_csv else 0)
     (OUT / "index.json").write_text(text)
+    (OUT / "measurements.csv").write_text(table)
 
 
 if __name__ == "__main__":
