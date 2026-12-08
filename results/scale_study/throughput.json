@@ -1,0 +1,182 @@
+{
+  "audit": false,
+  "env": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "git_commit": "56fe0fa0f5d4f86bc35e86bcabd209c92e5924b8",
+    "libosmesa6": "25.1.7-1ubuntu2~24.04.2",
+    "logical_cpus": 4,
+    "mujoco": "3.17.0",
+    "mujoco_gl": "osmesa",
+    "numpy": "2.5.3",
+    "pillow": "13.0.0.post1",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "pyopengl": "3.1.10",
+    "pyopengl_platform": "osmesa",
+    "python": "3.13.18"
+  },
+  "levels": {
+    "1": {
+      "batch_wall_s": [
+        175.544,
+        167.312
+      ],
+      "cases_per_minute": [
+        95.7028,
+        100.411
+      ],
+      "cpu_hours_per_1000": 0.159689,
+      "cpu_s_per_case": 0.574879,
+      "efficiency": 1.0,
+      "mean_cases_per_minute": 98.0569,
+      "speedup": 1.0,
+      "wall_hours_per_1000": 0.169969,
+      "wall_s_per_case_in_process": 0.583904
+    },
+    "2": {
+      "batch_wall_s": [
+        86.2083,
+        81.762
+      ],
+      "cases_per_minute": [
+        194.877,
+        205.474
+      ],
+      "cpu_hours_per_1000": 0.155853,
+      "cpu_s_per_case": 0.561071,
+      "efficiency": 1.02071,
+      "mean_cases_per_minute": 200.175,
+      "speedup": 2.04142,
+      "wall_hours_per_1000": 0.0832605,
+      "wall_s_per_case_in_process": 0.569777
+    },
+    "4": {
+      "batch_wall_s": [
+        47.9004,
+        41.2901
+      ],
+      "cases_per_minute": [
+        350.727,
+        406.877
+      ],
+      "cpu_hours_per_1000": 0.159724,
+      "cpu_s_per_case": 0.575008,
+      "efficiency": 0.96577,
+      "mean_cases_per_minute": 378.802,
+      "speedup": 3.86308,
+      "wall_hours_per_1000": 0.0439984,
+      "wall_s_per_case_in_process": 0.585616
+    }
+  },
+  "n_seeds": 20,
+  "repeats": 2,
+  "rule": "seeds 1000..1019 rebuilt and validated from scratch at each parallelism level; levels interleaved (1, 2, 4, 1, 2, 4) so slow drift affects all of them; nothing else running",
+  "runs": [
+    {
+      "batch_wall_s": 175.544,
+      "cases": 280,
+      "cases_per_minute": 95.7028,
+      "cpu_s_per_case": 0.588989,
+      "generate_cpu_s": 123.457,
+      "generate_wall_s": 125.594,
+      "jobs": 1,
+      "load_avg_1m_before": 1.2876,
+      "process_wall_s": 175.536,
+      "repeat": 0,
+      "seeds_ok": 20,
+      "startup_and_io_wall_s": 8.14721,
+      "validate_cpu_s": 41.46,
+      "validate_wall_s": 41.7949,
+      "wall_s_per_case_in_process": 0.597816
+    },
+    {
+      "batch_wall_s": 86.2083,
+      "cases": 280,
+      "cases_per_minute": 194.877,
+      "cpu_s_per_case": 0.575618,
+      "generate_cpu_s": 120.541,
+      "generate_wall_s": 122.741,
+      "jobs": 2,
+      "load_avg_1m_before": 1.01074,
+      "process_wall_s": 171.99,
+      "repeat": 0,
+      "seeds_ok": 20,
+      "startup_and_io_wall_s": 8.3177,
+      "validate_cpu_s": 40.6321,
+      "validate_wall_s": 40.9313,
+      "wall_s_per_case_in_process": 0.584543
+    },
+    {
+      "batch_wall_s": 47.9004,
+      "cases": 280,
+      "cases_per_minute": 350.727,
+      "cpu_s_per_case": 0.608121,
+      "generate_cpu_s": 125.984,
+      "generate_wall_s": 128.538,
+      "jobs": 4,
+      "load_avg_1m_before": 1.75146,
+      "process_wall_s": 184.843,
+      "repeat": 0,
+      "seeds_ok": 20,
+      "startup_and_io_wall_s": 10.6581,
+      "validate_cpu_s": 44.2902,
+      "validate_wall_s": 45.647,
+      "wall_s_per_case_in_process": 0.622088
+    },
+    {
+      "batch_wall_s": 167.312,
+      "cases": 280,
+      "cases_per_minute": 100.411,
+      "cpu_s_per_case": 0.560769,
+      "generate_cpu_s": 117.348,
+      "generate_wall_s": 119.534,
+      "jobs": 1,
+      "load_avg_1m_before": 3.14307,
+      "process_wall_s": 167.305,
+      "repeat": 1,
+      "seeds_ok": 20,
+      "startup_and_io_wall_s": 7.70712,
+      "validate_cpu_s": 39.6676,
+      "validate_wall_s": 40.0641,
+      "wall_s_per_case_in_process": 0.569992
+    },
+    {
+      "batch_wall_s": 81.762,
+      "cases": 280,
+      "cases_per_minute": 205.474,
+      "cpu_s_per_case": 0.546523,
+      "generate_cpu_s": 113.959,
+      "generate_wall_s": 115.979,
+      "jobs": 2,
+      "load_avg_1m_before": 1.06982,
+      "process_wall_s": 163.143,
+      "repeat": 1,
+      "seeds_ok": 20,
+      "startup_and_io_wall_s": 7.74049,
+      "validate_cpu_s": 39.0676,
+      "validate_wall_s": 39.4236,
+      "wall_s_per_case_in_process": 0.55501
+    },
+    {
+      "batch_wall_s": 41.2901,
+      "cases": 280,
+      "cases_per_minute": 406.877,
+      "cpu_s_per_case": 0.541894,
+      "generate_cpu_s": 112.599,
+      "generate_wall_s": 114.156,
+      "jobs": 4,
+      "load_avg_1m_before": 1.60645,
+      "process_wall_s": 164.157,
+      "repeat": 1,
+      "seeds_ok": 20,
+      "startup_and_io_wall_s": 10.3961,
+      "validate_cpu_s": 39.1318,
+      "validate_wall_s": 39.6043,
+      "wall_s_per_case_in_process": 0.549145
+    }
+  ],
+  "seeds": [
+    1000,
+    1019
+  ],
+  "triplets": 4
+}
