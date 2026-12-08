@@ -47,8 +47,11 @@
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   }));
-  const pct = (x) => (x === null || x === undefined ? "n/a" : `${Math.round(x * 100)}%`);
-  const range = (lo, hi) => (lo === null || lo === undefined ? "n/a" : `${Math.round(lo * 100)} to ${Math.round(hi * 100)}%`);
+  // Round half up like the Python builder's half_up(): 0.575 * 100 is 57.4999... in floating
+  // point, so a plain Math.round would print 57% where the generated prose says 58%.
+  const p100 = (x) => Math.round(Math.round(x * 1e6) / 1e4);
+  const pct = (x) => (x === null || x === undefined ? "n/a" : `${p100(x)}%`);
+  const range = (lo, hi) => (lo === null || lo === undefined ? "n/a" : `${p100(lo)} to ${p100(hi)}%`);
   const model = (d, key) => d.models.find((m) => m.key === key);
   const short = (d, key) => model(d, key).name.replace("Claude ", "");
   const SHOWN = { visual: "with camera pictures", blueprint: "with the blueprint", blind: "with no picture" };

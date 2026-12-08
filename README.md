@@ -42,6 +42,25 @@ Submission checklist
 - [x] Validation evidence: [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md), [`results/proof_gate_report.json`](results/proof_gate_report.json), [`results/proof_mutation_report.json`](results/proof_mutation_report.json), [`tests/`](tests/)
 - [x] Technical explanation: [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md)
 
+## The factory, in pictures
+
+The web app is in [`site/`](site/); its engine is [`demo/server.py`](demo/server.py). Every number on these screens is read from a file in this repo or computed by the engine while you watch.
+
+<p align="center">
+  <img src="docs/screenshots/tour.gif" alt="Short tour of the factory web app: the explainer, the example batch, the proof charts, the model scores, one puzzle, and a live build" width="96%">
+</p>
+
+| | |
+|---|---|
+| <img src="docs/screenshots/explainer.png" alt="Opening screen: one question asked about three versions of a scene, plus a puzzle where the right answer is cannot tell" width="100%"> | <img src="docs/screenshots/example-batch.png" alt="Example batch from seed 42: 40 puzzles, 1,242 checks passed, 20 of 20 planted mistakes caught, with five download buttons" width="100%"> |
+| **Start here.** The same question is asked about three versions of a scene. One physical change flips the answer and a lighting change must not. A fourth puzzle hides a ball, so the only right answer is "cannot tell". | **Example batch, seed 42.** 40 puzzles, 1,242 checks passed, 0 failed, and 20 of 20 planted mistakes caught. The downloads are a test file with no answers, the answer key, a full training file, Harbor tasks and a summary with sha256 hashes. |
+| <img src="docs/screenshots/proof-charts.png" alt="Proof charts: closest call 49.0 mm against a 25 mm floor, picture-versus-physics gap 0.075 mm typical, checks per gate, planted mistakes caught per gate, answer balance" width="100%"> | <img src="docs/screenshots/puzzle-dialog.png" alt="One puzzle: two camera views, the question, the verified answer B, and the measurements that prove it" width="100%"> |
+| **Proof the puzzles are fair.** The closest call is 49.0 mm against a 25 mm rejection floor. Pictures and physics agree to 0.075 mm typically and 0.103 mm at worst. Always giving the same answer scores at most 45%. | **One puzzle, opened.** It shows both cameras and the verified answer, plus the numbers behind it: pixels of each ball seen, distance from a tie, and the picture-vs-physics gap. You can walk around the scene, or send the puzzle to a model with "Ask model". |
+| <img src="docs/screenshots/model-insights.png" alt="Model insights overview for Claude Sonnet 4.6 and Claude Haiku 4.5 by puzzle type, consistency and difficulty" width="100%"> | <img src="docs/screenshots/scale-study.png" alt="Scale study: 120 of 120 seeds passed, 0 of 68,640 checks failed, 480 of 480 planted mistakes caught" width="100%"> |
+| **Where models get it wrong.** Each puzzle was asked 4 times, with the choices in a new order each time. Claude Sonnet 4.6 is right on 124/160 with camera pictures and 72/160 with no picture. It gets all three versions of a question set right only 16 of 48 times. Rebuild with `scripts/build_model_insights.py`. | **Beyond one seed.** 120 pre-chosen seeds produced 2,200 puzzles. 0 of 68,640 checks failed, and 480 of 480 planted mistakes were caught on 24 audited seeds. Raw records are in [`results/scale_study/`](results/scale_study/); rebuild with `scripts/scale_study.py`. |
+| <img src="docs/screenshots/live-build.png" alt="A live build of seed 777 at difficulty 5 testing which ball is higher, with one hidden-ball puzzle: 4 puzzles, 120 checks passed, 20 of 20 caught in 17.3 seconds" width="100%"> | <img src="docs/screenshots/model-scores.png" alt="Model score grid for Claude Sonnet 4.6, Claude Haiku 4.5, Qwen2.5-VL 3B and SmolVLM2 2.2B, with a readable-replies count per model" width="100%"> |
+| **Build your own.** Choose the seed, the skill, the difficulty and the number of hidden-ball puzzles. Here seed 777 at difficulty 5 (balls 49 mm apart) built, checked and audited in 17.3 s on a laptop CPU. The generation log lists any scene the factory rejected. | **Four models, scored the same way.** A model whose replies could not be read (SmolVLM2: 0 of 28) shows "no readable replies" instead of a misleading 0%. |
+
 
 <p align="center">
   <img src="figures/physiologic3d_demo_walkthrough.gif" alt="Auto-playing 8-frame walkthrough of PhysioLogic-3D showing Seed 42 Base, Critical Flip, Nuisance Keep, Occluded CANNOT_DETERMINE, Gate G2 Optical Depth Back-Projection, 20/20 Mutation Kill Matrix, and QLoRA Stack Collapse Heatmap" width="96%">

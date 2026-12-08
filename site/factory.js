@@ -1033,7 +1033,7 @@ function answersPanel(cases) {
     x += w + 2;
   });
   const best = Math.max(...counts.map(([, n]) => n));
-  return panel("Can you win by guessing?", `${Math.round((best / total) * 100)}%`, "The best score you could get by always picking the same answer without looking. Answers are spread out so this stays low.", g, null);
+  return panel("Can you win by guessing?", `${Math.round((best * 100) / total)}%`, "The best score you could get by always picking the same answer without looking. Answers are spread out so this stays low.", g, null);
 }
 
 const MODEL_NAMES = {
@@ -1059,24 +1059,37 @@ function renderModels(batch) {
   const grid = $("model-grid");
   grid.style.setProperty("--cols", metrics.length);
   const head = [el("div", { class: "mg-head mg-name" }), ...metrics.map(([, , label]) => el("div", { class: "mg-head", text: label }))];
+  // A score only means something if the model's replies could be read. When none could,
+  // say so instead of drawing a 0% bar that looks like a vision failure.
+  const readable = (p, cond) => val(p, cond, "valid_json_rate");
   const body = rows.flatMap((p) => [
-    el("div", { class: "mg-name" }, [el("strong", { text: MODEL_NAMES[p.model] || p.model }), el("span", { text: `${p.case_count} tasks` })]),
+    el("div", { class: "mg-name" }, [
+      el("strong", { text: MODEL_NAMES[p.model] || p.model }),
+      el("span", { text: `${p.case_count} tasks` }),
+      ...(readable(p, "visual") ? [el("span", { text: `${readable(p, "visual").numerator} of ${readable(p, "visual").denominator} replies readable` })] : []),
+    ]),
     ...metrics.map(([cond, key, label, chance]) => {
+      const r = readable(p, cond);
+      if (r && r.denominator && r.numerator === 0) {
+        return el("div", { class: "mg-cell" }, [
+          el("span", { class: "mg-val" }, [el("strong", { text: "n/a" }), el("span", { text: " no readable replies" })]),
+        ]);
+      }
       const m = val(p, cond, key);
       const est = m && m.denominator ? m.numerator / m.denominator : null;
       const W = 160, H = 30;
-      const g = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "bar", role: "img", "aria-label": `${label}: ${est === null ? "n/a" : Math.round(est * 100) + "%"}` });
+      const g = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "bar", role: "img", "aria-label": `${label}: ${est === null ? "n/a" : Math.round((m.numerator * 100) / m.denominator) + "%"}` });
       g.append(s("rect", { x: 0, y: 4, width: W, height: 10, rx: 5, fill: C.faint }));
       if (est !== null && est > 0) g.append(s("rect", { x: 0, y: 4, width: Math.max(4, est * W), height: 10, rx: 5, fill: C.ink, "data-tip": `${MODEL_NAMES[p.model] || p.model}\n${label}: ${m.numerator} of ${m.denominator}` }));
       if (chance) g.append(s("line", { x1: W * 0.25, x2: W * 0.25, y1: 0, y2: 18, stroke: C.fail, "stroke-width": 1.5, "stroke-dasharray": "2 2" }));
       return el("div", { class: "mg-cell" }, [
-        el("span", { class: "mg-val" }, [el("strong", { text: est === null ? "n/a" : `${Math.round(est * 100)}%` }), el("span", { text: m ? ` ${m.numerator}/${m.denominator}` : "" })]),
+        el("span", { class: "mg-val" }, [el("strong", { text: est === null ? "n/a" : `${Math.round((m.numerator * 100) / m.denominator)}%` }), el("span", { text: m ? ` ${m.numerator}/${m.denominator}` : "" })]),
         g,
       ]);
     }),
   ]);
   grid.replaceChildren(...head, ...body);
-  $("models-note").textContent = "We gave these puzzles to four AI models that read images. If a model scores about the same with and without pictures, it is guessing from the words. The red dashed line is 25%, what random guessing among 4 choices gets. Each puzzle was asked 4 times with the choices shuffled. Claude rows cover all 40 puzzles; Qwen and SmolVLM rows are a 7-puzzle trial. Answers were scored after stripping formatting around the reply.";
+  $("models-note").textContent = "We gave these puzzles to four AI models that read images. If a model scores about the same with and without pictures, it is guessing from the words. The red dashed line is 25%, what random guessing among 4 choices gets. Each puzzle was asked 4 times with the choices shuffled. Claude rows cover all 40 puzzles; Qwen and SmolVLM rows are a 7-puzzle trial. Answers were scored after stripping formatting around the reply. A row marked “no readable replies” means the model never answered in the required format, so it has no score rather than a score of 0.";
 }
 
 function renderStats(batch) {
