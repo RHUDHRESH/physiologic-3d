@@ -9,16 +9,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
 from time import perf_counter
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError, field_validator
 
-from proof.generate import generate
+from proof.generate import ROUTES, build_pack, default_occluded, generate, height_gap_m, wrist_turn_deg
 from validator.gates import validate_pack
 from validator.mutation_audit import run_mutations
 
@@ -43,12 +43,35 @@ class RunInput(BaseModel):
     audit: StrictBool = False
 
 
+Route = Literal['wrist_horizontal_order', 'world_height_order']
+
+
 class FactoryInput(BaseModel):
+    """One factory recipe. Every field is optional except seed; omitted fields keep the original behavior."""
     model_config = ConfigDict(extra='forbid')
     seed: Annotated[int, Field(strict=True, ge=0, le=999_999)]
     triplets: Annotated[int, Field(strict=True, ge=1, le=4)] = 2
     audit: StrictBool = False
     include_images: StrictBool = True
+    # Skills to test, in rotation order: triplet i asks routes[i % len(routes)].
+    routes: Annotated[list[Route], Field(min_length=1, max_length=2)] = list(ROUTES)
+    # None cycles difficulty 1-5 across scenes; 1 (easiest) to 5 (hardest) fixes it.
+    tier: Annotated[int, Field(strict=True, ge=1, le=5)] | None = None
+    # Hidden-ball puzzles; None means one per three triplets, rounded up.
+    occluded: Annotated[int, Field(strict=True, ge=0, le=4)] | None = None
+
+    @field_validator('routes')
+    @classmethod
+    def distinct_routes(cls, routes):
+        if len(set(routes)) != len(routes):
+            raise ValueError('routes must not repeat a route')
+        return routes
+
+    def recipe(self):
+        """Canonical recipe: equal recipes compare equal, so they share one cache entry."""
+        occluded = default_occluded(self.triplets) if self.occluded is None else self.occluded
+        return {'seed': self.seed, 'triplets': self.triplets, 'routes': list(self.routes), 'tier': self.tier,
+                'occluded': occluded}
 
 
 CORS_ORIGINS = [
@@ -174,8 +197,22 @@ def _cache_put(key, value):
             RESULT_CACHE.popitem(last=False)
 
 
+TIER_GUIDE = {tier: {'height_gap_mm': round(height_gap_m(tier) * 1_000, 3), 'wrist_turn_deg': wrist_turn_deg(tier)}
+              for tier in range(1, 6)}
+
+
+def public_generation(generation, case_ids):
+    """Rejection log, attempts and per-case physical parameters, in the order cases were written."""
+    return {'recipe': generation['recipe'], 'default_recipe': generation['default_recipe'],
+            'rejections': generation['rejections'], 'attempts': generation['attempts'],
+            'parameters': {case_id: generation['parameters'][case_id] for case_id in case_ids},
+            'tier_guide': TIER_GUIDE}
+
+
 def run_factory(spec: FactoryInput):
-    cache_key = ('factory', spec.seed, spec.triplets, spec.audit, spec.include_images)
+    recipe = spec.recipe()
+    cache_key = ('factory', spec.seed, spec.triplets, spec.audit, spec.include_images,
+                 tuple(recipe['routes']), recipe['tier'], recipe['occluded'])
     cached = _cache_get(cache_key)
     if cached is not None:
         return cached
@@ -186,7 +223,8 @@ def run_factory(spec: FactoryInput):
         started = perf_counter()
         with TemporaryDirectory(prefix='physiologic-factory-') as work:
             root = Path(work)
-            case_ids = generate(root, spec.seed, spec.triplets)
+            case_ids, generation = build_pack(root, spec.seed, spec.triplets, routes=recipe['routes'],
+                                              tier=recipe['tier'], occluded=recipe['occluded'])
             checked = validate_pack(root)
             summary = {'passed': checked['passed'], 'cases': checked['n_cases'], 'gates': checked['gates'],
                        'elapsed_seconds': round(perf_counter() - started, 3)}
@@ -207,6 +245,7 @@ def run_factory(spec: FactoryInput):
                 row['triplet_id'] = task.get('triplet_id')
                 row['tier'] = task.get('difficulty_level')
                 row['seed'] = task.get('seed')
+                row['parameters'] = generation['parameters'][case_id]
                 if not spec.include_images:
                     row.pop('camera', None)
                     row.pop('blueprint', None)
@@ -215,22 +254,24 @@ def run_factory(spec: FactoryInput):
                     'case_id': case_id, 'triplet_id': task.get('triplet_id'), 'seed': task.get('seed'),
                     'route': row['route'], 'variant': task['variant'], 'tier': task.get('difficulty_level'),
                     'question': task['question'], 'choices': task['choices'], 'answer': row['answer'],
-                    'measurements': row['measurements'],
+                    'measurements': row['measurements'], 'parameters': row['parameters'],
                 })
             harbor_manifest = {
                 'format': 'harbor-0.25.0-compatible',
                 'factory': 'PhysioLogic-3D',
                 'seed': spec.seed,
                 'triplets': spec.triplets,
+                'recipe': recipe,
                 'verified': checked['passed'],
                 'task_ids': case_ids,
             }
-            result = {'seed': spec.seed, 'triplets': spec.triplets, 'cases': cases, 'summary': summary,
-                      'mutation': mutation, 'harbor_manifest': harbor_manifest, 'eval_jsonl_rows': jsonl_rows}
+            result = {'seed': spec.seed, 'triplets': spec.triplets, 'recipe': recipe, 'cases': cases,
+                      'summary': summary, 'mutation': mutation, 'generation': public_generation(generation, case_ids),
+                      'harbor_manifest': harbor_manifest, 'eval_jsonl_rows': jsonl_rows}
             _cache_put(cache_key, result)
             return result
     except Exception as error:
-        LOGGER.exception('Factory run failed (seed=%d triplets=%d)', spec.seed, spec.triplets)
+        LOGGER.exception('Factory run failed (recipe=%s)', recipe)
         raise HTTPException(503, 'Factory synthesis failed for this recipe.') from error
     finally:
         RUN_LOCK.release()
@@ -264,5 +305,7 @@ async def factory(request: Request):
     try:
         spec = FactoryInput.model_validate_json(payload)
     except ValidationError as error:
-        raise HTTPException(422, 'Supply seed (0-999999), triplets (1-4), and optional audit/include_images booleans.') from error
+        raise HTTPException(422, 'Supply seed (0-999999), triplets (1-4), optional audit/include_images booleans, '
+                                 'routes (one or both of wrist_horizontal_order, world_height_order, no repeats), '
+                                 'tier (null or 1-5) and occluded (null or 0-4).') from error
     return await run_in_threadpool(run_factory, spec)

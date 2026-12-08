@@ -8,6 +8,19 @@ MUJOCO_GL=egl python -m proof.generate --output results/proof_demo --seed 42 --t
 
 The alternative backend is `MUJOCO_GL=osmesa`. The target directory must be empty. Byte reproducibility assumes the same MuJoCo, Mesa and font stack. The default release uses proof-only scene seeds starting above 200000; it does not read, modify, or train on the legacy dataset or model.
 
+### Recipe controls
+
+All are optional; leaving them out reproduces the original packs byte for byte (`scripts/check_default_identity.py`, report in `scripts/default_identity_seed42_t12.json`).
+
+| CLI flag / `generate()` keyword | Values | Default | What it changes physically |
+|---|---|---|---|
+| `--routes` / `routes` | one or both of `wrist_horizontal_order`, `world_height_order`, no repeats; triplet *i* uses `routes[i % len(routes)]` | both, wrist first | Which comparison each triplet asks and which parameter its critical edit flips (wrist azimuth sign, or pedestal A height mirrored about B). |
+| `--tier` / `tier` | 1 (easiest) to 5 (hardest) | cycle 1-5 by scene ordinal | Pedestal height gap 105, 91, 77, 63, 49 mm (equal to the settled ball-center gap) and wrist camera azimuth ±43°, 39°, 35°, 31°, 27°. Smaller turns shrink the left-right gap seen by the wrist camera; `scripts/tier_gaps.json` has the measured ranges. Also sets `difficulty_level` and applies to hidden-ball puzzles. |
+| `--occluded` / `occluded` | integer ≥ 0 (the web API allows 0-4) | ceil(triplets / 3) | Number of hidden-ball puzzles. They always ask the height question: the counter-world proof moves the hidden pedestal, which no camera sees, whereas flipping the wrist camera would change the pictures. |
+| `--generation-log PATH` / `generation_log` | file path | none | Writes the recipe, rejection log (reason counts and every rejected attempt per triplet or hidden puzzle) and per-case parameters (ball xy, pedestal heights, wrist azimuth, light position, tier, attempt and attempt seed). `build_pack()` returns the same dict. |
+
+A non-default pack's `manifest.json` also records `recipe`; default packs do not, which keeps their bytes unchanged. With `occluded=0` the manifest's counts carry explicit zeros.
+
 ## Scope
 
 Both task families ask spatial comparisons of orange and teal calibrated spheres resting on pedestals. The meshes are analytical primitives. The legacy grasp, manipulation and stack families are unchanged and are outside the independent optical proof. Gravity is enabled and both sphere centers come from supported, stationary MuJoCo states after 0.2 s, repeated at 2 ms and 1 ms integration steps. This checks label stability, not simulation-to-reality validity.

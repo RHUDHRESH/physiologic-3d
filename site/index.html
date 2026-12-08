@@ -62,6 +62,42 @@
           <p class="hint" id="sets-hint">Each set asks one question about three versions of a scene, which makes 3 puzzles. Every batch also adds puzzles where the needed object is hidden, so the right answer is “cannot tell”.</p>
         </fieldset>
 
+        <div class="field">
+          <label for="skill">What skill to test</label>
+          <select id="skill" name="skill" aria-describedby="skill-hint">
+            <option value="both" selected>Both, taking turns</option>
+            <option value="wrist_horizontal_order">Left or right, from the robot’s camera</option>
+            <option value="world_height_order">Which ball is higher</option>
+          </select>
+          <p class="hint" id="skill-hint">Left or right asks which ball is farther right in the picture from the camera on the robot’s wrist. Higher asks which ball sits higher off the table.</p>
+        </div>
+
+        <div class="field">
+          <label for="tier">Difficulty</label>
+          <select id="tier" name="tier" aria-describedby="tier-hint">
+            <option value="" selected>Mixed, levels 1 to 5 in turn</option>
+            <option value="1">1, easiest</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5, hardest</option>
+          </select>
+          <p class="hint" id="tier-hint">Harder levels put the two balls closer together, so the answer is harder to see.</p>
+        </div>
+
+        <div class="field">
+          <label for="occluded">Puzzles with a hidden ball</label>
+          <select id="occluded" name="occluded" aria-describedby="occluded-hint">
+            <option value="" selected>Standard</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+          <p class="hint" id="occluded-hint">One ball is blocked from every camera, so the only right answer is “cannot tell”. These always ask which ball is higher. Standard adds one for every three question sets.</p>
+        </div>
+
         <label class="check field">
           <input type="checkbox" id="audit" checked aria-describedby="audit-hint">
           <span>
@@ -72,6 +108,13 @@
 
         <button type="submit" class="btn-primary" id="generate">Build batch</button>
         <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <details class="recipe-json" id="recipe-details">
+          <summary>Advanced: full recipe (JSON)</summary>
+          <p class="hint">The exact request body this form sends to POST /api/mujoco. Fields left out use their defaults: routes both skills in turn, tier null for mixed, occluded null for standard.</p>
+          <pre id="recipe-json" tabindex="0" aria-label="Request body as JSON"></pre>
+          <button type="button" class="btn-tiny" id="copy-recipe">Copy JSON</button>
+        </details>
       </form>
 
       <div class="side-block">
