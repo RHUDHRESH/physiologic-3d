@@ -15,12 +15,12 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 INSIGHTS = ROOT / "site" / "evidence" / "model_insights.json"
-CASES = {c["case_id"]: c for c in json.loads((ROOT / "site" / "evidence" / "workspace.json").read_text())["cases"]}
+CASES = {c["case_id"]: c for c in json.loads((ROOT / "site" / "evidence" / "workspace.json").read_text(encoding="utf-8"))["cases"]}
 FENCE = re.compile(r"^```(?:json)?\s*\n(.*?)\n```$", re.S | re.I)
 
 
 def rows(folder):
-    return [json.loads(line) for line in (ROOT / "results" / folder / "predictions.jsonl").read_text().splitlines()]
+    return [json.loads(line) for line in (ROOT / "results" / folder / "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 def normalized_correct(row):
@@ -74,7 +74,7 @@ def model(data, key):
 
 
 def stored(folder, fname, condition, scope, metric):
-    for m in json.loads((ROOT / "results" / folder / fname).read_text())["metrics"]:
+    for m in json.loads((ROOT / "results" / folder / fname).read_text(encoding="utf-8"))["metrics"]:
         if (m["condition"], m["scope"], m["metric"]) == (condition, scope, metric):
             return int(m["numerator"]), int(m["denominator"])
     raise KeyError(metric)
@@ -83,7 +83,7 @@ def stored(folder, fname, condition, scope, metric):
 class ModelInsightsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads(INSIGHTS.read_text())
+        cls.data = json.loads(INSIGHTS.read_text(encoding="utf-8"))
 
     def test_haiku_fence_normalized_accuracy(self):
         logged = rows("frontier_claude_haiku45_40case")

@@ -391,7 +391,7 @@ def main():
     parser.add_argument("--only", nargs="*", help="limit to these case ids (debugging; never used for the shipped index)")
     args = parser.parse_args()
 
-    workspace = json.loads((EVIDENCE / "workspace.json").read_text())
+    workspace = json.loads((EVIDENCE / "workspace.json").read_text(encoding="utf-8"))
     cases = [c for c in workspace["cases"] if not args.only or c["case_id"] in args.only]
     index = {"schema_version": 1, "generator": "scripts/render_angles.py", "reproduce": REPRODUCE,
              "check": REPRODUCE + " --check", "mujoco_version": mujoco.__version__, "pack_seed": PACK_SEED,
@@ -446,10 +446,10 @@ def main():
     table = measurements_csv(index)
     print(json.dumps(index["summary"]))
     if args.check:
-        same_index = (OUT / "index.json").read_text() == text
-        same_csv = (OUT / "measurements.csv").read_text() == table
+        same_index = (OUT / "index.json").read_text(encoding="utf-8") == text
+        same_csv = (OUT / "measurements.csv").read_text(encoding="utf-8") == table
         print("index.json", "identical" if same_index else "differs", "/ measurements.csv", "identical" if same_csv else "differs")
-        old = json.loads((OUT / "index.json").read_text())
+        old = json.loads((OUT / "index.json").read_text(encoding="utf-8"))
         bad = [cid for cid, e in index["cases"].items()
                if {k: f["sha256"] for k, f in e["files"].items()} != {k: f["sha256"] for k, f in old["cases"].get(cid, {}).get("files", {}).items()}]
         on_disk = [f"{cid}/{k}" for cid, e in old["cases"].items() for k, f in e["files"].items()

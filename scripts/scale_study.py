@@ -77,7 +77,7 @@ DHASH_NEAR_DUP_BITS = 5
 
 def cpu_model():
     try:
-        for line in Path("/proc/cpuinfo").read_text().splitlines():
+        for line in Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines():
             if line.startswith("model name"):
                 return line.split(":", 1)[1].strip()
     except OSError:
@@ -156,14 +156,14 @@ def gate_status(counts):
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def load_runs():
     if not RUNS.exists():
         return []
     latest = {}  # a re-run of a crashed seed appends a new line; keep the last record per (seed, triplets)
-    for line in RUNS.read_text().splitlines():
+    for line in RUNS.read_text(encoding="utf-8").splitlines():
         if line.strip():
             row = json.loads(line)
             latest[(row["seed"], row["triplets"])] = row
@@ -325,7 +325,7 @@ def cmd_run(args):
         rec = run_seed_child(seed, args.triplets, audit, pack)
         rec["jobs"] = args.jobs  # timings of runs with jobs > 1 were taken under contention
         with lock:
-            with RUNS.open("a") as handle:
+            with RUNS.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(rec, sort_keys=True) + "\n")
         t = rec.get("timing", {})
         print(f"seed {seed}: {rec['status']} cases={rec.get('n_cases')} "

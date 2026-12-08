@@ -274,7 +274,7 @@ def file_sha(path):
 def release_tasks():
     tasks = {}
     for f in sorted(RELEASE.glob("*/task.json")):
-        t = json.loads(f.read_text())
+        t = json.loads(f.read_text(encoding="utf-8"))
         tasks[t["case_id"]] = t
     return tasks
 
@@ -287,7 +287,7 @@ def release_digest():
 
 
 def load_cases():
-    w = json.loads(WORKSPACE.read_text())
+    w = json.loads(WORKSPACE.read_text(encoding="utf-8"))
     tasks = release_tasks()
     cases = {}
     for c in w["cases"]:
@@ -321,7 +321,7 @@ def load_cases():
 def load_run(folder, cases):
     run = ROOT / "results" / folder
     rows, problems = [], []
-    for line in (run / "predictions.jsonl").read_text().splitlines():
+    for line in (run / "predictions.jsonl").read_text(encoding="utf-8").splitlines():
         logged = json.loads(line)
         case = cases.get(logged["case_id"])
         if case is None:
@@ -792,7 +792,7 @@ def stored_checks(folder, conditions, strict_conditions):
     out = []
     for fname, ours, label in (("fence_sensitivity.json", conditions, "normalized"),
                                ("model_metrics.json", strict_conditions, "strict")):
-        stored = {(m["condition"], m["scope"], m["metric"]): m for m in json.loads((run / fname).read_text())["metrics"]}
+        stored = {(m["condition"], m["scope"], m["metric"]): m for m in json.loads((run / fname).read_text(encoding="utf-8"))["metrics"]}
         for cond in CONDITIONS:
             for path, scope, metric in STORED:
                 s = stored.get((cond, scope, metric))
@@ -1127,7 +1127,7 @@ def main():
         by_cond = {c: [r for r in rows if r["condition"] == c] for c in CONDITIONS}
         strict_rows = {c: [{**r, "correct": r["strict_correct"]} for r in by_cond[c]] for c in CONDITIONS}
         conditions = {c: condition_metrics(by_cond[c]) for c in CONDITIONS}
-        meta = json.loads((ROOT / "results" / folder / "model_metrics.json").read_text())["config"]
+        meta = json.loads((ROOT / "results" / folder / "model_metrics.json").read_text(encoding="utf-8"))["config"]
         model = {
             "key": key, "name": name, "model_id": meta["model"], "group": group, "run": f"results/{folder}",
             "pack_sha256": meta.get("pack_sha256"),
@@ -1197,7 +1197,7 @@ def main():
     AGREEMENT[0], RANKING[0] = out["agreement"], out["difficulty_ranking"]
     out["takeaways"] = takeaways(models)
     text = json.dumps(out, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
-    args.out.write_text(text)
+    args.out.write_text(text, encoding="utf-8", newline="\n")
     bad = [(m["key"], x) for m in models for x in m["stored_checks"] if not x["match"]]
     shown = args.out.resolve().relative_to(ROOT) if args.out.resolve().is_relative_to(ROOT) else args.out
     print(f"wrote {shown} ({len(text)} bytes, sha256 {sha256(text.encode()).hexdigest()[:16]})")
