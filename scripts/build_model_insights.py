@@ -19,7 +19,7 @@ from argparse import ArgumentParser
 from collections import defaultdict
 from hashlib import sha256
 from itertools import product
-from math import ceil, comb, erfc, floor, sqrt
+from math import ceil, comb, erfc, exp, floor, pi, sqrt
 from pathlib import Path
 from string import ascii_uppercase
 import json
@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "evidence" / "model_insights.json"
 WORKSPACE = ROOT / "site" / "evidence" / "workspace.json"
 
+RELEASE = ROOT / "results" / "proof_seed42_release"  # task.json per case: the allowed intermediate-check answers
 RUNS = [  # (key, folder, display name, group)
     ("sonnet46", "frontier_claude_sonnet46_40case", "Claude Sonnet 4.6", "frontier"),
     ("haiku45", "frontier_claude_haiku45_40case", "Claude Haiku 4.5", "frontier"),
@@ -93,36 +94,63 @@ def display_order(choices, shift):
     return tuple(source[(shift + i) % len(choices)] for i in range(len(choices)))
 
 
+INVALID = {"valid": False, "prediction": None, "abstained": False, "confidence": None, "process": None, "letter": None}
+
+
 def parse_reply(text, order, choices):
-    """Return (valid, prediction_index, abstained). Same acceptance rules as proof_eval.parse_response."""
+    """Same acceptance rules as proof_eval.parse_response. Also returns confidence, the intermediate check
+    and the displayed letter chosen (None when the model wrote CANNOT_DETERMINE literally)."""
     try:
         payload = json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_reject_constant)
         json.dumps(payload, allow_nan=False)
     except (TypeError, ValueError, RecursionError):
-        return False, None, False
+        return dict(INVALID)
     if not isinstance(payload, dict) or set(payload) != {PROCESS_KEY, "final_answer", "confidence_0_to_100"}:
-        return False, None, False
+        return dict(INVALID)
     conf = payload["confidence_0_to_100"]
     if isinstance(conf, bool) or not isinstance(conf, (int, float)) or not 0 <= conf <= 100:
-        return False, None, False
+        return dict(INVALID)
     final = payload["final_answer"]
     cannot = abstention_index(choices)
+    base = {"valid": True, "confidence": conf / 100, "process": payload[PROCESS_KEY]}
     if final == ABSTAIN:
-        return True, cannot, True
+        return {**base, "prediction": cannot, "abstained": True, "letter": None}
     labels = ascii_uppercase[:len(order)]
     if not isinstance(final, str) or len(final) != 1 or final not in labels:
-        return False, None, False
+        return dict(INVALID)
     pred = order[labels.index(final)]
-    return True, pred, pred == cannot
+    return {**base, "prediction": pred, "abstained": pred == cannot, "letter": final}
 
 
-def rescore(raw, choices, shift, answer_index, normalize):
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def comparable_process(pred, truth, options=None):
+    """Same rule as proof_eval.comparable_process: with public options, the check must be one of them."""
+    if pred is None or truth is None or (pred == "unobservable" and truth != "unobservable"):
+        return False
+    if options is not None:
+        return canonical(pred) in {canonical(v) for v in options}
+    if isinstance(truth, str):
+        return isinstance(pred, str) and bool(pred.strip())
+    return type(pred) is type(truth)
+
+
+def rescore(raw, choices, shift, answer_index, normalize, process_truth=None, process_options=None):
     text = raw if raw is not None else ""
     match = FENCE.fullmatch(text.strip()) if normalize else None
-    valid, pred, abstained = parse_reply(match.group(1) if match else text, display_order(choices, shift), choices)
-    return {"valid": valid, "prediction": pred, "abstained": abstained,
-            "correct": bool(valid and pred == answer_index), "fenced": bool(match),
-            "answer_text": choices[pred] if pred is not None else None}
+    order = display_order(choices, shift)
+    parsed = parse_reply(match.group(1) if match else text, order, choices)
+    pred = parsed["prediction"]
+    compare = comparable_process(parsed["process"], process_truth, process_options)
+    return {"valid": parsed["valid"], "prediction": pred, "abstained": parsed["abstained"],
+            "correct": bool(parsed["valid"] and pred == answer_index), "fenced": bool(match),
+            "answer_text": choices[pred] if pred is not None else None,
+            "confidence": parsed["confidence"], "letter": parsed["letter"],
+            "truth_letter": ascii_uppercase[order.index(answer_index)],
+            "process_expected": process_truth is not None, "process_comparable": compare,
+            "process_correct": compare and canonical(parsed["process"]) == canonical(process_truth)}
 
 
 # ---------------------------------------------------------------- statistics
@@ -173,15 +201,35 @@ def mcnemar_exact(b, c):
     return min(1.0, 2 * tail / 2 ** n)
 
 
-def cluster_signflip(diff_by_cluster):
+HIST_EDGES = np.round(np.arange(-1.0, 1.0001, 0.025), 3)
+
+
+def histogram(values):
+    counts, _ = np.histogram(np.clip(values, -1, 1), bins=HIST_EDGES)
+    return {"start": -1.0, "step": 0.025, "counts": [int(c) for c in counts]}
+
+
+def cluster_signflip(diff_by_cluster, full=False):
     """Exact two-sided sign-flip permutation test on per-cluster summed paired differences."""
     d = np.array([float(np.sum(diff_by_cluster[k])) for k in sorted(diff_by_cluster)])
     if len(d) > 20:
         raise ValueError("too many clusters for exact enumeration")
     signs = np.array(list(product((1.0, -1.0), repeat=len(d))))
-    stats = np.abs(signs @ d)
+    sums = signs @ d
     observed = abs(d.sum())
-    return r6(np.mean(stats >= observed - 1e-9)), 2 ** len(d)
+    p = r6(np.mean(np.abs(sums) >= observed - 1e-9))
+    if full:
+        n = sum(len(v) for v in diff_by_cluster.values())
+        return p, 2 ** len(d), histogram(sums / n)
+    return p, 2 ** len(d)
+
+
+def bootstrap_draws(values_by_cluster, draws=BOOT_DRAWS, seed=BOOT_SEED):
+    keys = sorted(values_by_cluster)
+    sums = np.array([float(np.sum(values_by_cluster[k])) for k in keys])
+    counts = np.array([len(values_by_cluster[k]) for k in keys], dtype=float)
+    idx = np.random.default_rng(seed).integers(0, len(keys), size=(draws, len(keys)))
+    return sums[idx].sum(1) / counts[idx].sum(1)
 
 
 def logistic_case_level(cases):
@@ -223,10 +271,30 @@ def file_sha(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def release_tasks():
+    tasks = {}
+    for f in sorted(RELEASE.glob("*/task.json")):
+        t = json.loads(f.read_text())
+        tasks[t["case_id"]] = t
+    return tasks
+
+
+def release_digest():
+    h = sha256()
+    for f in sorted(RELEASE.glob("*/task.json")):
+        h.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
 def load_cases():
     w = json.loads(WORKSPACE.read_text())
+    tasks = release_tasks()
     cases = {}
     for c in w["cases"]:
+        task = tasks.get(c["case_id"])
+        if task is not None and (task["choices"] != c["choices"] or task["answer_index"] != c["answer_index"]
+                                 or task.get("process_state") != c.get("process_state")):
+            raise SystemExit(f"{c['case_id']}: release task.json disagrees with workspace.json")
         t, p = c.get("telemetry") or {}, c.get("parameters") or {}
         vp = t.get("visible_pixels") or {}
         pixels = [v for cam in vp.values() for v in cam.values()]
@@ -238,6 +306,14 @@ def load_cases():
             "min_visible_px": min(pixels) if pixels else None,
             "wrist_yaw_deg": p.get("wrist_azimuth_deg"),
             "shortcut_trap": c.get("called_shot_2d_shortcut") is not None,
+            "shortcut_index": c["choices"].index(c["called_shot_2d_shortcut"]) if c.get("called_shot_2d_shortcut") else None,
+            "mirror_index": c["choices"].index(c["called_shot_chiral_mirror"]) if c.get("called_shot_chiral_mirror") else None,
+            "process_state": c.get("process_state"),
+            "process_options": task.get("process_state_options") if task else None,
+            "answer_text": c["choices"][c["answer_index"]],
+            "light_position": p.get("light_position"),
+            "max_optical_fit_error_mm": max((v for v in (t.get("optical_fit_error_mm") or {}).values() if v is not None),
+                                            default=None),
         }
     return cases
 
@@ -257,7 +333,9 @@ def load_run(folder, cases):
         if (strict["valid"], strict["prediction"], strict["correct"]) != \
                 (logged["valid_json"], logged["prediction"], logged["correct"]):
             problems.append(f"{logged['case_id']} {logged['condition']} shift {logged['shift']}")
-        norm = rescore(logged["raw_response"], case["choices"], logged["shift"], case["answer_index"], True)
+        norm = rescore(logged["raw_response"], case["choices"], logged["shift"], case["answer_index"], True,
+                       case["process_state"], case["process_options"])
+        norm["pred_text"] = norm.pop("answer_text")
         rows.append({**case, "condition": logged["condition"], "shift": logged["shift"], **norm,
                      "strict_correct": strict["correct"]})
     rows.sort(key=lambda r: (r["condition"], r["case_id"], r["shift"]))
@@ -305,14 +383,14 @@ def condition_metrics(rows):
     out["triplet_consistency"] = cell([all(g[v]["correct"] for v in TRIPLET) for _, g in trip],
                                       [k[0] for k, _ in trip])
     flips = [(k, g) for k, g in trip if substantive(g["base"]) and substantive(g["critical_flip"])]
-    out["flip_sensitivity"] = cell([g["base"]["answer_text"] != g["critical_flip"]["answer_text"] for _, g in flips],
+    out["flip_sensitivity"] = cell([g["base"]["pred_text"] != g["critical_flip"]["pred_text"] for _, g in flips],
                                    [k[0] for k, _ in flips])
     base_right = [(k, g) for k, g in trip if g["base"]["correct"]]
     out["flip_correct_given_base_correct"] = cell(
-        [g["critical_flip"]["correct"] and g["base"]["answer_text"] != g["critical_flip"]["answer_text"]
+        [g["critical_flip"]["correct"] and g["base"]["pred_text"] != g["critical_flip"]["pred_text"]
          for _, g in base_right], [k[0] for k, _ in base_right])
     keeps = [(k, g) for k, g in trip if substantive(g["base"]) and substantive(g["nuisance_keep"])]
-    out["nuisance_stability"] = cell([g["base"]["answer_text"] == g["nuisance_keep"]["answer_text"] for _, g in keeps],
+    out["nuisance_stability"] = cell([g["base"]["pred_text"] == g["nuisance_keep"]["pred_text"] for _, g in keeps],
                                      [k[0] for k, _ in keeps])
 
     out["abstains_when_hidden"] = cell([r["abstained"] for r in hidden], [r["cluster"] for r in hidden])
@@ -325,12 +403,149 @@ def condition_metrics(rows):
     complete = [obs for _, obs in sorted(per_case.items()) if len(obs) >= 2]
     all_valid = [obs for obs in complete if all(o["valid"] for o in obs)]
     out["rotation_consistency"] = cell(
-        [len({"__abstain__" if o["abstained"] else o["answer_text"] for o in obs}) == 1 for obs in all_valid],
+        [len({"__abstain__" if o["abstained"] else o["pred_text"] for o in obs}) == 1 for obs in all_valid],
         [obs[0]["cluster"] for obs in all_valid])
     out["right_in_every_rotation"] = cell([all(o["correct"] for o in obs) for obs in complete],
                                          [obs[0]["cluster"] for obs in complete])
     out["by_rotation"] = {str(s): acc_cell([r for r in rows if r["shift"] == s]) for s in sorted({r["shift"] for r in rows})}
+    out["by_route_variant"] = {route: {v: acc_cell(sel) for v in VARIANTS
+                                       if (sel := [r for r in rows if r["route"] == route and r["variant"] == v])}
+                               for route in ROUTES if any(r["route"] == route for r in rows)}
+    out["collapse"] = cell([g["base"]["pred_text"] == g["critical_flip"]["pred_text"] == g["nuisance_keep"]["pred_text"]
+                            for _, g in trip if all(substantive(g[v]) for v in TRIPLET)])
+    out["answered"] = cell([substantive(r) for r in rows])
+    out["abstained_any"] = cell([r["abstained"] for r in rows])
+    out.update(deep_metrics(rows, trip))
     return out
+
+
+def chi2_sf_df3(x):
+    """Survival function of the chi-square distribution with 3 degrees of freedom (closed form)."""
+    return erfc(sqrt(x / 2)) + sqrt(2 * x / pi) * exp(-x / 2)
+
+
+def deep_metrics(rows, trip):
+    """Confidence, mistakes, letter position, intermediate check and per-attempt codes for one condition."""
+    out = {}
+    valid = [r for r in rows if r["confidence"] is not None]
+    answered = [r for r in rows if r["valid"] and not r["abstained"]]
+
+    # Calibration, same binning as evaluator/proof_metrics.py (10 bins, min(int(conf*10), 9)).
+    bins = [{"n": 0, "right": 0, "conf_sum": 0.0} for _ in range(10)]
+    for r in valid:
+        b = bins[min(int(r["confidence"] * 10), 9)]
+        b["n"] += 1
+        b["right"] += int(r["correct"])
+        b["conf_sum"] += r["confidence"]
+    ece_num = sum(abs(b["right"] - b["conf_sum"]) for b in bins)
+    out["calibration"] = {
+        "bins": [{"low": i / 10, "high": (i + 1) / 10, "n": b["n"], "right": b["right"],
+                  "accuracy": r6(b["right"] / b["n"]) if b["n"] else None,
+                  "mean_confidence": r6(b["conf_sum"] / b["n"]) if b["n"] else None,
+                  "low_sample": b["n"] < LOW_SAMPLE} for i, b in enumerate(bins)],
+        "ece": {"k": r6(ece_num), "n": len(valid), "rate": r6(ece_num / len(valid)) if valid else None},
+        "brier": r6(sum((r["confidence"] - r["correct"]) ** 2 for r in valid) / len(valid)) if valid else None,
+        "mean_confidence_right": r6(np.mean([r["confidence"] for r in valid if r["correct"]])) if any(r["correct"] for r in valid) else None,
+        "mean_confidence_wrong": r6(np.mean([r["confidence"] for r in valid if not r["correct"]])) if any(not r["correct"] for r in valid) else None,
+        "auroc": auroc([r["confidence"] for r in valid if r["correct"]], [r["confidence"] for r in valid if not r["correct"]]),
+        "hist_right": [sum(1 for r in valid if r["correct"] and min(int(r["confidence"] * 10), 9) == i) for i in range(10)],
+        "hist_wrong": [sum(1 for r in valid if not r["correct"] and min(int(r["confidence"] * 10), 9) == i) for i in range(10)],
+    }
+    high = [r for r in valid if r["confidence"] >= 0.8]
+    out["high_confidence_error"] = cell([not r["correct"] for r in high])
+
+    # Risk-coverage: answer only when confidence is at least t; accuracy among the answers kept.
+    curve = []
+    for t in sorted({r["confidence"] for r in answered}, reverse=True):
+        kept = [r for r in answered if r["confidence"] >= t]
+        curve.append({"threshold": r6(t), "coverage": r6(len(kept) / len(rows)), "kept": len(kept),
+                      "right": sum(r["correct"] for r in kept), "accuracy": r6(sum(r["correct"] for r in kept) / len(kept))})
+    out["risk_coverage"] = curve
+
+    # What was answered against what was true.
+    preds = ("A", "B", "SAME_WITHIN_25_MM", ABSTAIN, "UNREADABLE")
+    truths = [t for t in ("A", "B", ABSTAIN) if any(r["answer_text"] == t for r in rows)]
+    conf_m = {t: {p: 0 for p in preds} for t in truths}
+    for r in rows:
+        conf_m[r["answer_text"]][r["pred_text"] if r["valid"] else "UNREADABLE"] += 1
+    out["confusion"] = {"rows": truths, "cols": list(preds), "counts": conf_m}
+
+    wrong = [r for r in rows if not r["correct"]]
+    kinds = {"wrong_ball": 0, "said_same": 0, "said_cannot_tell": 0, "guessed_when_hidden": 0, "unreadable": 0}
+    for r in wrong:
+        if not r["valid"]:
+            kinds["unreadable"] += 1
+        elif r["answer_text"] == ABSTAIN:
+            kinds["guessed_when_hidden"] += 1
+        elif r["abstained"]:
+            kinds["said_cannot_tell"] += 1
+        elif r["pred_text"] == "SAME_WITHIN_25_MM":
+            kinds["said_same"] += 1
+        else:
+            kinds["wrong_ball"] += 1
+    out["error_types"] = {"n_wrong": len(wrong), "n": len(rows), "counts": kinds}
+
+    # Called shots: among answered errors where a preregistered trap exists, how often the trap answer was chosen.
+    for name, key in (("shortcut_capture", "shortcut_index"), ("mirror_capture", "mirror_index")):
+        elig = [r for r in rows if r[key] is not None and not r["correct"] and r["valid"] and not r["abstained"]]
+        out[name] = cell([r["prediction"] == r[key] for r in elig])
+
+    # Letter position: which displayed letter the model picked, and accuracy by where the right answer was shown.
+    letters = [r["letter"] for r in rows if r["letter"] is not None]
+    counts = {L: letters.count(L) for L in "ABCD"}
+    n_l = len(letters)
+    chi2 = sum((c - n_l / 4) ** 2 / (n_l / 4) for c in counts.values()) if n_l else None
+    out["letter_choice"] = {"counts": counts, "n": n_l, "chi2": r6(chi2),
+                            "p_uniform": r6(chi2_sf_df3(chi2)) if n_l else None,
+                            "literal_cannot_determine": sum(1 for r in rows if r["valid"] and r["letter"] is None)}
+    out["by_truth_letter"] = {L: acc_cell(sel) for L in "ABCD" if (sel := [r for r in rows if r["truth_letter"] == L])}
+
+    # Intermediate check ("which ball is higher in the world"), asked alongside every answer.
+    exp_rows = [r for r in rows if r["process_expected"]]
+    grid = {"right_right": 0, "right_wrong": 0, "right_missing": 0, "wrong_right": 0, "wrong_wrong": 0, "wrong_missing": 0}
+    for r in exp_rows:
+        a = "right" if r["correct"] else "wrong"
+        b = "right" if r["process_correct"] else ("wrong" if r["process_comparable"] else "missing")
+        grid[f"{a}_{b}"] += 1
+    out["process_grid"] = {"n": len(exp_rows), "counts": grid}
+    elig = [r for r in exp_rows if r["correct"]]
+    out["process_missing_when_right"] = cell([not r["process_comparable"] for r in elig])
+    elig = [r for r in elig if r["process_comparable"]]
+    out["right_answer_wrong_check"] = cell([not r["process_correct"] for r in elig])
+    out["process_accuracy"] = cell([r["process_correct"] for r in exp_rows])
+
+    # The 8 right/wrong patterns over (original, one thing changed, lights changed).
+    pats = {a + b + c: 0 for a in "RW" for b in "RW" for c in "RW"}
+    for _, g in trip:
+        pats["".join("R" if g[v]["correct"] else "W" for v in TRIPLET)] += 1
+    out["triplet_patterns"] = {"n": len(trip), "counts": pats}
+
+    # One code per attempt: R right, W wrong ball, S said same, C said cannot tell, H named a ball when hidden, X unreadable.
+    codes = defaultdict(lambda: ["-"] * 4)
+    for r in rows:
+        codes[r["case_id"]][r["shift"]] = attempt_code(r)
+    out["attempts"] = {k: "".join(v) for k, v in sorted(codes.items())}
+    return out
+
+
+def attempt_code(r):
+    if r["correct"]:
+        return "R"
+    if not r["valid"]:
+        return "X"
+    if r["answer_text"] == ABSTAIN:
+        return "H"
+    if r["abstained"]:
+        return "C"
+    return "S" if r["pred_text"] == "SAME_WITHIN_25_MM" else "W"
+
+
+def auroc(pos, neg):
+    """Probability that a right answer carries higher confidence than a wrong one (ties count half)."""
+    if not pos or not neg:
+        return None
+    wins = sum((p > q) + 0.5 * (p == q) for p in pos for q in neg)
+    return r6(wins / (len(pos) * len(neg)))
 
 
 def paired_test(rows, a, b):
@@ -347,7 +562,7 @@ def paired_test(rows, a, b):
         diff_by_cluster[ra[k]["cluster"]].append(int(ra[k]["correct"]) - int(rb[k]["correct"]))
     n = len(keys)
     p_mc = mcnemar_exact(a_only, b_only)
-    p_perm, n_perm = cluster_signflip(diff_by_cluster)
+    p_perm, n_perm, null_hist = cluster_signflip(diff_by_cluster, full=True)
     acc_a, acc_b = (both + a_only) / n, (both + b_only) / n
     return {
         "a": a, "b": b, "n_pairs": n, "n_question_sets": len(diff_by_cluster), "low_sample": n < LOW_SAMPLE,
@@ -358,6 +573,8 @@ def paired_test(rows, a, b):
         "mcnemar_exact_p": r6(p_mc),
         "cluster_permutation_p": p_perm, "cluster_permutation_assignments": n_perm,
         "conservative_p": r6(max(p_mc, p_perm)),
+        "null_histogram": null_hist,
+        "bootstrap_histogram": histogram(bootstrap_draws(diff_by_cluster)) if len(diff_by_cluster) > 1 else None,
     }
 
 
@@ -412,6 +629,40 @@ def factor_bins(rows):
     return out
 
 
+def ranks(values):
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    out = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            out[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return np.array(out)
+
+
+def spearman(rows, key, draws=10000, seed=BOOT_SEED):
+    """Per answerable puzzle: setting value against share of the 4 orders answered right."""
+    per = defaultdict(list)
+    for r in rows:
+        if r["variant"] != OCCLUDED and r[key] is not None:
+            per[r["case_id"]].append(r)
+    pts = [(obs[0][key], sum(o["correct"] for o in obs) / len(obs)) for _, obs in sorted(per.items())]
+    if len(pts) < 10:
+        return {"n_puzzles": len(pts), "rho": None, "p_value": None}
+    x, y = ranks([a for a, _ in pts]), ranks([b for _, b in pts])
+    if np.std(x) == 0 or np.std(y) == 0:
+        return {"n_puzzles": len(pts), "rho": None, "p_value": None, "note": "One of the two does not vary."}
+    rho = float(np.corrcoef(x, y)[0, 1])
+    rng = np.random.default_rng(seed)
+    perm = np.array([np.corrcoef(x, rng.permutation(y))[0, 1] for _ in range(draws)])
+    p = (np.sum(np.abs(perm) >= abs(rho) - 1e-12) + 1) / (draws + 1)
+    return {"n_puzzles": len(pts), "rho": r6(rho), "p_value": r6(p), "permutation_draws": draws,
+            "points": [{"x": r6(a), "y": r6(b)} for a, b in pts]}
+
+
 def logistic_margin(rows):
     answerable = [r for r in rows if r["variant"] != OCCLUDED and r["margin_mm"] is not None]
     per_case = defaultdict(list)
@@ -437,6 +688,80 @@ def logistic_margin(rows):
     return base
 
 
+def model_agreement(rows_a, rows_b):
+    """Two models on the same attempts: who is right where, Cohen's kappa, and an exact McNemar test."""
+    out = {}
+    for cond in CONDITIONS:
+        a = {(r["case_id"], r["shift"]): r for r in rows_a if r["condition"] == cond}
+        b = {(r["case_id"], r["shift"]): r for r in rows_b if r["condition"] == cond}
+        keys = sorted(set(a) & set(b))
+        n = len(keys)
+        both = sum(a[k]["correct"] and b[k]["correct"] for k in keys)
+        a_only = sum(a[k]["correct"] and not b[k]["correct"] for k in keys)
+        b_only = sum(b[k]["correct"] and not a[k]["correct"] for k in keys)
+        neither = n - both - a_only - b_only
+        po = (both + neither) / n
+        pa, pb = (both + a_only) / n, (both + b_only) / n
+        pe = pa * pb + (1 - pa) * (1 - pb)
+        same = sum(attempt_code(a[k]) == attempt_code(b[k]) and (a[k]["pred_text"] == b[k]["pred_text"]) for k in keys)
+        diff_by_cluster = defaultdict(list)
+        for k in keys:
+            diff_by_cluster[a[k]["cluster"]].append(int(a[k]["correct"]) - int(b[k]["correct"]))
+        p_perm, _ = cluster_signflip(diff_by_cluster)
+        out[cond] = {"n_pairs": n, "both_right": both, "only_first_right": a_only, "only_second_right": b_only,
+                     "both_wrong": neither, "agreement_on_correctness": r6(po),
+                     "kappa": r6((po - pe) / (1 - pe)) if pe < 1 else None,
+                     "same_answer": cell([attempt_code(a[k]) == attempt_code(b[k]) and a[k]["pred_text"] == b[k]["pred_text"] for k in keys]),
+                     "mcnemar_exact_p": r6(mcnemar_exact(a_only, b_only)), "cluster_permutation_p": p_perm}
+    return out
+
+
+def puzzle_table(cases):
+    out = []
+    for cid, c in sorted(cases.items(), key=lambda kv: (kv[1]["variant"] == "unanswerable_occluded", kv[1]["cluster"],
+                                                        VARIANTS.index(kv[1]["variant"]))):
+        out.append({"case_id": cid, "question_set": c["cluster"], "variant": c["variant"], "route": c["route"],
+                    "tier": c["tier"], "answer": c["answer_text"], "margin_mm": c["margin_mm"], "margin_px": c["margin_px"],
+                    "min_visible_px": c["min_visible_px"], "wrist_yaw_deg": c["wrist_yaw_deg"],
+                    "shortcut_trap": c["shortcut_trap"], "max_optical_fit_error_mm": c["max_optical_fit_error_mm"]})
+    return out
+
+
+def lighting_shift(cases, rows):
+    """Per question set: how far the light moved in the lights-only version, and how often the answer was kept."""
+    by_set = defaultdict(dict)
+    for c in cases.values():
+        by_set[c["cluster"]][c["variant"]] = c
+    out = []
+    for cluster, vs in sorted(by_set.items()):
+        if "base" not in vs or "nuisance_keep" not in vs:
+            continue
+        move = float(np.linalg.norm(np.array(vs["nuisance_keep"]["light_position"]) - np.array(vs["base"]["light_position"])))
+        groups = [g for (cl, _), g in triplet_groups(rows) if cl == cluster]
+        comp = [g for g in groups if all(g[v]["valid"] and not g[v]["abstained"] for v in ("base", "nuisance_keep"))]
+        out.append({"question_set": cluster, "light_move_m": r6(move), "comparable": len(comp),
+                    "kept": sum(g["base"]["pred_text"] == g["nuisance_keep"]["pred_text"] for g in comp),
+                    "right_both": sum(g["base"]["correct"] and g["nuisance_keep"]["correct"] for g in groups),
+                    "n": len(groups)})
+    return out
+
+
+def difficulty_ranking(models):
+    front = [m for m in models if m["group"] == "frontier"]
+    totals = defaultdict(lambda: {"right": 0, "n": 0, "by": {}})
+    for m in front:
+        for cond in CONDITIONS:
+            for cid, codes in m["conditions"][cond]["attempts"].items():
+                t = totals[cid]
+                k = codes.count("R")
+                t["right"] += k
+                t["n"] += len(codes.replace("-", ""))
+                t["by"][f"{m['key']}:{cond}"] = k
+    rows = [{"case_id": cid, "right": t["right"], "n": t["n"], "rate": r6(t["right"] / t["n"]), "by": t["by"]}
+            for cid, t in totals.items()]
+    return sorted(rows, key=lambda r: (r["rate"], r["case_id"]))
+
+
 # ---------------------------------------------------------------- comparison with stored metrics
 
 STORED = [  # (our metric path, stored scope, stored metric)
@@ -450,6 +775,15 @@ STORED = [  # (our metric path, stored scope, stored metric)
     (("nuisance_stability",), "all_triplets", "nuisance_invariance"),
     (("rotation_consistency",), "case_all_shifts", "permutation_invariance"),
     (("right_in_every_rotation",), "case_all_shifts", "permutation_robust_accuracy"),
+    (("answered",), "all_attempts", "substantive_answer_rate"),
+    (("abstained_any",), "all_attempts", "explicit_abstention_rate"),
+    (("collapse",), "all_triplets", "collapse"),
+    (("calibration", "ece"), "all_attempts", "ece_all_valid_confidence"),
+    (("high_confidence_error",), "all_attempts", "high_confidence_error_among_high_confidence"),
+    (("right_answer_wrong_check",), "all_attempts", "cvmr_given_correct_and_comparable"),
+    (("process_missing_when_right",), "all_attempts", "process_missing_given_correct_eligible"),
+    (("shortcut_capture",), "all_attempts", "shortcut_capture_among_answered_errors"),
+    (("mirror_capture",), "all_attempts", "mirror_capture_among_answered_errors"),
 ]
 
 
@@ -470,7 +804,7 @@ def stored_checks(folder, conditions, strict_conditions):
                 k, n = float(s["numerator"]), int(s["denominator"])
                 out.append({"file": f"results/{folder}/{fname}", "scoring": label, "condition": cond,
                             "metric": metric, "stored": [k, n], "recomputed": [mine["k"], mine["n"]],
-                            "match": abs(k - mine["k"]) < 1e-9 and n == mine["n"]})
+                            "match": abs(k - mine["k"]) < 1e-6 and n == mine["n"]})
     return out
 
 
@@ -591,9 +925,156 @@ def condition_takeaways(front, cond):
     return out
 
 
+AGREEMENT, RANKING = [None], [None]  # set in main before takeaways are written
+LETTER_POS = {"A": "first", "B": "second", "C": "third", "D": "fourth"}
+
+
+def deep_takeaways(front, cond, agreement, ranking):
+    out, lead = {}, COND_PHRASE[cond]
+    parts = []
+    for m in front:
+        cal = m["conditions"][cond]["calibration"]
+        if cal["auroc"] is None:
+            parts.append(f"{m['name']} gave no mix of right and wrong answers to compare.")
+            continue
+        sep = ("its confidence does separate right from wrong" if cal["auroc"] >= 0.6
+               else "its confidence says almost nothing about whether it is right")
+        parts.append(f"{m['name']} averages {pct(cal['mean_confidence_right'] or 0)} confidence when right and "
+                     f"{pct(cal['mean_confidence_wrong'] or 0)} when wrong, so {sep} (AUROC {cal['auroc']:.2f}, "
+                     f"calibration error {cal['ece']['rate']:.2f}).")
+    out["calibration"] = f"{lead}: " + " ".join(parts)
+
+    parts = []
+    for m in front:
+        hc = m["conditions"][cond]["high_confidence_error"]
+        parts.append(f"{m['name']} is wrong on {frac(hc)} answers it gave with at least 80% confidence ({pct(hc['rate'])})."
+                     if hc["n"] else f"{m['name']} never stated 80% confidence or more.")
+    out["confidence_hist"] = f"{lead}: " + " ".join(parts)
+
+    parts = []
+    for m in front:
+        curve = m["conditions"][cond]["risk_coverage"]
+        if len(curve) < 2:
+            parts.append(f"{m['name']} gives too few distinct confidence levels to trade coverage for accuracy.")
+            continue
+        top, full = curve[0], curve[-1]
+        mid = next((c for c in curve if c["coverage"] >= 0.5), full)
+        parts.append(f"Keeping only {m['name']}'s most confident answers ({pct(mid['coverage'])} of questions), it would be right "
+                     f"{pct(mid['accuracy'])} of the time, against {pct(full['accuracy'])} over all its direct answers.")
+    out["risk_coverage"] = f"{lead}: " + " ".join(parts)
+
+    parts = []
+    for m in front:
+        e = m["conditions"][cond]["error_types"]
+        if not e["n_wrong"]:
+            continue
+        top = max(e["counts"], key=lambda k: (e["counts"][k], k))
+        names = {"wrong_ball": "picking the wrong ball", "said_same": "saying the balls are level",
+                 "said_cannot_tell": "saying \u201ccannot tell\u201d on a puzzle it could answer",
+                 "guessed_when_hidden": "naming a ball when one is hidden", "unreadable": "unreadable replies"}
+        parts.append(f"{m['name']}: {e['counts'][top]} of its {e['n_wrong']} mistakes come from {names[top]}.")
+    out["errors"] = f"{lead}: " + " ".join(parts)
+
+    parts = []
+    for m in front:
+        lc = m["conditions"][cond]["letter_choice"]
+        bt = m["conditions"][cond]["by_truth_letter"]
+        if not lc["n"]:
+            continue
+        lo = min(lc["counts"], key=lambda k: (lc["counts"][k], k))
+        hi = max(lc["counts"], key=lambda k: (lc["counts"][k], k))
+        worst = min(bt, key=lambda k: (bt[k]["rate"], k))
+        if lc["p_uniform"] < 0.01:
+            parts.append(f"{m['name']} favours some answer slots: it picks the {LETTER_POS[hi]} letter {lc['counts'][hi]} times "
+                         f"and the {LETTER_POS[lo]} only {lc['counts'][lo]} times out of {lc['n']} (chance would give {lc['n'] // 4} each, "
+                         f"p = {lc['p_uniform']:.2g}). When the right answer sits {LETTER_POS[worst]} it is right {frac(bt[worst])}.")
+        else:
+            parts.append(f"{m['name']} spreads its picks evenly over the four slots (p = {lc['p_uniform']:.2g}).")
+    out["letters"] = f"{lead}: " + " ".join(parts)
+
+    parts = []
+    for m in front:
+        c = m["conditions"][cond]
+        rw = c["right_answer_wrong_check"]
+        if rw["n"]:
+            parts.append(f"When {m['name']} gets the answer right, its own \u201cwhich ball is higher\u201d check is wrong "
+                         f"{pct(rw['rate'])} of the time ({frac(rw)}).")
+        else:
+            parts.append(f"{m['name']} gave no checkable intermediate answers here.")
+    out["process"] = f"{lead}: " + " ".join(parts)
+
+    parts = []
+    for m in front:
+        tp = m["conditions"][cond]["triplet_patterns"]
+        top = max(tp["counts"], key=lambda k: (tp["counts"][k], k))
+        desc = {"R": "right", "W": "wrong"}
+        parts.append(f"{m['name']}'s most common pattern is {desc[top[0]]} on the original, {desc[top[1]]} after the change, "
+                     f"{desc[top[2]]} under new lighting ({tp['counts'][top]} of {tp['n']}).")
+    out["patterns"] = f"{lead}: " + " ".join(parts)
+
+    ag = agreement["by_condition"][cond]
+    out["agreement"] = (f"{lead}: both models are right on {ag['both_right']} of {ag['n_pairs']} attempts and both wrong on "
+                        f"{ag['both_wrong']}; Sonnet alone is right on {ag['only_first_right']}, Haiku alone on {ag['only_second_right']}. "
+                        f"Agreement beyond chance (kappa) is {ag['kappa']:.2f}"
+                        + (", so they tend to fail on different questions." if ag["kappa"] is not None and ag["kappa"] < 0.2 else "."))
+
+    parts = []
+    names = {"margin_mm": "the gap in mm", "margin_px": "the gap in pixels", "min_visible_px": "how visible the balls are"}
+    for m in front:
+        sps = {k: v for k, v in m["spearman"][cond].items() if v["rho"] is not None}
+        if not sps:
+            continue
+        key = min(sps, key=lambda k: (sps[k]["p_value"], k))
+        sp = sps[key]
+        adj = min(1.0, sp["p_value"] * len(sps))
+        parts.append(f"{m['name']}: of the {len(sps)} settings tested, the strongest link is with {names[key]}, rank correlation "
+                     f"{sp['rho']:.2f} (p = {adj:.2g} after allowing for {len(sps)} tries, {sp['n_puzzles']} puzzles)"
+                     + ("." if adj < 0.05 else ", which could be chance."))
+    out["scatter"] = f"{lead}: " + (" ".join(parts) if parts else "no setting varies with accuracy here.")
+
+    parts = []
+    for m in front:
+        rows = m["lighting"][cond]
+        comp = sum(r["comparable"] for r in rows)
+        kept = sum(r["kept"] for r in rows)
+        worst = min(rows, key=lambda r: (r["kept"] / r["comparable"] if r["comparable"] else 2, r["question_set"]))
+        if comp:
+            parts.append(f"{m['name']} keeps its answer {kept} of {comp} times; its least steady set is {worst['question_set']} "
+                         f"({worst['kept']} of {worst['comparable']}).")
+    moves = {r["light_move_m"] for m in front for r in m["lighting"][cond]}
+    tail = f" The light moved {next(iter(moves)):.2f} m in every set, so distance cannot explain the differences." if len(moves) == 1 else ""
+    out["lighting"] = f"{lead}: " + " ".join(parts) + tail
+
+    parts = []
+    for m in front:
+        c = m["conditions"][cond]
+        rot = c["by_rotation"]
+        if not rot:
+            continue
+        lo = min(rot, key=lambda k: (rot[k]["rate"], k))
+        hi = max(rot, key=lambda k: (rot[k]["rate"], -int(k)))
+        rc = c["rotation_consistency"]
+        spread = (f"is right on {rot[lo]['k']} of {rot[lo]['n']} in every order" if rot[lo]["k"] == rot[hi]["k"] else
+                  f"ranges from {rot[lo]['k']} of {rot[lo]['n']} right (order {int(lo) + 1}) to "
+                  f"{rot[hi]['k']} of {rot[hi]['n']} (order {int(hi) + 1})")
+        parts.append(f"{m['name']} {spread}, and gives the same answer in all 4 orders on {rc['k']} of {rc['n']} puzzles.")
+    out["rotation"] = f"{lead}: " + " ".join(parts)
+
+    codes = [m["conditions"][cond]["attempts"] for m in front]
+    both_all_wrong = [cid for cid in codes[0] if codes[0][cid].count("R") == 0 and codes[1].get(cid, "").count("R") == 0]
+    out["every_answer"] = (f"{lead}: {len(both_all_wrong)} of {len(codes[0])} puzzles are missed by both models in all 4 choice orders"
+                           + (f" ({', '.join(both_all_wrong[:4])}{', ...' if len(both_all_wrong) > 4 else ''})." if both_all_wrong else "."))
+    return out
+
+
 def takeaways(models):
     front = [m for m in models if m["group"] == "frontier"]
     out = {"by_condition": {c: condition_takeaways(front, c) for c in CONDITIONS}}
+    for c in CONDITIONS:
+        out["by_condition"][c].update(deep_takeaways(front, c, AGREEMENT[0], RANKING[0]))
+    hardest = RANKING[0][:3]
+    out["ranking"] = ("Hardest puzzles across both models and all three picture types: "
+                      + "; ".join(f"{r['case_id']} ({r['right']} of {r['n']} right)" for r in hardest) + ".")
 
     parts, ps = [], []
     for m in front:
@@ -637,7 +1118,8 @@ def main():
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     cases = load_cases()
-    models, inputs = [], [{"path": "site/evidence/workspace.json", "sha256": file_sha(WORKSPACE)}]
+    models, inputs = [], [{"path": "site/evidence/workspace.json", "sha256": file_sha(WORKSPACE)},
+                          {"path": "results/proof_seed42_release/*/task.json", "sha256": release_digest()}]
     for key, folder, name, group in RUNS:
         pred = ROOT / "results" / folder / "predictions.jsonl"
         inputs.append({"path": f"results/{folder}/predictions.jsonl", "sha256": file_sha(pred)})
@@ -659,7 +1141,11 @@ def main():
                              paired_test(rows, "blueprint", "blind")],
             "factors": {c: factor_bins(by_cond[c]) for c in CONDITIONS},
             "margin_logistic": {c: logistic_margin(by_cond[c]) for c in CONDITIONS},
+            "lighting": {c: lighting_shift(cases, by_cond[c]) for c in CONDITIONS},
+            "spearman": {c: {k: spearman(by_cond[c], k) for k in ("margin_mm", "margin_px", "min_visible_px")}
+                         for c in CONDITIONS},
         }
+        model["_rows"] = rows
         strict_metrics = {c: {"accuracy": model["strict_accuracy"][c],
                               **{k: v for k, v in conditions[c].items() if k != "accuracy"}} for c in CONDITIONS}
         checks = stored_checks(folder, conditions, strict_metrics)
@@ -669,8 +1155,13 @@ def main():
         model["stored_checks_all_match"] = all(x["match"] for x in checks)
         models.append(model)
 
+    front = [m for m in models if m["group"] == "frontier"]
+    agreement = {"first": front[0]["key"], "second": front[1]["key"],
+                 "by_condition": model_agreement(front[0]["_rows"], front[1]["_rows"])}
+    for m in models:
+        m.pop("_rows")
     out = {
-        "schema_version": 1,
+        "schema_version": 2,
         "title": "Where AI models get it wrong",
         "command": "python3 scripts/build_model_insights.py",
         "test_command": "python3 -m pytest tests/test_model_insights.py -q",
@@ -697,7 +1188,13 @@ def main():
         },
         "labels": {"conditions": CONDITION_LABELS, "variants": VARIANT_LABELS, "routes": ROUTE_LABELS},
         "models": models,
+        "puzzles": puzzle_table(cases),
+        "difficulty_ranking": difficulty_ranking(models),
+        "agreement": agreement,
+        "attempt_codes": {"R": "Right", "W": "Wrong ball", "S": "Said the balls are level", "C": "Said cannot tell",
+                          "H": "Named a ball although it was hidden", "X": "Reply could not be read"},
     }
+    AGREEMENT[0], RANKING[0] = out["agreement"], out["difficulty_ranking"]
     out["takeaways"] = takeaways(models)
     text = json.dumps(out, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
     args.out.write_text(text)

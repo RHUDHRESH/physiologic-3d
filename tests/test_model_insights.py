@@ -50,6 +50,25 @@ def normalized_correct(row):
     return shown[letters.index(final)] == case["answer_index"]
 
 
+def normalized_valid(row):
+    """True when the reply parses as a well-formed v1 answer after stripping one outer fence."""
+    case = CASES[row["case_id"]]
+    text = row["raw_response"].strip()
+    match = FENCE.match(text)
+    try:
+        payload = json.loads(match.group(1) if match else text)
+    except ValueError:
+        return False
+    if not isinstance(payload, dict) or sorted(payload) != sorted(
+            ["ego_quadrant_or_contact_check", "final_answer", "confidence_0_to_100"]):
+        return False
+    conf = payload["confidence_0_to_100"]
+    if isinstance(conf, bool) or not isinstance(conf, (int, float)) or not 0 <= conf <= 100:
+        return False
+    final = payload["final_answer"]
+    return final == "CANNOT_DETERMINE" or (isinstance(final, str) and final in "ABCD"[:len(case["choices"])] and len(final) == 1)
+
+
 def model(data, key):
     return next(m for m in data["models"] if m["key"] == key)
 
@@ -108,6 +127,39 @@ class ModelInsightsTest(unittest.TestCase):
         k = sum(all(g.values()) for g in groups.values())
         cell = model(self.data, "sonnet46")["conditions"]["visual"]["triplet_consistency"]
         self.assertEqual((cell["k"], cell["n"]), (k, len(groups)))
+
+    def test_attempt_grid_matches_accuracy(self):
+        for key, folder in (("sonnet46", "frontier_claude_sonnet46_40case"), ("haiku45", "frontier_claude_haiku45_40case")):
+            logged = rows(folder)
+            for cond in ("visual", "blueprint", "blind"):
+                codes = model(self.data, key)["conditions"][cond]["attempts"]
+                for r in (r for r in logged if r["condition"] == cond):
+                    self.assertEqual(codes[r["case_id"]][r["shift"]] == "R", normalized_correct(r), (key, r["case_id"]))
+                acc = model(self.data, key)["conditions"][cond]["accuracy"]
+                self.assertEqual(sum(c.count("R") for c in codes.values()), acc["k"])
+
+    def test_letter_counts_recomputed(self):
+        for key, folder in (("sonnet46", "frontier_claude_sonnet46_40case"), ("haiku45", "frontier_claude_haiku45_40case")):
+            for cond in ("visual", "blueprint", "blind"):
+                counts = dict.fromkeys("ABCD", 0)
+                for r in rows(folder):
+                    if r["condition"] != cond:
+                        continue
+                    text = r["raw_response"].strip()
+                    match = FENCE.match(text)
+                    try:
+                        final = json.loads(match.group(1) if match else text).get("final_answer")
+                    except (ValueError, AttributeError):
+                        continue
+                    if normalized_valid(r) and final in counts:
+                        counts[final] += 1
+                self.assertEqual(model(self.data, key)["conditions"][cond]["letter_choice"]["counts"], counts, (key, cond))
+
+    def test_confusion_totals(self):
+        for m in self.data["models"]:
+            for cond, c in m["conditions"].items():
+                total = sum(sum(row.values()) for row in c["confusion"]["counts"].values())
+                self.assertEqual(total, c["accuracy"]["n"], (m["key"], cond))
 
     def test_every_stored_check_matches(self):
         for m in self.data["models"]:
