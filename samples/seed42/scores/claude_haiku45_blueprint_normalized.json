@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "key": "site/evidence/workspace.json",
+    "predictions": "results/frontier_claude_haiku45_40case/predictions.jsonl",
+    "cases_in_key": 40,
+    "recorded": true,
+    "condition": "blueprint",
+    "strip_fences": true,
+    "fences_stripped": 160
+  },
+  "overall": {
+    "correct": 76,
+    "total": 160,
+    "accuracy": 0.475,
+    "wilson95_low": 0.3991189168067862,
+    "wilson95_high": 0.5520533929517891
+  },
+  "by_variant": {
+    "base": {
+      "correct": 18,
+      "total": 48,
+      "accuracy": 0.375,
+      "wilson95_low": 0.25215266760868205,
+      "wilson95_high": 0.5163723648078473
+    },
+    "critical_flip": {
+      "correct": 40,
+      "total": 48,
+      "accuracy": 0.8333333333333334,
+      "wilson95_low": 0.7042217159874441,
+      "wilson95_high": 0.9130448642351444
+    },
+    "nuisance_keep": {
+      "correct": 18,
+      "total": 48,
+      "accuracy": 0.375,
+      "wilson95_low": 0.25215266760868205,
+      "wilson95_high": 0.5163723648078473
+    },
+    "unanswerable_occluded": {
+      "correct": 0,
+      "total": 16,
+      "accuracy": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.1936076805344365
+    }
+  },
+  "by_route": {
+    "occluded_world_height_order": {
+      "correct": 0,
+      "total": 16,
+      "accuracy": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.1936076805344365
+    },
+    "world_height_order": {
+      "correct": 44,
+      "total": 72,
+      "accuracy": 0.6111111111111112,
+      "wilson95_low": 0.49562354994215396,
+      "wilson95_high": 0.7153428561475221
+    },
+    "wrist_horizontal_order": {
+      "correct": 32,
+      "total": 72,
+      "accuracy": 0.4444444444444444,
+      "wilson95_low": 0.33539070561321394,
+      "wilson95_high": 0.559126091341948
+    }
+  },
+  "triplet_consistency": {
+    "units": 48,
+    "incomplete_units": 0,
+    "all_three_correct": {
+      "correct": 10,
+      "total": 48,
+      "accuracy": 0.20833333333333334,
+      "wilson95_low": 0.11730272957905595,
+      "wilson95_high": 0.34258901272617925
+    },
+    "flips_on_flip_and_holds_on_lighting": {
+      "correct": 10,
+      "total": 48,
+      "accuracy": 0.20833333333333334,
+      "wilson95_low": 0.11730272957905595,
+      "wilson95_high": 0.34258901272617925
+    }
+  },
+  "hidden_puzzles": {
+    "abstained": {
+      "correct": 0,
+      "total": 16,
+      "accuracy": 0.0,
+      "wilson95_low": 0.0,
+      "wilson95_high": 0.1936076805344365
+    },
+    "guessed_a_or_b": 16,
+    "other_or_invalid": 0
+  },
+  "false_abstention_on_answerable": {
+    "correct": 0,
+    "total": 144,
+    "accuracy": 0.0,
+    "wilson95_low": 0.0,
+    "wilson95_high": 0.025983637143036746
+  },
+  "invalid": {
+    "invalid_answers": 0,
+    "unknown_case_ids": 0,
+    "key_cases_without_prediction": 0
+  },
+  "answer_distribution": {
+    "A": 80,
+    "B": 80
+  },
+  "stored_metric_check": [
+    {
+      "metric": "accuracy",
+      "status": "match",
+      "ours": [
+        76,
+        160
+      ],
+      "stored": [
+        76,
+        160
+      ],
+      "source": "results/frontier_claude_haiku45_40case/fence_sensitivity.json"
+    },
+    {
+      "metric": "occluded_explicit_abstention",
+      "status": "match",
+      "ours": [
+        0,
+        16
+      ],
+      "stored": [
+        0,
+        16
+      ],
+      "source": "results/frontier_claude_haiku45_40case/fence_sensitivity.json"
+    },
+    {
+      "metric": "valid_json_rate",
+      "status": "match",
+      "ours": [
+        160,
+        160
+      ],
+      "stored": [
+        160,
+        160
+      ],
+      "source": "results/frontier_claude_haiku45_40case/fence_sensitivity.json"
+    }
+  ]
+}

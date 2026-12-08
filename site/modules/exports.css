@@ -1,1 +1,55 @@
-/* exports module styles. */
+/* exports module styles: extra download buttons and the recipe card in #recipe-mount. Tokens from site/factory.css. */
+
+.exports-actions { max-width: 560px; justify-content: flex-end; }
+.exports-actions button[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+
+.exports-recipe {
+  margin-top: var(--s3);
+  max-width: 82ch;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.exports-recipe > summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3);
+  padding: var(--s2) var(--s3);
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+}
+.exports-recipe > summary .hint { font-weight: 400; }
+.exports-recipe[open] > summary { border-bottom: 1px solid var(--rule); }
+
+.exports-body { padding: var(--s3) var(--s4) var(--s4); display: grid; gap: var(--s2); }
+.exports-body h3 { margin-top: var(--s3); }
+.exports-body h3:first-child { margin-top: 0; }
+
+.exports-settings { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s4); margin: 0; font-size: 14px; }
+.exports-settings div { display: contents; }
+.exports-settings dt { color: var(--muted); }
+.exports-settings dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.exports-rules { margin: 0; padding-left: var(--s5); display: grid; gap: var(--s2); font-size: 14px; }
+.exports-why { display: block; color: var(--muted); }
+.exports-src { display: block; font-size: 12px; color: var(--muted); }
+
+.exports-label { font-size: 13px; font-weight: 600; margin-top: var(--s1); }
+.exports-code-wrap { position: relative; }
+.exports-code {
+  margin: 0;
+  padding: var(--s3);
+  padding-right: 56px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 320px;
+  overflow: auto;
+}
+.exports-copy { position: absolute; top: 6px; right: 6px; }
+.exports-copy:hover { color: var(--ink); }
+
+.exports-leak.ok { color: var(--pass); }
+.exports-leak.bad { color: var(--fail); font-weight: 600; }

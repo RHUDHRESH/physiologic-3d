@@ -147,8 +147,11 @@
             <div id="recipe-mount"></div>
           </div>
           <div class="batch-actions">
-            <button type="button" class="btn-secondary" id="dl-jsonl" title="One line per puzzle: question, choices, checked answer, measurements and image links. Ready to feed to an AI test harness.">Download puzzles (.jsonl)</button>
-            <button type="button" class="btn-secondary" id="dl-manifest" title="A short summary of the batch: recipe, puzzle IDs and every check result.">Download summary</button>
+            <button type="button" class="btn-secondary" id="dl-jsonl" title="Question, choices and embedded images only. No answers, measurements or parameters. IDs are opaque and rows are shuffled.">Test file (no answers)</button>
+            <button type="button" class="btn-secondary" id="dl-key" title="Answer, answer index, variant and question set for each test ID. Keep it away from the model.">Answer key</button>
+            <button type="button" class="btn-secondary" id="dl-full" title="Everything: question, choices, answer, variant, measurements, scene parameters when present, and image links.">Full training file</button>
+            <button type="button" class="btn-secondary" id="dl-harbor" title="One Harbor task folder per puzzle, with images, verifier and reference solution, in the layout of judges/export_harbor.py.">Harbor task bundle (.zip)</button>
+            <button type="button" class="btn-secondary" id="dl-manifest" title="Recipe, every check result, the planted-mistake audit, image sha256 hashes and file hashes.">Summary (.json)</button>
             <button type="button" class="btn-quiet" id="copy-api">Copy API call</button>
           </div>
         </div>
