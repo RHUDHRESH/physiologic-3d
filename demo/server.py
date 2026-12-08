@@ -1,8 +1,10 @@
 """Serve a bounded, same-origin demo of the actual PhysioLogic proof factory."""
 
 from base64 import b64encode
+from collections import OrderedDict
 import json
 import logging
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
@@ -11,6 +13,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
@@ -22,6 +25,9 @@ from validator.mutation_audit import run_mutations
 STATIC = Path(__file__).resolve().with_name('static')
 MAX_REQUEST_BYTES = 1_024
 RUN_LOCK = Lock()
+CACHE_LOCK = Lock()
+RESULT_CACHE = OrderedDict()
+MAX_CACHE_ENTRIES = 16
 LOGGER = logging.getLogger('uvicorn.error')
 NOTES = {
     'base': 'Reference geometry before an edit.',
@@ -37,7 +43,33 @@ class RunInput(BaseModel):
     audit: StrictBool = False
 
 
+class FactoryInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    seed: Annotated[int, Field(strict=True, ge=0, le=999_999)]
+    triplets: Annotated[int, Field(strict=True, ge=1, le=4)] = 2
+    audit: StrictBool = False
+    include_images: StrictBool = True
+
+
+CORS_ORIGINS = [
+    'https://physiologic-3d.vercel.app',
+    'https://rhudhresh.github.io',
+    'http://127.0.0.1:8080',
+    'http://localhost:8080',
+    'http://127.0.0.1:3000',
+    'http://localhost:3000',
+]
+if os.environ.get('PHYSIOLOGIC_CORS_ORIGIN'):
+    CORS_ORIGINS.append(os.environ['PHYSIOLOGIC_CORS_ORIGIN'].strip())
+
 app = FastAPI(title='PhysioLogic-3D demo', docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_origin_regex=r'^https://physiologic-3d-[a-z0-9-]+\.vercel\.app$',
+    allow_methods=['GET', 'POST', 'OPTIONS'],
+    allow_headers=['Content-Type'],
+)
 app.mount('/static', StaticFiles(directory=STATIC, check_dir=False), name='static')
 
 
@@ -126,6 +158,84 @@ def run_proof(spec):
         RUN_LOCK.release()
 
 
+def _cache_get(key):
+    with CACHE_LOCK:
+        if key in RESULT_CACHE:
+            RESULT_CACHE.move_to_end(key)
+            return RESULT_CACHE[key]
+    return None
+
+
+def _cache_put(key, value):
+    with CACHE_LOCK:
+        RESULT_CACHE[key] = value
+        RESULT_CACHE.move_to_end(key)
+        while len(RESULT_CACHE) > MAX_CACHE_ENTRIES:
+            RESULT_CACHE.popitem(last=False)
+
+
+def run_factory(spec: FactoryInput):
+    cache_key = ('factory', spec.seed, spec.triplets, spec.audit, spec.include_images)
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        return cached
+    if not RUN_LOCK.acquire(timeout=20.0):
+        raise HTTPException(429, 'The renderer is busy. Wait a few seconds and try again.',
+                            headers={'Retry-After': '3'})
+    try:
+        started = perf_counter()
+        with TemporaryDirectory(prefix='physiologic-factory-') as work:
+            root = Path(work)
+            case_ids = generate(root, spec.seed, spec.triplets)
+            checked = validate_pack(root)
+            summary = {'passed': checked['passed'], 'cases': checked['n_cases'], 'gates': checked['gates'],
+                       'elapsed_seconds': round(perf_counter() - started, 3)}
+            mutation = None
+            if spec.audit and checked['passed']:
+                audit = run_mutations(root)
+                mutation = {key: audit[key] for key in ('passed', 'killed', 'executed', 'total')}
+                mutation['mutations'] = [{key: row[key] for key in ('mutant', 'killed', 'expected_gate', 'observed_gate')}
+                                         for row in audit['mutations']]
+                mutation['elapsed_seconds'] = round(perf_counter() - started, 3) - summary['elapsed_seconds']
+            cases = []
+            jsonl_rows = []
+            for case_id in case_ids:
+                folder = root / case_id
+                task = json.loads((folder / 'task.json').read_text(encoding='utf-8'))
+                row = public_case(root, case_id, checked['measurements'].get(case_id, {}))
+                row['route'] = task.get('proof', {}).get('route')
+                row['triplet_id'] = task.get('triplet_id')
+                row['tier'] = task.get('difficulty_level')
+                row['seed'] = task.get('seed')
+                if not spec.include_images:
+                    row.pop('camera', None)
+                    row.pop('blueprint', None)
+                cases.append(row)
+                jsonl_rows.append({
+                    'case_id': case_id, 'triplet_id': task.get('triplet_id'), 'seed': task.get('seed'),
+                    'route': row['route'], 'variant': task['variant'], 'tier': task.get('difficulty_level'),
+                    'question': task['question'], 'choices': task['choices'], 'answer': row['answer'],
+                    'measurements': row['measurements'],
+                })
+            harbor_manifest = {
+                'format': 'harbor-0.25.0-compatible',
+                'factory': 'PhysioLogic-3D',
+                'seed': spec.seed,
+                'triplets': spec.triplets,
+                'verified': checked['passed'],
+                'task_ids': case_ids,
+            }
+            result = {'seed': spec.seed, 'triplets': spec.triplets, 'cases': cases, 'summary': summary,
+                      'mutation': mutation, 'harbor_manifest': harbor_manifest, 'eval_jsonl_rows': jsonl_rows}
+            _cache_put(cache_key, result)
+            return result
+    except Exception as error:
+        LOGGER.exception('Factory run failed (seed=%d triplets=%d)', spec.seed, spec.triplets)
+        raise HTTPException(503, 'Factory synthesis failed for this recipe.') from error
+    finally:
+        RUN_LOCK.release()
+
+
 @app.post('/api/run')
 async def run(request: Request):
     if request.headers.get('content-type', '').split(';', 1)[0].strip().lower() != 'application/json':
@@ -140,3 +250,19 @@ async def run(request: Request):
     except ValidationError as error:
         raise HTTPException(422, 'Supply a whole-number seed from 0 to 999999 and an optional audit boolean.') from error
     return await run_in_threadpool(run_proof, spec)
+
+
+@app.post('/api/factory')
+async def factory(request: Request):
+    if request.headers.get('content-type', '').split(';', 1)[0].strip().lower() != 'application/json':
+        raise HTTPException(415, 'Send an application/json body.')
+    payload = bytearray()
+    async for chunk in request.stream():
+        if len(payload) + len(chunk) > MAX_REQUEST_BYTES:
+            raise HTTPException(413, 'The request is too large.')
+        payload.extend(chunk)
+    try:
+        spec = FactoryInput.model_validate_json(payload)
+    except ValidationError as error:
+        raise HTTPException(422, 'Supply seed (0-999999), triplets (1-4), and optional audit/include_images booleans.') from error
+    return await run_in_threadpool(run_factory, spec)

@@ -1,0 +1,14 @@
+{
+  "pack_sha256": "3212989d7d9e917a879520544ac1791f85fb3a99426c6ab5a1b2b00386ec9261",
+  "scoring_version": 1,
+  "case_count": 40,
+  "cluster_count": 16,
+  "requests_per_runner": 480,
+  "occluded_count": 4,
+  "cyclic_shifts": true,
+  "bootstrap_draws": 0,
+  "bootstrap_seed": 42,
+  "backend": "anthropic-messages",
+  "model": "claude-haiku-4-5-20251001",
+  "revision": null
+}

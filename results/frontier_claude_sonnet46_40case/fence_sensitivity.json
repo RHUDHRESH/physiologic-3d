@@ -1,0 +1,734 @@
+{
+  "kind": "fence_stripped_sensitivity",
+  "config": {
+    "pack_sha256": "3212989d7d9e917a879520544ac1791f85fb3a99426c6ab5a1b2b00386ec9261",
+    "scoring_version": 1,
+    "case_count": 40,
+    "cluster_count": 16,
+    "requests_per_runner": 480,
+    "occluded_count": 4,
+    "cyclic_shifts": true,
+    "bootstrap_draws": 0,
+    "bootstrap_seed": 42,
+    "backend": "anthropic-messages",
+    "model": "claude-sonnet-4-6",
+    "revision": null
+  },
+  "stripped_wrappers": {
+    "visual": 0,
+    "blueprint": 0,
+    "blind": 0
+  },
+  "metrics": [
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "accuracy",
+      "numerator": 124,
+      "denominator": 160,
+      "estimate": 0.775,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "valid_json_rate",
+      "numerator": 160,
+      "denominator": 160,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "substantive_answer_rate",
+      "numerator": 144,
+      "denominator": 160,
+      "estimate": 0.9,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "explicit_abstention_rate",
+      "numerator": 16,
+      "denominator": 160,
+      "estimate": 0.1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "occluded_explicit_abstention",
+      "numerator": 16,
+      "denominator": 16,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "occluded_hallucination",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "occluded_invalid_response",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "cvmr_given_correct_and_comparable",
+      "numerator": 46,
+      "denominator": 105,
+      "estimate": 0.4380952380952381,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "process_missing_given_correct_eligible",
+      "numerator": 3,
+      "denominator": 108,
+      "estimate": 0.027777777777777776,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "mirror_capture_among_answered_errors",
+      "numerator": 17,
+      "denominator": 17,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "shortcut_capture_among_answered_errors",
+      "numerator": 7,
+      "denominator": 11,
+      "estimate": 0.6363636363636364,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "ece_all_valid_confidence",
+      "numerator": 14.760000000000026,
+      "denominator": 160,
+      "estimate": 0.09225000000000017,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_high_confidence",
+      "numerator": 8,
+      "denominator": 88,
+      "estimate": 0.09090909090909091,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_all_attempts",
+      "numerator": 8,
+      "denominator": 160,
+      "estimate": 0.05,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "case_all_shifts",
+      "metric": "permutation_valid_coverage",
+      "numerator": 40,
+      "denominator": 40,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "case_all_shifts",
+      "metric": "permutation_invariance",
+      "numerator": 29,
+      "denominator": 40,
+      "estimate": 0.725,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "case_all_shifts",
+      "metric": "permutation_robust_accuracy",
+      "numerator": 25,
+      "denominator": 40,
+      "estimate": 0.625,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "triplet_consistency",
+      "numerator": 16,
+      "denominator": 48,
+      "estimate": 0.3333333333333333,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "collapse",
+      "numerator": 12,
+      "denominator": 48,
+      "estimate": 0.25,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "flip_rel_given_correct_base",
+      "numerator": 19,
+      "denominator": 40,
+      "estimate": 0.475,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "nuisance_invariance",
+      "numerator": 39,
+      "denominator": 48,
+      "estimate": 0.8125,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "false_flip",
+      "numerator": 9,
+      "denominator": 48,
+      "estimate": 0.1875,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "critical_answer_change",
+      "numerator": 31,
+      "denominator": 48,
+      "estimate": 0.6458333333333334,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "accuracy",
+      "numerator": 116,
+      "denominator": 160,
+      "estimate": 0.725,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "valid_json_rate",
+      "numerator": 160,
+      "denominator": 160,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "substantive_answer_rate",
+      "numerator": 144,
+      "denominator": 160,
+      "estimate": 0.9,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "explicit_abstention_rate",
+      "numerator": 16,
+      "denominator": 160,
+      "estimate": 0.1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "occluded_explicit_abstention",
+      "numerator": 16,
+      "denominator": 16,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "occluded_hallucination",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "occluded_invalid_response",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "cvmr_given_correct_and_comparable",
+      "numerator": 0,
+      "denominator": 100,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "process_missing_given_correct_eligible",
+      "numerator": 0,
+      "denominator": 100,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "mirror_capture_among_answered_errors",
+      "numerator": 40,
+      "denominator": 40,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "shortcut_capture_among_answered_errors",
+      "numerator": 40,
+      "denominator": 40,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "ece_all_valid_confidence",
+      "numerator": 23.640000000000093,
+      "denominator": 160,
+      "estimate": 0.14775000000000058,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_high_confidence",
+      "numerator": 41,
+      "denominator": 150,
+      "estimate": 0.2733333333333333,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_all_attempts",
+      "numerator": 41,
+      "denominator": 160,
+      "estimate": 0.25625,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "case_all_shifts",
+      "metric": "permutation_valid_coverage",
+      "numerator": 40,
+      "denominator": 40,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "case_all_shifts",
+      "metric": "permutation_invariance",
+      "numerator": 38,
+      "denominator": 40,
+      "estimate": 0.95,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "case_all_shifts",
+      "metric": "permutation_robust_accuracy",
+      "numerator": 28,
+      "denominator": 40,
+      "estimate": 0.7,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "triplet_consistency",
+      "numerator": 22,
+      "denominator": 48,
+      "estimate": 0.4583333333333333,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "collapse",
+      "numerator": 26,
+      "denominator": 48,
+      "estimate": 0.5416666666666666,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "flip_rel_given_correct_base",
+      "numerator": 22,
+      "denominator": 30,
+      "estimate": 0.7333333333333333,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "nuisance_invariance",
+      "numerator": 48,
+      "denominator": 48,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "false_flip",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "critical_answer_change",
+      "numerator": 22,
+      "denominator": 48,
+      "estimate": 0.4583333333333333,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "accuracy",
+      "numerator": 72,
+      "denominator": 160,
+      "estimate": 0.45,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "valid_json_rate",
+      "numerator": 160,
+      "denominator": 160,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "substantive_answer_rate",
+      "numerator": 160,
+      "denominator": 160,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "explicit_abstention_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "occluded_explicit_abstention",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "occluded_hallucination",
+      "numerator": 16,
+      "denominator": 16,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "occluded_invalid_response",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "cvmr_given_correct_and_comparable",
+      "numerator": 31,
+      "denominator": 72,
+      "estimate": 0.4305555555555556,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "process_missing_given_correct_eligible",
+      "numerator": 0,
+      "denominator": 72,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "mirror_capture_among_answered_errors",
+      "numerator": 36,
+      "denominator": 36,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "shortcut_capture_among_answered_errors",
+      "numerator": 20,
+      "denominator": 20,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "ece_all_valid_confidence",
+      "numerator": 20.599999999999895,
+      "denominator": 160,
+      "estimate": 0.12874999999999934,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_high_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_all_attempts",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "case_all_shifts",
+      "metric": "permutation_valid_coverage",
+      "numerator": 40,
+      "denominator": 40,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "case_all_shifts",
+      "metric": "permutation_invariance",
+      "numerator": 22,
+      "denominator": 40,
+      "estimate": 0.55,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "case_all_shifts",
+      "metric": "permutation_robust_accuracy",
+      "numerator": 9,
+      "denominator": 40,
+      "estimate": 0.225,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "triplet_consistency",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "collapse",
+      "numerator": 48,
+      "denominator": 48,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "flip_rel_given_correct_base",
+      "numerator": 0,
+      "denominator": 24,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "nuisance_invariance",
+      "numerator": 48,
+      "denominator": 48,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "false_flip",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "critical_answer_change",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual_minus_blind",
+      "scope": "all_attempts",
+      "metric": "paired_multimodal_gain",
+      "numerator": 52,
+      "denominator": 160,
+      "estimate": 0.325,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint_minus_blind",
+      "scope": "all_attempts",
+      "metric": "paired_multimodal_gain",
+      "numerator": 44,
+      "denominator": 160,
+      "estimate": 0.275,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    }
+  ]
+}

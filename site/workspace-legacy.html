@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysioLogic-3D · Physical AI Verification Workspace</title>
+  <meta name="description" content="Counterfactual 3D Physical AI Visual Task Factory, Pose-Free Optical Verifier (0.062 mm), 20/20 Adversarial Mutation Console & Anti-Shortcut VLM Forensics IDE.">
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./workspace.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace-main">Skip to workspace</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="#workbench">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">PHYSIOLOGIC-3D</span>
+        <span class="brand-sub">VERIFICATION IDE</span>
+      </a>
+      <nav class="mode-nav" role="tablist" aria-label="Workspace views">
+        <button type="button" class="mode-tab" role="tab" data-view="workbench" aria-selected="true" id="tab-workbench">
+          <kbd>1</kbd> Workbench <span class="tab-count">40</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="faults" aria-selected="false" id="tab-faults">
+          <kbd>2</kbd> Fault Injection <span class="tab-count">20/20</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="forensics" aria-selected="false" id="tab-forensics">
+          <kbd>3</kbd> ML Forensics
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="quiz" aria-selected="false" id="tab-quiz">
+          <kbd>4</kbd> Beat the VLM
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="rubric" aria-selected="false" id="tab-rubric">
+          <kbd>5</kbd> Rubric &amp; RLVR
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="factory" aria-selected="false" id="tab-factory">
+          <kbd>6</kbd> Factory Studio
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="arena" aria-selected="false" id="tab-arena">
+          <kbd>7</kbd> Live Claude Arena <span class="tab-count">LIVE</span>
+        </button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span id="backend-pill" class="status-pill snapshot" title="Runtime connection mode">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="backend-pill-text">Verified Seed-42 Pack</span>
+      </span>
+      <a class="top-link" href="./deck.html">Pitch Deck ↗</a>
+      <a class="top-link" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_GPU_VLM_Eval_and_QLoRA.ipynb" target="_blank" rel="noopener">Colab GPU Train ↗</a>
+      <a class="top-link accent" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb" target="_blank" rel="noopener">Colab CPU Proof ↗</a>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light and dark theme" title="Toggle Light / Dark Mode">Light</button>
+    </div>
+  </header>
+
+  <section class="kpi-ribbon" aria-label="Verified system telemetry">
+    <div class="kpi-cell">
+      <span class="kpi-label">VERIFIED PACK</span>
+      <strong class="kpi-value" id="kpi-cases">40 / 40</strong>
+      <span class="kpi-sub">12 triplets · 4 occluded</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">GATE CHECKS</span>
+      <strong class="kpi-value ok" id="kpi-gates">1,242 / 1,242</strong>
+      <span class="kpi-sub">G1–G6 · 0 rejects</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">OPTICAL RAY FIT (G2)</span>
+      <strong class="kpi-value cyan" id="kpi-optical">0.062 mm</strong>
+      <span class="kpi-sub">Pose-free sphere fit</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">MUTATION AUDIT</span>
+      <strong class="kpi-value ok" id="kpi-mutants">20 / 20 KILLED</strong>
+      <span class="kpi-sub">100% fault detection</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">FRONTIER 4-SHIFT</span>
+      <strong class="kpi-value warn" id="kpi-robust">62.5% (25/40)</strong>
+      <span class="kpi-sub">Sonnet 4.6 · Haiku 15% · Qwen 0%</span>
+    </div>
+    <div class="kpi-cell">
+      <span class="kpi-label">QLORA STACK AUDIT</span>
+      <strong class="kpi-value warn" id="kpi-stack">125 / 125</strong>
+      <span class="kpi-sub">100% majority collapse</span>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="banner-alert">Enable JavaScript to inspect the 40-case verification workbench, 20/20 fault injection console, and ML forensics debugger.</div>
+  </noscript>
+
+  <main id="workspace-main" class="workspace-main">
+    <div id="load-banner" class="banner-alert" hidden role="alert"></div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: 3-PANE VERIFICATION WORKBENCH                                 -->
+    <!-- ===================================================================== -->
+    <section id="view-workbench" class="view-panel" role="tabpanel" aria-labelledby="tab-workbench">
+      <div class="ide-grid">
+        <!-- LEFT RAIL: CASE TREE + LIVE RUNNER -->
+        <aside class="pane pane-left" aria-label="Scene navigator">
+          <div class="pane-head">
+            <h2>Scene Explorer</h2>
+            <span class="mono-badge" id="tree-count">40 cases</span>
+          </div>
+
+          <div class="runner-box">
+            <form id="live-runner-form" class="runner-form">
+              <label class="runner-label" for="live-seed">
+                <span>Seed</span>
+                <input id="live-seed" type="number" min="0" max="999999" step="1" value="42" required>
+              </label>
+              <label class="runner-check">
+                <input id="live-audit" type="checkbox" checked>
+                <span>20-mutant audit</span>
+              </label>
+              <button type="submit" id="live-run-btn" class="btn primary">Verify Seed 42</button>
+            </form>
+            <p id="live-runner-status" class="runner-status" role="status">
+              Static snapshot verified on Colab CPU (47.96 s). Attach <code>?api=</code> for live arbitrary-seed MuJoCo synthesis.
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <input type="search" id="case-search" class="search-input" placeholder="Filter case, route, seed…" aria-label="Filter cases">
+            <div class="pill-row" id="route-filters" role="group" aria-label="Filter by route">
+              <button type="button" class="pill active" data-route="all">All (40)</button>
+              <button type="button" class="pill" data-route="wrist_horizontal_order">Wrist (18)</button>
+              <button type="button" class="pill" data-route="world_height_order">Height (18)</button>
+              <button type="button" class="pill" data-route="occluded_world_height_order">Occluded (4)</button>
+            </div>
+          </div>
+
+          <div id="case-tree" class="case-tree" role="listbox" aria-label="Verified proof cases"></div>
+        </aside>
+
+        <!-- CENTER VIEWPORT: MULTI-MODAL INSPECTOR + COUNTERFACTUAL WIPE -->
+        <section class="pane pane-center" aria-label="Visual sensor viewport">
+          <div class="viewport-toolbar">
+            <div class="case-headline">
+              <span id="active-variant-badge" class="badge base">BASE</span>
+              <h1 id="active-case-id">triplet-000-base</h1>
+              <span id="active-route-label" class="mono-muted">wrist_horizontal_order · Seed 200042</span>
+            </div>
+            <div class="viewport-tabs" role="group" aria-label="Viewport display mode">
+              <button type="button" class="vtab active" data-vmode="dual">Dual Sensor</button>
+              <button type="button" class="vtab" data-vmode="wipe">Counterfactual Wipe</button>
+              <button type="button" class="vtab" data-vmode="matrix">4-Case Matrix</button>
+              <button type="button" class="vtab" data-vmode="telemetry">6-Panel Ray Fit</button>
+            </div>
+          </div>
+
+          <div class="triplet-switcher" id="sibling-switcher" aria-label="Cluster sibling variants"></div>
+
+          <!-- MODE A: DUAL SENSOR -->
+          <div id="vmode-dual" class="vmode-stage">
+            <div class="dual-grid">
+              <figure class="sensor-card">
+                <figcaption>
+                  <div>
+                    <strong>Paired 3D Camera Views</strong>
+                    <span class="mono-muted">Exocentric + Egocentric Wrist · 1024×512</span>
+                  </div>
+                  <button type="button" class="btn ghost sm" id="zoom-camera-btn">Zoom ⤢</button>
+                </figcaption>
+                <div class="img-frame">
+                  <img id="stage-camera-img" alt="Paired exocentric and wrist camera views" decoding="async">
+                </div>
+              </figure>
+              <figure class="sensor-card">
+                <figcaption>
+                  <div>
+                    <strong>2D Engineering Blueprint</strong>
+                    <span class="mono-muted">World XY Plan + XZ Elevation · 1024×512</span>
+                  </div>
+                  <button type="button" class="btn ghost sm" id="zoom-blueprint-btn">Zoom ⤢</button>
+                </figcaption>
+                <div class="img-frame">
+                  <img id="stage-blueprint-img" alt="World XY and XZ engineering blueprint" decoding="async">
+                </div>
+              </figure>
+            </div>
+          </div>
+
+          <!-- MODE B: INTERACTIVE COUNTERFACTUAL WIPE SLIDER -->
+          <div id="vmode-wipe" class="vmode-stage" hidden>
+            <div class="wipe-controls">
+              <div class="pill-row" id="wipe-preset-group" role="group" aria-label="Counterfactual comparison pair">
+                <button type="button" class="pill active" data-wipe="critical">Base ↔ Critical Flip (Revise)</button>
+                <button type="button" class="pill" data-wipe="nuisance">Base ↔ Nuisance Keep (Preserve)</button>
+                <button type="button" class="pill" data-wipe="modality">3D Camera ↔ 2D Blueprint</button>
+              </div>
+              <div class="wipe-delta" id="wipe-delta-badge"></div>
+            </div>
+            <div class="wipe-stage" id="wipe-stage">
+              <img id="wipe-img-right" class="wipe-img wipe-base" alt="Counterfactual comparison target">
+              <div id="wipe-clip" class="wipe-clip">
+                <img id="wipe-img-left" class="wipe-img" alt="Counterfactual comparison baseline">
+              </div>
+              <div id="wipe-divider" class="wipe-divider" aria-hidden="true">
+                <span class="wipe-handle">↔</span>
+              </div>
+              <span class="wipe-tag left" id="wipe-label-left">BASE</span>
+              <span class="wipe-tag right" id="wipe-label-right">CRITICAL FLIP</span>
+              <input type="range" id="wipe-range" class="wipe-range" min="0" max="100" value="50" aria-label="Drag to wipe between baseline and counterfactual scene">
+            </div>
+            <p id="wipe-explainer" class="stage-note"></p>
+          </div>
+
+          <!-- MODE C: 4-CASE SYNCHRONIZED MATRIX -->
+          <div id="vmode-matrix" class="vmode-stage" hidden>
+            <div class="matrix-controls">
+              <label class="inline-select">
+                <span>Modality</span>
+                <select id="matrix-modality">
+                  <option value="camera">3D Camera Views (Exo + Wrist)</option>
+                  <option value="blueprint">2D Engineering Blueprints</option>
+                </select>
+              </label>
+              <button type="button" class="btn ghost sm" id="matrix-reveal-btn" aria-pressed="true">Hide Ground Truth</button>
+            </div>
+            <div id="matrix-grid" class="matrix-grid"></div>
+          </div>
+
+          <!-- MODE D: 6-PANEL INDUSTRIAL TELEMETRY -->
+          <div id="vmode-telemetry" class="vmode-stage" hidden>
+            <figure class="sensor-card">
+              <figcaption>
+                <div>
+                  <strong>6-Panel Industrial Sensor &amp; Gate G2 Optical Back-Projection Telemetry</strong>
+                  <span class="mono-muted">Colab Free CPU · 0.0623 mm (Marker A) / 0.0641 mm (Marker B) pose-free ray sphere fit</span>
+                </div>
+                <a class="btn ghost sm" href="./assets/industrial_sensor_telemetry_panel.png" target="_blank" rel="noopener">Full Resolution ↗</a>
+              </figcaption>
+              <div class="img-frame">
+                <img src="./assets/industrial_sensor_telemetry_panel.png" alt="Six-panel sensor telemetry showing Exo RGB, Wrist RGB, Axial Depth, Integer Segmentation, Blueprint, and 3D Ray Back-Projection Sphere Fit" loading="lazy">
+              </div>
+            </figure>
+            <p class="stage-note">
+              <strong>Non-circular verification:</strong> Gate G2 reads zero simulator poses—it back-projects raw axial depth (<code>depth.npy</code>) and integer instance masks (<code>seg_id.npy</code>) through calibrated camera intrinsics to fit 3D sphere centers independently, then compares against dual-step (2 ms &amp; 1 ms) MuJoCo replay.
+            </p>
+          </div>
+
+          <!-- LOCKED PROMPT & GROUND TRUTH STRIP -->
+          <div class="prompt-dock">
+            <div class="prompt-dock-head">
+              <span class="eyebrow">LOCKED PROMPT &amp; CHOICES (IDENTICAL ACROSS TRIPLET)</span>
+              <div class="trap-chips" id="active-trap-chips"></div>
+            </div>
+            <p id="active-question" class="prompt-text"></p>
+            <div class="prompt-bottom">
+              <ul id="active-choices" class="choice-strip" aria-label="Answer choices"></ul>
+              <div class="truth-box">
+                <button type="button" id="wb-live-claude-btn" class="btn primary sm">⚡ Test Live Claude</button>
+                <button type="button" id="toggle-truth-btn" class="btn ghost sm" aria-expanded="true">Hide Verified Answer</button>
+                <div id="truth-readout" class="truth-readout">
+                  <span class="eyebrow">VERIFIED TRUTH</span>
+                  <strong id="active-answer-text">B</strong>
+                  <span id="active-variant-note" class="mono-muted"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT INSPECTOR: OPTICAL TELEMETRY & 7-GATE VERIFIER -->
+        <aside class="pane pane-right" aria-label="Optical and gate telemetry">
+          <div class="pane-head">
+            <h2>Independent Telemetry</h2>
+            <button type="button" id="export-json-btn" class="btn ghost sm">Export JSON</button>
+          </div>
+
+          <div class="inspector-section">
+            <h3>Gate G2 · Pose-Free Optical Geometry</h3>
+            <dl id="telemetry-kv" class="kv-grid"></dl>
+          </div>
+
+          <div class="inspector-section">
+            <h3>Gate G3 · Native Visibility Pixels</h3>
+            <table class="dense-table">
+              <thead>
+                <tr><th>Camera</th><th>Marker A</th><th>Marker B</th></tr>
+              </thead>
+              <tbody id="visibility-tbody"></tbody>
+            </table>
+            <p id="occlusion-callout" class="callout warn" hidden></p>
+          </div>
+
+          <div class="inspector-section">
+            <h3>7-Gate Verifier Matrix (Active Case)</h3>
+            <div id="case-gates-list" class="gates-list"></div>
+          </div>
+
+          <div class="inspector-section">
+            <h3>40-Case Release Totals</h3>
+            <div id="pack-gates-summary" class="pack-summary"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: 20/20 ADVERSARIAL FAULT INJECTION CONSOLE                     -->
+    <!-- ===================================================================== -->
+    <section id="view-faults" class="view-panel" role="tabpanel" aria-labelledby="tab-faults" hidden>
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">EXECUTABLE VERIFIER SELF-TEST · PROOF_MUTATION_REPORT.JSON</span>
+          <h1>20 / 20 Adversarial Fault Injection Console</h1>
+          <p class="lead">Every mutant starts from a clean copy of <code>triplet-000</code>, injects a single preregistered corruption (broken chirality, swapped depth, erased mask, near-tie, prompt leak, zero gravity), and must be rejected on its preregistered invariant gate.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="replay-mutants-btn" class="btn primary">▶ Replay 20/20 Kill Trace</button>
+          <span id="replay-status" class="mono-badge ok">20 / 20 KILLED</span>
+        </div>
+      </div>
+
+      <div class="pill-row spaced" id="mutant-filters" role="group" aria-label="Filter mutants by gate">
+        <button type="button" class="pill active" data-mcat="all">All Faults (20)</button>
+        <button type="button" class="pill" data-mcat="G1 Physics">G1 Physics (4)</button>
+        <button type="button" class="pill" data-mcat="G2 Optical">G2 Optical (9)</button>
+        <button type="button" class="pill" data-mcat="G3 Visibility">G3 Visibility (2)</button>
+        <button type="button" class="pill" data-mcat="G4 Margins">G4 Margins (2)</button>
+        <button type="button" class="pill" data-mcat="G6 Triplet">G6 Triplet (3)</button>
+      </div>
+
+      <div class="faults-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Registered Corruptions</h2>
+            <span class="mono-muted">Click any fault to inspect diff &amp; caught gates</span>
+          </div>
+          <div class="table-scroll">
+            <table class="dense-table clickable">
+              <thead>
+                <tr><th>#</th><th>Mutant</th><th>Category</th><th>Expected Gate</th><th>Status</th></tr>
+              </thead>
+              <tbody id="mutants-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="pane fault-inspector" aria-label="Selected fault details">
+          <div class="pane-head">
+            <h2>Fault Diff &amp; Gate Trigger Trace</h2>
+            <span id="fault-status-badge" class="badge pass">KILLED</span>
+          </div>
+          <div id="fault-detail-body" class="inspector-body"></div>
+
+          <div class="inspector-section">
+            <h3>Gate Kill Strip (G1–G6)</h3>
+            <div id="fault-gate-strip" class="gate-strip"></div>
+          </div>
+
+          <details class="fold-card" open>
+            <summary>Full 20×6 Mutation Kill Matrix Heatmap (Verified PNG)</summary>
+            <a href="./assets/mutation_kill_matrix_heatmap.png" target="_blank" rel="noopener">
+              <img src="./assets/mutation_kill_matrix_heatmap.png" alt="20 by 6 adversarial mutation kill matrix heatmap showing 20 of 20 corruptions killed" loading="lazy" class="full-img">
+            </a>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: ML FORENSICS LAB                                              -->
+    <!-- ===================================================================== -->
+    <section id="view-forensics" class="view-panel" role="tabpanel" aria-labelledby="tab-forensics" hidden>
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">ANTI-SHORTCUT EVALUATION · 84-REQUEST CIRCULAREVAL PILOT + 500-SCENE QLORA AUDIT</span>
+          <h1>ML Forensics: Exposing the Accuracy Illusion</h1>
+          <p class="lead">Single-pass accuracy looks plausible until decomposed by blind controls, counterfactual flip reliability, process-state alignment (CVMR), 4-way option rotation (CircularEval), and majority-class collapse.</p>
+        </div>
+        <div class="pill-row" id="waterfall-cond-group" role="group" aria-label="Select Qwen input condition">
+          <button type="button" class="pill active" data-wcond="visual">Visual (Exo+Wrist)</button>
+          <button type="button" class="pill" data-wcond="blueprint">2D Blueprint</button>
+          <button type="button" class="pill" data-wcond="blind">Blind (0 Pixels)</button>
+        </div>
+      </div>
+
+      <!-- MULTI-MODEL SCALING LEADERBOARD -->
+      <div class="pane" style="margin-bottom:14px;">
+        <div class="pane-head">
+          <div>
+            <h2>Multi-Model CircularEval Scaling Leaderboard</h2>
+            <span class="mono-muted">Auto-populated from verified <code>model_metrics.json</code> &amp; <code>fence_sensitivity.json</code> runs (strict vs. fence-stripped).</span>
+          </div>
+          <a class="btn ghost sm" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_A100_Industrial_Factory_Sweep.ipynb" target="_blank" rel="noopener">Run 40-Case A100 Sweep ↗</a>
+        </div>
+        <div class="table-scroll">
+          <table class="dense-table">
+            <thead>
+              <tr>
+                <th>Model Checkpoint</th>
+                <th>Pack</th>
+                <th>Strict JSON</th>
+                <th>Visual Acc</th>
+                <th>Blueprint Acc</th>
+                <th>Blind Acc</th>
+                <th>Blind Gain</th>
+                <th>4-Shift Robust</th>
+                <th>Triplet Consist.</th>
+                <th>Occl. Halluc.</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WATERFALL + FORENSIC DIAGNOSTICS -->
+      <div class="forensics-top-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <div>
+              <h2>The Accuracy Illusion Waterfall</h2>
+              <span class="mono-muted" id="waterfall-subtitle">Fence-stripped normalized scoring</span>
+            </div>
+            <label class="inline-select">
+              <span>Model</span>
+              <select id="waterfall-model"></select>
+            </label>
+          </div>
+          <div id="waterfall-bars" class="waterfall-bars"></div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Measured Failure Mode Breakdown</h2>
+            <span class="mono-muted">Exact numerators / denominators from fence_sensitivity.json</span>
+          </div>
+          <div id="forensic-cards" class="forensic-cards"></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CIRCULAREVAL 4-SHIFT RAW JSON DEBUGGER -->
+      <div class="pane spaced-top">
+        <div class="pane-head">
+          <div>
+            <h2>Interactive CircularEval 4-Shift Raw JSON Debugger</h2>
+            <span class="mono-muted">Inspect real raw model responses from <code>predictions.jsonl</code> as option slots A/B/C/D cyclically rotate on the exact same pixels.</span>
+          </div>
+          <div class="debugger-controls">
+            <label class="inline-select">
+              <span>Model</span>
+              <select id="dbg-model"></select>
+            </label>
+            <label class="inline-select">
+              <span>Case</span>
+              <select id="dbg-case"></select>
+            </label>
+            <label class="inline-select">
+              <span>Input</span>
+              <select id="dbg-cond">
+                <option value="visual">Visual (3D RGB)</option>
+                <option value="blueprint">2D Blueprint</option>
+                <option value="blind">Blind (No Image)</option>
+              </select>
+            </label>
+            <label class="inline-select">
+              <span>Parser</span>
+              <select id="dbg-parse">
+                <option value="normalized">Fence-Stripped</option>
+                <option value="strict">Strict JSON</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="dbg-shift-cards" class="shift-cards"></div>
+        <div id="dbg-detail" class="dbg-detail"></div>
+
+        <details class="fold-card">
+          <summary>Two-Model CircularEval Diagnostic Dashboard &amp; Full Pilot Tables</summary>
+          <a href="./assets/circulareval_diagnostic_dashboard.png" target="_blank" rel="noopener">
+            <img src="./assets/circulareval_diagnostic_dashboard.png" alt="Two-model CircularEval diagnostic dashboard comparing Qwen2.5-VL-3B and SmolVLM2-2.2B" loading="lazy" class="full-img">
+          </a>
+          <div id="pilot-summary-tables" class="spaced-top"></div>
+        </details>
+      </div>
+
+      <!-- 500-SCENE QLORA STACK COLLAPSE & 20-CELL FOUR-PILLAR GALLERY -->
+      <div class="forensics-bottom-grid spaced-top">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>500-Scene Four-Pillar QLoRA Audit</h2>
+            <span class="badge warn">125 / 125 STACK COLLAPSE</span>
+          </div>
+          <div class="inspector-body">
+            <p class="callout warn" id="qlora-collapse-callout"></p>
+            <div id="legacy-bars" class="waterfall-bars"></div>
+            <details class="fold-card">
+              <summary>View 4-Pillar × 5-Tier Heatmap &amp; Paired 95% CIs</summary>
+              <a href="./assets/vlm_pillar_tier_heatmap.png" target="_blank" rel="noopener">
+                <img src="./assets/vlm_pillar_tier_heatmap.png" alt="Four-Pillar by Five-Tier Physical AI performance heatmap" loading="lazy" class="full-img">
+              </a>
+              <div id="legacy-tables"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Four-Pillar Benchmark Gallery (20 Cells)</h2>
+            <span class="mono-muted">4 Embodied Families × 5 Difficulty Tiers</span>
+          </div>
+          <div class="inspector-body">
+            <div id="gallery-matrix"></div>
+            <div id="gallery-viewer" class="gallery-viewer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: BEAT THE VLM LIVE JUDGE CHALLENGE                             -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="view-panel" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">HUMAN VS. VLM COUNTERFACTUAL &amp; OCCLUSION BENCHMARK</span>
+          <h1>Beat the VLM: 4-Case Physical Grounding Challenge</h1>
+          <p class="lead">Test your own 3D grounding on the exact locked-prompt Seed-42 triplet and dual-world occluded case where both <strong>Qwen2.5-VL-3B</strong> and <strong>SmolVLM2-2.2B</strong> scored <strong>0 / 7</strong> across all option rotations.</p>
+        </div>
+        <div class="scoreboard" id="quiz-scoreboard">
+          <div class="score-pill"><span>YOU</span><strong id="score-human">0 / 0</strong></div>
+          <div class="score-pill danger"><span>QWEN-3B (4-SHIFT)</span><strong>0 / 7</strong></div>
+          <div class="score-pill danger"><span>SMOLVLM2 (4-SHIFT)</span><strong>0 / 7</strong></div>
+        </div>
+      </div>
+      <div id="quiz-stage" class="pane"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: INNODATA RUBRIC, HARBOR & RLVR ARCHITECTURE                   -->
+    <!-- ===================================================================== -->
+    <section id="view-rubric" class="view-panel" role="tabpanel" aria-labelledby="tab-rubric" hidden>
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">INNODATA AI HACKATHON 2026 · TRACK 2: VISUAL TASK FACTORY</span>
+          <h1>Beyond the Caption: Rubric Mapping, Harbor &amp; RLVR</h1>
+          <p class="lead">Every judging criterion mapped directly to executable artifacts, independent optical proofs, and honest engineering boundaries.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn primary" href="./deck.html">Open 10-Slide Pitch Deck ↗</a>
+          <a class="btn ghost" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_GPU_VLM_Eval_and_QLoRA.ipynb" target="_blank" rel="noopener">Train QLoRA / RLVR in Colab GPU ↗</a>
+          <a class="btn ghost" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb" target="_blank" rel="noopener">Run MuJoCo Proof in Colab CPU ↗</a>
+          <a class="btn ghost" href="./evidence/workspace.json" target="_blank" rel="noopener">Raw Workspace JSON</a>
+        </div>
+      </div>
+
+      <div class="rubric-grid">
+        <article class="rubric-card">
+          <div class="rubric-head"><span class="badge pass">01 · 25%</span><strong>Working Implementation &amp; Reproducibility</strong></div>
+          <p>Seeded MuJoCo CPU factory generates synchronized Exo+Wrist RGB, 2D Blueprints, axial depth, integer masks, and intrinsics. Reproduced live on Colab Free CPU in <strong>47.96 s</strong> (<strong>40/40</strong> cases, <strong>1,242/1,242</strong> checks, <strong>30/30</strong> unit tests).</p>
+          <button type="button" class="btn ghost sm jump-btn" data-jump="workbench">Inspect 40 Cases in Workbench →</button>
+        </article>
+        <article class="rubric-card">
+          <div class="rubric-head"><span class="badge pass">02 · 25%</span><strong>Pose-Free Accuracy &amp; 20/20 Fault Verification</strong></div>
+          <p>Gate <code>G2</code> reads zero simulator poses—reconstructing 3D sphere centers from depth rays + masks to <strong>0.062 mm / 0.064 mm</strong> alignment against dual-step (2 ms &amp; 1 ms) MuJoCo replay, proven by <strong>20/20</strong> adversarial mutation kills.</p>
+          <button type="button" class="btn ghost sm jump-btn" data-jump="faults">Open 20/20 Fault Console →</button>
+        </article>
+        <article class="rubric-card">
+          <div class="rubric-head"><span class="badge cyan">03 · 20%</span><strong>Meaningful Variation &amp; Chirality Trap</strong></div>
+          <p>Locked-prompt 3-way causal isolation: <code>critical_flip</code> (wrist chirality / height edit flips answer), <code>nuisance_keep</code> (lighting-only preserves answer), and <code>unanswerable_occluded</code> (two opposite hidden worlds with byte-identical public views &amp; <strong>0 visible pixels</strong>).</p>
+          <button type="button" class="btn ghost sm jump-btn" data-jump="workbench" data-jump-vmode="wipe">Drag Counterfactual Wipe Slider →</button>
+        </article>
+        <article class="rubric-card">
+          <div class="rubric-head"><span class="badge warn">04 · 15%</span><strong>Anti-Shortcut VLM Forensics</strong></div>
+          <p>Exposes <strong>125/125</strong> QLoRA stack majority collapse, <strong>0/7</strong> CircularEval 4-rotation accuracy, <strong>83.3%</strong> triplet collapse, <strong>100%</strong> chiral-mirror capture, <strong>44.4%</strong> CVMR process mismatch, and <strong>75%</strong> occluded hallucination.</p>
+          <button type="button" class="btn ghost sm jump-btn" data-jump="forensics">Debug Raw JSON Rotations →</button>
+        </article>
+        <article class="rubric-card">
+          <div class="rubric-head"><span class="badge base">05 · 15%</span><strong>Harbor 0.25.0 &amp; RLVR Recovery Corpus</strong></div>
+          <p><strong>12 Harbor 0.25.0</strong> tasks verified (Oracle <code>1.0</code> / No-Op <code>0.0</code>) plus a seed-isolated <strong>1,500-row RLVR corpus</strong> with <strong>375</strong> mm-precision signed recovery vectors <code>(dx, dy, dz)</code>, <strong>30/30</strong> audit gates, TF-IDF cosine p99 <code>0.70248 &lt; 0.72</code>, and 0 seed/pixel overlap.</p>
+          <button type="button" class="btn ghost sm jump-btn" data-jump="quiz">Try Beat-the-VLM Challenge →</button>
+        </article>
+      </div>
+
+      <div class="forensics-top-grid spaced-top">
+        <div class="pane">
+          <div class="pane-head"><h2>Harbor 0.25.0 &amp; RLVR Recovery Corpus</h2><span class="badge pass">VERIFIED TODAY</span></div>
+          <div class="inspector-body" id="rlvr-summary-box"></div>
+        </div>
+        <div class="pane">
+          <div class="pane-head"><h2>Honest Engineering Scope &amp; Production Roadmap</h2><span class="mono-muted">No overclaims</span></div>
+          <div class="inspector-body">
+            <dl class="roadmap-list">
+              <div><dt><span class="badge pass">Verified</span> Stationary Optical Geometry &amp; Dual-World Occlusion</dt><dd>Gate G2 certifies stationary sphere-order geometry and byte-identical dual-world occlusion; does not claim continuous dynamic contact certification.</dd></div>
+              <div><dt><span class="badge pass">Verified</span> 20/20 Fault Injection &amp; Harbor Verifier Plumbing</dt><dd>Tests 20 preregistered corruptions on a real triplet; Harbor Oracle (1.0) / No-Op (0.0) certifies task harness plumbing, separate from VLM competence.</dd></div>
+              <div><dt><span class="badge warn">Roadmap</span> 500+ Independent Proof Clusters &amp; Frontier APIs</dt><dd>Scale CircularEval to 500+ balanced clusters across frontier VLM/VLA checkpoints with tight triplet-cluster bootstrap intervals.</dd></div>
+              <div><dt><span class="badge warn">Roadmap</span> 6-DoF Mesh Pose Verifier &amp; Closed-Loop GRPO</dt><dd>Extend analytical sphere back-projection to 6-DoF industrial meshes and close the MuJoCo execution loop with <code>recovery_reward.py</code>.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane spaced-top">
+        <div class="pane-head"><h2>Research Foundations &amp; Architecture Scorecard</h2><span class="mono-muted">0% LLM-written answers · 0% generative-AI pixels</span></div>
+        <div class="inspector-body">
+          <div class="foundations-grid">
+            <article>
+              <h3><a href="https://innodata.com/visual-reasoning-vlm-benchmark/" target="_blank" rel="noopener">Innodata: Beyond the Caption ↗</a></h3>
+              <p>Establishes integrity by construction, chirality traps, and visual-grounding controls against text shortcuts. PhysioLogic-3D extends this to 3D MuJoCo physics, paired Exo/Wrist cameras, and pose-free optical depth verification.</p>
+            </article>
+            <article>
+              <h3><a href="https://arxiv.org/html/2606.07872v1" target="_blank" rel="noopener">VisualFLIP ↗</a></h3>
+              <p>Uses minimally edited answer-flipping pairs plus locality controls. PhysioLogic-3D instantiates explicit physical-edit (<code>critical_flip</code>), lighting-only (<code>nuisance_keep</code>), and dual-world occlusion (<code>CANNOT_DETERMINE</code>) branches.</p>
+            </article>
+            <article>
+              <h3><a href="https://arxiv.org/abs/2307.06281" target="_blank" rel="noopener">MMBench (CircularEval) ↗</a></h3>
+              <p>Rotates multiple-choice option slots to expose placement bias. PhysioLogic-3D pairs 4-way cyclic shifts with strict JSON vs. fence-stripped parsing and process-state CVMR auditing.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: INDUSTRIAL TASK FACTORY STUDIO & LIVE BACKEND BRIDGE          -->
+    <!-- ===================================================================== -->
+    <section id="view-factory" class="view-panel" role="tabpanel" aria-labelledby="tab-factory" hidden>
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">PROGRAMMATIC BENCHMARK &amp; RLVR SYNTHESIS · HARBOR 0.25.0 + JSONL EXPORT</span>
+          <h1>Industrial Visual Task Factory Studio</h1>
+          <p class="lead">Configure a reproducible benchmark recipe—route, difficulty tiers, causal variants, seed, and audit gates—then export drop-in VLM evaluation JSONL, Harbor manifests, or synthesize brand-new MuJoCo scenes live via a connected Colab backend.</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn primary" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_A100_Industrial_Factory_Sweep.ipynb" target="_blank" rel="noopener">Launch A100 Factory Sweep ↗</a>
+        </div>
+      </div>
+
+      <div class="faults-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>1. Factory Recipe &amp; Live Backend Bridge</h2>
+            <span id="factory-mode-badge" class="badge cyan">VERIFIED PACK SLICER</span>
+          </div>
+          <div class="inspector-body">
+            <div class="factory-form-grid">
+              <label class="runner-label">
+                <span>Master Seed (0–999999)</span>
+                <input id="fac-seed" type="number" min="0" max="999999" value="42">
+              </label>
+              <label class="runner-label">
+                <span>Triplet Clusters (Live: 1–4)</span>
+                <input id="fac-triplets" type="number" min="1" max="12" value="2">
+              </label>
+              <label class="runner-label">
+                <span>Task Route Filter</span>
+                <select id="fac-route">
+                  <option value="all">All Routes (Wrist Chirality + World Height + Occluded)</option>
+                  <option value="wrist_horizontal_order">Wrist-Frame Chirality Only</option>
+                  <option value="world_height_order">World Height Order Only</option>
+                  <option value="occluded_world_height_order">Dual-World Occlusion Only</option>
+                </select>
+              </label>
+              <label class="runner-label">
+                <span>Variant Regime</span>
+                <select id="fac-variant">
+                  <option value="all">Full 3-Way Causal Regime (Base + Flip + Keep + Occluded)</option>
+                  <option value="critical_flip">Critical Flip Only (Revise)</option>
+                  <option value="nuisance_keep">Nuisance Keep Only (Preserve)</option>
+                  <option value="unanswerable_occluded">Occluded Only (Abstain)</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="runner-check" style="margin-top:2px;">
+              <input id="fac-audit" type="checkbox" checked>
+              <span>Include 20/20 adversarial mutation audit verification</span>
+            </label>
+
+            <div class="pill-row">
+              <button type="button" id="fac-run-btn" class="btn primary">Build &amp; Preview Pack</button>
+              <button type="button" id="fac-dl-jsonl" class="btn ghost">↓ Export Eval JSONL</button>
+              <button type="button" id="fac-dl-harbor" class="btn ghost">↓ Export Harbor 0.25.0 Manifest</button>
+              <button type="button" id="fac-copy-cli" class="btn ghost">Copy CLI Reproduce Cmd</button>
+            </div>
+            <p id="fac-status" class="runner-status" role="status"></p>
+
+            <div style="border-top:1px solid var(--border);padding-top:10px;display:grid;gap:6px;">
+              <span class="eyebrow">CONNECT LIVE COLAB / DOCKER MUJOCO BACKEND (OPTIONAL)</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <input id="fac-api-input" type="url" class="search-input" style="flex:1;min-width:220px;" placeholder="https://xxxx.trycloudflare.com or http://127.0.0.1:8080">
+                <button type="button" id="fac-connect-btn" class="btn ghost">Connect Backend</button>
+              </div>
+              <p class="mono-muted">Run Cell 5 of the Colab A100 notebook (or <code>uvicorn demo.server:app --port 8080</code>) and paste the HTTPS URL here to synthesize arbitrary new seeds live inside this workspace.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>2. Generated Pack Preview &amp; JSONL Stream</h2>
+            <span id="fac-preview-count" class="mono-badge ok">40 tasks</span>
+          </div>
+          <div class="inspector-body">
+            <div>
+              <span class="eyebrow">ENTERPRISE REST API (CURL DIRECTLY FROM TERMINAL)</span>
+              <pre id="fac-curl-cmd" class="code-block" style="margin-top:4px;"></pre>
+            </div>
+            <div>
+              <span class="eyebrow">REPRODUCIBLE CLI COMMAND</span>
+              <pre id="fac-cli-cmd" class="code-block" style="margin-top:4px;"></pre>
+            </div>
+            <div>
+              <span class="eyebrow">EVALUATION JSONL PREVIEW (FIRST 3 ROWS)</span>
+              <pre id="fac-jsonl-preview" class="code-block" style="margin-top:4px;max-height:260px;overflow:auto;"></pre>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 7: LIVE FRONTIER VLM ARENA (REAL ANTHROPIC CLAUDE INFERENCE)     -->
+    <!-- ===================================================================== -->
+    <section id="view-arena" class="view-panel" role="tabpanel" aria-labelledby="tab-arena" hidden>
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">REAL-TIME FRONTIER VLM STRESS TEST · SERVER-SIDE /API/EVAL-CLAUDE</span>
+          <h1>Live Frontier VLM Arena (Claude 4.5 / 4.6)</h1>
+          <p class="lead">Send any verified Seed-42 scene, a 4-way CircularEval option rotation, or a full <strong>Base → Critical Flip → Nuisance Keep → Occluded (0 px)</strong> causal stress test live to Anthropic Claude and grade its raw JSON against Gate G2's pose-free optical ground truth in real time.</p>
+        </div>
+        <span id="arena-status-pill" class="status-pill live"><span class="pulse-dot" aria-hidden="true"></span><span>Live Claude API Ready</span></span>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <h2>Live Inference Controls</h2>
+          <span class="mono-muted">Allowlisted strictly to the 40 verified Seed-42 cases · API key kept server-side</span>
+        </div>
+        <div class="inspector-body">
+          <div class="arena-controls-grid">
+            <label class="runner-label">
+              <span>Frontier Model</span>
+              <select id="arena-model">
+                <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (Next-Gen Frontier)</option>
+                <option value="claude-haiku-5-5">Claude Haiku 5.5 (Next-Gen Fast)</option>
+                <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (Benchmarked 40c)</option>
+                <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (Benchmarked 40c)</option>
+                <option value="claude-opus-4-6">Claude Opus 4.6 (Single Probe)</option>
+              </select>
+            </label>
+            <label class="runner-label">
+              <span>Verified Case (40-Case Pack)</span>
+              <select id="arena-case"></select>
+            </label>
+            <label class="runner-label">
+              <span>Input Modality</span>
+              <select id="arena-cond">
+                <option value="visual">Visual (3D Exo + Wrist RGB)</option>
+                <option value="blueprint">2D Blueprint (World XY / XZ)</option>
+                <option value="blind">Blind Control (0 Image Bytes)</option>
+              </select>
+            </label>
+            <label class="runner-label">
+              <span>Option Shift (Single Mode)</span>
+              <select id="arena-shift">
+                <option value="0">Shift 0 (Canonical)</option>
+                <option value="1">Shift 1 (Rotated +1)</option>
+                <option value="2">Shift 2 (Rotated +2)</option>
+                <option value="3">Shift 3 (Rotated +3)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="pill-row">
+            <button type="button" id="arena-run-compare" class="btn primary">⚔️ Live Head-to-Head (Haiku 4.5 vs. Sonnet 4.6 vs. Sonnet 5.5)</button>
+            <button type="button" id="arena-run-triplet" class="btn primary">🧪 Live 4-Case Causal Test (Revise / Preserve / Abstain)</button>
+            <button type="button" id="arena-run-single" class="btn ghost">⚡ Single Probe (1 call)</button>
+            <button type="button" id="arena-run-rotations" class="btn ghost">🔄 Live 4-Shift CircularEval</button>
+          </div>
+          <p id="arena-run-status" class="runner-status" role="status">Select a model and click any live stress test to query Claude in real time.</p>
+        </div>
+      </div>
+
+      <div id="arena-summary-bar" class="spaced-top" hidden></div>
+      <div id="arena-results-grid" class="arena-results-grid spaced-top"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span>PhysioLogic-3D · Counterfactual Physical AI Verification Workspace</span>
+    <span>0% LLM-written ground truth · 0% generative pixels</span>
+    <span><a href="./evidence/workspace.json">workspace.json</a> · <a href="./deck.html">10-slide deck</a> · <a href="https://github.com/RHUDHRESH/physiologic-3d" target="_blank" rel="noopener">GitHub ↗</a></span>
+  </footer>
+
+  <!-- FULL-SIZE OBSERVATION ZOOM DIALOG -->
+  <dialog id="zoom-dialog" class="zoom-dialog" aria-labelledby="zoom-title">
+    <div class="zoom-head">
+      <strong id="zoom-title">Full-size inspection</strong>
+      <button type="button" id="zoom-close" class="btn ghost sm" autofocus>Close (Esc)</button>
+    </div>
+    <div class="zoom-body">
+      <img id="zoom-img" alt="Full-size zoomed observation">
+    </div>
+  </dialog>
+</body>
+</html>

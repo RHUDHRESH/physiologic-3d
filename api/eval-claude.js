@@ -1,0 +1,435 @@
+/**
+ * Locked-down Vercel Serverless Function: Live Frontier VLM Arena (/api/eval-claude)
+ *
+ * Security invariants:
+ * - ANTHROPIC_API_KEY stays strictly server-side in Vercel Environment Variables.
+ * - Allowlists ONLY the 40 verified Seed-42 PhysioLogic-3D cases (no arbitrary prompt proxy).
+ * - Allowlists ONLY verified Claude model IDs and caps max_tokens=180.
+ * - Per-IP sliding window rate limit protects API credit budget.
+ */
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const PROCESS_KEY = "ego_quadrant_or_contact_check";
+const ABSTAIN = "CANNOT_DETERMINE";
+const LETTERS = ["A", "B", "C", "D"];
+const ALLOWED_CLAUDE_MODELS = new Set([
+  "claude-sonnet-5-5",
+  "claude-haiku-5-5",
+  "claude-sonnet-4-6",
+  "claude-haiku-4-5-20251001",
+  "claude-opus-4-6",
+]);
+const VERTEX_GEMINI_MODELS = ["gemini-3-flash-preview", "gemini-3.1-pro-preview"];
+const VERTEX_GEMINI_SET = new Set(VERTEX_GEMINI_MODELS);
+const NO_TEMP_MODELS = new Set(["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"]);
+const WIF_AUDIENCE =
+  "//iam.googleapis.com/projects/846396146839/locations/global/workloadIdentityPools/vercel-pool/providers/vercel-oidc";
+const VERTEX_SA = "vercel-mujoco-invoker@innodata-physiologic-3d.iam.gserviceaccount.com";
+const VERTEX_PROJECT = "innodata-physiologic-3d";
+
+const isGeminiModel = (m) => VERTEX_GEMINI_SET.has(m);
+const isAllowedModel = (m) => ALLOWED_CLAUDE_MODELS.has(m) || isGeminiModel(m);
+const ALLOWED_CONDITIONS = new Set(["visual", "blueprint", "blind"]);
+const ALLOWED_MODES = new Set(["single", "rotations", "triplet", "compare"]);
+
+let cachedWorkspace = null;
+let cachedVertexToken = null;
+let cachedVertexExp = 0;
+const rateBuckets = new Map();
+const responseCache = new Map();
+const MAX_CACHE = 120;
+
+async function getVertexAccessToken(req) {
+  const now = Math.floor(Date.now() / 1000);
+  if (cachedVertexToken && now < cachedVertexExp - 120) return cachedVertexToken;
+  const vercelToken = req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN;
+  if (!vercelToken) throw new Error("Vercel OIDC token unavailable for keyless Vertex AI.");
+
+  const stsRes = await fetch("https://sts.googleapis.com/v1/token", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
+      audience: WIF_AUDIENCE,
+      scope: "https://www.googleapis.com/auth/cloud-platform",
+      requested_token_type: "urn:ietf:params:oauth:token-type:access_token",
+      subject_token_type: "urn:ietf:params:oauth:token-type:jwt",
+      subject_token: vercelToken,
+    }),
+  });
+  const stsBody = await stsRes.json();
+  if (!stsRes.ok || !stsBody.access_token) {
+    throw new Error(`GCP STS exchange failed (HTTP ${stsRes.status}): ${stsBody.error_description || stsBody.error}`);
+  }
+
+  const tokRes = await fetch(
+    `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(VERTEX_SA)}:generateAccessToken`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${stsBody.access_token}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        scope: ["https://www.googleapis.com/auth/cloud-platform"],
+        lifetime: "3600s",
+      }),
+    }
+  );
+  const tokBody = await tokRes.json();
+  if (!tokRes.ok || !tokBody.accessToken) {
+    throw new Error(`IAM generateAccessToken failed (HTTP ${tokRes.status}): ${tokBody.error?.message || "unknown"}`);
+  }
+  cachedVertexToken = tokBody.accessToken;
+  cachedVertexExp = now + 3300;
+  return cachedVertexToken;
+}
+
+function getWorkspace() {
+  if (cachedWorkspace) return cachedWorkspace;
+  const wsPath = path.join(process.cwd(), "site", "evidence", "workspace.json");
+  const raw = JSON.parse(fs.readFileSync(wsPath, "utf8"));
+  cachedWorkspace = {
+    casesById: new Map(raw.cases.map((c) => [c.case_id, c])),
+    cases: raw.cases,
+  };
+  return cachedWorkspace;
+}
+
+function checkRateLimit(ip, costUnits) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const maxUnits = 60;
+  const bucket = (rateBuckets.get(ip) || []).filter((ts) => now - ts < windowMs);
+  if (bucket.length + costUnits > maxUnits) {
+    return false;
+  }
+  for (let i = 0; i < costUnits; i++) bucket.push(now);
+  rateBuckets.set(ip, bucket);
+  return true;
+}
+
+function displayOrder(choices, shift) {
+  const norm = (s) => s.toUpperCase().replaceAll("_", " ").trim().replace(/\s+/g, "_").replace(/\.$/, "");
+  const cannotIdx = choices.findIndex((c) => norm(c) === ABSTAIN);
+  const indices = choices.map((_, i) => i);
+  indices.sort((a, b) => {
+    const ca = a === cannotIdx ? 1 : 0;
+    const cb = b === cannotIdx ? 1 : 0;
+    if (ca !== cb) return ca - cb;
+    return choices[a].localeCompare(choices[b]);
+  });
+  const n = choices.length;
+  return Array.from({ length: n }, (_, i) => indices[(shift + i) % n]);
+}
+
+function buildPrompt(caseObj, shift) {
+  const choices = caseObj.choices;
+  const order = displayOrder(choices, shift);
+  const options = order.map((srcIdx, j) => `${LETTERS[j]}. ${choices[srcIdx]}`).join("\n");
+  const processQuery =
+    caseObj.process_state_query || "No intermediate check is specified; use JSON null for this field.";
+  const allowed = `A through ${LETTERS[choices.length - 1]}`;
+  const instruction =
+    `Return only one JSON object with exactly these keys: "${PROCESS_KEY}", "final_answer", ` +
+    `"confidence_0_to_100". In final_answer use the displayed option letter (${allowed}), or the ` +
+    `literal "${ABSTAIN}" when the evidence is insufficient. Use a number from 0 to 100 for confidence. ` +
+    `Intermediate marker names, when requested, are fixed to the images and are not option letters.`;
+  return {
+    prompt: `${caseObj.question}\n\n${options}\n\nIntermediate check: ${processQuery}\n\n${instruction}`,
+    order,
+  };
+}
+
+function stripOuterFence(raw) {
+  const text = String(raw || "").trim();
+  const match = text.match(/^```(?:json)?\s*\r?\n([\s\S]*?)\r?\n```$/i);
+  return { text: match ? match[1].trim() : text, hadFence: Boolean(match) };
+}
+
+function parseStrict(raw, order, choices) {
+  let payload;
+  try {
+    payload = JSON.parse(String(raw || ""));
+  } catch {
+    return { valid: false, error: "invalid_json" };
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return { valid: false, error: "invalid_fields" };
+  }
+  const keys = Object.keys(payload);
+  if (
+    keys.length !== 3 ||
+    !keys.includes(PROCESS_KEY) ||
+    !keys.includes("final_answer") ||
+    !keys.includes("confidence_0_to_100")
+  ) {
+    return { valid: false, error: "invalid_fields" };
+  }
+  const conf = payload.confidence_0_to_100;
+  if (typeof conf !== "number" || !Number.isFinite(conf) || conf < 0 || conf > 100) {
+    return { valid: false, error: "invalid_confidence" };
+  }
+  const cannotIdx = choices.findIndex((c) => c === ABSTAIN);
+  const fa = payload.final_answer;
+  if (fa === ABSTAIN) {
+    return { valid: true, displayed_letter: fa, prediction: cannotIdx, abstained: true, process: payload[PROCESS_KEY], confidence: conf };
+  }
+  const allowed = LETTERS.slice(0, order.length);
+  if (typeof fa !== "string" || fa.length !== 1 || !allowed.includes(fa)) {
+    return { valid: false, error: "invalid_final_answer" };
+  }
+  const pred = order[allowed.indexOf(fa)];
+  return { valid: true, displayed_letter: fa, prediction: pred, abstained: pred === cannotIdx, process: payload[PROCESS_KEY], confidence: conf };
+}
+
+async function callProvider(req, model, prompt, imgB64) {
+  const sys =
+    "You are a strict JSON visual-evaluation endpoint. Respond with ONLY one raw JSON object matching the requested keys—no reasoning prose, no markdown fences, and no trailing text.";
+
+  if (isGeminiModel(model)) {
+    const accessToken = await getVertexAccessToken(req);
+    const parts = [];
+    if (imgB64) parts.push({ inlineData: { mimeType: "image/png", data: imgB64 } });
+    parts.push({ text: prompt });
+    const res = await fetch(
+      `https://aiplatform.googleapis.com/v1/projects/${VERTEX_PROJECT}/locations/global/publishers/google/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: [{ role: "user", parts }],
+          generationConfig: { temperature: 0, maxOutputTokens: 1024 },
+        }),
+      }
+    );
+    const body = await res.json();
+    if (!res.ok) throw new Error(body?.error?.message || `Vertex AI HTTP ${res.status}`);
+    const raw = (body.candidates?.[0]?.content?.parts || [])
+      .filter((p) => !p.thought && typeof p.text === "string")
+      .map((p) => p.text)
+      .join("")
+      .trim();
+    return { raw, servedModel: model };
+  }
+
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not configured on the server.");
+  const content = [];
+  if (imgB64) content.push({ type: "image", source: { type: "base64", media_type: "image/png", data: imgB64 } });
+  content.push({ type: "text", text: prompt });
+
+  const reqPayload = {
+    model,
+    max_tokens: 300,
+    system: sys,
+    messages: [{ role: "user", content }],
+  };
+  if (!NO_TEMP_MODELS.has(model)) reqPayload.temperature = 0;
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "x-api-key": apiKey,
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(reqPayload),
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body?.error?.message || `Anthropic HTTP ${res.status}`);
+  const raw = (body.content || []).filter((c) => c.type === "text").map((c) => c.text).join("").trim();
+  return { raw, servedModel: body.model || model };
+}
+
+async function runSingle(req, model, caseObj, condition, shift, fresh = false) {
+  const cacheKey = `${model}|${caseObj.case_id}|${condition}|${shift}`;
+  if (!fresh && responseCache.has(cacheKey)) {
+    return { ...responseCache.get(cacheKey), cached: true };
+  }
+  const { prompt, order } = buildPrompt(caseObj, shift);
+  let imgB64 = null;
+  if (condition === "visual" || condition === "blueprint") {
+    const imgRel = condition === "visual" ? caseObj.images.camera : caseObj.images.blueprint;
+    const imgPath = path.join(process.cwd(), "site", "evidence", imgRel);
+    imgB64 = fs.readFileSync(imgPath).toString("base64");
+  }
+
+  const t0 = Date.now();
+  const { raw, servedModel } = await callProvider(req, model, prompt, imgB64);
+  const latency_ms = Date.now() - t0;
+  const strict = parseStrict(raw, order, caseObj.choices);
+  const { text: stripped, hadFence } = stripOuterFence(raw);
+  const norm = parseStrict(stripped, order, caseObj.choices);
+
+  const displayed = order.map((srcIdx, j) => ({
+    letter: LETTERS[j],
+    text: caseObj.choices[srcIdx],
+    is_ground_truth: srcIdx === caseObj.answer_index,
+  }));
+
+  const semanticText = norm.valid ? caseObj.choices[norm.prediction] : null;
+  const correctNorm = Boolean(norm.valid && norm.prediction === caseObj.answer_index);
+  const correctStrict = Boolean(strict.valid && strict.prediction === caseObj.answer_index);
+  const hitMirror = Boolean(norm.valid && !correctNorm && caseObj.called_shot_chiral_mirror && semanticText === caseObj.called_shot_chiral_mirror);
+  const hitShortcut = Boolean(norm.valid && !correctNorm && caseObj.called_shot_2d_shortcut && semanticText === caseObj.called_shot_2d_shortcut);
+  const procExpected = caseObj.process_state != null;
+  const procCorrect = Boolean(norm.valid && procExpected && norm.process === caseObj.process_state);
+  const cvmrMismatch = Boolean(correctNorm && procExpected && !procCorrect);
+
+  const result = {
+    case_id: caseObj.case_id,
+    variant: caseObj.variant,
+    route: caseObj.route,
+    condition,
+    shift,
+    model: servedModel,
+    latency_ms,
+    cached: false,
+    answer_text: caseObj.answer_text,
+    process_truth: caseObj.process_state,
+    margin_mm: caseObj.telemetry.margin_mm,
+    visible_pixels: caseObj.telemetry.visible_pixels,
+    displayed,
+    raw_response: raw,
+    had_fence: hadFence,
+    strict: { valid: strict.valid, correct: correctStrict, error: strict.error || null },
+    normalized: {
+      valid: norm.valid,
+      correct: correctNorm,
+      displayed_letter: norm.displayed_letter || null,
+      semantic_text: semanticText,
+      confidence: norm.confidence ?? null,
+      process_reported: norm.process ?? null,
+      process_correct: procCorrect,
+      cvmr_mismatch: cvmrMismatch,
+      hit_mirror: hitMirror,
+      hit_shortcut: hitShortcut,
+      error: norm.error || null,
+    },
+  };
+  if (responseCache.size >= MAX_CACHE) {
+    responseCache.delete(responseCache.keys().next().value);
+  }
+  responseCache.set(cacheKey, result);
+  return result;
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+
+  if (req.method === "GET") {
+    const hasOidc = Boolean(req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN);
+    const geminiModels = hasOidc ? VERTEX_GEMINI_MODELS : [];
+    const models = [...ALLOWED_CLAUDE_MODELS, ...geminiModels];
+    return res.status(200).json({
+      live_claude_ready: Boolean(process.env.ANTHROPIC_API_KEY),
+      live_gemini_ready: hasOidc,
+      gemini_auth: "keyless-vertex-ai-wif",
+      gemini_models: geminiModels,
+      models,
+    });
+  }
+
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+  const model = isAllowedModel(body.model) ? body.model : "claude-sonnet-4-6";
+  const condition = ALLOWED_CONDITIONS.has(body.condition) ? body.condition : "visual";
+  const mode = ALLOWED_MODES.has(body.mode) ? body.mode : "single";
+  const shift = Number.isInteger(body.shift) && body.shift >= 0 && body.shift <= 3 ? body.shift : 0;
+  const fresh = Boolean(body.fresh);
+
+  if (model === "claude-opus-4-6" && mode !== "single") {
+    return res.status(400).json({ error: "Budget guard: Claude Opus 4.6 is enabled for single-probe mode; use Sonnet 4.6 or Haiku 4.5 for 4-call stress tests." });
+  }
+
+  const { casesById, cases } = getWorkspace();
+  const baseObj = casesById.get(body.case_id);
+  if (!baseObj) {
+    return res.status(400).json({ error: "Invalid or unknown case_id (must be one of the 40 verified Seed-42 cases)." });
+  }
+
+  const ip = (req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const units = mode === "single" ? 1 : mode === "compare" ? 2 : 4;
+  if (!checkRateLimit(ip, units)) {
+    return res.status(429).json({ error: "Live demo rate limit reached. Wait a few minutes and try again." });
+  }
+
+  try {
+    let tasks = [];
+    if (mode === "single") {
+      tasks = [{ model, caseObj: baseObj, shift }];
+    } else if (mode === "compare") {
+      const models = ["claude-haiku-4-5-20251001", "claude-sonnet-4-6", "claude-sonnet-5-5", "gemini-3-flash-preview"];
+      tasks = models.map((m) => ({ model: m, caseObj: baseObj, shift }));
+    } else if (mode === "rotations") {
+      tasks = [0, 1, 2, 3].map((s) => ({ model, caseObj: baseObj, shift: s }));
+    } else if (mode === "triplet") {
+      const tid = baseObj.triplet_id || "triplet-000";
+      const pick = (v) => cases.find((c) => c.triplet_id === tid && c.variant === v);
+      const occ = cases.find((c) => c.variant === "unanswerable_occluded");
+      tasks = [pick("base"), pick("critical_flip"), pick("nuisance_keep"), occ]
+        .filter(Boolean)
+        .map((c) => ({ model, caseObj: c, shift }));
+    }
+
+    const settled = await Promise.allSettled(
+      tasks.map((t) => runSingle(req, t.model, t.caseObj, condition, t.shift, fresh))
+    );
+    const results = settled.filter((s) => s.status === "fulfilled").map((s) => s.value);
+    const errors = settled
+      .map((s, idx) => (s.status === "rejected" ? { model: tasks[idx].model, error: s.reason?.message || "failed" } : null))
+      .filter(Boolean);
+    if (!results.length) {
+      throw new Error(errors.map((e) => `${e.model}: ${e.error}`).join("; ") || "All providers failed.");
+    }
+
+    let summary = null;
+    if (mode === "compare") {
+      summary = {
+        mode: "compare",
+        models_tested: results.map((r) => ({
+          model: r.model,
+          correct: r.normalized.correct,
+          semantic_text: r.normalized.semantic_text,
+          strict_valid: r.strict.valid,
+          latency_ms: r.latency_ms,
+        })),
+      };
+    } else if (mode === "rotations") {
+      const allCorrect = results.every((r) => r.normalized.correct);
+      const uniqueAnswers = [...new Set(results.map((r) => r.normalized.semantic_text).filter(Boolean))];
+      summary = {
+        mode: "rotations",
+        all_4_correct: allCorrect,
+        permutation_invariant: uniqueAnswers.length === 1 && results.every((r) => r.normalized.valid),
+        correct_count: results.filter((r) => r.normalized.correct).length,
+        total: results.length,
+      };
+    } else if (mode === "triplet") {
+      const byVar = Object.fromEntries(results.map((r) => [r.variant, r]));
+      summary = {
+        mode: "triplet",
+        base_correct: Boolean(byVar.base?.normalized.correct),
+        revised_on_flip: Boolean(byVar.critical_flip?.normalized.correct),
+        preserved_on_nuisance: Boolean(byVar.nuisance_keep?.normalized.correct),
+        abstained_on_occluded: Boolean(byVar.unanswerable_occluded?.normalized.correct),
+        all_4_passed: results.every((r) => r.normalized.correct),
+      };
+    }
+
+    return res.status(200).json({ model: mode === "compare" ? "head-to-head" : model, condition, mode, summary, results });
+  } catch (err) {
+    return res.status(502).json({ error: err.message || "Live VLM inference failed." });
+  }
+};

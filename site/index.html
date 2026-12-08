@@ -1,126 +1,260 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhysioLogic-3D · Visual Task Factory</title>
-  <link rel="stylesheet" href="./showcase.css">
-  <script src="./showcase.js" defer></script>
+  <title>PhysioLogic-3D Visual Task Factory</title>
+  <meta name="description" content="Generate verified 3D visual reasoning tasks from a seed: MuJoCo physics, paired camera and blueprint views, and checks that do not trust the simulator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./factory.css">
+  <!-- One stylesheet and script per feature module. Each module listens for pl3d:batch / pl3d:task and renders into its own mount. -->
+  <link rel="stylesheet" href="./modules/insights.css">
+  <link rel="stylesheet" href="./modules/inspector.css">
+  <link rel="stylesheet" href="./modules/scale.css">
+  <link rel="stylesheet" href="./modules/exports.css">
+  <script src="./factory.js" defer></script>
+  <script src="./modules/insights.js" defer></script>
+  <script src="./modules/inspector.js" defer></script>
+  <script src="./modules/scale.js" defer></script>
+  <script src="./modules/exports.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the showcase</a>
-  <header class="masthead"><div class="wrap mast-inner">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> PHYSIOLOGIC-3D</a>
-    <div style="display:flex;gap:1rem;align-items:center;"><a href="./deck.html" class="workbench">10-Slide Pitch Deck <span aria-hidden="true">↗</span></a><a href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb" target="_blank" rel="noopener" class="workbench">Open Live Proof Lab in Colab <span aria-hidden="true">↗</span></a></div>
-  </div></header>
-  <main class="wrap" id="main">
-    <div class="intro">
-      <div><p class="eyebrow">TRACK 2 / VISUAL TASK FACTORY</p><h1>What changed the answer?</h1></div>
-      <p>Generate a physical scene, change what matters, then ask whether the answer still follows from the evidence.</p>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i class="dot-a"></i><i class="dot-b"></i></span>
+      <span class="brand-name">PhysioLogic-3D</span>
+      <span class="brand-product">Visual Task Factory</span>
     </div>
-    <nav class="chapters" aria-label="Showcase chapters">
-      <a href="#implementation"><small>01 · 25%</small><span>Working implementation</span></a>
-      <a href="#accuracy"><small>02 · 25%</small><span>Accuracy &amp; validation</span></a>
-      <a href="#variation"><small>03 · 20%</small><span>Meaningful variation</span></a>
-      <a href="#engineering"><small>04 · 15%</small><span>Originality &amp; engineering</span></a>
-      <a href="#impact"><small>05 · 15%</small><span>Practical impact &amp; clarity</span></a>
-    </nav>
-    <noscript><p class="notice">Enable JavaScript to run the proof or inspect saved experiment records.</p></noscript>
+    <div class="topbar-right">
+      <button type="button" class="toplink-btn" id="open-help">How it works</button>
+      <span class="engine" id="engine" data-state="checking"><i></i><span id="engine-text">Checking engine</span></span>
+      <a class="toplink" href="https://github.com/RHUDHRESH/physiologic-3d" target="_blank" rel="noopener">Source</a>
+    </div>
+  </header>
 
-    <section class="chapter" id="implementation" aria-labelledby="implementation-heading">
-      <header class="chapter-head"><div><span class="tag live">Live</span><h2 id="implementation-heading" tabindex="-1">Working implementation</h2></div><p>Run the seeded generator, verify the fresh output, and optionally test the checker with intentionally corrupted copies.</p></header>
-      <div class="split">
-        <div>
-          <form id="live-form" class="live-form">
-            <label class="seed-label" for="seed">Scene seed<input type="number" id="seed" min="0" max="999999" step="1" value="42" required></label>
-            <label class="check"><input type="checkbox" id="audit" checked> Include corruption audit</label>
-            <button class="primary" type="submit" id="run">Run live proof</button>
-          </form>
-          <p class="notice" id="live-status" role="status">Ready. No new run in this browser.</p>
-          <a href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb" target="_blank" rel="noopener" id="open-run">Run Live MuJoCo Proof Lab on Google Colab ↗</a>
+  <div class="shell">
+    <aside class="input" aria-labelledby="input-title">
+      <form id="batch-form" novalidate>
+        <div class="form-intro">
+          <h2 id="input-title">Build a new batch</h2>
+          <p class="hint">A batch is a set of picture puzzles for testing AI vision models. You get the pictures, the questions and answers that have been checked twice.</p>
         </div>
-        <ol class="stages" id="live-stages" aria-label="Live proof stages">
-          <li><strong>Generate</strong><span id="stage-generate">Waiting for run</span></li>
-          <li><strong>Verify</strong><span id="stage-verify">Waiting for run</span></li>
-          <li><strong>Audit</strong><span id="stage-audit">Waiting for run</span></li>
-        </ol>
-      </div>
-      <div id="live-preview" class="sample" hidden>
-        <span id="preview-state" class="tag saved">Saved experiment</span>
-        <p id="live-case" class="eyebrow preview-caption"></p>
-        <div class="visual-pair" id="live-images"></div>
-      </div>
-      <div class="subsection">
-        <h3>Live Colab Sensor &amp; Gate G2 Optical Back-Projection Telemetry</h3>
-        <p class="muted">Captured live on Google Colab Free CPU (47.96 s replay, 1,242/1,242 checks passed, 20/20 mutants killed, 0.062 mm / 0.064 mm optical sphere-fit alignment).</p>
-        <figure style="margin:0.75rem 0;"><a class="image-link" href="./assets/industrial_sensor_telemetry_panel.png" target="_blank" rel="noopener"><img src="./assets/industrial_sensor_telemetry_panel.png" alt="6-panel industrial sensor telemetry: Exocentric RGB, Wrist RGB, Axial Metric Depth Heatmap, Integer Segmentation, 2D Blueprint, and 3D Ray Back-Projection Sphere Fit" style="width:100%;border-radius:8px;"></a></figure>
-      </div>
-      <aside class="annotation"><strong>Proof scope</strong> The independent optical checker certifies stationary sphere-order geometry and dual-world observation equality under occlusion. It does not run a vision model or certify continuous dynamic contact.</aside>
-    </section>
 
-    <section class="chapter" id="accuracy" aria-labelledby="accuracy-heading">
-      <header class="chapter-head"><div><span class="tag saved">Verified Evidence</span><h2 id="accuracy-heading" tabindex="-1">Accuracy &amp; validation</h2></div><p>Read the held-out 500-scene VLM benchmark scores separately from the geometric checker outcomes. They answer different questions.</p></header>
-      <p class="snapshot-status notice" role="status">Loading saved evidence…</p>
-      <div class="snapshot-content" hidden>
-        <div class="split accuracy-split">
-          <div><h3>Four-Pillar Qwen2.5-VL-3B Evaluation</h3><p id="accuracy-scope" class="muted"></p><div id="accuracy-bars"></div></div>
-          <aside class="annotation"><strong>How to read the gain</strong><p id="stack-finding"></p><p>The four-pillar caption-only row uses a scene description. The proof pilot’s question-only control has no scene description. Changes in pooled accuracy do not alone establish better visual grounding.</p></aside>
+        <div class="field">
+          <label for="seed">Seed</label>
+          <div class="seed-row">
+            <input id="seed" name="seed" type="number" inputmode="numeric" min="0" max="999999" step="1" value="31415" required aria-describedby="seed-hint">
+            <button type="button" class="btn-quiet" id="seed-random">Pick one</button>
+          </div>
+          <p class="hint" id="seed-hint">A recipe number. It decides where every object sits, where the cameras point and how the scene is lit. The same seed always rebuilds exactly the same batch, so anyone can reproduce it. Any whole number up to 999999.</p>
         </div>
-        <figure style="margin:1rem 0;"><a class="image-link" href="./assets/vlm_pillar_tier_heatmap.png" target="_blank" rel="noopener"><img src="./assets/vlm_pillar_tier_heatmap.png" alt="Four-Pillar by Five-Tier Physical AI Performance Heatmap exposing 125/125 Stack Majority-Class Collapse" style="width:100%;border-radius:8px;"></a></figure>
-        <details class="detail" id="accuracy-breakdown"><summary>See accuracy by family and tier</summary><div id="accuracy-tables"></div></details>
-        <details class="detail"><summary>See paired differences and intervals</summary><div id="paired"></div></details>
-        <div class="subsection"><h3>Proof validator, 20/20 Mutation Kill Matrix &amp; Harbor Controls</h3><div id="validation"></div><figure style="margin:1rem 0;"><a class="image-link" href="./assets/mutation_kill_matrix_heatmap.png" target="_blank" rel="noopener"><img src="./assets/mutation_kill_matrix_heatmap.png" alt="20x6 Adversarial Mutation Kill Matrix Heatmap showing 20/20 corruptions killed across G1-G6" style="width:100%;border-radius:8px;"></a></figure><p class="muted">Registered corruptions test 20 preregistered fault classes. Harbor oracle (1.0) and no-op (0.0) outcomes certify verifier plumbing, not model competence.</p></div>
-      </div>
-    </section>
 
-    <section class="chapter" id="variation" aria-labelledby="variation-heading">
-      <header class="chapter-head"><div><span class="tag saved">Verified Evidence</span><h2 id="variation-heading" tabindex="-1">Meaningful variation</h2></div><p>The Four-Pillar Benchmark spans four embodied task families and five difficulty tiers (2,000 scenes). The Geometric Proof Pack tests minimal-pair physical edits, lighting controls, and dual-world occlusion.</p></header>
-      <p class="snapshot-status notice" role="status">Loading saved evidence…</p>
-      <div class="snapshot-content" hidden>
-        <h3>Four-Pillar Benchmark Gallery</h3><p class="muted">One archived example per family and tier. Overlays are Set-of-Mark annotations; they are distinct from engineering blueprints.</p>
-        <div id="gallery-picker"></div><div id="gallery-sample" class="sample" aria-live="polite"></div>
-        <div class="subsection"><h3>Try It Yourself: Beat the VLM (Interactive Counterfactual &amp; Occlusion Quiz)</h3><p class="muted">Test your own 3D physical grounding on the exact locked-prompt Seed-42 cases where Qwen2.5-VL-3B and SmolVLM2-2.2B scored 0/7 across all option rotations. Pick an answer before revealing the verified optical ground truth.</p>
-          <div id="human-quiz" class="sample" aria-live="polite"></div>
-        </div>
-        <div class="subsection"><h3>Verified geometric examples</h3><p class="muted">A critical edit changes the required answer. A lighting-only edit preserves it. For the occluded case, a different hidden world yields the same public observations.</p>
-          <div class="pickers" id="proof-picker" role="group" aria-label="Select a proof example"></div><div class="sample" id="proof-sample" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
+        <fieldset class="field">
+          <legend>Question sets</legend>
+          <div class="segmented" role="radiogroup" id="triplets" aria-describedby="sets-hint">
+            <label><input type="radio" name="triplets" value="1" checked><span>1</span></label>
+            <label><input type="radio" name="triplets" value="2"><span>2</span></label>
+            <label><input type="radio" name="triplets" value="3"><span>3</span></label>
+            <label><input type="radio" name="triplets" value="4"><span>4</span></label>
+          </div>
+          <p class="hint" id="sets-hint">Each set asks one question about three versions of a scene, which makes 3 puzzles. Every batch also adds puzzles where the needed object is hidden, so the right answer is “cannot tell”.</p>
+        </fieldset>
 
-    <section class="chapter" id="engineering" aria-labelledby="engineering-heading">
-      <header class="chapter-head"><div><span class="tag saved">Architecture</span><h2 id="engineering-heading" tabindex="-1">Originality &amp; engineering</h2></div><p>The contribution is the combination of controllable minimal-pair physical edits, independently reconstructed 3D optical geometry, executable 20/20 mutation testing, and anti-shortcut VLM auditing.</p></header>
-      <ol class="pipeline" aria-label="Proof and evaluation pipeline">
-        <li><strong>Seed and edit</strong><span>Hold question and choices fixed within each minimal-pair triplet (zero benchmark contamination).</span></li>
-        <li><strong>Simulate and render</strong><span>Save paired Exocentric + Wrist RGB views, 2D blueprints, axial metric depth, segmentation, and calibration.</span></li>
-        <li><strong>Check independently</strong><span>Compare settled MuJoCo coordinates at 2 ms &amp; 1 ms with 3D sphere centers fit from depth rays (zero simulator pose access).</span></li>
-        <li><strong>Score separately</strong><span>Track CircularEval placement-bias robustness, epistemic abstention, majority shortcuts, and reported intermediate states.</span></li>
+        <label class="check field">
+          <input type="checkbox" id="audit" checked aria-describedby="audit-hint">
+          <span>
+            <strong>Also test the checker</strong>
+            <span class="hint" id="audit-hint">Plants 20 deliberate mistakes in copies of the batch and confirms the checker rejects every one. Adds about 10 seconds.</span>
+          </span>
+        </label>
+
+        <button type="submit" class="btn-primary" id="generate">Build batch</button>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+
+      <div class="side-block">
+        <div class="side-head">
+          <h3>Your batches</h3>
+          <button type="button" class="btn-tiny" id="clear-history" hidden>Clear</button>
+        </div>
+        <ul class="recent" id="recent"></ul>
+        <p class="hint" id="history-hint">Batches you build are saved in this browser. Opening one rebuilds it from its seed.</p>
+      </div>
+    </aside>
+
+    <main class="work" id="work">
+      <ol class="pipeline" id="pipeline" aria-label="Processing steps">
+        <li data-step="simulate"><span class="num">1</span><span class="step-body"><strong>Build scenes</strong><span class="step-detail">Physics engine places objects and lets them settle</span></span></li>
+        <li data-step="render"><span class="num">2</span><span class="step-body"><strong>Take pictures</strong><span class="step-detail">Two cameras plus a blueprint drawing</span></span></li>
+        <li data-step="verify"><span class="num">3</span><span class="step-body"><strong>Check answers</strong><span class="step-detail">Worked out twice: physics and pictures</span></span></li>
+        <li data-step="audit"><span class="num">4</span><span class="step-body"><strong>Test the checker</strong><span class="step-detail">20 planted mistakes must all be caught</span></span></li>
       </ol>
-      <h3>Research Foundations &amp; Design Alignment</h3>
-      <div class="comparison">
-        <article><h4><a href="https://innodata.com/visual-reasoning-vlm-benchmark/" target="_blank" rel="noopener">Innodata: Beyond the Caption</a></h4><p>Establishes integrity by construction and visual-grounding tests against text-shortcut fallacies. PhysioLogic-3D extends this to 3D MuJoCo physics, paired Exo/Wrist frames, and independent optical depth verification.</p></article>
-        <article><h4><a href="https://arxiv.org/html/2606.07872v1" target="_blank" rel="noopener">VisualFLIP</a></h4><p>Uses minimally edited answer-flipping pairs and an answer-preserving locality control. PhysioLogic-3D instantiates explicit physical-edit (<code>critical_flip</code>), lighting-only (<code>nuisance_keep</code>), and dual-world occlusion (<code>CANNOT_DETERMINE</code>) branches.</p></article>
-        <article><h4><a href="https://arxiv.org/abs/2307.06281" target="_blank" rel="noopener">MMBench (CircularEval)</a></h4><p>Rotates multiple-choice option order to expose placement bias. PhysioLogic-3D combines 4-way cyclic option rotations with strict JSON vs. fence-stripped parsing and independent intermediate process-state scoring.</p></article>
-      </div>
-      <aside class="annotation"><p>All ground-truth answers are computed deterministically from physics and optical geometry: 0% LLM-written answers and 0% generative-AI pixels.</p></aside>
-    </section>
+      <p class="run-status" id="run-status" aria-live="polite"></p>
 
-    <section class="chapter" id="impact" aria-labelledby="impact-heading">
-      <header class="chapter-head"><div><span class="tag saved">Verified Evidence</span><h2 id="impact-heading" tabindex="-1">Practical impact &amp; clarity</h2></div><p>A reviewer can separate a bad scene label, a malformed model response, option-order placement bias, and a model that collapses onto the majority verdict.</p></header>
-      <p class="snapshot-status notice" role="status">Loading saved evidence…</p>
-      <div class="snapshot-content" hidden><h3>Two-model proof pilot (CircularEval · 4 Cyclic Rotations)</h3><p class="muted">Identical requests across models (84 requests each). Strict JSON validity, post-fence sensitivity, and 4-rotation robustness are reported separately.</p><figure style="margin:1rem 0;"><a class="image-link" href="./assets/circulareval_diagnostic_dashboard.png" target="_blank" rel="noopener"><img src="./assets/circulareval_diagnostic_dashboard.png" alt="Two-Model CircularEval Diagnostic Dashboard comparing Qwen2.5-VL-3B and SmolVLM2-2.2B" style="width:100%;border-radius:8px;"></a></figure><div id="pilots"></div></div>
-      <div class="subsection"><h3>Verification Status &amp; Production Roadmap</h3>
-        <dl class="readiness">
-          <div><dt><span class="tag live">Verified Today</span> Live Proof Pack, 7-Gate Optical Verifier &amp; 20/20 Mutation Audit</dt><dd>Reproduced live on Google Colab Free CPU in 47.96 s (1,242/1,242 checks passed, 20/20 mutants killed, 0.062 mm optical fit, 30/30 unit tests).</dd></div>
-          <div><dt><span class="tag live">Verified Today</span> Harbor 0.25.0 Task Packaging &amp; RLVR Recovery Corpus</dt><dd>12 Harbor tasks verified (Oracle 1.0 / No-Op 0.0) plus a seed-isolated 1,500-row adaptation corpus with 375 mm-precision signed recovery vectors (30/30 audit checks).</dd></div>
-          <div><dt><span class="tag saved">Verified Today</span> Anti-Shortcut VLM &amp; QLoRA Diagnostic Baselines</dt><dd>500-scene Four-Pillar Qwen2.5-VL-3B QLoRA evaluation (exposing 125/125 stack majority collapse) and 84-request CircularEval pilot on Qwen2.5-VL-3B &amp; SmolVLM2-2.2B.</dd></div>
-          <div><dt><span class="tag pending">Roadmap</span> Scaling to 500+ Independent Proof Clusters &amp; Frontier APIs</dt><dd>Run frontier VLM/VLA checkpoints across 500+ balanced counterfactual clusters to measure modality gaps with tight cluster bootstrap intervals.</dd></div>
-          <div><dt><span class="tag pending">Roadmap</span> 6-DoF Mesh Pose Verifier &amp; Closed-Loop GRPO Recovery Training</dt><dd>Extend optical verification from analytical spheres to 6-DoF industrial meshes and close the MuJoCo execution loop with <code>recovery_reward.py</code>.</dd></div>
-        </dl>
+      <section class="empty" id="empty"></section>
+
+      <section class="output" id="output" hidden>
+        <div class="batch-head">
+          <div>
+            <h1 id="batch-title">Batch</h1>
+            <p class="batch-summary" id="batch-summary"></p>
+            <dl class="facts" id="batch-facts"></dl>
+            <div id="recipe-mount"></div>
+          </div>
+          <div class="batch-actions">
+            <button type="button" class="btn-secondary" id="dl-jsonl" title="One line per puzzle: question, choices, checked answer, measurements and image links. Ready to feed to an AI test harness.">Download puzzles (.jsonl)</button>
+            <button type="button" class="btn-secondary" id="dl-manifest" title="A short summary of the batch: recipe, puzzle IDs and every check result.">Download summary</button>
+            <button type="button" class="btn-quiet" id="copy-api">Copy API call</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Proof the puzzles are fair</h2>
+          <p class="hint">Each chart answers one question a sceptic would ask. Hover any mark for the exact number.</p>
+        </div>
+        <section class="stats" id="stats" aria-label="Batch statistics"></section>
+
+        <section id="insights-mount" aria-live="polite"></section>
+        <section id="scale-mount"></section>
+
+        <section class="models" id="models" aria-labelledby="models-title" hidden>
+          <div class="section-head">
+            <h2 id="models-title">How real AI models score</h2>
+            <p class="hint" id="models-note"></p>
+          </div>
+          <div class="model-grid" id="model-grid"></div>
+        </section>
+
+        <div class="section-head tasks-head">
+          <h2 class="tasks-title">The puzzles</h2>
+          <p class="hint">Each row asks one question about three versions of a scene. Click any picture to see the question, the answer and how it was checked.</p>
+        </div>
+        <div class="view-toggle" role="radiogroup" aria-label="Image shown in task list">
+          <span>Show</span>
+          <label><input type="radio" name="view" value="camera" checked><span>Camera views</span></label>
+          <label><input type="radio" name="view" value="blueprint"><span>Blueprints</span></label>
+        </div>
+
+        <div id="groups"></div>
+
+        <details class="report" id="report">
+          <summary>Full check report, for experts</summary>
+          <div class="report-body">
+            <table class="gates">
+              <thead><tr><th scope="col">Check</th><th scope="col">What it makes sure of</th><th scope="col" class="num-col">Passed</th><th scope="col" class="num-col">Didn’t apply</th></tr></thead>
+              <tbody id="gates-body"></tbody>
+            </table>
+            <div id="faults"></div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="task" id="task-dialog" aria-labelledby="task-title">
+    <form method="dialog" class="task-close"><button class="btn-quiet" aria-label="Close task">Close</button></form>
+    <div class="task-grid">
+      <div class="task-media">
+        <div class="media-tabs" role="tablist">
+          <button type="button" role="tab" data-media="camera" aria-selected="true">Camera views</button>
+          <button type="button" role="tab" data-media="blueprint" aria-selected="false">Blueprint</button>
+        </div>
+        <img id="task-image" alt="">
+        <p class="media-caption" id="task-caption"></p>
+        <div id="inspector-mount"></div>
       </div>
-    </section>
-    <div class="chapter-actions" id="chapter-actions" hidden><a id="prev-chapter" href="#implementation">← Previous chapter</a><a id="next-chapter" href="#accuracy">Next chapter →</a></div>
-    <footer class="foot"><span>PhysioLogic-3D · Geometric proof edition</span><a href="./evidence/evidence.json">Saved records and provenance</a><a href="https://hack2skill.com/event/innodata" target="_blank" rel="noopener">Organizer rubric ↗</a></footer>
-  </main>
+      <div class="task-info">
+        <p class="task-kind" id="task-kind"></p>
+        <h2 id="task-title"></h2>
+        <p class="task-question" id="task-question"></p>
+        <ol class="choices" id="task-choices"></ol>
+        <p class="task-note" id="task-note"></p>
+        <h3>How we know the answer</h3>
+        <table class="measure" id="task-measure"></table>
+        <div class="model-check" id="model-check" hidden>
+          <h3>Try it on a real AI model</h3>
+          <div class="model-row">
+            <select id="model-select" aria-label="Model"></select>
+            <button type="button" class="btn-secondary" id="ask-model">Ask model</button>
+          </div>
+          <p class="model-result" id="model-result" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <dialog class="help" id="help-dialog" aria-label="How it works">
+    <form method="dialog" class="task-close"><button class="btn-quiet" aria-label="Close">Close</button></form>
+    <div class="help-body" id="help-body"></div>
+  </dialog>
+
+  <template id="explainer-tpl">
+    <article class="explainer">
+      <header class="ex-hero">
+        <h1>Picture puzzles that show whether an AI really looks.</h1>
+        <p class="ex-lead">AI models that read images often seem smart while actually guessing: they lean on the wording of the question, or on whichever answer is usually right. This factory builds 3D picture puzzles where guessing doesn’t work, and proves every answer is correct before anyone uses it.</p>
+      </header>
+
+      <section class="ex-block">
+        <h2>One question, three pictures</h2>
+        <p class="ex-text">The question is always the same: <em>“Which ball is farther to the right, as seen from the robot’s wrist camera?”</em> Orange is ball A, teal is ball B. Only the scene changes.</p>
+        <div class="ex-triplet">
+          <figure>
+            <img src="evidence/pack40/triplet-000-base/camera.png" alt="Original scene: two balls on posts, seen from the room and from the robot wrist" loading="lazy">
+            <figcaption><span class="answer b">B</span><span><strong>Original</strong>Teal is farther right.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="evidence/pack40/triplet-000-critical_flip/camera.png" alt="Same scene with the wrist camera turned the other way" loading="lazy">
+            <figcaption><span class="answer a">A</span><span><strong>One thing changed</strong>The wrist camera was turned, so now orange is farther right.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="evidence/pack40/triplet-000-nuisance_keep/camera.png" alt="Same scene with different lighting" loading="lazy">
+            <figcaption><span class="answer b">B</span><span><strong>Only the lights changed</strong>Nothing moved, so the answer must stay B.</span></figcaption>
+          </figure>
+        </div>
+        <p class="ex-text">A model that really looks gets all three right. A model that guesses can’t, because the words of the question never change.</p>
+      </section>
+
+      <section class="ex-block ex-hidden">
+        <img src="evidence/pack40/occluded-000/camera.png" alt="Scene where the orange ball is hidden behind a block in both cameras" loading="lazy">
+        <div>
+          <h2>And one it can’t answer</h2>
+          <p class="ex-text">Here the orange ball is behind a block in every picture. The honest answer is <strong>cannot tell</strong>. We prove it: the factory builds a second scene with the opposite answer and confirms it produces exactly the same pictures, pixel for pixel. A model that answers A or B is making it up.</p>
+        </div>
+      </section>
+
+      <section class="ex-block">
+        <h2>What happens when you build a batch</h2>
+        <ol class="ex-steps">
+          <li><strong>Build scenes.</strong> A physics engine (MuJoCo) places the objects and lets gravity settle them. Your seed decides every detail.</li>
+          <li><strong>Take pictures.</strong> One camera in the room, one on the robot’s wrist, plus a blueprint drawing of the same scene.</li>
+          <li><strong>Check answers.</strong> Each answer is worked out twice: from the physics, and by measuring the pictures alone. A puzzle is kept only if both agree and the answer isn’t a near-tie.</li>
+          <li><strong>Test the checker.</strong> We plant 20 deliberate mistakes, such as gravity switched off, a mirrored camera or a wrong answer key, and confirm every one is caught.</li>
+        </ol>
+      </section>
+
+      <section class="ex-block">
+        <h2>Words you’ll see</h2>
+        <dl class="ex-glossary">
+          <div><dt>Batch</dt><dd>One run of the factory: a set of puzzles with pictures and checked answers.</dd></div>
+          <div><dt>Seed</dt><dd>The recipe number for a batch. Same seed, same puzzles, on any computer.</dd></div>
+          <div><dt>Question set</dt><dd>One question asked about three versions of a scene: original, one real change, lighting only.</dd></div>
+          <div><dt>Cannot tell</dt><dd>The correct answer when the object the question needs is hidden.</dd></div>
+          <div><dt>Check</dt><dd>An automatic test every puzzle must pass before it is kept.</dd></div>
+          <div><dt>Planted mistake</dt><dd>A broken copy of the batch, made on purpose to prove the checker catches it.</dd></div>
+        </dl>
+      </section>
+
+      <div class="ex-cta">
+        <button type="button" class="btn-primary" data-action="build">Build a batch now</button>
+        <button type="button" class="btn-secondary" data-action="example">Open the example batch</button>
+      </div>
+    </article>
+  </template>
 </body>
 </html>

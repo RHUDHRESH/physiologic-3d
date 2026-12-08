@@ -1,0 +1,729 @@
+{
+  "kind": "real_model_inference",
+  "config": {
+    "pack_sha256": "3212989d7d9e917a879520544ac1791f85fb3a99426c6ab5a1b2b00386ec9261",
+    "scoring_version": 1,
+    "case_count": 40,
+    "cluster_count": 16,
+    "requests_per_runner": 480,
+    "occluded_count": 4,
+    "cyclic_shifts": true,
+    "bootstrap_draws": 0,
+    "bootstrap_seed": 42,
+    "backend": "anthropic-messages",
+    "model": "claude-haiku-4-5-20251001",
+    "revision": null
+  },
+  "metrics": [
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "accuracy",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "valid_json_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "substantive_answer_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "explicit_abstention_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "occluded_explicit_abstention",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "occluded_hallucination",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "occluded_invalid_response",
+      "numerator": 16,
+      "denominator": 16,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "cvmr_given_correct_and_comparable",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "process_missing_given_correct_eligible",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "mirror_capture_among_answered_errors",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "shortcut_capture_among_answered_errors",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "ece_all_valid_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_high_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_all_attempts",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "case_all_shifts",
+      "metric": "permutation_valid_coverage",
+      "numerator": 0,
+      "denominator": 40,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "case_all_shifts",
+      "metric": "permutation_invariance",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "case_all_shifts",
+      "metric": "permutation_robust_accuracy",
+      "numerator": 0,
+      "denominator": 40,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "triplet_consistency",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "collapse",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "flip_rel_given_correct_base",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "nuisance_invariance",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "false_flip",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual",
+      "scope": "all_triplets",
+      "metric": "critical_answer_change",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "accuracy",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "valid_json_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "substantive_answer_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "explicit_abstention_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "occluded_explicit_abstention",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "occluded_hallucination",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "occluded_invalid_response",
+      "numerator": 16,
+      "denominator": 16,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "cvmr_given_correct_and_comparable",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "process_missing_given_correct_eligible",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "mirror_capture_among_answered_errors",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "shortcut_capture_among_answered_errors",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "ece_all_valid_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_high_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_all_attempts",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "case_all_shifts",
+      "metric": "permutation_valid_coverage",
+      "numerator": 0,
+      "denominator": 40,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "case_all_shifts",
+      "metric": "permutation_invariance",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "case_all_shifts",
+      "metric": "permutation_robust_accuracy",
+      "numerator": 0,
+      "denominator": 40,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "triplet_consistency",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "collapse",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "flip_rel_given_correct_base",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "nuisance_invariance",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "false_flip",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint",
+      "scope": "all_triplets",
+      "metric": "critical_answer_change",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "accuracy",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "valid_json_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "substantive_answer_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "explicit_abstention_rate",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "occluded_explicit_abstention",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "occluded_hallucination",
+      "numerator": 0,
+      "denominator": 16,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "occluded_invalid_response",
+      "numerator": 16,
+      "denominator": 16,
+      "estimate": 1,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "cvmr_given_correct_and_comparable",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "process_missing_given_correct_eligible",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "mirror_capture_among_answered_errors",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "shortcut_capture_among_answered_errors",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "ece_all_valid_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_high_confidence",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_attempts",
+      "metric": "high_confidence_error_among_all_attempts",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "case_all_shifts",
+      "metric": "permutation_valid_coverage",
+      "numerator": 0,
+      "denominator": 40,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "case_all_shifts",
+      "metric": "permutation_invariance",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "case_all_shifts",
+      "metric": "permutation_robust_accuracy",
+      "numerator": 0,
+      "denominator": 40,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "triplet_consistency",
+      "numerator": 0,
+      "denominator": 48,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "collapse",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "flip_rel_given_correct_base",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "nuisance_invariance",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "false_flip",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blind",
+      "scope": "all_triplets",
+      "metric": "critical_answer_change",
+      "numerator": 0,
+      "denominator": 0,
+      "estimate": null,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "visual_minus_blind",
+      "scope": "all_attempts",
+      "metric": "paired_multimodal_gain",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    },
+    {
+      "condition": "blueprint_minus_blind",
+      "scope": "all_attempts",
+      "metric": "paired_multimodal_gain",
+      "numerator": 0,
+      "denominator": 160,
+      "estimate": 0,
+      "cluster_ci_low": null,
+      "cluster_ci_high": null
+    }
+  ]
+}

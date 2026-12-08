@@ -1,0 +1,26 @@
+# Exclude secrets, large datasets, frontend assets, and local artifacts from Cloud Build upload
+.env
+.env.*
+.git
+.github
+.vercel
+api
+data
+demo-review
+docs
+evaluator
+figures
+judges
+notebooks
+results
+scripts
+site
+tests
+*.mp4
+*.srt
+*.pdf
+*.parquet
+*.zip
+*.log
+__pycache__/
+node_modules/
