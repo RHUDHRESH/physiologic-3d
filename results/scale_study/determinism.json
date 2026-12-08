@@ -1,0 +1,670 @@
+{
+  "env": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "git_commit": "b9dac25a299abcae6e4f5558dd3614201a679932",
+    "libosmesa6": "25.1.7-1ubuntu2~24.04.2",
+    "logical_cpus": 4,
+    "mujoco": "3.17.0",
+    "mujoco_gl": "osmesa",
+    "numpy": "2.5.3",
+    "pillow": "13.0.0.post1",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "pyopengl": "3.1.10",
+    "pyopengl_platform": "osmesa",
+    "python": "3.13.18"
+  },
+  "reference_seed42": {
+    "by_kind": {
+      "manifest.json": {
+        "files": 1,
+        "identical": 1
+      },
+      "sensor/exo/camera.json": {
+        "files": 40,
+        "identical": 40
+      },
+      "sensor/exo/rgb.png": {
+        "files": 40,
+        "identical": 40
+      },
+      "sensor/wrist/camera.json": {
+        "files": 40,
+        "identical": 40
+      },
+      "sensor/wrist/rgb.png": {
+        "files": 40,
+        "identical": 40
+      },
+      "task.json": {
+        "changed_fields": [
+          "A[]",
+          "median_surface_residual_m",
+          "optical_m[]",
+          "pixel_margin_m",
+          "radius_m",
+          "world_m[]"
+        ],
+        "files": 40,
+        "identical": 1,
+        "max_abs_numeric_diff": 1.1102230246251565e-16,
+        "non_numeric_changes": 0
+      },
+      "verification/alternative_blueprint.png": {
+        "files": 4,
+        "identical": 4
+      },
+      "verification/alternative_sensor/exo/camera.json": {
+        "files": 4,
+        "identical": 4
+      },
+      "verification/alternative_sensor/exo/rgb.png": {
+        "files": 4,
+        "identical": 4
+      },
+      "verification/alternative_sensor/wrist/camera.json": {
+        "files": 4,
+        "identical": 4
+      },
+      "verification/alternative_sensor/wrist/rgb.png": {
+        "files": 4,
+        "identical": 4
+      },
+      "view_2d_blueprint.png": {
+        "files": 40,
+        "identical": 40
+      },
+      "view_3d_multiview.png": {
+        "files": 40,
+        "identical": 40
+      }
+    },
+    "files_compared": 301,
+    "identical": 262,
+    "note": "committed release files (JSON and PNG; .npy arrays are gitignored) versus a regeneration on this machine",
+    "only_in_first": null,
+    "only_in_second": null
+  },
+  "rule": "seeds 1000, 1001, 1002 (first three of the study block); each built twice, every build in a fresh directory and a fresh Python process",
+  "seeds": [
+    {
+      "build1_vs_build2": {
+        "by_kind": {
+          "manifest.json": {
+            "files": 1,
+            "identical": 1
+          },
+          "sensor/exo/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "task.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "verification/alternative_blueprint.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "view_2d_blueprint.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "view_3d_multiview.png": {
+            "files": 14,
+            "identical": 14
+          }
+        },
+        "files_compared": 173,
+        "identical": 173,
+        "only_in_first": 0,
+        "only_in_second": 0
+      },
+      "build1_vs_scale_run": {
+        "by_kind": {
+          "manifest.json": {
+            "files": 1,
+            "identical": 1
+          },
+          "sensor/exo/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "task.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "verification/alternative_blueprint.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "view_2d_blueprint.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "view_3d_multiview.png": {
+            "files": 14,
+            "identical": 14
+          }
+        },
+        "files_compared": 173,
+        "identical": 173,
+        "only_in_first": 0,
+        "only_in_second": 0
+      },
+      "build_wall_s": [
+        6.57116,
+        6.2178
+      ],
+      "seed": 1000,
+      "triplets": 4
+    },
+    {
+      "build1_vs_build2": {
+        "by_kind": {
+          "manifest.json": {
+            "files": 1,
+            "identical": 1
+          },
+          "sensor/exo/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "task.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "verification/alternative_blueprint.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "view_2d_blueprint.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "view_3d_multiview.png": {
+            "files": 14,
+            "identical": 14
+          }
+        },
+        "files_compared": 173,
+        "identical": 173,
+        "only_in_first": 0,
+        "only_in_second": 0
+      },
+      "build1_vs_scale_run": {
+        "by_kind": {
+          "manifest.json": {
+            "files": 1,
+            "identical": 1
+          },
+          "sensor/exo/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "task.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "verification/alternative_blueprint.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "view_2d_blueprint.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "view_3d_multiview.png": {
+            "files": 14,
+            "identical": 14
+          }
+        },
+        "files_compared": 173,
+        "identical": 173,
+        "only_in_first": 0,
+        "only_in_second": 0
+      },
+      "build_wall_s": [
+        6.24449,
+        6.77444
+      ],
+      "seed": 1001,
+      "triplets": 4
+    },
+    {
+      "build1_vs_build2": {
+        "by_kind": {
+          "manifest.json": {
+            "files": 1,
+            "identical": 1
+          },
+          "sensor/exo/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "task.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "verification/alternative_blueprint.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "view_2d_blueprint.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "view_3d_multiview.png": {
+            "files": 14,
+            "identical": 14
+          }
+        },
+        "files_compared": 173,
+        "identical": 173,
+        "only_in_first": 0,
+        "only_in_second": 0
+      },
+      "build1_vs_scale_run": {
+        "by_kind": {
+          "manifest.json": {
+            "files": 1,
+            "identical": 1
+          },
+          "sensor/exo/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/exo/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/camera.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/depth.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/rgb.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "sensor/wrist/seg_id.npy": {
+            "files": 14,
+            "identical": 14
+          },
+          "task.json": {
+            "files": 14,
+            "identical": 14
+          },
+          "verification/alternative_blueprint.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/exo/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/camera.json": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/depth.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/rgb.png": {
+            "files": 2,
+            "identical": 2
+          },
+          "verification/alternative_sensor/wrist/seg_id.npy": {
+            "files": 2,
+            "identical": 2
+          },
+          "view_2d_blueprint.png": {
+            "files": 14,
+            "identical": 14
+          },
+          "view_3d_multiview.png": {
+            "files": 14,
+            "identical": 14
+          }
+        },
+        "files_compared": 173,
+        "identical": 173,
+        "only_in_first": 0,
+        "only_in_second": 0
+      },
+      "build_wall_s": [
+        6.25401,
+        5.70953
+      ],
+      "seed": 1002,
+      "triplets": 4
+    }
+  ],
+  "totals_build1_vs_build2": {
+    "files": 519,
+    "identical": 519
+  }
+}

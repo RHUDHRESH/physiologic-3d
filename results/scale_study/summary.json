@@ -1,0 +1,1737 @@
+{
+  "answers": {
+    "n_cases": 420,
+    "n_seeds": 30,
+    "per_route_variant": {
+      "occluded_world_height_order:unanswerable_occluded": {
+        "counts": {
+          "CANNOT_DETERMINE": 60
+        },
+        "max_share": 1.0
+      },
+      "world_height_order:base": {
+        "counts": {
+          "A": 30,
+          "B": 30
+        },
+        "max_share": 0.5
+      },
+      "world_height_order:critical_flip": {
+        "counts": {
+          "A": 30,
+          "B": 30
+        },
+        "max_share": 0.5
+      },
+      "world_height_order:nuisance_keep": {
+        "counts": {
+          "A": 30,
+          "B": 30
+        },
+        "max_share": 0.5
+      },
+      "wrist_horizontal_order:base": {
+        "counts": {
+          "A": 30,
+          "B": 30
+        },
+        "max_share": 0.5
+      },
+      "wrist_horizontal_order:critical_flip": {
+        "counts": {
+          "A": 30,
+          "B": 30
+        },
+        "max_share": 0.5
+      },
+      "wrist_horizontal_order:nuisance_keep": {
+        "counts": {
+          "A": 30,
+          "B": 30
+        },
+        "max_share": 0.5
+      }
+    },
+    "per_seed_max_share": {
+      "max": 0.428571,
+      "mean": 0.428571,
+      "min": 0.428571,
+      "n": 30,
+      "p25": 0.428571,
+      "p5": 0.428571,
+      "p50": 0.428571,
+      "p75": 0.428571,
+      "p95": 0.428571
+    },
+    "pooled": {
+      "A": 180,
+      "B": 180,
+      "CANNOT_DETERMINE": 60
+    },
+    "pooled_answer_position": {
+      "0": 110,
+      "1": 108,
+      "2": 89,
+      "3": 113
+    },
+    "pooled_max_share": 0.428571
+  },
+  "cases": {
+    "total": 420,
+    "verified": 420
+  },
+  "checks": {
+    "failed": 0,
+    "not_applicable": 180,
+    "passed": 12900,
+    "total": 13080
+  },
+  "determinism": {
+    "env": {
+      "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "git_commit": "b9dac25a299abcae6e4f5558dd3614201a679932",
+      "libosmesa6": "25.1.7-1ubuntu2~24.04.2",
+      "logical_cpus": 4,
+      "mujoco": "3.17.0",
+      "mujoco_gl": "osmesa",
+      "numpy": "2.5.3",
+      "pillow": "13.0.0.post1",
+      "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+      "pyopengl": "3.1.10",
+      "pyopengl_platform": "osmesa",
+      "python": "3.13.18"
+    },
+    "reference_seed42": {
+      "by_kind": {
+        "manifest.json": {
+          "files": 1,
+          "identical": 1
+        },
+        "sensor/exo/camera.json": {
+          "files": 40,
+          "identical": 40
+        },
+        "sensor/exo/rgb.png": {
+          "files": 40,
+          "identical": 40
+        },
+        "sensor/wrist/camera.json": {
+          "files": 40,
+          "identical": 40
+        },
+        "sensor/wrist/rgb.png": {
+          "files": 40,
+          "identical": 40
+        },
+        "task.json": {
+          "changed_fields": [
+            "A[]",
+            "median_surface_residual_m",
+            "optical_m[]",
+            "pixel_margin_m",
+            "radius_m",
+            "world_m[]"
+          ],
+          "files": 40,
+          "identical": 1,
+          "max_abs_numeric_diff": 1.1102230246251565e-16,
+          "non_numeric_changes": 0
+        },
+        "verification/alternative_blueprint.png": {
+          "files": 4,
+          "identical": 4
+        },
+        "verification/alternative_sensor/exo/camera.json": {
+          "files": 4,
+          "identical": 4
+        },
+        "verification/alternative_sensor/exo/rgb.png": {
+          "files": 4,
+          "identical": 4
+        },
+        "verification/alternative_sensor/wrist/camera.json": {
+          "files": 4,
+          "identical": 4
+        },
+        "verification/alternative_sensor/wrist/rgb.png": {
+          "files": 4,
+          "identical": 4
+        },
+        "view_2d_blueprint.png": {
+          "files": 40,
+          "identical": 40
+        },
+        "view_3d_multiview.png": {
+          "files": 40,
+          "identical": 40
+        }
+      },
+      "files_compared": 301,
+      "identical": 262,
+      "note": "committed release files (JSON and PNG; .npy arrays are gitignored) versus a regeneration on this machine",
+      "only_in_first": null,
+      "only_in_second": null
+    },
+    "rule": "seeds 1000, 1001, 1002 (first three of the study block); each built twice, every build in a fresh directory and a fresh Python process",
+    "seeds": [
+      {
+        "build1_vs_build2": {
+          "by_kind": {
+            "manifest.json": {
+              "files": 1,
+              "identical": 1
+            },
+            "sensor/exo/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "task.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "verification/alternative_blueprint.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "view_2d_blueprint.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "view_3d_multiview.png": {
+              "files": 14,
+              "identical": 14
+            }
+          },
+          "files_compared": 173,
+          "identical": 173,
+          "only_in_first": 0,
+          "only_in_second": 0
+        },
+        "build1_vs_scale_run": {
+          "by_kind": {
+            "manifest.json": {
+              "files": 1,
+              "identical": 1
+            },
+            "sensor/exo/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "task.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "verification/alternative_blueprint.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "view_2d_blueprint.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "view_3d_multiview.png": {
+              "files": 14,
+              "identical": 14
+            }
+          },
+          "files_compared": 173,
+          "identical": 173,
+          "only_in_first": 0,
+          "only_in_second": 0
+        },
+        "build_wall_s": [
+          6.57116,
+          6.2178
+        ],
+        "seed": 1000,
+        "triplets": 4
+      },
+      {
+        "build1_vs_build2": {
+          "by_kind": {
+            "manifest.json": {
+              "files": 1,
+              "identical": 1
+            },
+            "sensor/exo/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "task.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "verification/alternative_blueprint.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "view_2d_blueprint.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "view_3d_multiview.png": {
+              "files": 14,
+              "identical": 14
+            }
+          },
+          "files_compared": 173,
+          "identical": 173,
+          "only_in_first": 0,
+          "only_in_second": 0
+        },
+        "build1_vs_scale_run": {
+          "by_kind": {
+            "manifest.json": {
+              "files": 1,
+              "identical": 1
+            },
+            "sensor/exo/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "task.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "verification/alternative_blueprint.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "view_2d_blueprint.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "view_3d_multiview.png": {
+              "files": 14,
+              "identical": 14
+            }
+          },
+          "files_compared": 173,
+          "identical": 173,
+          "only_in_first": 0,
+          "only_in_second": 0
+        },
+        "build_wall_s": [
+          6.24449,
+          6.77444
+        ],
+        "seed": 1001,
+        "triplets": 4
+      },
+      {
+        "build1_vs_build2": {
+          "by_kind": {
+            "manifest.json": {
+              "files": 1,
+              "identical": 1
+            },
+            "sensor/exo/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "task.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "verification/alternative_blueprint.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "view_2d_blueprint.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "view_3d_multiview.png": {
+              "files": 14,
+              "identical": 14
+            }
+          },
+          "files_compared": 173,
+          "identical": 173,
+          "only_in_first": 0,
+          "only_in_second": 0
+        },
+        "build1_vs_scale_run": {
+          "by_kind": {
+            "manifest.json": {
+              "files": 1,
+              "identical": 1
+            },
+            "sensor/exo/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/exo/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/camera.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/depth.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/rgb.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "sensor/wrist/seg_id.npy": {
+              "files": 14,
+              "identical": 14
+            },
+            "task.json": {
+              "files": 14,
+              "identical": 14
+            },
+            "verification/alternative_blueprint.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/exo/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/camera.json": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/depth.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/rgb.png": {
+              "files": 2,
+              "identical": 2
+            },
+            "verification/alternative_sensor/wrist/seg_id.npy": {
+              "files": 2,
+              "identical": 2
+            },
+            "view_2d_blueprint.png": {
+              "files": 14,
+              "identical": 14
+            },
+            "view_3d_multiview.png": {
+              "files": 14,
+              "identical": 14
+            }
+          },
+          "files_compared": 173,
+          "identical": 173,
+          "only_in_first": 0,
+          "only_in_second": 0
+        },
+        "build_wall_s": [
+          6.25401,
+          5.70953
+        ],
+        "seed": 1002,
+        "triplets": 4
+      }
+    ],
+    "totals_build1_vs_build2": {
+      "files": 519,
+      "identical": 519
+    }
+  },
+  "env": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "git_commit": "b9dac25a299abcae6e4f5558dd3614201a679932",
+    "libosmesa6": "25.1.7-1ubuntu2~24.04.2",
+    "logical_cpus": 4,
+    "mujoco": "3.17.0",
+    "mujoco_gl": "osmesa",
+    "numpy": "2.5.3",
+    "pillow": "13.0.0.post1",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "pyopengl": "3.1.10",
+    "pyopengl_platform": "osmesa",
+    "python": "3.13.18"
+  },
+  "failures": [],
+  "gates": {
+    "G1": {
+      "checks": {
+        "not_applicable": 60,
+        "pass": 2040
+      },
+      "seeds": {
+        "pass": 30
+      }
+    },
+    "G2": {
+      "checks": {
+        "pass": 6480
+      },
+      "seeds": {
+        "pass": 30
+      }
+    },
+    "G3": {
+      "checks": {
+        "pass": 2040
+      },
+      "seeds": {
+        "pass": 30
+      }
+    },
+    "G4": {
+      "checks": {
+        "not_applicable": 60,
+        "pass": 1140
+      },
+      "seeds": {
+        "pass": 30
+      }
+    },
+    "G5": {
+      "checks": {
+        "not_applicable": 30
+      },
+      "seeds": {
+        "not_applicable": 30
+      }
+    },
+    "G6": {
+      "checks": {
+        "pass": 1200
+      },
+      "seeds": {
+        "pass": 30
+      }
+    },
+    "G7": {
+      "checks": {
+        "not_applicable": 30
+      },
+      "seeds": {
+        "not_applicable": 24,
+        "pass": 6
+      }
+    }
+  },
+  "generation": {
+    "attempts": {
+      "accepted_occluded": 60,
+      "accepted_triplets": 120,
+      "occluded_attempts": 60,
+      "triplet_attempts": 120
+    },
+    "rejections": {}
+  },
+  "image_diversity": {
+    "available": true,
+    "cross_seed_base_pairs": {
+      "max": 12.6749,
+      "mean": 7.67333,
+      "min": 0.215573,
+      "n": 6960,
+      "p25": 3.53647,
+      "p5": 1.27303,
+      "p50": 9.60659,
+      "p75": 11.2819,
+      "p95": 11.9556
+    },
+    "cross_seed_same_slot_base_pairs": {
+      "max": 5.23712,
+      "mean": 2.26844,
+      "min": 0.215573,
+      "n": 1740,
+      "note": "same triplet index (same tier, side and route) in two different seeds",
+      "p25": 1.40252,
+      "p5": 0.810294,
+      "p50": 2.27683,
+      "p75": 3.00971,
+      "p95": 4.03499
+    },
+    "image": "view_3d_multiview.png (1024x512 RGB, exo|wrist)",
+    "metric": "mean absolute difference per pixel and channel, 0-255 levels",
+    "n_base_images": 120,
+    "n_seeds": 30,
+    "near_duplicates": {
+      "closest_pair": {
+        "a": [
+          1015,
+          "triplet-001-base"
+        ],
+        "b": [
+          1023,
+          "triplet-001-base"
+        ],
+        "mad": 0.215573
+      },
+      "near_duplicate_pairs": 2996,
+      "pairs_checked": 6960,
+      "pixel_identical_pairs": 0,
+      "rule": "dHash-64 Hamming distance <= 5, base images from different seeds"
+    },
+    "within_seed_base_pairs": {
+      "max": 12.5761,
+      "mean": 9.4794,
+      "min": 3.18766,
+      "n": 180,
+      "p25": 7.86397,
+      "p5": 3.52678,
+      "p50": 10.8282,
+      "p75": 11.4568,
+      "p95": 11.9265
+    },
+    "within_triplet_base_vs_critical_flip": {
+      "max": 9.96586,
+      "mean": 5.97773,
+      "min": 2.08026,
+      "n": 120,
+      "p25": 2.55627,
+      "p5": 2.13404,
+      "p50": 5.90333,
+      "p75": 9.53888,
+      "p95": 9.80858
+    },
+    "within_triplet_base_vs_nuisance_keep": {
+      "max": 14.4031,
+      "mean": 13.6973,
+      "min": 13.1377,
+      "n": 120,
+      "p25": 13.3956,
+      "p5": 13.2114,
+      "p50": 13.5707,
+      "p75": 13.8968,
+      "p95": 14.3795
+    }
+  },
+  "mutation_audit": {
+    "killed": 120,
+    "passed": 6,
+    "runs": 6,
+    "total": 120
+  },
+  "parameters": {
+    "accepted_attempt": {
+      "n": 420,
+      "values": {
+        "1": 420
+      }
+    },
+    "ball_x_mm": {
+      "A": {
+        "above": 0,
+        "below": 0,
+        "counts": [
+          21,
+          57,
+          51,
+          51,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          78,
+          71,
+          61,
+          30
+        ],
+        "edges": [
+          -150.0,
+          -140.0,
+          -130.0,
+          -120.0,
+          -110.0,
+          -100.0,
+          -90.0,
+          -80.0,
+          -70.0,
+          -60.0,
+          -50.0,
+          -40.0,
+          -30.0,
+          -20.0,
+          -10.0,
+          0.0,
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0,
+          110.0,
+          120.0,
+          130.0,
+          140.0,
+          150.0
+        ],
+        "n": 420
+      },
+      "B": {
+        "above": 0,
+        "below": 0,
+        "counts": [
+          18,
+          55,
+          73,
+          94,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          51,
+          66,
+          15
+        ],
+        "edges": [
+          -150.0,
+          -140.0,
+          -130.0,
+          -120.0,
+          -110.0,
+          -100.0,
+          -90.0,
+          -80.0,
+          -70.0,
+          -60.0,
+          -50.0,
+          -40.0,
+          -30.0,
+          -20.0,
+          -10.0,
+          0.0,
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0,
+          110.0,
+          120.0,
+          130.0,
+          140.0,
+          150.0
+        ],
+        "n": 420
+      }
+    },
+    "ball_x_unique_values": 360,
+    "ball_y_mm": {
+      "A": {
+        "above": 0,
+        "below": 0,
+        "counts": [
+          12,
+          47,
+          42,
+          37,
+          38,
+          47,
+          0,
+          0,
+          19,
+          40,
+          40,
+          51,
+          36,
+          11
+        ],
+        "edges": [
+          -35.0,
+          -30.0,
+          -25.0,
+          -20.0,
+          -15.0,
+          -10.0,
+          -5.0,
+          0.0,
+          5.0,
+          10.0,
+          15.0,
+          20.0,
+          25.0,
+          30.0,
+          35.0
+        ],
+        "n": 420
+      },
+      "B": {
+        "above": 0,
+        "below": 0,
+        "counts": [
+          1,
+          29,
+          40,
+          31,
+          59,
+          37,
+          0,
+          0,
+          24,
+          30,
+          58,
+          53,
+          44,
+          14
+        ],
+        "edges": [
+          -35.0,
+          -30.0,
+          -25.0,
+          -20.0,
+          -15.0,
+          -10.0,
+          -5.0,
+          0.0,
+          5.0,
+          10.0,
+          15.0,
+          20.0,
+          25.0,
+          30.0,
+          35.0
+        ],
+        "n": 420
+      }
+    },
+    "height_gap_mm": {
+      "n": 420,
+      "values": {
+        "-105.0": 30,
+        "-63.0": 30,
+        "-77.0": 90,
+        "-91.0": 90,
+        "105.0": 90,
+        "63.0": 60,
+        "91.0": 30
+      }
+    },
+    "light": {
+      "n": 420,
+      "values": {
+        "alternate": 120,
+        "default": 300
+      }
+    },
+    "n_cases": 420,
+    "route": {
+      "n": 420,
+      "values": {
+        "occluded_world_height_order": 60,
+        "world_height_order": 180,
+        "wrist_horizontal_order": 180
+      }
+    },
+    "settled_z_gap_mm": {
+      "max": 105.0,
+      "mean": -10.0,
+      "min": -105.0,
+      "n": 420,
+      "p25": -91.0,
+      "p5": -105.0,
+      "p50": -70.0,
+      "p75": 91.0,
+      "p95": 105.0
+    },
+    "tier": {
+      "n": 420,
+      "values": {
+        "1": 120,
+        "2": 120,
+        "3": 90,
+        "4": 90
+      }
+    },
+    "variant": {
+      "n": 420,
+      "values": {
+        "base": 120,
+        "critical_flip": 120,
+        "nuisance_keep": 120,
+        "unanswerable_occluded": 60
+      }
+    },
+    "wrist_yaw_deg": {
+      "n": 420,
+      "values": {
+        "-35.0": 30,
+        "-43.0": 30,
+        "-56.0": 240,
+        "35.0": 60,
+        "43.0": 60
+      }
+    }
+  },
+  "quality": {
+    "cross_view_center_diff_mm": {
+      "reference_seed42": {
+        "max": 0.085,
+        "mean": 0.0685833,
+        "min": 0.056,
+        "n": 36,
+        "p25": 0.062,
+        "p5": 0.059,
+        "p50": 0.067,
+        "p75": 0.075,
+        "p95": 0.082
+      },
+      "scale_study": {
+        "max": 0.088,
+        "mean": 0.0707444,
+        "min": 0.054,
+        "n": 360,
+        "p25": 0.065,
+        "p5": 0.06095,
+        "p50": 0.069,
+        "p75": 0.076,
+        "p95": 0.08505
+      }
+    },
+    "fit_center_error_mm_max": {
+      "reference_seed42": {
+        "max": 0.109497,
+        "mean": 0.102606,
+        "min": 0.0934891,
+        "n": 40,
+        "p25": 0.100686,
+        "p5": 0.0954376,
+        "p50": 0.102865,
+        "p75": 0.105549,
+        "p95": 0.10825
+      },
+      "scale_study": {
+        "max": 0.120926,
+        "mean": 0.104126,
+        "min": 0.0916886,
+        "n": 420,
+        "p25": 0.0995673,
+        "p5": 0.0957857,
+        "p50": 0.103582,
+        "p75": 0.108196,
+        "p95": 0.11396
+      }
+    },
+    "fit_median_residual_mm_max": {
+      "reference_seed42": {
+        "max": 0.0496669,
+        "mean": 0.0477832,
+        "min": 0.0463674,
+        "n": 40,
+        "p25": 0.047284,
+        "p5": 0.0465097,
+        "p50": 0.0476541,
+        "p75": 0.0483017,
+        "p95": 0.0491622
+      },
+      "scale_study": {
+        "max": 0.050977,
+        "mean": 0.0478482,
+        "min": 0.0456103,
+        "n": 420,
+        "p25": 0.0471613,
+        "p5": 0.0462625,
+        "p50": 0.0478165,
+        "p75": 0.048542,
+        "p95": 0.0493632
+      }
+    },
+    "fit_radius_error_mm_max": {
+      "reference_seed42": {
+        "max": 0.245955,
+        "mean": 0.237959,
+        "min": 0.230064,
+        "n": 40,
+        "p25": 0.235751,
+        "p5": 0.230246,
+        "p50": 0.237809,
+        "p75": 0.240547,
+        "p95": 0.244162
+      },
+      "scale_study": {
+        "max": 0.254895,
+        "mean": 0.239295,
+        "min": 0.226743,
+        "n": 420,
+        "p25": 0.235307,
+        "p5": 0.23131,
+        "p50": 0.238604,
+        "p75": 0.242853,
+        "p95": 0.248716
+      }
+    },
+    "histograms": {
+      "fit_center_error_mm_max": {
+        "reference_seed42": {
+          "above": 0,
+          "below": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            4,
+            9,
+            9,
+            8,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "edges": [
+            0.08,
+            0.0825,
+            0.085,
+            0.0875,
+            0.09,
+            0.0925,
+            0.095,
+            0.0975,
+            0.1,
+            0.1025,
+            0.105,
+            0.1075,
+            0.11,
+            0.1125,
+            0.115,
+            0.1175,
+            0.12,
+            0.1225,
+            0.125,
+            0.1275,
+            0.13
+          ],
+          "n": 40
+        },
+        "scale_study": {
+          "above": 0,
+          "below": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            10,
+            27,
+            84,
+            52,
+            75,
+            49,
+            49,
+            35,
+            23,
+            9,
+            4,
+            2,
+            0,
+            0,
+            0
+          ],
+          "edges": [
+            0.08,
+            0.0825,
+            0.085,
+            0.0875,
+            0.09,
+            0.0925,
+            0.095,
+            0.0975,
+            0.1,
+            0.1025,
+            0.105,
+            0.1075,
+            0.11,
+            0.1125,
+            0.115,
+            0.1175,
+            0.12,
+            0.1225,
+            0.125,
+            0.1275,
+            0.13
+          ],
+          "n": 420
+        }
+      },
+      "margin_mm": {
+        "reference_seed42": {
+          "above": 0,
+          "below": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            4,
+            3,
+            0,
+            8,
+            4,
+            0,
+            0,
+            2,
+            3,
+            2,
+            0,
+            2,
+            3,
+            0,
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            0.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0,
+            50.0,
+            60.0,
+            70.0,
+            80.0,
+            90.0,
+            100.0,
+            110.0,
+            120.0,
+            130.0,
+            140.0,
+            150.0,
+            160.0,
+            170.0,
+            180.0,
+            190.0,
+            200.0,
+            210.0,
+            220.0,
+            230.0
+          ],
+          "n": 36
+        },
+        "scale_study": {
+          "above": 0,
+          "below": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            90,
+            0,
+            0,
+            91,
+            9,
+            13,
+            21,
+            11,
+            18,
+            13,
+            13,
+            17,
+            30,
+            11,
+            9,
+            12,
+            2
+          ],
+          "edges": [
+            0.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0,
+            50.0,
+            60.0,
+            70.0,
+            80.0,
+            90.0,
+            100.0,
+            110.0,
+            120.0,
+            130.0,
+            140.0,
+            150.0,
+            160.0,
+            170.0,
+            180.0,
+            190.0,
+            200.0,
+            210.0,
+            220.0,
+            230.0
+          ],
+          "n": 360
+        }
+      }
+    },
+    "margin_mm": {
+      "reference_seed42": {
+        "max": 205.956,
+        "mean": 113.995,
+        "min": 49.0,
+        "n": 36,
+        "p25": 77.0,
+        "p5": 49.0,
+        "p50": 98.2057,
+        "p75": 147.726,
+        "p95": 192.961
+      },
+      "scale_study": {
+        "max": 223.658,
+        "mean": 118.856,
+        "min": 63.0,
+        "n": 360,
+        "p25": 84.0,
+        "p5": 63.0,
+        "p50": 94.7377,
+        "p75": 162.077,
+        "p95": 206.049
+      }
+    },
+    "margin_px": {
+      "reference_seed42": {
+        "max": 157.473,
+        "mean": 105.312,
+        "min": 24.0971,
+        "n": 36,
+        "p25": 80.3177,
+        "p5": 28.5014,
+        "p50": 110.05,
+        "p75": 128.279,
+        "p95": 152.969
+      },
+      "scale_study": {
+        "max": 186.35,
+        "mean": 109.583,
+        "min": 12.5783,
+        "n": 360,
+        "p25": 90.7321,
+        "p5": 28.7888,
+        "p50": 115.188,
+        "p75": 135.691,
+        "p95": 169.524
+      }
+    },
+    "min_visible_px": {
+      "reference_seed42": {
+        "max": 2029.0,
+        "mean": 1678.83,
+        "min": 1427.0,
+        "n": 40,
+        "p25": 1555.0,
+        "p5": 1450.0,
+        "p50": 1659.0,
+        "p75": 1814.75,
+        "p95": 1968.3
+      },
+      "scale_study": {
+        "max": 1987.0,
+        "mean": 1684.01,
+        "min": 1418.0,
+        "n": 420,
+        "p25": 1606.5,
+        "p5": 1461.0,
+        "p50": 1691.0,
+        "p75": 1760.5,
+        "p95": 1953.0
+      }
+    },
+    "validator_margin_mm": {
+      "reference_seed42": {
+        "max": 205.967,
+        "mean": 113.996,
+        "min": 48.9972,
+        "n": 36,
+        "p25": 76.9954,
+        "p5": 48.9984,
+        "p50": 98.2126,
+        "p75": 147.735,
+        "p95": 192.971
+      },
+      "scale_study": {
+        "max": 223.673,
+        "mean": 118.857,
+        "min": 62.9819,
+        "n": 360,
+        "p25": 83.979,
+        "p5": 62.9862,
+        "p50": 94.7405,
+        "p75": 162.087,
+        "p95": 206.063
+      }
+    },
+    "validator_p95_residual_mm_max": {
+      "reference_seed42": {
+        "max": 0.131,
+        "mean": 0.12825,
+        "min": 0.125,
+        "n": 36,
+        "p25": 0.127,
+        "p5": 0.125,
+        "p50": 0.1285,
+        "p75": 0.13,
+        "p95": 0.131
+      },
+      "scale_study": {
+        "max": 0.135,
+        "mean": 0.127969,
+        "min": 0.124,
+        "n": 360,
+        "p25": 0.127,
+        "p5": 0.125,
+        "p50": 0.128,
+        "p75": 0.129,
+        "p95": 0.131
+      }
+    }
+  },
+  "question": "Does the factory hold up beyond the published seed-42 example?",
+  "rule": "seeds 1000..1029 consecutive, 4 triplets each; mutation audit on every 5th seed",
+  "seeds": {
+    "audited": [
+      1000,
+      1005,
+      1010,
+      1015,
+      1020,
+      1025
+    ],
+    "generated": 30,
+    "list": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029
+    ],
+    "passed": 30,
+    "tried": 30
+  },
+  "throughput": {
+    "audit": {
+      "cpu_s": 44.6484,
+      "per_run_wall_s": 7.5597,
+      "runs": 6,
+      "wall_s": 45.3582
+    },
+    "cases_per_minute_generate_and_validate": 116.98,
+    "cases_timed": 420,
+    "cpu_hours_per_1000_verified": 0.140218,
+    "cpu_to_wall_ratio": 0.984164,
+    "derivation": "measured generate+validate CPU seconds (user+system, all threads) divided by verified cases, times 1000, over 3600; excludes the mutation audit, which is a fixed cost per pack",
+    "generate": {
+      "cpu_s": 157.037,
+      "per_case_wall_s": 0.380462,
+      "wall_s": 159.794
+    },
+    "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 logical CPUs, Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "mode": "one seed at a time, one Python process per seed, OSMesa software rendering",
+    "seeds_timed": 30,
+    "validate": {
+      "cpu_s": 54.9729,
+      "per_case_wall_s": 0.132446,
+      "wall_s": 55.6275
+    },
+    "verified_cases": 420,
+    "wall_hours_per_1000_verified_single_process": 0.142474
+  }
+}

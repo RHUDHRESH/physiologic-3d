@@ -1,1 +1,22 @@
-/* scale module styles. Use the tokens in site/factory.css (:root). */
+/* Scale study module (site/modules/scale.js). Uses the tokens and .panel / .stats / .chart styles in factory.css. */
+#scale-mount:empty { display: none; }
+.scale-stats { margin-top: var(--s3); }
+.scale-stats .headline { font-size: 30px; }
+.scale-more, .scale-method {
+  margin-top: var(--s3); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px;
+}
+.scale-more > summary, .scale-method > summary { padding: var(--s3) var(--s4); cursor: pointer; font-weight: 650; }
+.scale-more > .scale-stats { margin: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0 0 8px 8px; }
+.scale-method { padding-bottom: var(--s3); }
+.scale-method dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s2) var(--s4); margin: 0; padding: 0 var(--s4) var(--s3); font-size: 13px; }
+.scale-method dt { color: var(--muted); font-weight: 600; }
+.scale-method dd { margin: 0; max-width: 90ch; }
+.scale-method .hint { padding: 0 var(--s4); margin: var(--s2) 0; }
+.scale-method pre {
+  margin: 0 var(--s4); padding: var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+  overflow-x: auto; font-size: 12px; line-height: 1.6;
+}
+.scale-missing { margin-top: var(--s4); }
+@media (max-width: 640px) {
+  .scale-method dl { grid-template-columns: 1fr; }
+}
