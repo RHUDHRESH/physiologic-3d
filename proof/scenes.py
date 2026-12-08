@@ -9,9 +9,13 @@ import mujoco
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from .objects import BALL_COLORS, PILLAR_COLORS, PILLAR_HALF_WIDTH_M, to_hex
 from .optical import COLORS, VIEWS
 
 RADIUS = .032
+CLASSIC_PILLAR = (.46, .56, .69)
+CLASSIC_SLEEVE = (.078, .080, .306)  # half-width x, half-width y, top height
+CLASSIC_INK = {'A': '#b84216', 'B': '#00776b'}  # blueprint fill per ball in the classic look
 SIZE = 512
 FOVY = 42.
 GRAVITY = (0., 0., -9.81)
@@ -43,19 +47,49 @@ def grid_xml():
 GRID = grid_xml()
 
 
+def look(params):
+    """(ball radius m, {tag: ball RGB}, pillar shape, pillar RGB) of a scene; the classic look without params['objects']."""
+    spec = params.get('objects')
+    if spec is None:
+        return RADIUS, dict(COLORS), 'round', CLASSIC_PILLAR
+    return (spec['ball_radius_m'], {tag: BALL_COLORS[spec['ball_colors'][tag]] for tag in COLORS},
+            spec['pillar_shape'], PILLAR_COLORS[spec['pillar_color']])
+
+
+def sleeve_box(params):
+    """(half-width x, half-width y, top height) of the opaque box hiding ball A in a hidden-ball puzzle.
+
+    Outside the classic look the box clears the wider of pillar and ball by 19 mm on every side, and its top
+    clears ball A's drop height by 10 mm in both worlds: the published one and the alternative, whose A stand
+    is mirrored about B's (generate.nuisance_or_critical). Both worlds therefore get the same box.
+    """
+    if params.get('objects') is None:
+        return CLASSIC_SLEEVE
+    radius = look(params)[0]
+    half = max(PILLAR_HALF_WIDTH_M, radius) + .019
+    stands = (params['height']['A'], 2*params['height']['B'] - params['height']['A'])
+    return half, half, max(stands) + 2*radius + .015 + .01
+
+
 def model_for(params, dt=.002):
     objects = []
+    radius, balls, shape, pillar = look(params)
     for tag in COLORS:
         x,y = params['xy'][tag]
         height = params['height'][tag]
-        color = (*COLORS[tag], 1.)
-        center_z = height+RADIUS+.015
-        objects.append(f'''<geom name="pedestal_{tag}" type="cylinder" pos="{xyz((x,y,height/2))}" size=".059 {height/2:.10f}" rgba=".46 .56 .69 1"/>
+        color = (*balls[tag], 1.)
+        center_z = height+radius+.015
+        if shape == 'round':
+            stand = f'type="cylinder" pos="{xyz((x,y,height/2))}" size="{PILLAR_HALF_WIDTH_M} {height/2:.10f}"'
+        else:
+            stand = f'type="box" pos="{xyz((x,y,height/2))}" size="{PILLAR_HALF_WIDTH_M} {PILLAR_HALF_WIDTH_M} {height/2:.10f}"'
+        objects.append(f'''<geom name="pedestal_{tag}" {stand} rgba="{xyz((*pillar, 1.))}"/>
             <body name="body_{tag}" pos="{xyz((x,y,center_z))}"><freejoint/>
-            <geom name="marker_{tag}" type="sphere" size="{RADIUS}" rgba="{xyz(color)}"/></body>''')
+            <geom name="marker_{tag}" type="sphere" size="{radius}" rgba="{xyz(color)}"/></body>''')
     if params.get('occluded'):
         x,y = params['xy']['A']
-        objects.append(f'<geom name="sleeve" type="box" pos="{xyz((x,y,.153))}" size=".078 .080 .153" rgba=".33 .43 .58 1" contype="0" conaffinity="0"/>')
+        half_x, half_y, top = sleeve_box(params)
+        objects.append(f'<geom name="sleeve" type="box" pos="{xyz((x,y,top/2))}" size="{xyz((half_x,half_y,top/2))}" rgba=".33 .43 .58 1" contype="0" conaffinity="0"/>')
     cameras = camera_xml('exo', -90., 35.) + camera_xml('wrist', params['wrist_azimuth_deg'], 55.)
     light = params['light_position']
     return mujoco.MjModel.from_xml_string(f'''<mujoco>
@@ -173,31 +207,35 @@ def blueprint(params, centers, camera):
                 draw.line((x-221,yy,x+221,yy),fill=grid,width=1)
         draw.text((x-221,top+7),'+Y upward' if i == 0 else '+Z upward',fill=muted,font=font(14))
         draw.line((x-220,origin,x+220,origin),fill=muted,width=2)
+    radius, balls, shape, _ = look(params)
+    classic = params.get('objects') is None
     for tag, center in centers.items():
         if params.get('occluded') and tag == 'A':
             continue
         x,y,z = center
-        palette = '#b84216' if tag == 'A' else '#00776b'
-        pd = .059*scale
+        palette = CLASSIC_INK[tag] if classic else to_hex(np.multiply(balls[tag], .75))
+        pd = PILLAR_HALF_WIDTH_M*scale
         for i, vertical in enumerate((y,z)):
             xx = centers_x[i]+scale*x
             yy = (278 if i==0 else z_base)-scale*vertical
             if i == 0:
-                draw.ellipse((xx-pd,yy-pd,xx+pd,yy+pd),outline=muted,width=2)
+                outline = draw.ellipse if shape == 'round' else draw.rectangle
+                outline((xx-pd,yy-pd,xx+pd,yy+pd),outline=muted,width=2)
             else:
                 top = z_base-scale*params['height'][tag]
                 draw.rectangle((xx-pd,top,xx+pd,z_base),outline=muted,width=2,fill='#dae5ef')
-            rad = RADIUS*scale
+            rad = radius*scale
             draw.ellipse((xx-rad,yy-rad,xx+rad,yy+rad),fill=palette,outline=ink,width=2)
             draw.line((xx-7,yy,xx+7,yy),fill='white',width=2)
             draw.line((xx,yy-7,xx,yy+7),fill='white',width=2)
             draw.text((xx+rad+5,yy-13),tag,fill=ink,font=font(19))
     if params.get('occluded'):
         x,y = params['xy']['A']
+        half_x, half_y, sleeve_top = sleeve_box(params)
         xx = centers_x[0]+scale*x
         yy = 278-scale*y
-        box = (xx-scale*.078,yy-scale*.080,xx+scale*.078,yy+scale*.080)
-        box_side = (centers_x[1]+scale*(x-.078),z_base-scale*.306,centers_x[1]+scale*(x+.078),z_base)
+        box = (xx-scale*half_x,yy-scale*half_y,xx+scale*half_x,yy+scale*half_y)
+        box_side = (centers_x[1]+scale*(x-half_x),z_base-scale*sleeve_top,centers_x[1]+scale*(x+half_x),z_base)
         for box_coords in (box,box_side):
             draw.rectangle(box_coords,fill='#526b86',outline=ink,width=2)
         draw.text((xx-40,yy-9),'OPAQUE',fill='white',font=font(14))

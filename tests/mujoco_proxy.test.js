@@ -42,6 +42,44 @@ test("only whitelisted fields are forwarded", () => {
   assert.deepEqual(Object.keys(payload).sort(), ["audit", "include_images", "seed", "triplets"]);
 });
 
+test("objects is forwarded for the factory when it is classic, varied or a flat custom object", () => {
+  const forward = (objects) => buildPayload({ action: "factory", seed: 3, objects }).payload.objects;
+  assert.equal(forward("classic"), "classic");
+  assert.equal(forward("varied"), "varied");
+  const custom = { style: "custom", ball_radius_mm: 36, ball_a: "yellow", ball_b: "blue", pillar_shape: "square", pillar_color: "clay" };
+  assert.deepEqual(forward(custom), custom);
+  assert.notEqual(forward(custom), custom, "a copy is forwarded, not the caller's object");
+  assert.deepEqual(forward({ style: "custom" }), { style: "custom" });
+  // The engine checks names, ranges and the colour rule and answers 422; the proxy only screens the shape.
+  assert.deepEqual(forward({ style: "custom", ball_a: "purple", ball_radius_mm: 99 }), { style: "custom", ball_a: "purple", ball_radius_mm: 99 });
+});
+
+test("a missing or null objects means classic; anything else malformed is refused; run never gets objects", () => {
+  for (const objects of [undefined, null]) {
+    const checked = buildPayload({ action: "factory", seed: 3, objects });
+    assert.equal(checked.error, undefined);
+    assert.equal("objects" in checked.payload, false);
+  }
+  const refused = [
+    "fancy", "", 5, true, [], ["varied"],
+    { style: "custom", size: 30 },
+    { style: "custom", ball_a: { name: "yellow" } },
+    { style: "custom", ball_a: ["yellow"] },
+    { style: "custom", ball_radius_mm: true },
+    { style: "custom", ball_radius_mm: null },
+    { style: "custom", ball_radius_mm: Number.NaN },
+    { style: "custom", ball_radius_mm: Infinity },
+    Object.assign(Object.create({ inherited: 1 }), { style: "custom" }),
+    new Date(0),
+  ];
+  for (const objects of refused) {
+    const checked = buildPayload({ action: "factory", seed: 3, objects });
+    assert.match(checked.error || "", /^objects must be/, String(JSON.stringify(objects)));
+    assert.equal(checked.payload, undefined);
+  }
+  assert.equal("objects" in buildPayload({ action: "run", seed: 3, objects: "varied" }).payload, false);
+});
+
 test("include_sensors is forwarded only when it is exactly true", () => {
   assert.equal(buildPayload({ action: "factory", seed: 3, include_sensors: true }).payload.include_sensors, true);
   assert.equal("include_sensors" in buildPayload({ action: "factory", seed: 3 }).payload, false);

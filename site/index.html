@@ -15,42 +15,180 @@
   <link rel="stylesheet" href="./modules/scale.css">
   <link rel="stylesheet" href="./modules/exports.css">
   <link rel="stylesheet" href="./modules/datalab.css">
+  <!-- The app shell (sidebar pages, New batch panel, batch switcher) loads last so it can arrange what the modules built. -->
+  <link rel="stylesheet" href="./app.css">
   <script src="./factory.js" defer></script>
   <script src="./modules/datalab.js" defer></script>
   <script src="./modules/insights.js" defer></script>
   <script src="./modules/inspector.js" defer></script>
   <script src="./modules/scale.js" defer></script>
   <script src="./modules/exports.js" defer></script>
+  <script src="./app.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#work">Skip to content</a>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true"><i class="dot-a"></i><i class="dot-b"></i></span>
-      <span class="brand-name">PhysioLogic-3D</span>
-      <span class="brand-product">Visual Task Factory</span>
+    <div class="topbar-left">
+      <a class="brand" href="#overview" aria-label="PhysioLogic-3D, go to overview">
+        <span class="brand-mark" aria-hidden="true"><i class="dot-a"></i><i class="dot-b"></i></span>
+        <span class="brand-name">PhysioLogic-3D</span>
+      </a>
+      <button type="button" class="switcher" id="switcher" aria-haspopup="dialog" aria-controls="batches-dialog">
+        <span class="switcher-label" id="switcher-label">No batch open</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
     </div>
     <div class="topbar-right">
-      <button type="button" class="toplink-btn" id="open-help">How it works</button>
       <span class="engine" id="engine" data-state="checking"><i></i><span id="engine-text">Checking engine</span></span>
+      <button type="button" class="toplink-btn" id="open-help">How it works</button>
       <a class="toplink" href="https://github.com/RHUDHRESH/physiologic-3d" target="_blank" rel="noopener">Source</a>
+      <button type="button" class="btn-primary btn-new" id="open-new"><span aria-hidden="true">+</span> New batch</button>
     </div>
   </header>
 
-  <div class="shell">
-    <aside class="input" aria-labelledby="input-title">
-      <form id="batch-form" novalidate>
-        <div class="form-intro">
-          <h2 id="input-title">Build a new batch</h2>
-          <p class="hint">A batch is a set of picture puzzles for testing AI vision models. You get the pictures, the questions and answers that have been checked twice.</p>
-        </div>
+  <div class="app">
+    <nav class="sidenav" aria-label="Batch pages">
+      <a href="#overview" data-page="overview">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#puzzles" data-page="puzzles">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1.5"/><circle cx="8" cy="10" r="2"/><circle cx="13" cy="9" r="2"/></svg>
+        <span>Puzzles</span><b class="count" data-count="puzzles"></b>
+      </a>
+      <a href="#data" data-page="data">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M8 3v14"/></svg>
+        <span>Data</span>
+      </a>
+      <a href="#models" data-page="models">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V9M9 16V4M14 16v-5"/></svg>
+        <span>Models</span>
+      </a>
+      <a href="#scale" data-page="scale">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="3.5" height="3.5" rx=".8"/><rect x="8.25" y="3" width="3.5" height="3.5" rx=".8"/><rect x="13.5" y="3" width="3.5" height="3.5" rx=".8"/><rect x="3" y="8.25" width="3.5" height="3.5" rx=".8"/><rect x="8.25" y="8.25" width="3.5" height="3.5" rx=".8"/><rect x="3" y="13.5" width="3.5" height="3.5" rx=".8"/></svg>
+        <span>Scale</span>
+      </a>
+      <a href="#export" data-page="export">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>
+        <span>Export</span>
+      </a>
+    </nav>
 
+    <main class="work" id="work" tabindex="-1">
+      <div class="runbar" id="runbar">
+        <ol class="pipeline" id="pipeline" aria-label="Processing steps">
+          <li data-step="simulate"><span class="num">1</span><span class="step-body"><strong>Build scenes</strong><span class="step-detail">Physics engine places objects and lets them settle</span></span></li>
+          <li data-step="render"><span class="num">2</span><span class="step-body"><strong>Take pictures</strong><span class="step-detail">Two cameras plus a blueprint drawing</span></span></li>
+          <li data-step="verify"><span class="num">3</span><span class="step-body"><strong>Check answers</strong><span class="step-detail">Worked out twice: physics and pictures</span></span></li>
+          <li data-step="audit"><span class="num">4</span><span class="step-body"><strong>Test the checker</strong><span class="step-detail">20 planted mistakes must all be caught</span></span></li>
+        </ol>
+        <p class="run-status" id="run-status" aria-live="polite"></p>
+      </div>
+
+      <section class="empty" id="empty"></section>
+
+      <section class="output" id="output" hidden>
+        <section class="page" data-page="overview" aria-labelledby="batch-title">
+          <div class="batch-head">
+            <div>
+              <h1 id="batch-title">Batch</h1>
+              <p class="batch-summary" id="batch-summary"></p>
+              <dl class="facts" id="batch-facts"></dl>
+            </div>
+            <div class="quick">
+              <a class="btn-secondary" href="#puzzles">Browse puzzles</a>
+              <a class="btn-secondary" href="#export">Download files</a>
+            </div>
+          </div>
+          <div id="recipe-mount"></div>
+
+          <div class="section-head">
+            <h2>Proof the puzzles are fair</h2>
+            <p class="hint">Each chart answers one question a sceptic would ask. Hover any mark for the exact number.</p>
+          </div>
+          <section class="stats" id="stats" aria-label="Batch statistics"></section>
+        </section>
+
+        <section class="page" data-page="puzzles" aria-labelledby="puzzles-title">
+          <div class="page-head">
+            <h2 id="puzzles-title">Puzzles</h2>
+            <p class="hint">Each row asks one question about three versions of a scene. Click a picture to see the question, the answer and how it was checked.</p>
+          </div>
+          <div class="view-toggle" role="radiogroup" aria-label="Image shown in task list">
+            <span>Show</span>
+            <label><input type="radio" name="view" value="camera" checked><span>Camera views</span></label>
+            <label><input type="radio" name="view" value="blueprint"><span>Blueprints</span></label>
+          </div>
+          <div id="groups"></div>
+        </section>
+
+        <section class="page" data-page="data" aria-label="Data">
+          <section id="datalab-mount" aria-label="The data behind this batch"></section>
+        </section>
+
+        <section class="page" data-page="models" aria-labelledby="models-title">
+          <section class="models" id="models" aria-labelledby="models-title" hidden>
+            <div class="page-head">
+              <h2 id="models-title">How real AI models score</h2>
+              <p class="hint" id="models-note"></p>
+            </div>
+            <div class="model-grid" id="model-grid"></div>
+          </section>
+          <section id="insights-mount" aria-live="polite"></section>
+          <p class="page-empty" id="models-empty" hidden>No model has been scored on this batch yet. Open a puzzle and press “Ask model” to try one, or open the example batch, which 4 models have answered.</p>
+        </section>
+
+        <section class="page" data-page="scale" aria-label="Scale study">
+          <section id="scale-mount"></section>
+        </section>
+
+        <section class="page" data-page="export" aria-labelledby="export-title">
+          <div class="page-head">
+            <h2 id="export-title">Export</h2>
+            <p class="hint">Everything this batch made, ready for an evaluation run or for training. Every file is built in your browser from the batch on screen.</p>
+          </div>
+          <div class="batch-actions" id="batch-actions">
+            <button type="button" class="btn-secondary" id="dl-jsonl" title="Question, choices and embedded images only. No answers, measurements or parameters. IDs are opaque and rows are shuffled.">Test file (no answers)</button>
+            <button type="button" class="btn-secondary" id="dl-key" title="Answer, answer index, variant and question set for each test ID. Keep it away from the model.">Answer key</button>
+            <button type="button" class="btn-secondary" id="dl-full" title="Everything: question, choices, answer, variant, measurements, scene parameters when present, and image links.">Full training file</button>
+            <button type="button" class="btn-secondary" id="dl-harbor" title="One Harbor task folder per puzzle, with images, verifier and reference solution, in the layout of judges/export_harbor.py.">Harbor task bundle (.zip)</button>
+            <button type="button" class="btn-secondary" id="dl-manifest" title="Recipe, every check result, the planted-mistake audit, image sha256 hashes and file hashes.">Summary (.json)</button>
+            <button type="button" class="btn-quiet" id="copy-api">Copy API call</button>
+          </div>
+
+          <details class="report" id="report" open>
+            <summary>Full check report</summary>
+            <div class="report-body">
+              <table class="gates">
+                <thead><tr><th scope="col">Check</th><th scope="col">What it makes sure of</th><th scope="col" class="num-col">Passed</th><th scope="col" class="num-col">Didn’t apply</th></tr></thead>
+                <tbody id="gates-body"></tbody>
+              </table>
+              <div id="faults"></div>
+            </div>
+          </details>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="drawer" id="new-dialog" aria-labelledby="input-title">
+    <form id="batch-form" novalidate>
+      <header class="drawer-head">
+        <div>
+          <h2 id="input-title">New batch</h2>
+          <p class="hint">Pick a seed and press Build. Everything else has a sensible default.</p>
+        </div>
+        <button type="button" class="btn-quiet drawer-close" id="close-new" aria-label="Close">Close</button>
+      </header>
+
+      <div class="drawer-body">
         <div class="field">
           <label for="seed">Seed</label>
           <div class="seed-row">
             <input id="seed" name="seed" type="number" inputmode="numeric" min="0" max="999999" step="1" value="31415" required aria-describedby="seed-hint">
-            <button type="button" class="btn-quiet" id="seed-random">Pick one</button>
+            <button type="button" class="btn-secondary" id="seed-random">Random</button>
           </div>
-          <p class="hint" id="seed-hint">A recipe number. It decides where every object sits, where the cameras point and how the scene is lit. The same seed always rebuilds exactly the same batch, so anyone can reproduce it. Any whole number up to 999999.</p>
+          <p class="hint" id="seed-hint">The recipe number. Same seed, same puzzles, on any computer.</p>
         </div>
 
         <fieldset class="field">
@@ -61,147 +199,110 @@
             <label><input type="radio" name="triplets" value="3"><span>3</span></label>
             <label><input type="radio" name="triplets" value="4"><span>4</span></label>
           </div>
-          <p class="hint" id="sets-hint">Each set asks one question about three versions of a scene, which makes 3 puzzles. Every batch also adds puzzles where the needed object is hidden, so the right answer is “cannot tell”.</p>
+          <p class="hint" id="sets-hint">Each set is 3 puzzles: the original, one real change, and a lighting-only change.</p>
         </fieldset>
 
-        <div class="field">
-          <label for="skill">What skill to test</label>
-          <select id="skill" name="skill" aria-describedby="skill-hint">
-            <option value="both" selected>Both, taking turns</option>
-            <option value="wrist_horizontal_order">Left or right, from the robot’s camera</option>
-            <option value="world_height_order">Which ball is higher</option>
-          </select>
-          <p class="hint" id="skill-hint">Left or right asks which ball is farther right in the picture from the camera on the robot’s wrist. Higher asks which ball sits higher off the table.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="skill">Skill</label>
+            <select id="skill" name="skill" aria-describedby="skill-hint">
+              <option value="both" selected>Both, taking turns</option>
+              <option value="wrist_horizontal_order">Left or right (wrist camera)</option>
+              <option value="world_height_order">Which ball is higher</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tier">Difficulty</label>
+            <select id="tier" name="tier" aria-describedby="tier-hint">
+              <option value="" selected>Mixed, 1 to 5</option>
+              <option value="1">1, easiest</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5, hardest</option>
+            </select>
+          </div>
         </div>
+        <p class="hint" id="skill-hint" hidden></p>
+        <p class="hint" id="tier-hint"></p>
 
-        <div class="field">
-          <label for="tier">Difficulty</label>
-          <select id="tier" name="tier" aria-describedby="tier-hint">
-            <option value="" selected>Mixed, levels 1 to 5 in turn</option>
-            <option value="1">1, easiest</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5, hardest</option>
-          </select>
-          <p class="hint" id="tier-hint">Harder levels put the two balls closer together, so the answer is harder to see.</p>
-        </div>
+        <details class="more" id="more-options">
+          <summary>More options</summary>
+          <div class="more-body">
+            <fieldset class="field objects" id="objects-field" aria-describedby="objects-hint">
+              <legend>Balls and stands</legend>
+              <div class="segmented three" role="radiogroup" aria-label="Balls and stands">
+                <label><input type="radio" name="objects-style" value="classic" checked><span>Classic</span></label>
+                <label><input type="radio" name="objects-style" value="varied"><span>Varied</span></label>
+                <label><input type="radio" name="objects-style" value="custom"><span>Custom</span></label>
+              </div>
+              <p class="hint" id="objects-hint"></p>
+              <div class="objects-custom" id="objects-custom" hidden>
+                <div class="field">
+                  <label for="obj-radius">Ball size <output id="obj-radius-out" for="obj-radius">32 mm</output></label>
+                  <input type="range" id="obj-radius" min="26" max="36" step="1" value="32">
+                </div>
+                <div class="field"><span class="label">Ball A</span><div class="swatches" id="obj-ball-a" role="radiogroup" aria-label="Ball A colour"></div></div>
+                <div class="field"><span class="label">Ball B</span><div class="swatches" id="obj-ball-b" role="radiogroup" aria-label="Ball B colour"></div></div>
+                <div class="field">
+                  <span class="label">Stand shape</span>
+                  <div class="segmented two" role="radiogroup" aria-label="Stand shape">
+                    <label><input type="radio" name="obj-shape" value="round" checked><span>Round</span></label>
+                    <label><input type="radio" name="obj-shape" value="square"><span>Square</span></label>
+                  </div>
+                </div>
+                <div class="field"><span class="label">Stand colour</span><div class="swatches" id="obj-pillar" role="radiogroup" aria-label="Stand colour"></div></div>
+              </div>
+              <div class="objects-preview" id="objects-preview" aria-hidden="true"></div>
+            </fieldset>
 
-        <div class="field">
-          <label for="occluded">Puzzles with a hidden ball</label>
-          <select id="occluded" name="occluded" aria-describedby="occluded-hint">
-            <option value="" selected>Standard</option>
-            <option value="0">0</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-          </select>
-          <p class="hint" id="occluded-hint">One ball is blocked from every camera, so the only right answer is “cannot tell”. These always ask which ball is higher. Standard adds one for every three question sets.</p>
-        </div>
+            <div class="field">
+              <label for="occluded">Puzzles with a hidden ball</label>
+              <select id="occluded" name="occluded" aria-describedby="occluded-hint">
+                <option value="" selected>Standard</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+              <p class="hint" id="occluded-hint">Ball A is blocked from every camera, so the only right answer is “cannot tell”.</p>
+            </div>
 
-        <label class="check field">
-          <input type="checkbox" id="audit" checked aria-describedby="audit-hint">
-          <span>
-            <strong>Also test the checker</strong>
-            <span class="hint" id="audit-hint">Plants 20 deliberate mistakes in copies of the batch and confirms the checker rejects every one. Adds about 10 seconds.</span>
-          </span>
-        </label>
+            <label class="check field">
+              <input type="checkbox" id="audit" checked aria-describedby="audit-hint">
+              <span>
+                <strong>Also test the checker</strong>
+                <span class="hint" id="audit-hint">Plants 20 deliberate mistakes and confirms each one is caught. Adds about 10 seconds.</span>
+              </span>
+            </label>
 
-        <button type="submit" class="btn-primary" id="generate">Build batch</button>
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-
-        <details class="recipe-json" id="recipe-details">
-          <summary>Advanced: full recipe (JSON)</summary>
-          <p class="hint">The exact request body this form sends to POST /api/mujoco. Fields left out use their defaults: routes both skills in turn, tier null for mixed, occluded null for standard.</p>
-          <pre id="recipe-json" tabindex="0" aria-label="Request body as JSON"></pre>
-          <button type="button" class="btn-tiny" id="copy-recipe">Copy JSON</button>
+            <details class="recipe-json" id="recipe-details">
+              <summary>Recipe as JSON</summary>
+              <p class="hint">The exact request this form sends to POST /api/mujoco.</p>
+              <pre id="recipe-json" tabindex="0" aria-label="Request body as JSON"></pre>
+              <button type="button" class="btn-tiny" id="copy-recipe">Copy JSON</button>
+            </details>
+          </div>
         </details>
-      </form>
-
-      <div class="side-block">
-        <div class="side-head">
-          <h3>Your batches</h3>
-          <button type="button" class="btn-tiny" id="clear-history" hidden>Clear</button>
-        </div>
-        <ul class="recent" id="recent"></ul>
-        <p class="hint" id="history-hint">Batches you build are saved in this browser. Opening one rebuilds it from its seed.</p>
       </div>
-    </aside>
 
-    <main class="work" id="work">
-      <ol class="pipeline" id="pipeline" aria-label="Processing steps">
-        <li data-step="simulate"><span class="num">1</span><span class="step-body"><strong>Build scenes</strong><span class="step-detail">Physics engine places objects and lets them settle</span></span></li>
-        <li data-step="render"><span class="num">2</span><span class="step-body"><strong>Take pictures</strong><span class="step-detail">Two cameras plus a blueprint drawing</span></span></li>
-        <li data-step="verify"><span class="num">3</span><span class="step-body"><strong>Check answers</strong><span class="step-detail">Worked out twice: physics and pictures</span></span></li>
-        <li data-step="audit"><span class="num">4</span><span class="step-body"><strong>Test the checker</strong><span class="step-detail">20 planted mistakes must all be caught</span></span></li>
-      </ol>
-      <p class="run-status" id="run-status" aria-live="polite"></p>
+      <footer class="drawer-foot">
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="generate">Build batch</button>
+      </footer>
+    </form>
+  </dialog>
 
-      <section class="empty" id="empty"></section>
-
-      <section class="output" id="output" hidden>
-        <div class="batch-head">
-          <div>
-            <h1 id="batch-title">Batch</h1>
-            <p class="batch-summary" id="batch-summary"></p>
-            <dl class="facts" id="batch-facts"></dl>
-            <div id="recipe-mount"></div>
-          </div>
-          <div class="batch-actions">
-            <button type="button" class="btn-secondary" id="dl-jsonl" title="Question, choices and embedded images only. No answers, measurements or parameters. IDs are opaque and rows are shuffled.">Test file (no answers)</button>
-            <button type="button" class="btn-secondary" id="dl-key" title="Answer, answer index, variant and question set for each test ID. Keep it away from the model.">Answer key</button>
-            <button type="button" class="btn-secondary" id="dl-full" title="Everything: question, choices, answer, variant, measurements, scene parameters when present, and image links.">Full training file</button>
-            <button type="button" class="btn-secondary" id="dl-harbor" title="One Harbor task folder per puzzle, with images, verifier and reference solution, in the layout of judges/export_harbor.py.">Harbor task bundle (.zip)</button>
-            <button type="button" class="btn-secondary" id="dl-manifest" title="Recipe, every check result, the planted-mistake audit, image sha256 hashes and file hashes.">Summary (.json)</button>
-            <button type="button" class="btn-quiet" id="copy-api">Copy API call</button>
-          </div>
-        </div>
-
-        <div class="section-head">
-          <h2>Proof the puzzles are fair</h2>
-          <p class="hint">Each chart answers one question a sceptic would ask. Hover any mark for the exact number.</p>
-        </div>
-        <section class="stats" id="stats" aria-label="Batch statistics"></section>
-
-        <section id="datalab-mount" aria-label="The data behind this batch"></section>
-
-        <section id="insights-mount" aria-live="polite"></section>
-        <section id="scale-mount"></section>
-
-        <section class="models" id="models" aria-labelledby="models-title" hidden>
-          <div class="section-head">
-            <h2 id="models-title">How real AI models score</h2>
-            <p class="hint" id="models-note"></p>
-          </div>
-          <div class="model-grid" id="model-grid"></div>
-        </section>
-
-        <div class="section-head tasks-head">
-          <h2 class="tasks-title">The puzzles</h2>
-          <p class="hint">Each row asks one question about three versions of a scene. Click any picture to see the question, the answer and how it was checked.</p>
-        </div>
-        <div class="view-toggle" role="radiogroup" aria-label="Image shown in task list">
-          <span>Show</span>
-          <label><input type="radio" name="view" value="camera" checked><span>Camera views</span></label>
-          <label><input type="radio" name="view" value="blueprint"><span>Blueprints</span></label>
-        </div>
-
-        <div id="groups"></div>
-
-        <details class="report" id="report">
-          <summary>Full check report, for experts</summary>
-          <div class="report-body">
-            <table class="gates">
-              <thead><tr><th scope="col">Check</th><th scope="col">What it makes sure of</th><th scope="col" class="num-col">Passed</th><th scope="col" class="num-col">Didn’t apply</th></tr></thead>
-              <tbody id="gates-body"></tbody>
-            </table>
-            <div id="faults"></div>
-          </div>
-        </details>
-      </section>
-    </main>
-  </div>
+  <dialog class="batches" id="batches-dialog" aria-labelledby="batches-title">
+    <div class="side-head">
+      <h3 id="batches-title">Your batches</h3>
+      <button type="button" class="btn-tiny" id="clear-history" hidden>Clear</button>
+    </div>
+    <ul class="recent" id="recent"></ul>
+    <p class="hint" id="history-hint">Batches you build are saved in this browser. Opening one rebuilds it from its seed.</p>
+    <button type="button" class="btn-secondary batches-new" id="batches-new">+ New batch</button>
+  </dialog>
 
   <dialog class="task" id="task-dialog" aria-labelledby="task-title">
     <form method="dialog" class="task-close"><button class="btn-quiet" aria-label="Close task">Close</button></form>

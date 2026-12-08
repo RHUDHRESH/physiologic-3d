@@ -297,7 +297,8 @@ def render_case(case):
         return entry, {}, None
 
     optical_route = "occluded_world_height_order" if params.get("occluded") else recipe["route"]
-    pixel = optical.reconstruct(capture, optical_route, target_ids, recipe["choices"])
+    pixel = optical.reconstruct(capture, optical_route, target_ids, recipe["choices"], params.get("objects"))
+    true_radius_m = scenes.look(params)[0]  # 32 mm in the classic look
     physics = scenes.center_measurements(model, data)
     fine_model = scenes.model_for(params, .001)
     fine = scenes.center_measurements(fine_model, scenes.settle(fine_model))  # the 1 ms replay the pack telemetry uses
@@ -322,7 +323,7 @@ def render_case(case):
                               "fitted_distance_from_camera_m": round(float(np.linalg.norm(c["optical_m"])), 5),
                               "fitted_world_m": [round(x, 7) for x in c["world_m"]],
                               "physics_world_m": [round(float(x), 7) for x in physics[tag]],
-                              "fitted_radius_mm": round(c["radius_m"] * 1000, 4), "true_radius_mm": scenes.RADIUS * 1000,
+                              "fitted_radius_mm": round(c["radius_m"] * 1000, 4), "true_radius_mm": true_radius_m * 1000,
                               "error_mm": round(err, 4),
                               "error_vs_1ms_replay_mm": round(float(np.linalg.norm(np.subtract(c["world_m"], fine[tag]))) * 1000, 4),
                               "gap_px": round(float(np.hypot(u - pu, v - pv)), 4),

@@ -8,7 +8,7 @@
   const ROOT = "evidence/datalab/";
   const P = () => window.PL3D;
   const ui = { tab: "pictures", view: "exo", caseId: null, setId: null, filters: { variant: "", skill: "", tier: "" },
-    sort: { key: null, dir: 1 }, groups: new Set(["Puzzle", "Answer", "Recipe", "Scene", "Check", "Traps"]) };
+    sort: { key: null, dir: 1 }, groups: new Set(["Puzzle", "Answer", "Recipe", "Scene", "Objects", "Check", "Traps"]) };
   let ctx = null;
   let token = 0;
   const cache = new Map();
@@ -56,11 +56,21 @@
       stand_a_height_mm: mm(p.pedestal_height_m?.A), stand_b_height_mm: mm(p.pedestal_height_m?.B), height_gap_mm: mm(p.height_gap_m),
       wrist_turn_deg: p.wrist_azimuth_deg ?? null,
       light_x_m: p.light_position_m?.[0] ?? null, light_y_m: p.light_position_m?.[1] ?? null, light_z_m: p.light_position_m?.[2] ?? null,
+      // Classic scenes carry no objects block and use the classic look.
+      ...objectColumns(p.objects),
       // The live engine reports the separation measured from the cameras, not the physics one.
       margin_mm: null, margin_px: m.margin_px ?? null, camera_margin_mm: m.margin_mm ?? null, fit_error_mm: null,
       visible_a_room_px: vp.exo?.A ?? null, visible_b_room_px: vp.exo?.B ?? null,
       visible_a_wrist_px: vp.wrist?.A ?? null, visible_b_wrist_px: vp.wrist?.B ?? null,
       same_at_two_timesteps: null, shortcut_gives_wrong_answer: null, mirror_answer: null,
+    };
+  }
+
+  function objectColumns(o) {
+    const radiusM = o?.ball_radius_m ?? (o?.ball_radius_mm !== undefined ? o.ball_radius_mm / 1000 : 0.032);
+    return {
+      ball_radius_mm: round(radiusM * 1000, 2), ball_a_colour: o?.ball_colors?.A ?? "orange", ball_b_colour: o?.ball_colors?.B ?? "teal",
+      stand_shape: o?.pillar_shape ?? "round", stand_colour: o?.pillar_color ?? "slate",
     };
   }
 
@@ -170,12 +180,12 @@
       el("li", {}, [el("i", { style: `background:${s.colour}`, "aria-hidden": "true" }), el("span", { text: s.name }), el("strong", { text: num(s.pixels) })])));
   }
 
-  function fitLines(stats) {
+  function fitLines(stats, trueRadiusMm) {
     const { el } = P();
     const fits = stats?.sphere_fits || {};
     const lines = Object.entries(fits).map(([tag, f]) => el("li", {}, [
       el("strong", { text: `Ball ${tag}` }),
-      ` ${num(stats.visible_pixels[tag])} px seen; sphere radius ${num(f.radius_mm, 2)} mm (true 32 mm), surface fit within ${num(f.surface_residual_mm, 3)} mm; centre at (${f.centre_world_mm.map((v) => num(v, 1)).join(", ")}) mm`,
+      ` ${num(stats.visible_pixels[tag])} px seen; sphere radius ${num(f.radius_mm, 2)} mm (true ${num(trueRadiusMm, 0)} mm), surface fit within ${num(f.surface_residual_mm, 3)} mm; centre at (${f.centre_world_mm.map((v) => num(v, 1)).join(", ")}) mm`,
     ]));
     for (const tag of ["A", "B"]) {
       if (!fits[tag] && stats?.visible_pixels && stats.visible_pixels[tag] === 0) lines.push(el("li", {}, [el("strong", { text: `Ball ${tag}` }), " 0 px seen, so nothing to measure."]));
@@ -208,7 +218,7 @@
       card({ title: "Objects", seen: false, image: img(sensorSrc(c, view, "segmentation"), `Object map, ${viewName}`),
         meaning: "Which object every pixel belongs to. Counting a ball's pixels is how the checker knows it is visible enough.", extra: segLegend(stats?.segments) }),
       card({ title: "What the checker measured", seen: false, image: img(sensorSrc(c, view, "checker"), `Checker overlay, ${viewName}`),
-        meaning: "Outline: the ball's pixels. White ring and cross: the sphere fitted to its depth pixels, drawn back onto the photo. The answer comes from these centres, not from the physics engine.", extra: stats ? fitLines(stats) : null }),
+        meaning: "Outline: the ball's pixels. White ring and cross: the sphere fitted to its depth pixels, drawn back onto the photo. The answer comes from these centres, not from the physics engine.", extra: stats ? fitLines(stats, rowById(c.id)?.ball_radius_mm ?? 32) : null }),
       card({ title: "Blueprint", seen: true, image: ctx.kind === "reference" ? img(`${ROOT}cases/${c.id}/blueprint.webp`, "Blueprint") : img(c.blueprint, "Blueprint"),
         meaning: "A plan and side drawing of the same scene with the wrist camera marked, given to models as an alternative to photos." }),
     ]);
@@ -225,7 +235,7 @@
     const bits = [`${VARIANT_LABEL[c.variant]}.`, `Verified answer: ${answerText(c.answer)}.`];
     if (r.tier) bits.push(`Difficulty ${r.tier}.`);
     if (r.scene_seed !== null && r.scene_seed !== undefined) bits.push(`Scene seed ${r.scene_seed}${r.attempt ? `, kept on try ${r.attempt}` : ""}.`);
-    return el("p", { class: "dl-line" }, [el("strong", { text: c.question.split(". ").slice(2).join(". ") || c.question }), " ", bits.join(" ")]);
+    return el("p", { class: "dl-line" }, [el("strong", { text: c.question.split(". ").slice(1).join(". ") || c.question }), " ", bits.join(" ")]);
   }
 
   async function changesBlock(c, view, my) {

@@ -120,7 +120,9 @@ def main(argv=None):
             keywords = inspect.signature(module.generate).parameters
             if {'routes', 'tier', 'occluded'} <= set(keywords):
                 explicit = scratch / 'api-explicit'
-                module.generate(explicit, SEED, TRIPLETS, routes=list(module.ROUTES), tier=None, occluded=4)
+                # Trees with the objects option also spell out its classic value, which must change nothing.
+                look = {'objects': 'classic'} if 'objects' in keywords else {}
+                module.generate(explicit, SEED, TRIPLETS, routes=list(module.ROUTES), tier=None, occluded=4, **look)
                 runs['api_explicit_defaults'] = compare(baseline, tree_hashes(explicit))
             else:
                 runs['api_explicit_defaults'] = {'skipped': 'generate() has no recipe keywords in this tree'}

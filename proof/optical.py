@@ -6,16 +6,24 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from .objects import BALL_COLORS
+
 VIEWS = ("exo", "wrist")
 COLORS = {"A": (1.0, .30, .07), "B": (.07, .78, .65)}
+# Outside the classic look a ball's mean colour must point closer to its own palette colour than to the other
+# ball's by this much cosine. Renders of every allowed pair measured at least 0.081 (orange vs yellow).
+MIN_COLOUR_COSINE_MARGIN = .04
 
 
 def read_json(path):
     return json.loads(Path(path).read_text())
 
 
-def sphere_center(seg, depth, geom_id, K):
-    """Recover a sphere center by linear least squares on unprojected visible surface."""
+def sphere_center(seg, depth, geom_id, K, radius=None):
+    """Recover a sphere center by linear least squares on unprojected visible surface.
+
+    The fitted radius must lie within -5/+6 mm of the scene's ball radius (27-38 mm for the classic 32 mm).
+    """
     mask = (seg == geom_id) & np.isfinite(depth) & (depth > 0)
     y, x = np.where(mask)
     if len(x) < 80:
@@ -30,19 +38,43 @@ def sphere_center(seg, depth, geom_id, K):
         raise ValueError("degenerate_surface_fit")
     center = mean + sol[:3]
     radii = np.linalg.norm(xyz-center, axis=1)
-    radius = float(np.median(radii))
-    residual = float(np.median(abs(radii-radius)))
-    if not .027 <= radius <= .038 or residual > .0018:
+    fitted = float(np.median(radii))
+    residual = float(np.median(abs(radii-fitted)))
+    low, high = (.027, .038) if radius is None else (radius - .005, radius + .006)
+    if not low <= fitted <= high or residual > .0018:
         raise ValueError("inadmissible_sphere_geometry")
-    return center, radius, residual
+    return center, fitted, residual
 
 
 def answer_from_difference(difference, choices):
     return choices.index("A" if difference > 0 else "B")
 
 
-def reconstruct(sensor_data, route, target_ids, choices):
-    """Return verdict and route evidence without accessing the MuJoCo state."""
+def _cosine(first, second):
+    first, second = np.asarray(first, dtype=float), np.asarray(second, dtype=float)
+    return float(first @ second / (np.linalg.norm(first) * np.linalg.norm(second) or 1.))
+
+
+def colour_matches(tag, channels, objects):
+    """Whether a ball's mean RGB under the scene lighting fits the colour that ball should have.
+
+    Classic look: red beats green by 15 levels for A (orange) and green beats red by 15 for B (teal).
+    Otherwise the mean colour must point closer to its own palette colour than to the other ball's.
+    """
+    if objects is None:
+        return not ((tag == "A" and channels[0] < channels[1] + 15) or (tag == "B" and channels[1] < channels[0] + 15))
+    names = objects["ball_colors"]
+    own, other = BALL_COLORS[names[tag]], BALL_COLORS[names["B" if tag == "A" else "A"]]
+    return _cosine(channels, own) - _cosine(channels, other) >= MIN_COLOUR_COSINE_MARGIN
+
+
+def reconstruct(sensor_data, route, target_ids, choices, objects=None):
+    """Return verdict and route evidence without accessing the MuJoCo state.
+
+    objects is the scene's look as recorded in its parameters (None for the classic look); it sets the
+    expected ball colours and radius.
+    """
+    radius = None if objects is None else objects["ball_radius_m"]
     centers, counts, margins, observed = {}, {}, {}, {}
     for view in VIEWS:
         rgb, seg, depth, camera = sensor_data[view]
@@ -64,13 +96,13 @@ def reconstruct(sensor_data, route, target_ids, choices):
             mask = seg == gid
             # Native color/ID sanity; primary RGB channels preserve expected color under illumination.
             channels = rgb[mask].mean(axis=0)
-            if (tag == "A" and channels[0] < channels[1] + 15) or (tag == "B" and channels[1] < channels[0] + 15):
+            if not colour_matches(tag, channels, objects):
                 raise ValueError("rgb_segmentation_mismatch")
-            center, radius, residual = sphere_center(seg, depth, gid, K)
+            center, fitted, residual = sphere_center(seg, depth, gid, K, radius)
             world = (transform @ np.r_[center,1.])[:3]
             y, x = np.where(mask)
             observed[view][tag] = [float(x.mean()), float(y.mean())]
-            centers[view][tag] = {"optical_m": center.tolist(), "world_m": world.tolist(), "radius_m": radius, "median_surface_residual_m": residual}
+            centers[view][tag] = {"optical_m": center.tolist(), "world_m": world.tolist(), "radius_m": fitted, "median_surface_residual_m": residual}
         if len(centers[view]) == 2:
             margins[view] = np.abs(np.subtract(observed[view]["A"], observed[view]["B"])).tolist()
     if route == "occluded_world_height_order":
@@ -106,4 +138,5 @@ def reconstruct_case(case_dir):
             rgb = np.asarray(image.convert("RGB"))
         data[view] = (rgb, np.load(directory / "seg_id.npy", allow_pickle=False),
                       np.load(directory / "depth.npy", allow_pickle=False), read_json(directory / "camera.json"))
-    return reconstruct(data, task["proof"]["route"], task["proof"]["target_ids"], task["choices"])
+    return reconstruct(data, task["proof"]["route"], task["proof"]["target_ids"], task["choices"],
+                       task["proof"].get("parameters", {}).get("objects"))

@@ -230,7 +230,7 @@
         ["Colour scale, farthest", `${fmt(st.depth_colour_range_m.far_m, 3)} m`, "Darkest blue"],
         ...balls.map(([t, n]) => [`${n} surface, median distance`, hidden(t) ? "Hidden" : `${fmt(st.ball_surface_depth_median_m[t], 4)} m`]),
         ...balls.map(([t, n]) => [`${n} centre, fitted distance`, hidden(t) ? "Hidden" : `${fmt(fit[t].fitted_distance_from_camera_m, 4)} m`,
-          "From the sphere fitted to the depth pixels. About one radius (32 mm) farther than the surface."]),
+          "From the sphere fitted to the depth pixels. About one ball radius farther than the surface."]),
       ];
     } else if (layer === "seg") {
       rows = OBJECTS.filter(([k]) => st.pixels_by_object[k] > 0 || k === "A" || k === "B").map(([k, n]) =>

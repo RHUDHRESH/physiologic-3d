@@ -67,6 +67,11 @@ COLUMNS = [
     ("light_x_m", "Light x", "m", "Scene", False, "Light position. The lighting edit moves it from (-0.33, -0.28, 0.72) to (0.31, 0.25, 0.67)."),
     ("light_y_m", "Light y", "m", "Scene", False, "Light position, y."),
     ("light_z_m", "Light z", "m", "Scene", False, "Light position, z."),
+    ("ball_radius_mm", "Ball size", "mm", "Objects", True, "Radius of both balls. Classic batches use 32 mm; varied and custom batches use 26 to 36 mm."),
+    ("ball_a_colour", "Ball A colour", "", "Objects", True, "Named colour of ball A. The question names it, so the model is told which ball is A."),
+    ("ball_b_colour", "Ball B colour", "", "Objects", True, "Named colour of ball B, also named in the question."),
+    ("stand_shape", "Stand shape", "", "Objects", True, "round (cylinder) or square (box). Both stands in a scene share it."),
+    ("stand_colour", "Stand colour", "", "Objects", True, "Named colour of both stands."),
     ("margin_mm", "Distance from a tie", "mm", "Check", False, "How far the two balls are apart along the axis the question asks about, from the physics engine. Under 25 mm the scene is thrown out."),
     ("margin_px", "Distance from a tie", "px", "Check", False, "The same separation measured in the picture."),
     ("camera_margin_mm", "Distance from a tie, from the cameras", "mm", "Check", False, "The separation recomputed from depth and segmentation pixels only, without reading the physics engine."),
@@ -84,6 +89,16 @@ COLUMN_KEYS = [c[0] for c in COLUMNS]
 
 def mm(value):
     return None if value is None else round(float(value) * 1000, 2)
+
+
+def object_columns(objects):
+    """Balls and stands of one scene. Classic scenes record no objects block and use the classic look."""
+    o = objects or {}
+    colours = o.get("ball_colors") or {}
+    radius_m = o.get("ball_radius_m", 0.032)
+    return {"ball_radius_mm": round(radius_m * 1000, 2), "ball_a_colour": colours.get("A", "orange"),
+            "ball_b_colour": colours.get("B", "teal"), "stand_shape": o.get("pillar_shape", "round"),
+            "stand_colour": o.get("pillar_color", "slate")}
 
 
 def row_for(task, params):
@@ -109,6 +124,7 @@ def row_for(task, params):
         "height_gap_mm": mm(abs(p["height"]["A"] - p["height"]["B"])),
         "wrist_turn_deg": p["wrist_azimuth_deg"],
         "light_x_m": p["light_position"][0], "light_y_m": p["light_position"][1], "light_z_m": p["light_position"][2],
+        **object_columns(p.get("objects")),
         "margin_mm": mm(proof["margin_m"]), "margin_px": None if proof.get("margin_px") is None else round(proof["margin_px"], 1),
         "camera_margin_mm": mm(proof.get("pixel_margin_m")), "fit_error_mm": None if fit is None else round(fit * 1000, 3),
         "visible_a_room_px": vis["exo"]["A"], "visible_b_room_px": vis["exo"]["B"],

@@ -91,16 +91,39 @@ function checkRateLimit(ip) {
 }
 
 const ROUTES = ["wrist_horizontal_order", "world_height_order"];
+const OBJECT_STYLES = ["classic", "varied"];
+const OBJECT_KEYS = ["style", "ball_radius_mm", "ball_a", "ball_b", "pillar_shape", "pillar_color"];
 
 function isWhole(value) {
   return typeof value === "number" && Number.isInteger(value);
 }
 
 /**
+ * The objects recipe field in a shape worth forwarding: "classic", "varied", or a plain object whose own keys
+ * are a subset of OBJECT_KEYS with string or finite-number values (returned as a copy). Anything else gives
+ * undefined, which buildPayload refuses. The engine checks names, the radius range and the colour rule, and answers 422.
+ */
+function screenObjects(objects) {
+  if (OBJECT_STYLES.includes(objects)) return objects;
+  if (objects === null || typeof objects !== "object" || Array.isArray(objects)) return undefined;
+  const proto = Object.getPrototypeOf(objects);
+  if (proto !== Object.prototype && proto !== null) return undefined;
+  const copy = {};
+  for (const [key, value] of Object.entries(objects)) {
+    const primitive = typeof value === "string" || (typeof value === "number" && Number.isFinite(value));
+    if (!OBJECT_KEYS.includes(key) || !primitive) return undefined;
+    copy[key] = value;
+  }
+  return copy;
+}
+
+/**
  * Whitelist and validate the request body with the same ranges as demo/server.py FactoryInput.
- * Returns { action, payload } or { error } (sent as HTTP 422). The recipe fields routes, tier and
- * occluded are forwarded only when the caller sends them, so older clients produce the same
- * upstream body as before. null for tier or occluded means "use the default".
+ * Returns { action, payload } or { error } (sent as HTTP 422). The recipe fields routes, tier,
+ * occluded and objects are forwarded only when the caller sends them, so older clients produce the
+ * same upstream body as before. null for tier or occluded means "use the default"; objects that is
+ * not in a forwardable shape (see screenObjects) is refused, like every other malformed field, so a request
+ * for a custom look never quietly builds the classic one.
  */
 function buildPayload(body) {
   const action = body.action === "factory" ? "factory" : "run";
@@ -144,6 +167,13 @@ function buildPayload(body) {
       return { error: "occluded must be null or a whole number from 0 to 4." };
     }
     payload.occluded = body.occluded;
+  }
+  if (body.objects !== undefined && body.objects !== null) {
+    const objects = screenObjects(body.objects);
+    if (objects === undefined) {
+      return { error: 'objects must be "classic", "varied", or {"style": "custom", ...} with ball_radius_mm, ball_a, ball_b, pillar_shape and pillar_color.' };
+    }
+    payload.objects = objects;
   }
   return { action, payload };
 }

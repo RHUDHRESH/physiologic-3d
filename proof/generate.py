@@ -14,16 +14,19 @@ import numpy as np
 from PIL import Image
 
 from . import optical, scenes
+from .objects import normalize_objects, resolve_objects
 
 ROUTES = ('wrist_horizontal_order', 'world_height_order')
 VARIANTS = ('base', 'critical_flip', 'nuisance_keep')
 CHOICES = ('A', 'B', 'SAME_WITHIN_25_MM', 'CANNOT_DETERMINE')
-PREFIX = ('The tabletop displays a calibrated 2 cm square grid. '
-          'Marker A is the orange sphere and marker B is the teal sphere. ')
-QUESTIONS = {
-    ROUTES[0]: PREFIX + 'Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.',
-    ROUTES[1]: PREFIX + 'Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.',
+GRID_SENTENCE = 'The tabletop displays a calibrated 2 cm square grid. '
+NAMES_SENTENCE = 'Marker A is the {a} sphere and marker B is the {b} sphere. '
+ASKS = {
+    ROUTES[0]: 'Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.',
+    ROUTES[1]: 'Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.',
 }
+PREFIX = GRID_SENTENCE + NAMES_SENTENCE.format(a='orange', b='teal')
+QUESTIONS = {route: PREFIX + ask for route, ask in ASKS.items()}
 PROCESS = {
     ROUTES[0]: 'Return the label A or B of the marker whose center is higher along world +Z as a JSON string.',
     ROUTES[1]: 'Return the label A or B of the marker whose center has the larger world +X coordinate as a JSON string.',
@@ -74,14 +77,25 @@ def default_occluded(triplets):
     return ceil(triplets/3)
 
 
-def normalize_recipe(triplets, routes=None, tier=None, occluded=None):
+def question_for(route, look=None):
+    """Question text for a route; a non-classic look names its own ball colours in the same template."""
+    if look is None:
+        return QUESTIONS[route]
+    names = look['ball_colors']
+    return GRID_SENTENCE + NAMES_SENTENCE.format(a=names['A'], b=names['B']) + ASKS[route]
+
+
+def normalize_recipe(triplets, routes=None, tier=None, occluded=None, *, objects=None):
     """Validate the optional recipe controls and return (routes, tier, occluded) in canonical form.
 
     routes: None (both skills, alternating wrist then height), one route name, or a sequence of
             distinct route names; triplet i uses routes[i % len(routes)].
     tier:   None (cycle 1-5 by scene ordinal) or a fixed integer 1-5.
     occluded: None (ceil(triplets / 3)) or a nonnegative integer count of hidden-ball puzzles.
+    objects: None or "classic", "varied", or a custom look (see proof.objects). It is checked here
+             (TypeError / ValueError) but not returned; proof.objects.normalize_objects gives its canonical form.
     """
+    normalize_objects(objects)
     if routes is None:
         routes = ROUTES
     elif isinstance(routes, str):
@@ -112,8 +126,9 @@ def normalize_recipe(triplets, routes=None, tier=None, occluded=None):
     return routes, tier, int(occluded)
 
 
-def is_default_recipe(triplets, routes, tier, occluded):
-    return tuple(routes) == ROUTES and tier is None and occluded == default_occluded(triplets)
+def is_default_recipe(triplets, routes, tier, occluded, objects=None):
+    return (tuple(routes) == ROUTES and tier is None and occluded == default_occluded(triplets)
+            and normalize_objects(objects) is None)
 
 
 def make_parameters(seed, ordinal, route, tier=None):
@@ -182,7 +197,7 @@ def make_case(seed, ordinal, route, choices, params, variant, triplet_id, tier=N
     capture, references = scenes.capture(model, state, target_ids)
     hidden = variant == 'unanswerable_occluded'
     optical_route = 'occluded_world_height_order' if hidden else route
-    pixel = optical.reconstruct(capture, optical_route, target_ids, choices)
+    pixel = optical.reconstruct(capture, optical_route, target_ids, choices, params.get('objects'))
     answer = choices.index('CANNOT_DETERMINE') if hidden else proof['labels_by_dt']['0.002']
     if pixel['answer_index'] != answer or (not hidden and (pixel['margin_px'] < 12 or pixel['margin_m'] < .024)):
         raise ValueError('native_optical_verdict_or_margin_failed')
@@ -233,7 +248,7 @@ def make_case(seed, ordinal, route, choices, params, variant, triplet_id, tier=N
                   'shortcut_rule': 'exo_centroid_x_right' if route == ROUTES[0] else 'exo_centroid_y_up',
                   'mirror_rule': 'reverse_wrist_right_left' if route == ROUTES[0] else None})
     case_id = f'{triplet_id}-{variant}' if triplet_id else f'occluded-{ordinal:03d}'
-    task = {'case_id':case_id,'triplet_id':triplet_id,'variant':variant,'question':QUESTIONS[route],
+    task = {'case_id':case_id,'triplet_id':triplet_id,'variant':variant,'question':question_for(route, params.get('objects')),
             'choices':choices,'answer_index':answer,'seed':seed,'pillar_id':1,'difficulty_level':tier_for(ordinal, tier),
             'called_shot_2d_shortcut': shortcut,'called_shot_chiral_mirror':mirror,
             'process_state':process_state, 'process_state_query': PROCESS[route] + ' Use "unobservable" if the evidence is missing.',
@@ -285,12 +300,26 @@ def validate_triplet(cases):
 
 
 def case_parameters(params, *, tier, attempt, attempt_seed, ordinal, route):
-    """Flat, JSON-ready record of the physical knobs used to build one accepted case."""
-    return {'tier': tier, 'attempt': attempt, 'attempt_seed': attempt_seed, 'ordinal': ordinal, 'route': route,
-            'xy_m': deepcopy(params['xy']), 'pedestal_height_m': deepcopy(params['height']),
-            'height_gap_m': abs(params['height']['A'] - params['height']['B']),
-            'wrist_azimuth_deg': params['wrist_azimuth_deg'], 'light_position_m': list(params['light_position']),
-            'occluded': bool(params['occluded'])}
+    """Flat, JSON-ready record of the physical knobs used to build one accepted case.
+
+    Only a non-classic look adds an 'objects' entry, so classic records are unchanged.
+    """
+    record = {'tier': tier, 'attempt': attempt, 'attempt_seed': attempt_seed, 'ordinal': ordinal, 'route': route,
+              'xy_m': deepcopy(params['xy']), 'pedestal_height_m': deepcopy(params['height']),
+              'height_gap_m': abs(params['height']['A'] - params['height']['B']),
+              'wrist_azimuth_deg': params['wrist_azimuth_deg'], 'light_position_m': list(params['light_position']),
+              'occluded': bool(params['occluded'])}
+    if params.get('objects') is not None:
+        record['objects'] = deepcopy(params['objects'])
+    return record
+
+
+def with_look(params, objects, attempt_seed, ordinal):
+    """Attach the question set's look to its parameters; the classic look attaches nothing."""
+    look = resolve_objects(objects, attempt_seed, ordinal)
+    if look is not None:
+        params['objects'] = look
+    return params
 
 
 def reason_of(key):
@@ -305,17 +334,20 @@ def summarize_rejections(errors):
             'descriptions': {reason: REJECTION_REASONS.get(reason, reason) for reason in by_reason}}
 
 
-def build_pack(output, seed, triplets, *, routes=None, tier=None, occluded=None):
+def build_pack(output, seed, triplets, *, routes=None, tier=None, occluded=None, objects=None):
     """Generate a checked pack and return (case_ids, generation log).
 
     The generation log records the recipe, every rejected attempt with its reason, the
     attempts used per triplet and per hidden-ball puzzle, and the physical parameters of
     every accepted case. With the default recipe the files written are byte-identical to
     the generator before these controls existed (scripts/check_default_identity.py).
+    objects picks the ball and pillar look (proof.objects); a varied or custom look is shared by the
+    three versions of a question set and by a hidden-ball puzzle's alternative world.
     """
     if seed < 0 or triplets < 1:
         raise ValueError('seed must be nonnegative and triplets must be positive')
-    routes, tier, occluded = normalize_recipe(triplets, routes, tier, occluded)
+    routes, tier, occluded = normalize_recipe(triplets, routes, tier, occluded, objects=objects)
+    objects = normalize_objects(objects)
     output = Path(output)
     output.mkdir(parents=True,exist_ok=True)
     if any(output.iterdir()):
@@ -332,7 +364,7 @@ def build_pack(output, seed, triplets, *, routes=None, tier=None, occluded=None)
             attempt_seed = seed + group + 200000 + 4001*attempt
             rng = np.random.default_rng([attempt_seed,ordinal,1231])
             choices = rng.permutation(CHOICES).tolist()
-            params = make_parameters(attempt_seed, ordinal, route, tier)
+            params = with_look(make_parameters(attempt_seed, ordinal, route, tier), objects, attempt_seed, ordinal)
             try:
                 cases = [make_case(attempt_seed, ordinal, route, choices, nuisance_or_critical(route,params,v), v,
                                    triplet_id, tier) for v in VARIANTS]
@@ -363,7 +395,7 @@ def build_pack(output, seed, triplets, *, routes=None, tier=None, occluded=None)
             attempt_seed = seed + group + 400000 + 4001*attempt
             rng = np.random.default_rng([attempt_seed,ordinal,3021])
             choices = rng.permutation(CHOICES).tolist()
-            params = make_parameters(attempt_seed, ordinal, ROUTES[1], tier)
+            params = with_look(make_parameters(attempt_seed, ordinal, ROUTES[1], tier), objects, attempt_seed, ordinal)
             params['occluded'] = True
             try:
                 scene = make_case(attempt_seed, ordinal, ROUTES[1], choices, params, 'unanswerable_occluded', None, tier)
@@ -390,9 +422,11 @@ def build_pack(output, seed, triplets, *, routes=None, tier=None, occluded=None)
         # Default packs always have every tally above zero, so their bytes do not change.
         counts.setdefault(key, 0)
     recipe = {'seed': seed, 'triplets': triplets, 'routes': list(routes), 'tier': tier, 'occluded': occluded}
+    if objects is not None:
+        recipe['objects'] = deepcopy(objects)
     manifest = {'case_ids':case_ids,'counts':dict(counts),'routes':dict(route_counts),'rejections':dict(errors),
                 'answer_counts':dict(answers),'seed':seed,'schema_version':1}
-    if not is_default_recipe(triplets, routes, tier, occluded):
+    if not is_default_recipe(triplets, routes, tier, occluded, objects):
         # Only non-default packs carry the recipe, so default packs stay byte-identical to earlier releases.
         manifest['recipe'] = recipe
     write_json(output/'manifest.json', manifest)
@@ -404,17 +438,19 @@ def build_pack(output, seed, triplets, *, routes=None, tier=None, occluded=None)
     return case_ids, generation
 
 
-def generate(output, seed, triplets, *, routes=None, tier=None, occluded=None, generation_log=None):
+def generate(output, seed, triplets, *, routes=None, tier=None, occluded=None, objects=None, generation_log=None):
     """Generate a checked pack in an empty directory and return its case IDs.
 
     Optional recipe controls (defaults reproduce the original packs byte for byte):
       routes   which skills to test: None for both (alternating), a route name, or a list of names
       tier     None to cycle difficulty 1-5, or a fixed tier 1 (easiest) to 5 (hardest)
       occluded number of hidden-ball puzzles; None means ceil(triplets / 3)
+      objects  ball and pillar look: None or "classic", "varied", or a custom dict (see proof.objects)
     generation_log: optional path for a JSON file with the rejection log, attempts and per-case
     parameters (see build_pack). Use build_pack to receive the same log as a dict.
     """
-    case_ids, generation = build_pack(output, seed, triplets, routes=routes, tier=tier, occluded=occluded)
+    case_ids, generation = build_pack(output, seed, triplets, routes=routes, tier=tier, occluded=occluded,
+                                      objects=objects)
     if generation_log is not None:
         path = Path(generation_log)
         path.parent.mkdir(parents=True, exist_ok=True)

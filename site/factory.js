@@ -55,7 +55,58 @@ const TIER_GAPS = {
 
 const standardHidden = (triplets) => Math.ceil(triplets / 3);
 
-// Canonical form: older saved batches have no routes/tier/occluded and mean the default recipe.
+// Balls and stands. Mirrors the engine's named palette (proof/objects.py): names, not hex codes, because each
+// question tells the model which colour is ball A and which is ball B. RGB values are 0-1, as the engine uses.
+const OBJECTS = {
+  balls: {
+    orange: [1.0, 0.30, 0.07], teal: [0.07, 0.78, 0.65], yellow: [0.95, 0.80, 0.10], magenta: [0.85, 0.15, 0.60],
+    blue: [0.15, 0.40, 0.95], red: [0.85, 0.10, 0.10], green: [0.20, 0.70, 0.20], white: [0.92, 0.92, 0.92],
+  },
+  pillars: { slate: [0.46, 0.56, 0.69], sand: [0.72, 0.64, 0.50], stone: [0.55, 0.55, 0.55], clay: [0.62, 0.42, 0.36] },
+  radius: [26, 36],
+  shapes: ["round", "square"],
+  rules: { ballBall: 0.45, ballPillar: 0.30 },
+  classic: { ball_radius_mm: 32, ball_a: "orange", ball_b: "teal", pillar_shape: "round", pillar_color: "slate" },
+};
+const rgbDistance = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+const toHex = (rgb) => "#" + rgb.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+
+// null means classic (today's look, byte-identical to the published batches); "varied"; or a full custom spec.
+function normalizeObjects(o) {
+  if (o === "varied") return "varied";
+  if (!o || typeof o !== "object" || o.style !== "custom") return null;
+  const c = OBJECTS.classic;
+  return {
+    style: "custom",
+    ball_radius_mm: Number.isFinite(Number(o.ball_radius_mm)) ? Number(o.ball_radius_mm) : c.ball_radius_mm,
+    ball_a: o.ball_a in OBJECTS.balls ? o.ball_a : c.ball_a,
+    ball_b: o.ball_b in OBJECTS.balls ? o.ball_b : c.ball_b,
+    pillar_shape: OBJECTS.shapes.includes(o.pillar_shape) ? o.pillar_shape : c.pillar_shape,
+    pillar_color: o.pillar_color in OBJECTS.pillars ? o.pillar_color : c.pillar_color,
+  };
+}
+
+// The reason a custom pick can't be built, in plain words, or null when it can.
+function objectsProblem(o) {
+  if (!o || o === "varied") return null;
+  const [lo, hi] = OBJECTS.radius;
+  if (!(o.ball_radius_mm >= lo && o.ball_radius_mm <= hi)) return `Ball size must be ${lo} to ${hi} mm.`;
+  const a = OBJECTS.balls[o.ball_a], b = OBJECTS.balls[o.ball_b], p = OBJECTS.pillars[o.pillar_color];
+  if (o.ball_a === o.ball_b) return "Ball A and ball B need different colours, or a model can't tell them apart.";
+  if (rgbDistance(a, b) < OBJECTS.rules.ballBall) return `${o.ball_a} and ${o.ball_b} are too alike to tell apart. Pick another colour for ball B.`;
+  for (const [tag, rgb, name] of [["A", a, o.ball_a], ["B", b, o.ball_b]]) {
+    if (rgbDistance(rgb, p) < OBJECTS.rules.ballPillar) return `Ball ${tag} (${name}) is too close in colour to a ${o.pillar_color} stand. Pick another stand colour.`;
+  }
+  return null;
+}
+
+function objectsText(objects, form = "short") {
+  if (!objects) return form === "short" ? "classic balls" : "classic orange and teal balls on round slate stands";
+  if (objects === "varied") return form === "short" ? "varied balls and stands" : "ball size, colours and stand shape varied per question set";
+  return `${objects.ball_a} and ${objects.ball_b} ${objects.ball_radius_mm} mm balls on ${objects.pillar_shape} ${objects.pillar_color} stands`;
+}
+
+// Canonical form: older saved batches have no routes/tier/occluded/objects and mean the default recipe.
 function normalizeRecipe(r) {
   const routes = Array.isArray(r.routes) && r.routes.length ? r.routes.filter((x) => ROUTE_IDS.includes(x)) : ROUTE_IDS.slice();
   return {
@@ -63,16 +114,20 @@ function normalizeRecipe(r) {
     routes: routes.length ? routes : ROUTE_IDS.slice(),
     tier: Number.isInteger(r.tier) ? r.tier : null,
     occluded: Number.isInteger(r.occluded) ? r.occluded : null,
+    objects: normalizeObjects(r.objects),
   };
 }
 
 const isBothRoutes = (routes) => routes.length === ROUTE_IDS.length && routes.every((x, i) => x === ROUTE_IDS[i]);
 
 // Two recipes that build the same batch share one key (standard hidden count spelled out or not).
+// Classic objects add nothing, so batches saved before the objects option keep their keys.
 function recipeKey(recipe) {
   const r = normalizeRecipe(recipe);
   const hidden = r.occluded ?? standardHidden(r.triplets);
-  return `${r.seed}-${r.triplets}-${r.audit}-${r.routes.join("+")}-${r.tier ?? "mixed"}-${hidden}`;
+  const objects = r.objects === null ? "" : r.objects === "varied" ? "-varied"
+    : `-${r.objects.ball_radius_mm}-${r.objects.ball_a}-${r.objects.ball_b}-${r.objects.pillar_shape}-${r.objects.pillar_color}`;
+  return `${r.seed}-${r.triplets}-${r.audit}-${r.routes.join("+")}-${r.tier ?? "mixed"}-${hidden}${objects}`;
 }
 
 // The exact body POSTed to /api/mujoco. Defaults are left out so the request stays valid for older engines.
@@ -82,6 +137,7 @@ function requestBody(recipe, includeImages = true) {
   if (!isBothRoutes(r.routes)) body.routes = r.routes;
   if (r.tier !== null) body.tier = r.tier;
   if (r.occluded !== null) body.occluded = r.occluded;
+  if (r.objects !== null) body.objects = r.objects;
   return body;
 }
 
@@ -380,7 +436,35 @@ function readRecipe() {
   if (tier !== null && !(Number.isInteger(tier) && tier >= 1 && tier <= 5)) return { error: "Choose a difficulty from 1 to 5, or mixed." };
   const occluded = $("occluded").value === "" ? null : Number($("occluded").value);
   if (occluded !== null && !(Number.isInteger(occluded) && occluded >= 0 && occluded <= 4)) return { error: "Choose 0 to 4 hidden-ball puzzles, or standard." };
-  return { seed, triplets, audit: $("audit").checked, routes, tier, occluded };
+  const objects = readObjects();
+  const problem = objectsProblem(objects);
+  if (problem) return { error: problem };
+  return { seed, triplets, audit: $("audit").checked, routes, tier, occluded, objects };
+}
+
+function readObjects() {
+  const style = document.querySelector('input[name="objects-style"]:checked')?.value || "classic";
+  if (style === "classic") return null;
+  if (style === "varied") return "varied";
+  const pick = (name, fallback) => document.querySelector(`input[name="${name}"]:checked`)?.value || fallback;
+  const c = OBJECTS.classic;
+  return {
+    style: "custom",
+    ball_radius_mm: Number($("obj-radius")?.value ?? c.ball_radius_mm),
+    ball_a: pick("obj-ball-a", c.ball_a), ball_b: pick("obj-ball-b", c.ball_b),
+    pillar_shape: pick("obj-shape", c.pillar_shape), pillar_color: pick("obj-pillar", c.pillar_color),
+  };
+}
+
+function fillObjects(objects) {
+  const o = normalizeObjects(objects);
+  const style = o === null ? "classic" : o === "varied" ? "varied" : "custom";
+  const set = (name, value) => { const x = document.querySelector(`input[name="${name}"][value="${value}"]`); if (x) x.checked = true; };
+  set("objects-style", style);
+  const spec = typeof o === "object" && o ? o : OBJECTS.classic;
+  if ($("obj-radius")) $("obj-radius").value = String(spec.ball_radius_mm);
+  set("obj-ball-a", spec.ball_a); set("obj-ball-b", spec.ball_b);
+  set("obj-shape", spec.pillar_shape); set("obj-pillar", spec.pillar_color);
 }
 
 // Keeps the difficulty hint, the standard hidden-ball count and the JSON preview in step with the form.
@@ -395,14 +479,15 @@ function updateRecipePreview() {
     const g = TIER_GAPS[t];
     const parts = [];
     if (routes.includes("world_height_order")) parts.push(`${g.height} mm apart in height`);
-    if (routes.includes("wrist_horizontal_order")) parts.push(`${g.lr[0]} to ${g.lr[1]} mm apart left to right in the wrist camera`);
-    return parts.join("; ");
+    if (routes.includes("wrist_horizontal_order")) parts.push(`${g.lr[0]} to ${g.lr[1]} mm apart left to right`);
+    return parts.join(", or ");
   };
   $("tier-hint").textContent = tier === null
-    ? `Scenes take turns from level 1 to 5. Level 1: balls ${gap(1)}. Level 5: ${gap(5)}.`
-    : `Level ${tier}: balls ${gap(tier)}. Every puzzle must still clear the 25 mm rule.`;
+    ? `Harder levels put the balls closer. Level 1: ${gap(1)}. Level 5: ${gap(5)}.`
+    : `Level ${tier}: balls ${gap(tier)}. Every answer still clears the 25 mm rule.`;
   const recipe = readRecipe();
   $("recipe-json").textContent = recipe.error ? recipe.error : JSON.stringify(requestBody(recipe), null, 2);
+  document.dispatchEvent(new CustomEvent("pl3d:form", { detail: recipe }));
 }
 
 async function copyRecipe() {
@@ -439,6 +524,7 @@ function fillForm(recipe) {
   $("skill").value = isBothRoutes(r.routes) ? "both" : r.routes[0];
   $("tier").value = r.tier === null ? "" : String(r.tier);
   $("occluded").value = r.occluded === null ? "" : String(r.occluded);
+  fillObjects(r.objects);
   updateRecipePreview();
 }
 
@@ -449,6 +535,7 @@ async function build(recipe) {
   if (existing) { showBatch(existing); setRunStatus(""); return; }
 
   state.running = true;
+  document.dispatchEvent(new CustomEvent("pl3d:building", { detail: recipe }));
   const button = $("generate");
   button.disabled = true;
   button.textContent = "Building";
@@ -484,7 +571,7 @@ async function build(recipe) {
     batch.wall = (performance.now() - started) / 1000;
     addBatch(batch);
     showBatch(batch);
-    setRunStatus(`Built in ${batch.wall.toFixed(1)} s. ${batch.gatesPassed ? "Every puzzle passed every check." : "Some checks failed; open the full check report at the bottom."}`);
+    setRunStatus(`Built in ${batch.wall.toFixed(1)} s. ${batch.gatesPassed ? "Every puzzle passed every check." : "Some checks failed; see the full check report on the Export page."}`);
   } catch (err) {
     resetPipeline();
     if (state.current) showPipelineResult(state.current);
@@ -539,6 +626,7 @@ function summaryOf(batch) {
   const r = normalizeRecipe(batch.recipe);
   return {
     seed: r.seed, triplets: r.triplets, audit: r.audit, routes: r.routes, tier: r.tier, occluded: r.occluded,
+    ...(r.objects === null ? {} : { objects: r.objects }),
     rejected: batch.generation?.rejections?.total ?? null,
     puzzles: batch.cases.length, hidden: batch.cases.filter((c) => !c.triplet_id).length,
     passed: batch.gatesPassed, failed: g.fail,
@@ -572,6 +660,7 @@ function historyLine(h) {
   if (!isBothRoutes(r.routes)) parts.push(`only ${skillText(r.routes)}`);
   parts.push(r.tier === null ? "mixed difficulty" : `difficulty ${r.tier}`);
   if (r.occluded !== null && r.occluded !== standardHidden(r.triplets)) parts.push(`${plural(r.occluded, "hidden-ball puzzle")}`);
+  if (r.objects !== null) parts.push(objectsText(r.objects));
   if (h.audit) parts.push(h.caught === h.total ? `checker caught all ${h.total} mistakes` : `checker caught ${h.caught} of ${h.total}`);
   else parts.push("checker not tested");
   return parts.join(", ");
@@ -626,7 +715,6 @@ function explainer() {
   const node = $("explainer-tpl").content.cloneNode(true);
   node.querySelector('[data-action="build"]').addEventListener("click", () => {
     if ($("help-dialog").open) $("help-dialog").close();
-    $("generate").focus();
     $("batch-form").requestSubmit();
   });
   node.querySelector('[data-action="example"]').addEventListener("click", () => {
@@ -645,9 +733,18 @@ function openHelp() {
 
 /* ---------- Output ---------- */
 
-function answerBadge(answer) {
-  if (answer === "A") return el("span", { class: "answer a", text: "A", title: "Answer: ball A (orange)" });
-  if (answer === "B") return el("span", { class: "answer b", text: "B", title: "Answer: ball B (teal)" });
+// Classic scenes keep the orange A / teal B badges. Other looks get a neutral badge with a dot in the ball's
+// real colour, so the badge never shows a colour the ball does not have.
+function answerBadge(answer, c) {
+  const colours = c?.parameters?.objects?.ball_colors;
+  if (colours && (answer === "A" || answer === "B")) {
+    const name = colours[answer];
+    return el("span", { class: "answer neutral", title: `Answer: ball ${answer}, the ${name} one` }, [
+      el("i", { class: "ball-dot", style: `background:${toHex(OBJECTS.balls[name] || [0.5, 0.5, 0.5])}`, "aria-hidden": "true" }), answer,
+    ]);
+  }
+  if (answer === "A") return el("span", { class: "answer a", text: "A", title: "Answer: ball A" });
+  if (answer === "B") return el("span", { class: "answer b", text: "B", title: "Answer: ball B" });
   if (answer === "CANNOT_DETERMINE") return el("span", { class: "answer other", text: "Cannot tell" });
   if (answer === "SAME_WITHIN_25_MM") return el("span", { class: "answer other", text: "Too close to call" });
   return el("span", { class: "answer other", text: answer });
@@ -663,7 +760,7 @@ function tile(c) {
     el("img", { src: c[currentView()], alt: "", loading: "lazy", decoding: "async" }),
     el("div", { class: "tile-foot" }, [
       el("span", { class: "tile-kind" }, [el("strong", { text: v.label }), el("span", { text: v.sub })]),
-      answerBadge(c.answer),
+      answerBadge(c.answer, c),
     ]),
   ]);
 }
@@ -748,6 +845,7 @@ function batchSentence(batch) {
   if (batch.kind === "live") {
     const r = normalizeRecipe(batch.recipe);
     what += ` testing ${skillText(r.routes, "long")}, at ${tierText(r.tier, r.routes)}`;
+    if (r.objects !== null) what += `, with ${objectsText(r.objects, "long")}`;
   }
   what += hidden ? `, plus ${plural(hidden, "puzzle")} where a ball is hidden and the right answer is “cannot tell”.` : ".";
   const rejected = batch.generation?.rejections?.total;
@@ -789,8 +887,7 @@ function showBatch(batch) {
   renderReport(batch);
   renderRecent();
   document.dispatchEvent(new CustomEvent("pl3d:batch", { detail: batch }));
-  if (window.matchMedia("(max-width: 960px)").matches) $("work").scrollIntoView({ block: "start" });
-  else window.scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
 }
 
 /* ---------- Task detail ---------- */
@@ -805,8 +902,15 @@ function setMedia(kind) {
     ? "The scene from two cameras: the room camera on the left, the robot wrist camera on the right"
     : "Blueprint drawing of the same scene, seen from above and from the side";
   $("task-caption").textContent = kind === "camera"
-    ? "Left: camera in the room. Right: camera on the robot’s wrist. Orange is ball A, teal is ball B."
+    ? `Left: camera in the room. Right: camera on the robot’s wrist. ${ballNames(activeTask)}`
     : "A blueprint of the same scene, from above and from the side, drawn from the settled physics.";
+}
+
+// Which colour is which ball, from the scene's own objects (classic scenes are orange A and teal B).
+function ballNames(c) {
+  const colours = c?.parameters?.objects?.ball_colors;
+  const a = colours?.A || OBJECTS.classic.ball_a, b = colours?.B || OBJECTS.classic.ball_b;
+  return `The ${a} ball is A, the ${b} ball is B.`;
 }
 
 function openTask(c) {
@@ -1163,7 +1267,8 @@ window.PL3D = {
   get models() { return state.models; },
   API, VARIANTS, ROUTES, GATES,
   el, s, fmt, toast, download, sumGates, plural, readRecipe, humanise, C,
-  requestBody, recipeKey, normalizeRecipe, openTask,
+  requestBody, recipeKey, normalizeRecipe, openTask, OBJECTS, objectsProblem, objectsText, toHex, rgbDistance,
+  build: (recipe) => build(recipe),
 };
 
 document.addEventListener("DOMContentLoaded", init);

@@ -69,7 +69,7 @@ DEFAULT_SEEDS = list(range(1000, 1100))
 DEFAULT_TRIPLETS = 4
 AUDIT_EVERY = 5
 DETERMINISM_SEEDS = [1000, 1001, 1002]
-SPHERE_RADIUS_M = 0.032  # proof/scenes.py RADIUS
+SPHERE_RADIUS_M = 0.032  # proof/scenes.py RADIUS: the classic look; packs with an objects look record their own
 DHASH_NEAR_DUP_BITS = 5
 
 
@@ -211,6 +211,7 @@ def case_records(pack, report, seed):
             rec["validator_margin_px"] = r(m.get("native_pixel_margin_px"))
         # Optical fit errors: generator's independent back-projection versus simulator truth.
         truth = proof["centers_by_dt_m"]["0.002"]
+        true_radius = params.get("objects", {}).get("ball_radius_m", SPHERE_RADIUS_M)
         center_err, radius_err, median_res = [], [], []
         for view, roles in proof.get("optical_centers", {}).items():
             for role, fit in roles.items():
@@ -218,7 +219,7 @@ def case_records(pack, report, seed):
                     continue
                 d = sum((a - b) ** 2 for a, b in zip(fit["world_m"], truth[role])) ** .5
                 center_err.append(d * 1000)
-                radius_err.append(abs(fit["radius_m"] - SPHERE_RADIUS_M) * 1000)
+                radius_err.append(abs(fit["radius_m"] - true_radius) * 1000)
                 median_res.append(fit["median_surface_residual_m"] * 1000)
         rec["fit_center_error_mm_max"] = r(max(center_err)) if center_err else None
         rec["fit_radius_error_mm_max"] = r(max(radius_err)) if radius_err else None

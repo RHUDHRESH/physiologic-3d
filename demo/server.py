@@ -2,6 +2,7 @@
 
 from base64 import b64encode
 from collections import OrderedDict
+from copy import deepcopy
 import json
 import logging
 import os
@@ -9,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
 from time import perf_counter
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
@@ -20,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError, 
 
 from proof import scenes, sensor_views
 from proof.generate import ROUTES, VARIANTS, build_pack, default_occluded, generate, height_gap_m, wrist_turn_deg
+from proof.objects import listing as object_listing, normalize_objects
 from validator.gates import validate_pack
 from validator.mutation_audit import run_mutations
 
@@ -62,6 +64,9 @@ class FactoryInput(BaseModel):
     tier: Annotated[int, Field(strict=True, ge=1, le=5)] | None = None
     # Hidden-ball puzzles; None means one per three triplets, rounded up.
     occluded: Annotated[int, Field(strict=True, ge=0, le=4)] | None = None
+    # Ball and pillar look: None or "classic" (original), "varied" (new look per question set) or
+    # {"style": "custom", ...}; see proof/objects.py and GET /api/objects. Stored in canonical form.
+    objects: Any = None
 
     @field_validator('routes')
     @classmethod
@@ -70,11 +75,25 @@ class FactoryInput(BaseModel):
             raise ValueError('routes must not repeat a route')
         return routes
 
+    @field_validator('objects')
+    @classmethod
+    def known_look(cls, objects):
+        try:
+            return normalize_objects(objects)
+        except TypeError as error:  # pydantic only turns ValueError into a validation error
+            raise ValueError(str(error)) from None
+
     def recipe(self):
-        """Canonical recipe: equal recipes compare equal, so they share one cache entry."""
+        """Canonical recipe: equal recipes compare equal, so they share one cache entry.
+
+        The classic look adds no 'objects' entry, so classic recipes are unchanged.
+        """
         occluded = default_occluded(self.triplets) if self.occluded is None else self.occluded
-        return {'seed': self.seed, 'triplets': self.triplets, 'routes': list(self.routes), 'tier': self.tier,
-                'occluded': occluded}
+        recipe = {'seed': self.seed, 'triplets': self.triplets, 'routes': list(self.routes), 'tier': self.tier,
+                  'occluded': occluded}
+        if self.objects is not None:
+            recipe['objects'] = deepcopy(self.objects)
+        return recipe
 
 
 CORS_ORIGINS = [
@@ -130,6 +149,12 @@ def health():
     if not all((STATIC / name).is_file() for name in ('index.html', 'app.js', 'style.css')):
         raise HTTPException(503, 'Demo interface is not ready.')
     return {'status': 'ok'}
+
+
+@app.get('/api/objects')
+def object_palettes():
+    """Ball and pillar palettes (hex), radius range, shapes, the tell-apart rule and the classic look."""
+    return object_listing()
 
 
 def png_uri(path):
@@ -225,10 +250,15 @@ def sensor_summary(root, case_ids):
     return {'pixels_per_picture': 512 * 512, 'triplet_changes': triplets, 'hidden_world_differing_pixels': hidden}
 
 
+def look_key(objects):
+    """Hashable form of a canonical objects value for the result cache."""
+    return tuple(sorted(objects.items())) if isinstance(objects, dict) else objects
+
+
 def run_factory(spec: FactoryInput):
     recipe = spec.recipe()
     cache_key = ('factory', spec.seed, spec.triplets, spec.audit, spec.include_images, spec.include_sensors,
-                 tuple(recipe['routes']), recipe['tier'], recipe['occluded'])
+                 tuple(recipe['routes']), recipe['tier'], recipe['occluded'], look_key(recipe.get('objects')))
     cached = _cache_get(cache_key)
     if cached is not None:
         return cached
@@ -240,7 +270,8 @@ def run_factory(spec: FactoryInput):
         with TemporaryDirectory(prefix='physiologic-factory-') as work:
             root = Path(work)
             case_ids, generation = build_pack(root, spec.seed, spec.triplets, routes=recipe['routes'],
-                                              tier=recipe['tier'], occluded=recipe['occluded'])
+                                              tier=recipe['tier'], occluded=recipe['occluded'],
+                                              objects=recipe.get('objects'))
             checked = validate_pack(root)
             summary = {'passed': checked['passed'], 'cases': checked['n_cases'], 'gates': checked['gates'],
                        'elapsed_seconds': round(perf_counter() - started, 3)}
@@ -326,7 +357,13 @@ async def factory(request: Request):
     try:
         spec = FactoryInput.model_validate_json(payload)
     except ValidationError as error:
+        problems = error.errors()
+        if problems and all(problem['loc'][:1] == ('objects',) for problem in problems):
+            # The look has its own plain reason (which field, and why), e.g. two ball colours too alike.
+            reason = problems[0].get('ctx', {}).get('error')
+            raise HTTPException(422, str(reason) if reason else problems[0]['msg']) from error
         raise HTTPException(422, 'Supply seed (0-999999), triplets (1-4), optional audit/include_images/include_sensors booleans, '
                                  'routes (one or both of wrist_horizontal_order, world_height_order, no repeats), '
-                                 'tier (null or 1-5) and occluded (null or 0-4).') from error
+                                 'tier (null or 1-5), occluded (null or 0-4) and objects (null, "classic", "varied" '
+                                 'or {"style": "custom", ...}; see GET /api/objects).') from error
     return await run_in_threadpool(run_factory, spec)

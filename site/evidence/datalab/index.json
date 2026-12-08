@@ -1617,20 +1617,20 @@
    "sha256": "c2a962a1b4574a4d795a76b8cb3b4973b92a55fee8894d3ad275a8898bc74bc6"
   },
   "dictionary.csv": {
-   "bytes": 4388,
-   "sha256": "47762fa1599acf49fb35d3b5f4e5424e8fc2fbbb07f8d229f8840c540f4b30de"
+   "bytes": 4920,
+   "sha256": "98b3a8260e26d54dfe17643f041c27ac45d48172b7f5a9545b948499dac941f2"
   },
   "generation.json": {
    "bytes": 25604,
    "sha256": "0c87a4a35724d8a95e8aabe80aae426e2ff4eaf52ba36ed3629e0657b2b49340"
   },
   "table.csv": {
-   "bytes": 20802,
-   "sha256": "756611a7898d1e6888b6b63b916771039a5a6b05796bc1debb6d7517ae362610"
+   "bytes": 22030,
+   "sha256": "69f2125b98384bd263a1d11da9483ff6255bd476f9be7f8a2b6f1058e4588eee"
   },
   "table.json": {
-   "bytes": 56018,
-   "sha256": "be2c82fedea33820ceb9daecedd4bb12a33c78a898b8a2a19c4fbb7b3aeeb7a5"
+   "bytes": 62646,
+   "sha256": "29df87672962b2431f7da7e39a9d2e6c4961ccd264f2de07093f0c559ea1f464"
   },
   "triplets/triplet-000/changes.json": {
    "bytes": 446,
