@@ -1,1 +1,77 @@
 /* inspector module styles. Use the tokens in site/factory.css (:root). */
+.insp { display: flex; flex-direction: column; gap: var(--s4); }
+.insp:empty { display: none; }
+.insp-note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--rule-strong); padding-left: var(--s3); }
+.insp-proof { font-size: 13px; color: var(--muted); display: flex; gap: var(--s2); align-items: baseline; }
+.insp-proof .pill { flex: none; }
+
+.insp-block { display: flex; flex-direction: column; gap: var(--s2); border-top: 1px solid var(--rule); padding-top: var(--s3); }
+.insp-block > h3, .insp-same summary h3 { font-size: 14px; }
+.insp-caption { font-size: 13px; color: var(--muted); }
+
+.task-media .insp-img { display: block; width: 100%; max-width: 384px; aspect-ratio: 1; height: auto; background: var(--ink); }
+.insp-stage { position: relative; width: 100%; max-width: 384px; cursor: grab; touch-action: pan-y; user-select: none; border-radius: 6px; }
+.insp-stage:active { cursor: grabbing; }
+.insp-stage img { pointer-events: none; }
+.insp-controls { display: flex; align-items: center; gap: var(--s3); max-width: 384px; }
+.insp-controls input[type="range"] { flex: 1; accent-color: var(--ink); }
+.insp-controls input[type="range"]:disabled { opacity: 0.4; }
+.insp-above { flex: none; }
+.insp-where { color: var(--ink); font-weight: 600; }
+
+.insp-seg { display: flex; flex-wrap: wrap; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--panel); width: fit-content; max-width: 100%; }
+.insp-seg label { position: relative; }
+.insp-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.insp-seg span { display: block; padding: 6px 10px; cursor: pointer; border-left: 1px solid var(--rule); font-weight: 600; font-size: 13px; }
+.insp-seg label:first-child span { border-left: 0; }
+.insp-seg input:checked + span { background: var(--ink); color: #fff; }
+.insp-seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: -3px; }
+
+.insp-gaps { display: flex; flex-direction: column; gap: var(--s1); max-width: 384px; }
+.insp-table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.insp-table caption { text-align: left; font-weight: 600; padding-bottom: var(--s1); }
+.insp-table th, .insp-table td { padding: 4px 6px; border-bottom: 1px solid var(--rule); text-align: right; }
+.insp-table th[scope="row"] { text-align: left; font-weight: 600; white-space: nowrap; }
+.insp-table thead th { color: var(--muted); font-weight: 600; }
+.insp-table td { font-weight: 600; }
+.insp-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.insp-dot-a { background: var(--marker-a); }
+.insp-dot-b { background: var(--marker-b); }
+
+.insp-same summary { cursor: pointer; list-style-position: outside; }
+.insp-same summary h3 { display: inline; }
+.insp-strip { display: flex; flex-direction: column; gap: var(--s1); }
+.insp-strip-row { display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); gap: var(--s1); align-items: center; }
+.insp-strip-row.is-current .insp-strip-label { color: var(--ink); }
+.insp-strip-row.is-current .insp-thumb { outline: 2px solid var(--ink); outline-offset: -2px; }
+.insp-strip-head { font-size: 12px; color: var(--muted); font-weight: 600; }
+.insp-strip-label { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.insp-strip-label small { display: block; font-weight: 500; }
+.task-media .insp-thumb { display: block; width: 100%; aspect-ratio: 1; height: auto; border-radius: 4px; background: var(--ink); }
+
+.insp-repro { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.insp-repro code { font-size: 11px; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 4px; }
+
+@media (max-width: 640px) {
+  .insp-strip-row { grid-template-columns: 64px repeat(3, minmax(0, 1fr)); }
+}
+
+/* Numbers behind each picture */
+.insp-numbers { max-width: 384px; }
+.insp-data { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); margin: 0; font-size: 12px; }
+.insp-data dt, .insp-data dd { padding: 3px 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.insp-data dt { color: var(--muted); }
+.insp-data dd { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.insp-data dd[data-tip] { text-decoration: underline dotted var(--rule-strong); text-underline-offset: 3px; cursor: help; }
+
+.insp-scroll { overflow-x: auto; }
+.insp-diff { font-size: 12px; min-width: 420px; }
+.insp-diff th, .insp-diff td { text-align: left; vertical-align: top; }
+.insp-diff .num { text-align: right; white-space: nowrap; }
+.insp-diff thead th.num { white-space: normal; min-width: 84px; }
+.insp-diff thead th { font-size: 11px; line-height: 1.3; }
+.insp-diff span[data-tip] { cursor: help; text-decoration: underline dotted var(--rule-strong); text-underline-offset: 3px; }
+.insp-what { min-width: 150px; color: var(--muted); font-weight: 500; }
+
+.insp-downloads { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.insp-downloads a { text-decoration: none; }
