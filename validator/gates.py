@@ -402,7 +402,13 @@ def validate_manifest(audit, root, cases):
         return
     try:
         manifest = read_json(path)
-        counts = manifest["counts"]
+        # The generator tallies with a Counter, which drops zero entries: a pack built with no
+        # hidden-ball puzzles (or, in principle, no triplets) has no key for that count at all.
+        # A missing tally therefore means zero; every count is still cross-checked below.
+        counts = {key: manifest["counts"].get(key, 0) for key in
+                  ("accepted_triplets", "triplet_attempts", "accepted_occluded", "occluded_attempts")}
+        if any(type(value) is not int or value < 0 for value in counts.values()):
+            raise ValueError("manifest counts must be nonnegative integers")
         accepted = counts["accepted_triplets"] * 3 + counts["accepted_occluded"]
         by_variant = Counter(row["variant"] for row in cases)
         recorded = manifest["case_ids"]
@@ -414,7 +420,7 @@ def validate_manifest(audit, root, cases):
         matches &= labels == manifest["answer_counts"]
         matches &= counts["triplet_attempts"] >= counts["accepted_triplets"] and counts["occluded_attempts"] >= counts["accepted_occluded"]
         audit.check("pack", "G6.release_manifest", matches, "case IDs, variant and semantic counts match manifest")
-        audit.measures["generation_funnel"] = {**counts, "rejections": manifest.get("rejections", {})}
+        audit.measures["generation_funnel"] = {**manifest["counts"], "rejections": manifest.get("rejections", {})}
         audit.measures["semantic_answer_counts"] = dict(labels)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
         audit.add("pack", "G6.release_manifest", "reject", str(exc))

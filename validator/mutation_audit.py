@@ -1,4 +1,9 @@
-"""Run twenty independent one-edit mutations on a clean real proof triplet."""
+"""Run twenty independent one-edit mutations on a clean real proof triplet.
+
+The fixture is a wrist left-right triplet when the pack has one (as every default pack does),
+otherwise a world-height triplet, so packs built for a single skill are audited too. Only the
+near-tie mutation depends on the route: it collapses the parameter that decides that route.
+"""
 
 import argparse
 from dataclasses import dataclass
@@ -96,6 +101,18 @@ def near_tie_wrist(task):
     return float(np.rad2deg(np.arctan2(delta[1], delta[0])))
 
 
+def near_tie_height(task):
+    """Raise or lower pedestal A to 10 mm from pedestal B: inside the 25 mm exclusion band."""
+    heights = task["proof"]["parameters"]["height"]
+    return float(heights["B"] + 0.010)
+
+
+ROUTE_NEAR_TIE = {
+    "wrist_horizontal_order": (("proof", "parameters", "wrist_azimuth_deg"), near_tie_wrist),
+    "world_height_order": (("proof", "parameters", "height", "A"), near_tie_height),
+}
+
+
 def shift_paired_pixels(case):
     path = case / "view_3d_multiview.png"
     with Image.open(path) as im:
@@ -104,16 +121,16 @@ def shift_paired_pixels(case):
     Image.fromarray(values).save(path)
 
 
-def plan():
+def plan(route="wrist_horizontal_order"):
     t, camera = "task.json", "sensor/wrist/camera.json"
+    tie_field, tie_value = ROUTE_NEAR_TIE[route]
     depth, seg = "sensor/wrist/depth.npy", "sensor/wrist/seg_id.npy"
     return (
         Mutant("wrong_published_answer", "G1.published_label", set_field(t, ("answer_index",), alternate_label)),
         Mutant("wrong_fine_step_answer", "G1.step_agreement", set_field(t, ("proof", "labels_by_dt", "0.001"), alternate_label)),
         Mutant("wrong_coarse_step_answer", "G1.step_agreement", set_field(t, ("proof", "labels_by_dt", "0.002"), alternate_label)),
         Mutant("zero_gravity", "G1.gravity", set_field(t, ("proof", "gravity_m_s2"), [0, 0, 0])),
-        Mutant("physical_near_tie", "G4.replayed_metric_margin",
-               set_field(t, ("proof", "parameters", "wrist_azimuth_deg"), near_tie_wrist)),
+        Mutant("physical_near_tie", "G4.replayed_metric_margin", set_field(t, tie_field, tie_value)),
         Mutant("pixel_near_tie", "G4.image_margin", set_field(t, ("proof", "margin_px"), 11.0)),
         Mutant("blank_native_rgb", "G2.sensor_wrist", blank_image("sensor/wrist/rgb.png")),
         Mutant("blank_blueprint", "G2.presentation_blueprint", blank_image("view_2d_blueprint.png")),
@@ -134,17 +151,19 @@ def plan():
     )
 
 
-def find_triplet(root):
-    groups = {}
+def find_triplet(root, with_route=False):
+    """Return the first complete triplet, preferring the wrist route; optionally with its route."""
+    groups = {route: {} for route in ROUTE_NEAR_TIE}
     for task_path in sorted(root.glob("*/task.json")):
         task = read_json(task_path)
-        proof = task.get("proof", {})
-        if proof.get("route") == "wrist_horizontal_order" and task.get("variant") in {"base", "critical_flip", "nuisance_keep"}:
-            groups.setdefault(task["triplet_id"], {})[task["variant"]] = task_path.parent
-    for group in groups.values():
-        if set(group) == {"base", "critical_flip", "nuisance_keep"}:
-            return group
-    raise ValueError("no complete wrist-horizontal proof triplet for registered mutations")
+        route = task.get("proof", {}).get("route")
+        if route in groups and task.get("variant") in {"base", "critical_flip", "nuisance_keep"}:
+            groups[route].setdefault(task["triplet_id"], {})[task["variant"]] = task_path.parent
+    for route, by_triplet in groups.items():
+        for group in by_triplet.values():
+            if set(group) == {"base", "critical_flip", "nuisance_keep"}:
+                return (group, route) if with_route else group
+    raise ValueError("no complete proof triplet for registered mutations")
 
 
 def copy_fixture(triplet, destination):
@@ -157,18 +176,18 @@ def copy_fixture(triplet, destination):
 
 
 def run_mutations(root):
-    mutations = plan()
     try:
-        triplet = find_triplet(root)
+        triplet, route = find_triplet(root, with_route=True)
     except (ValueError, OSError, KeyError) as exc:
-        return {"passed": False, "killed": 0, "executed": 0, "total": len(mutations), "reason": str(exc), "mutations": []}
+        return {"passed": False, "killed": 0, "executed": 0, "total": len(plan()), "reason": str(exc), "mutations": []}
+    mutations = plan(route)
     with TemporaryDirectory(prefix="proof-mutations-") as scratch:
         scratch_path = Path(scratch)
         clean_dir = scratch_path / "clean"
         copy_fixture(triplet, clean_dir)
         clean = validate_pack(clean_dir)
         report = {"passed": False, "killed": 0, "executed": 0, "total": len(mutations),
-                  "fixture": {variant: path.name for variant, path in triplet.items()},
+                  "fixture": {variant: path.name for variant, path in triplet.items()}, "fixture_route": route,
                   "clean_passed": clean["passed"], "clean_failures": [r for r in clean["checks"]
                     if r["status"] in ("reject", "unavailable")], "mutations": []}
         if not clean["passed"]:

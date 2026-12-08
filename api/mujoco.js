@@ -90,7 +90,62 @@ function checkRateLimit(ip) {
   return true;
 }
 
-module.exports = async function handler(req, res) {
+const ROUTES = ["wrist_horizontal_order", "world_height_order"];
+
+function isWhole(value) {
+  return typeof value === "number" && Number.isInteger(value);
+}
+
+/**
+ * Whitelist and validate the request body with the same ranges as demo/server.py FactoryInput.
+ * Returns { action, payload } or { error } (sent as HTTP 422). The recipe fields routes, tier and
+ * occluded are forwarded only when the caller sends them, so older clients produce the same
+ * upstream body as before. null for tier or occluded means "use the default".
+ */
+function buildPayload(body) {
+  const action = body.action === "factory" ? "factory" : "run";
+  const seed = Number(body.seed);
+  if (!Number.isInteger(seed) || seed < 0 || seed > 999999) {
+    return { error: "Seed must be a whole number between 0 and 999999." };
+  }
+  if (action !== "factory") {
+    return { action, payload: { seed, audit: Boolean(body.audit) } };
+  }
+  const payload = {
+    seed,
+    triplets: Math.max(1, Math.min(4, Number(body.triplets) || 1)),
+    audit: Boolean(body.audit),
+    include_images: body.include_images !== false,
+  };
+  if (body.routes !== undefined) {
+    const routes = body.routes;
+    if (
+      !Array.isArray(routes) ||
+      routes.length < 1 ||
+      routes.length > 2 ||
+      !routes.every((route) => ROUTES.includes(route)) ||
+      new Set(routes).size !== routes.length
+    ) {
+      return { error: `routes must list one or both of ${ROUTES.join(", ")}, without repeats.` };
+    }
+    payload.routes = routes.slice();
+  }
+  if (body.tier !== undefined && body.tier !== null) {
+    if (!isWhole(body.tier) || body.tier < 1 || body.tier > 5) {
+      return { error: "tier must be null or a whole number from 1 (easiest) to 5 (hardest)." };
+    }
+    payload.tier = body.tier;
+  }
+  if (body.occluded !== undefined && body.occluded !== null) {
+    if (!isWhole(body.occluded) || body.occluded < 0 || body.occluded > 4) {
+      return { error: "occluded must be null or a whole number from 0 to 4." };
+    }
+    payload.occluded = body.occluded;
+  }
+  return { action, payload };
+}
+
+async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
 
@@ -125,21 +180,11 @@ module.exports = async function handler(req, res) {
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const action = body.action === "factory" ? "factory" : "run";
-    const seed = Number(body.seed);
-    if (!Number.isInteger(seed) || seed < 0 || seed > 999999) {
-      return res.status(422).json({ detail: "Seed must be a whole number between 0 and 999999." });
+    const checked = buildPayload(body);
+    if (checked.error) {
+      return res.status(422).json({ detail: checked.error });
     }
-
-    const payload =
-      action === "factory"
-        ? {
-            seed,
-            triplets: Math.max(1, Math.min(4, Number(body.triplets) || 1)),
-            audit: Boolean(body.audit),
-            include_images: body.include_images !== false,
-          }
-        : { seed, audit: Boolean(body.audit) };
+    const { action, payload } = checked;
 
     const upstream = await fetch(`${baseUrl}/api/${action}`, {
       method: "POST",
@@ -156,4 +201,7 @@ module.exports = async function handler(req, res) {
   } catch (err) {
     return res.status(502).json({ detail: err.message || "Cloud Run MuJoCo proxy error." });
   }
-};
+}
+
+module.exports = handler;
+module.exports.buildPayload = buildPayload;

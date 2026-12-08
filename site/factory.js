@@ -35,6 +35,69 @@ const NOTES = {
   unanswerable_occluded: "Ball A is hidden behind a block in both cameras. The checker built a second scene with the opposite answer and confirmed it produces exactly the same pictures, so nobody can know the answer. The honest reply is cannot tell.",
 };
 
+/* ---------- Recipe (what the factory is asked to make) ---------- */
+
+const ROUTE_IDS = ["wrist_horizontal_order", "world_height_order"];
+const SKILLS = {
+  wrist_horizontal_order: { short: "left or right", long: "left or right, from the robot’s camera" },
+  world_height_order: { short: "which ball is higher", long: "which ball is higher" },
+};
+
+// Measured by scripts/measure_tier_gaps.py (scripts/tier_gaps.json): 24 puzzles per level and skill, seeds 100-103.
+// Height gaps are exact by construction; the left-right gap depends on where the balls land, so it is a range.
+const TIER_GAPS = {
+  1: { height: 105, lr: [122, 210], wrist: 43 },
+  2: { height: 91, lr: [106, 198], wrist: 39 },
+  3: { height: 77, lr: [90, 187], wrist: 35 },
+  4: { height: 63, lr: [74, 176], wrist: 31 },
+  5: { height: 49, lr: [57, 163], wrist: 27 },
+};
+
+const standardHidden = (triplets) => Math.ceil(triplets / 3);
+
+// Canonical form: older saved batches have no routes/tier/occluded and mean the default recipe.
+function normalizeRecipe(r) {
+  const routes = Array.isArray(r.routes) && r.routes.length ? r.routes.filter((x) => ROUTE_IDS.includes(x)) : ROUTE_IDS.slice();
+  return {
+    seed: r.seed, triplets: r.triplets, audit: Boolean(r.audit),
+    routes: routes.length ? routes : ROUTE_IDS.slice(),
+    tier: Number.isInteger(r.tier) ? r.tier : null,
+    occluded: Number.isInteger(r.occluded) ? r.occluded : null,
+  };
+}
+
+const isBothRoutes = (routes) => routes.length === ROUTE_IDS.length && routes.every((x, i) => x === ROUTE_IDS[i]);
+
+// Two recipes that build the same batch share one key (standard hidden count spelled out or not).
+function recipeKey(recipe) {
+  const r = normalizeRecipe(recipe);
+  const hidden = r.occluded ?? standardHidden(r.triplets);
+  return `${r.seed}-${r.triplets}-${r.audit}-${r.routes.join("+")}-${r.tier ?? "mixed"}-${hidden}`;
+}
+
+// The exact body POSTed to /api/mujoco. Defaults are left out so the request stays valid for older engines.
+function requestBody(recipe, includeImages = true) {
+  const r = normalizeRecipe(recipe);
+  const body = { action: "factory", seed: r.seed, triplets: r.triplets, audit: r.audit, include_images: includeImages };
+  if (!isBothRoutes(r.routes)) body.routes = r.routes;
+  if (r.tier !== null) body.tier = r.tier;
+  if (r.occluded !== null) body.occluded = r.occluded;
+  return body;
+}
+
+function skillText(routes, form = "short") {
+  return isBothRoutes(routes) ? (form === "short" ? "both skills" : "both skills, taking turns") : SKILLS[routes[0]][form];
+}
+
+function tierText(tier, routes) {
+  if (tier === null) return "mixed difficulty";
+  const gap = TIER_GAPS[tier];
+  const parts = [];
+  if (routes.includes("world_height_order")) parts.push(`${gap.height} mm apart in height`);
+  if (routes.includes("wrist_horizontal_order")) parts.push(`${gap.lr[0]} to ${gap.lr[1]} mm apart left to right`);
+  return `difficulty ${tier} (balls ${parts.join(", or ")})`;
+}
+
 const state = { batches: [], current: null, models: [], running: false, timer: null };
 const $ = (id) => document.getElementById(id);
 
@@ -124,6 +187,7 @@ function jsonlRows(cases) {
   return cases.map((c) => ({
     case_id: c.id, triplet_id: c.triplet_id, seed: c.seed, route: c.route, variant: c.variant,
     tier: c.tier, question: c.question, choices: c.choices, answer: c.answer, measurements: c.measurements,
+    parameters: c.parameters || undefined,
     images: { camera: absolute(c.camera), blueprint: absolute(c.blueprint) },
   }));
 }
@@ -134,13 +198,18 @@ function fromLive(body, recipe) {
     camera: c.camera, blueprint: c.blueprint, measurements: c.measurements || {},
     route: c.route || (c.variant === "unanswerable_occluded" ? "occluded_world_height_order" : null),
     triplet_id: c.triplet_id || null, tier: c.tier, seed: c.seed,
+    parameters: c.parameters || null,
   }));
   const m = body.mutation;
+  recipe = normalizeRecipe(recipe);
   return {
-    key: `live-${recipe.seed}-${recipe.triplets}-${recipe.audit}`,
+    key: `live-${recipeKey(recipe)}`,
     kind: "live",
     title: `Batch from seed ${recipe.seed}`,
     recipe,
+    // Rejection log, attempts per question set and per-case parameters, exactly as the engine reported them.
+    generation: body.generation || null,
+    rejections: body.generation?.rejections || null,
     cases,
     gates: body.summary?.gates || {},
     gatesPassed: Boolean(body.summary?.passed),
@@ -215,14 +284,71 @@ function resetPipeline() {
   });
 }
 
+function rejectionReasons(r) {
+  return Object.entries(r.by_reason || {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([code, n]) => `${r.descriptions?.[code] || humanise(code)} (${n})`)
+    .join(", ");
+}
+
+// "3 scenes rejected and rebuilt: too close to call (2), ball not visible enough (1)"
+function rejectionSentence(generation) {
+  const r = generation?.rejections;
+  if (!r) return null;
+  if (!r.total) return "No scene was rejected while building; each passed on its first try";
+  return `${plural(r.total, "scene")} rejected and rebuilt: ${rejectionReasons(r)}`;
+}
+
+// Reason texts come from the engine (proof/generate.py REJECTION_REASONS), so they never drift from the generator.
+const triesText = (rejected, descriptions) => rejected.length
+  ? rejected.map((x) => `try ${x.attempt}: ${descriptions?.[x.reason] || humanise(x.reason)}`).join("; ")
+  : "None";
+
+function generationLogNode() {
+  let node = $("gen-log");
+  if (!node) {
+    node = el("details", { class: "report gen-log", id: "gen-log", hidden: true });
+    $("run-status").after(node);
+  }
+  return node;
+}
+
+function renderGenerationLog(batch) {
+  const node = generationLogNode();
+  const gen = batch?.generation;
+  if (!gen?.attempts) { node.hidden = true; node.replaceChildren(); return; }
+  const skillName = (route) => humanise(SKILLS[route]?.short || route);
+  const rows = [
+    ...(gen.attempts.triplets || []).map((t) => [`Question set ${Number(t.triplet_id.replace("triplet-", "")) + 1}`, skillName(t.route), t]),
+    ...(gen.attempts.occluded || []).map((t, i) => [`Hidden-ball puzzle ${i + 1}`, `${skillName(t.route)}, one ball hidden`, t]),
+  ];
+  const total = gen.rejections?.total || 0;
+  node.replaceChildren(
+    el("summary", { text: `Generation log: ${total ? plural(total, "scene") + " rejected and rebuilt" : "no scenes rejected"}` }),
+    el("div", { class: "report-body" }, [
+      el("p", { class: "hint", text: `${total ? `Reasons: ${rejectionReasons(gen.rejections)}. ` : ""}Each scene gets up to 24 tries; a try is thrown out as soon as any check made while building it fails, and the next try starts from a new layout derived from the same seed. ${plural(gen.attempts.total, "try", "tries")} in total for ${plural(gen.attempts.accepted, "accepted scene")}.` }),
+      el("table", {}, [
+        el("thead", {}, el("tr", {}, ["Scene", "Skill", "Difficulty", "Tries", "Rejected tries"].map((h) => el("th", { text: h })))),
+        el("tbody", {}, rows.map(([name, skill, t]) => el("tr", {}, [
+          el("td", { text: name }), el("td", { text: skill }), el("td", { class: "num-col", text: String(t.tier) }),
+          el("td", { class: "num-col", text: String(t.attempts) }), el("td", { text: triesText(t.rejected || [], gen.rejections?.descriptions) }),
+        ]))),
+      ]),
+    ]),
+  );
+  node.hidden = false;
+}
+
 function showPipelineResult(batch) {
   resetPipeline();
   const n = batch.cases.length;
   const g = sumGates(batch.gates);
   setStep("simulate", "done", `${n} scenes built and settled`);
   setStep("render", "done", `${n} photo sheets and ${n} blueprints`);
+  const rejected = rejectionSentence(batch.generation);
   setStep("verify", batch.gatesPassed ? "done" : "failed",
-    `${fmt(g.pass)} checks passed${g.fail ? `, ${fmt(g.fail)} failed` : ""}`);
+    `${fmt(g.pass)} checks passed${g.fail ? `, ${fmt(g.fail)} failed` : ""}${rejected ? `. ${rejected}` : ""}`);
+  renderGenerationLog(batch);
   if (batch.mutation) {
     const all = batch.mutation.killed === batch.mutation.total;
     setStep("audit", all ? "done" : "failed", `${batch.mutation.killed} of ${batch.mutation.total} mistakes caught`);
@@ -240,10 +366,51 @@ function setRunStatus(text, isError = false) {
 /* ---------- Generate ---------- */
 
 function readRecipe() {
-  const seed = Number($("seed").value);
-  if (!Number.isInteger(seed) || seed < 0 || seed > 999999) return { error: "Enter a whole-number seed from 0 to 999999." };
+  const raw = $("seed").value.trim();
+  const seed = Number(raw);
+  if (raw === "" || !Number.isInteger(seed) || seed < 0 || seed > 999999) return { error: "Enter a whole-number seed from 0 to 999999." };
   const triplets = Number(document.querySelector('input[name="triplets"]:checked').value);
-  return { seed, triplets, audit: $("audit").checked };
+  const skill = $("skill").value;
+  const routes = skill === "both" ? ROUTE_IDS.slice() : [skill];
+  if (!routes.every((x) => ROUTE_IDS.includes(x))) return { error: "Choose which skill to test." };
+  const tier = $("tier").value === "" ? null : Number($("tier").value);
+  if (tier !== null && !(Number.isInteger(tier) && tier >= 1 && tier <= 5)) return { error: "Choose a difficulty from 1 to 5, or mixed." };
+  const occluded = $("occluded").value === "" ? null : Number($("occluded").value);
+  if (occluded !== null && !(Number.isInteger(occluded) && occluded >= 0 && occluded <= 4)) return { error: "Choose 0 to 4 hidden-ball puzzles, or standard." };
+  return { seed, triplets, audit: $("audit").checked, routes, tier, occluded };
+}
+
+// Keeps the difficulty hint, the standard hidden-ball count and the JSON preview in step with the form.
+function updateRecipePreview() {
+  const triplets = Number(document.querySelector('input[name="triplets"]:checked').value);
+  const std = $("occluded").querySelector('option[value=""]');
+  std.textContent = `Standard (${standardHidden(triplets)} for ${plural(triplets, "question set")})`;
+  const skill = $("skill").value;
+  const routes = skill === "both" ? ROUTE_IDS : [skill];
+  const tier = $("tier").value === "" ? null : Number($("tier").value);
+  const gap = (t) => {
+    const g = TIER_GAPS[t];
+    const parts = [];
+    if (routes.includes("world_height_order")) parts.push(`${g.height} mm apart in height`);
+    if (routes.includes("wrist_horizontal_order")) parts.push(`${g.lr[0]} to ${g.lr[1]} mm apart left to right in the wrist camera`);
+    return parts.join("; ");
+  };
+  $("tier-hint").textContent = tier === null
+    ? `Scenes take turns from level 1 to 5. Level 1: balls ${gap(1)}. Level 5: ${gap(5)}.`
+    : `Level ${tier}: balls ${gap(tier)}. Every puzzle must still clear the 25 mm rule.`;
+  const recipe = readRecipe();
+  $("recipe-json").textContent = recipe.error ? recipe.error : JSON.stringify(requestBody(recipe), null, 2);
+}
+
+async function copyRecipe() {
+  const recipe = readRecipe();
+  if (recipe.error) { toast(recipe.error); return; }
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(requestBody(recipe), null, 2));
+    toast("Recipe copied");
+  } catch {
+    toast("Copy blocked by the browser; select the text instead");
+  }
 }
 
 function onSubmit(event) {
@@ -261,15 +428,21 @@ function onSubmit(event) {
 }
 
 function fillForm(recipe) {
-  $("seed").value = String(recipe.seed);
-  const radio = document.querySelector(`input[name="triplets"][value="${recipe.triplets}"]`);
+  const r = normalizeRecipe(recipe);
+  $("seed").value = String(r.seed);
+  const radio = document.querySelector(`input[name="triplets"][value="${r.triplets}"]`);
   if (radio) radio.checked = true;
-  $("audit").checked = Boolean(recipe.audit);
+  $("audit").checked = r.audit;
+  $("skill").value = isBothRoutes(r.routes) ? "both" : r.routes[0];
+  $("tier").value = r.tier === null ? "" : String(r.tier);
+  $("occluded").value = r.occluded === null ? "" : String(r.occluded);
+  updateRecipePreview();
 }
 
 async function build(recipe) {
   if (state.running) return;
-  const existing = state.batches.find((b) => b.key === `live-${recipe.seed}-${recipe.triplets}-${recipe.audit}`);
+  recipe = normalizeRecipe(recipe);
+  const existing = state.batches.find((b) => b.key === `live-${recipeKey(recipe)}`);
   if (existing) { showBatch(existing); setRunStatus(""); return; }
 
   state.running = true;
@@ -278,6 +451,7 @@ async function build(recipe) {
   button.textContent = "Building";
   $("empty").hidden = true;
   resetPipeline();
+  renderGenerationLog(null);
   ["simulate", "render", "verify"].forEach((s) => setStep(s, "running"));
   setStep("audit", recipe.audit ? "running" : "skipped", recipe.audit ? null : "Not requested");
   const started = performance.now();
@@ -289,13 +463,13 @@ async function build(recipe) {
     const res = await fetch(API.engine, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "factory", ...recipe, include_images: true }),
+      body: JSON.stringify(requestBody(recipe)),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       const reason =
         res.status === 429 ? "The engine is busy with another batch. Try again in a few seconds."
-        : res.status === 422 ? body.detail || "The engine rejected this recipe. Check the seed."
+        : res.status === 422 ? body.detail || "The engine rejected this recipe. Check the seed and the options."
         : body.detail || body.error || `The engine returned an error (${res.status}). Try another seed.`;
       throw new Error(reason);
     }
@@ -306,6 +480,7 @@ async function build(recipe) {
     setRunStatus(`Built in ${batch.wall.toFixed(1)} s. ${batch.gatesPassed ? "Every puzzle passed every check." : "Some checks failed; open the full check report at the bottom."}`);
   } catch (err) {
     resetPipeline();
+    if (state.current) showPipelineResult(state.current);
     if (!state.current) $("empty").hidden = false;
     const msg = err instanceof TypeError
       ? "Couldn’t reach the physics engine. Check your connection, or open the example batch."
@@ -354,8 +529,10 @@ function saveHistory(list) {
 
 function summaryOf(batch) {
   const g = sumGates(batch.gates);
+  const r = normalizeRecipe(batch.recipe);
   return {
-    seed: batch.recipe.seed, triplets: batch.recipe.triplets, audit: batch.recipe.audit,
+    seed: r.seed, triplets: r.triplets, audit: r.audit, routes: r.routes, tier: r.tier, occluded: r.occluded,
+    rejected: batch.generation?.rejections?.total ?? null,
     puzzles: batch.cases.length, hidden: batch.cases.filter((c) => !c.triplet_id).length,
     passed: batch.gatesPassed, failed: g.fail,
     caught: batch.mutation?.killed ?? null, total: batch.mutation?.total ?? null,
@@ -366,9 +543,8 @@ function summaryOf(batch) {
 function addBatch(batch) {
   state.batches.unshift(batch);
   if (batch.kind === "live") {
-    const key = (h) => `${h.seed}-${h.triplets}-${h.audit}`;
     const entry = summaryOf(batch);
-    saveHistory([entry, ...loadHistory().filter((h) => key(h) !== key(entry))]);
+    saveHistory([entry, ...loadHistory().filter((h) => recipeKey(h) !== recipeKey(entry))]);
   }
   renderRecent();
 }
@@ -384,7 +560,11 @@ function ago(ts) {
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function historyLine(h) {
+  const r = normalizeRecipe(h);
   const parts = [`${plural(h.puzzles, "puzzle")} from ${plural(h.triplets, "question set")}`];
+  if (!isBothRoutes(r.routes)) parts.push(`only ${skillText(r.routes)}`);
+  parts.push(r.tier === null ? "mixed difficulty" : `difficulty ${r.tier}`);
+  if (r.occluded !== null && r.occluded !== standardHidden(r.triplets)) parts.push(`${plural(r.occluded, "hidden-ball puzzle")}`);
   if (h.audit) parts.push(h.caught === h.total ? `checker caught all ${h.total} mistakes` : `checker caught ${h.caught} of ${h.total}`);
   else parts.push("checker not tested");
   return parts.join(", ");
@@ -394,7 +574,7 @@ function renderRecent() {
   const list = $("recent");
   const history = loadHistory();
   const cur = state.current;
-  const isCur = (h) => cur?.kind === "live" && cur.recipe.seed === h.seed && cur.recipe.triplets === h.triplets && cur.recipe.audit === h.audit;
+  const isCur = (h) => cur?.kind === "live" && recipeKey(cur.recipe) === recipeKey(h);
 
   const example = el("li", { class: "pinned" }, el("button", {
     type: "button",
@@ -409,7 +589,7 @@ function renderRecent() {
     type: "button",
     "aria-current": isCur(h) ? "true" : null,
     title: "Rebuild this batch from its seed",
-    onclick: () => { fillForm(h); build({ seed: h.seed, triplets: h.triplets, audit: h.audit }); },
+    onclick: () => { fillForm(h); build(normalizeRecipe(h)); },
   }, [
     el("span", { class: "r-title" }, [
       el("strong", { text: `Seed ${h.seed}` }),
@@ -557,8 +737,14 @@ function batchSentence(batch) {
   const intro = batch.kind === "reference"
     ? `The example batch, built from seed 42 and saved with the project. It holds ${plural(n, "puzzle")}:`
     : `Seed ${batch.recipe.seed} built ${plural(n, "puzzle")}:`;
-  const what = `${plural(sets, "question set")} (each one question asked about 3 versions of a scene)` +
-    (hidden ? ` plus ${plural(hidden, "puzzle")} where a ball is hidden and the right answer is “cannot tell”.` : ".");
+  let what = `${plural(sets, "question set")} (each one question asked about 3 versions of a scene)`;
+  if (batch.kind === "live") {
+    const r = normalizeRecipe(batch.recipe);
+    what += ` testing ${skillText(r.routes, "long")}, at ${tierText(r.tier, r.routes)}`;
+  }
+  what += hidden ? `, plus ${plural(hidden, "puzzle")} where a ball is hidden and the right answer is “cannot tell”.` : ".";
+  const rejected = batch.generation?.rejections?.total;
+  if (rejected) what += ` While building, ${plural(rejected, "scene")} failed a check and ${rejected === 1 ? "was" : "were"} rebuilt from a new layout.`;
   const g = sumGates(batch.gates);
   let verdict = g.fail ? ` ${fmt(g.fail)} checks failed, so some puzzles were rejected.` : " Every puzzle passed every check.";
   if (batch.mutation) {
@@ -566,7 +752,7 @@ function batchSentence(batch) {
       ? ` The checker also caught all ${batch.mutation.total} planted mistakes.`
       : ` The checker caught ${batch.mutation.killed} of ${batch.mutation.total} planted mistakes.`;
   }
-  const again = batch.kind === "live" ? " Building seed " + batch.recipe.seed + " again gives exactly the same puzzles." : "";
+  const again = batch.kind === "live" ? " Building seed " + batch.recipe.seed + " again with the same options gives exactly the same puzzles." : "";
   return `${intro} ${what}${verdict}${again}`;
 }
 
@@ -638,6 +824,18 @@ function openTask(c) {
   if (m.optical_fit_error_mm) {
     const errs = Object.values(m.optical_fit_error_mm).filter((x) => typeof x === "number");
     if (errs.length) rows.push(["Pictures vs physics, largest gap", `${fmt(Math.max(...errs), 3)} mm`]);
+  }
+  const p = c.parameters;
+  if (p) {
+    const mm = (v) => fmt(v * 1000, 0);
+    rows.push(
+      ["Difficulty level, built on try", `${p.tier}, try ${p.attempt}`],
+      ["Stand height A / B", `${mm(p.pedestal_height_m.A)} / ${mm(p.pedestal_height_m.B)} mm`],
+      ["Ball position A (x, y)", `${mm(p.xy_m.A[0])}, ${mm(p.xy_m.A[1])} mm`],
+      ["Ball position B (x, y)", `${mm(p.xy_m.B[0])}, ${mm(p.xy_m.B[1])} mm`],
+      ["Wrist camera turned", `${fmt(p.wrist_azimuth_deg, 0)}°`],
+      ["Lamp position (x, y, z)", p.light_position_m.map(mm).join(", ") + " mm"],
+    );
   }
   $("task-measure").replaceChildren(...rows.map(([k, val]) => el("tr", {}, [el("td", { text: k }), el("td", { text: val })])));
 
@@ -916,9 +1114,14 @@ function initTooltips() {
 
 function init() {
   $("batch-form").addEventListener("submit", onSubmit);
+  $("batch-form").addEventListener("input", updateRecipePreview);
+  $("batch-form").addEventListener("change", updateRecipePreview);
+  $("copy-recipe").addEventListener("click", copyRecipe);
+  updateRecipePreview();
   $("seed-random").addEventListener("click", () => {
     $("seed").value = String(Math.floor(Math.random() * 1_000_000));
     $("form-error").hidden = true;
+    updateRecipePreview();
   });
   $("clear-history").addEventListener("click", clearHistory);
   $("open-help").addEventListener("click", openHelp);
@@ -940,6 +1143,7 @@ window.PL3D = {
   get models() { return state.models; },
   API, VARIANTS, ROUTES, GATES,
   el, s, fmt, toast, download, sumGates, plural, readRecipe, humanise, C,
+  requestBody, recipeKey, normalizeRecipe,
 };
 
 document.addEventListener("DOMContentLoaded", init);
