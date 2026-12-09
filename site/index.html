@@ -7,7 +7,7 @@
   <meta name="description" content="Generate verified 3D visual reasoning tasks from a seed: MuJoCo physics, paired camera and blueprint views, sensor maps, and live frontier VLM evaluation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..750&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..750&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./factory.css">
   <!-- One stylesheet and script per feature module. Each module listens for pl3d:batch / pl3d:task and renders into its own mount. -->
   <link rel="stylesheet" href="./modules/insights.css">
@@ -48,13 +48,13 @@
 
   <div class="app">
     <nav class="sidenav" aria-label="Factory workspace">
-      <a href="#build" data-page="build">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
-        <span>Generate</span>
-      </a>
       <a href="#puzzles" data-page="puzzles">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1.5"/><circle cx="7.5" cy="9" r="1.6"/><path d="M3.5 14.5l4-3.5 3 2.5 2.5-2 3.5 3"/></svg>
-        <span>Images &amp; Tasks</span><b class="count" data-count="puzzles"></b>
+        <span>Factory Floor</span><b class="count" data-count="puzzles"></b>
+      </a>
+      <a href="#build" data-page="build">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        <span>Recipe Studio</span>
       </a>
       <a href="#overview" data-page="overview">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 3v4.5c0 3.7-2.6 6.8-6.5 7.5-3.9-.7-6.5-3.8-6.5-7.5V5.5l6.5-3z"/><path d="M7.2 10.2l2 2 3.8-4"/></svg>
@@ -250,29 +250,82 @@
       <section class="empty" id="empty" hidden></section>
 
       <section class="output" id="output" hidden>
-        <!-- IMAGES & TASKS: #1 post-build view showing EVERY image & EVERY parameter -->
+        <!-- FACTORY FLOOR: #1 landing & post-build view showing Live Churn Controls + 4 Tangible Outputs + EVERY Churned Visual Product -->
         <section class="page" data-page="puzzles" aria-labelledby="puzzles-title">
+          <!-- Live Quick-Churn Factory Strip right above the products -->
+          <form class="quick-churn" id="quick-churn-form" aria-label="Quick batch generator">
+            <div class="qc-brand">
+              <span class="qc-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Live MuJoCo Production Line</strong>
+                <span>Churn fresh 3D visual tasks on Cloud Run from any seed</span>
+              </div>
+            </div>
+            <div class="qc-controls">
+              <label class="qc-field">
+                <span>Seed</span>
+                <div class="qc-seed-wrap">
+                  <input type="number" id="qc-seed" min="0" max="999999" step="1" value="921732" aria-label="Quick seed">
+                  <button type="button" class="btn-quiet qc-rand" id="qc-random" title="Pick random seed">Rand</button>
+                </div>
+              </label>
+              <label class="qc-field">
+                <span>Sets</span>
+                <select id="qc-triplets" aria-label="Question sets">
+                  <option value="1">1 set (4 tasks)</option>
+                  <option value="2" selected>2 sets (7 tasks)</option>
+                  <option value="3">3 sets (10 tasks)</option>
+                  <option value="4">4 sets (14 tasks)</option>
+                </select>
+              </label>
+              <label class="qc-field">
+                <span>Objects</span>
+                <select id="qc-objects" aria-label="Balls and stands style">
+                  <option value="varied" selected>Varied colors &amp; stands</option>
+                  <option value="classic">Classic orange / teal</option>
+                </select>
+              </label>
+              <label class="qc-field">
+                <span>Skill</span>
+                <select id="qc-skill" aria-label="Spatial skill">
+                  <option value="both" selected>Both skills</option>
+                  <option value="wrist_horizontal_order">Wrist Left/Right</option>
+                  <option value="world_height_order">World Height</option>
+                </select>
+              </label>
+              <label class="qc-check" title="Run 20/20 adversarial mutation audit on the verifier">
+                <input type="checkbox" id="qc-audit">
+                <span>20/20 Audit</span>
+              </label>
+              <button type="submit" class="btn-primary qc-go" id="qc-go">Churn New Batch</button>
+              <a class="btn-quiet qc-adv" href="#build">Custom Studio</a>
+            </div>
+          </form>
+
           <div class="gallery-hero">
             <div class="gallery-hero-main">
               <div class="gallery-kicker" id="gallery-kicker">Verified visual batch</div>
-              <h1 id="puzzles-title">Images &amp; Tasks</h1>
+              <h1 id="puzzles-title">Factory Floor — Churned-Out Visual Products</h1>
               <p class="hint" id="gallery-summary-line"></p>
               <dl class="facts" id="gallery-facts"></dl>
             </div>
             <div class="gallery-next-steps">
-              <span class="next-label">Next from this batch:</span>
+              <span class="next-label">Inspect downstream:</span>
               <div class="quick">
-                <a class="btn-secondary" href="#overview">Verification &amp; Proof Charts</a>
-                <a class="btn-secondary" href="#data">Data Table &amp; Diffs</a>
-                <a class="btn-secondary" href="#models">Run AI Models</a>
-                <a class="btn-secondary" href="#export">Export Files</a>
+                <a class="btn-secondary" href="#overview">Verification Charts</a>
+                <a class="btn-secondary" href="#data">39-Col Data Lab</a>
+                <a class="btn-secondary" href="#models">Score with AI Models</a>
+                <a class="btn-secondary" href="#export">Download Pack</a>
               </div>
             </div>
           </div>
 
+          <!-- 4 Concrete Products Churned Out by This Batch -->
+          <section class="product-shelf" id="product-shelf" aria-label="Factory deliverables for this batch"></section>
+
           <div class="gallery-toolbar" id="gallery-toolbar">
             <div class="toolbar-group">
-              <span class="toolbar-label">Image layer</span>
+              <span class="toolbar-label">All cards layer</span>
               <div class="view-toggle" role="radiogroup" aria-label="Image layer shown on every task card">
                 <label><input type="radio" name="view" value="camera" checked><span>Camera (Room + Wrist)</span></label>
                 <label><input type="radio" name="view" value="blueprint"><span>2D Blueprint</span></label>
@@ -295,7 +348,7 @@
               <span class="toolbar-label">Layout</span>
               <div class="filter-pills" id="layout-toggle" role="group" aria-label="Gallery layout">
                 <button type="button" class="pill-btn is-on" data-layout="triplets">By Triplet</button>
-                <button type="button" class="pill-btn" data-layout="grid">All Images Grid</button>
+                <button type="button" class="pill-btn" data-layout="grid">All Products Grid</button>
               </div>
             </div>
           </div>

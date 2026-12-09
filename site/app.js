@@ -171,20 +171,34 @@
   document.addEventListener("pl3d:building", () => {
     body.dataset.running = "";
     if (batches.open) batches.close();
+    const qcBtn = $("qc-go");
+    if (qcBtn) { qcBtn.disabled = true; qcBtn.textContent = "Churning…"; }
     window.scrollTo({ top: 0 });
   });
 
   // factory.js disables the Build button while it works; when it is enabled again the build is over.
   new MutationObserver(() => {
-    if (!$("generate").disabled) delete body.dataset.running;
+    if (!$("generate").disabled) {
+      delete body.dataset.running;
+      const qcBtn = $("qc-go");
+      if (qcBtn) { qcBtn.disabled = false; qcBtn.textContent = "Churn New Batch"; }
+    }
   }).observe($("generate"), { attributes: true, attributeFilter: ["disabled"] });
 
-  // The moment ANY batch is ready (newly built or opened), land directly on Images & Tasks!
+  // The moment ANY batch is ready (newly built or opened), land directly on Factory Floor (unless user explicitly asked for another hash on initial load).
+  let initialBatchLoaded = false;
   document.addEventListener("pl3d:batch", (e) => {
     const batch = e.detail;
     body.dataset.hasBatch = "";
     $("switcher-label").textContent = batch.title;
     document.querySelector('[data-count="puzzles"]').textContent = String(batch.cases.length);
+    const currentHash = location.hash.replace("#", "");
+    if (!initialBatchLoaded && PAGES.includes(currentHash) && currentHash !== "build") {
+      initialBatchLoaded = true;
+      route();
+      return;
+    }
+    initialBatchLoaded = true;
     go("puzzles");
   });
 

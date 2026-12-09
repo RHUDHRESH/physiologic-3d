@@ -326,9 +326,9 @@ async function loadReference() {
       id: c.case_id, variant: c.variant, question: c.question, choices: c.choices, answer: c.answer_text,
       camera: `evidence/${c.images.camera}`, blueprint: `evidence/${c.images.blueprint}`,
       sensorUrls: {
-        depth: `evidence/datalab/cases/${c.case_id}/exo_depth.webp`,
-        segmentation: `evidence/datalab/cases/${c.case_id}/exo_seg.webp`,
-        checker: `evidence/datalab/cases/${c.case_id}/exo_checker.webp`,
+        depth: `evidence/datalab/cases/${c.case_id}/exo-depth.webp`,
+        segmentation: `evidence/datalab/cases/${c.case_id}/exo-segmentation.webp`,
+        checker: `evidence/datalab/cases/${c.case_id}/exo-checker.webp`,
       },
       measurements: {
         visible_pixels: c.telemetry?.visible_pixels || {},
@@ -797,12 +797,13 @@ function answerBadge(answer, c) {
 }
 
 const LAYER_META = {
-  camera: { badge: "Room + Wrist RGB", sensor: false },
-  blueprint: { badge: "2D Blueprint", sensor: false },
-  depth: { badge: "Axial Depth Map", sensor: true },
-  segmentation: { badge: "Object Segmentation", sensor: true },
-  checker: { badge: "3D Sphere-Fit Check", sensor: true },
+  camera: { short: "RGB", badge: "Room + Wrist RGB", sensor: false },
+  blueprint: { short: "Blueprint", badge: "2D Blueprint", sensor: false },
+  depth: { short: "Depth", badge: "Axial Depth Map", sensor: true },
+  segmentation: { short: "Seg", badge: "Object Segmentation", sensor: true },
+  checker: { short: "3D Fit", badge: "3D Sphere-Fit Check", sensor: true },
 };
+const LAYER_KEYS = ["camera", "blueprint", "depth", "segmentation", "checker"];
 
 function imageFor(c, layer) {
   if (layer === "blueprint") return c.blueprint || c.camera;
@@ -821,6 +822,14 @@ function currentView() {
   return document.querySelector('input[name="view"]:checked')?.value || "camera";
 }
 
+function setGlobalLayer(layer) {
+  const radio = document.querySelector(`input[name="view"][value="${layer}"]`);
+  if (radio) {
+    radio.checked = true;
+    if (state.current) renderGroups(state.current);
+  }
+}
+
 function colorDot(name) {
   const rgb = OBJECTS.balls[name] || OBJECTS.pillars[name] || [0.5, 0.5, 0.5];
   return el("i", { class: "tiny-dot", style: `background:${toHex(rgb)}`, "aria-hidden": "true" });
@@ -828,10 +837,46 @@ function colorDot(name) {
 
 function tile(c) {
   const v = VARIANTS[c.variant] || { label: c.variant, sub: "" };
-  const layer = currentView();
-  const lmeta = LAYER_META[layer] || LAYER_META.camera;
-  const avail = hasSensorLayer(c, layer);
-  const imgSrc = imageFor(c, layer);
+  const initialLayer = currentView();
+
+  const imgEl = el("img", { src: imageFor(c, initialLayer), alt: `${v.label} ${c.id}`, loading: "lazy", decoding: "async" });
+  const badgeEl = el("span", { class: "layer-badge" });
+  const camFramesEl = el("span", { class: "cam-frames", "aria-hidden": "true" }, [
+    el("span", { text: "ROOM CAM" }),
+    el("span", { text: "WRIST CAM" }),
+  ]);
+  const mediaBtn = el("button", {
+    type: "button",
+    class: "task-card-media",
+    onclick: () => openTask(c),
+    "aria-label": `Inspect ${c.id}, ${v.label}, answer ${c.answer}`,
+  }, [imgEl, badgeEl, camFramesEl]);
+
+  const cardTabBtns = [];
+  function applyCardLayer(layer) {
+    const lmeta = LAYER_META[layer] || LAYER_META.camera;
+    const avail = hasSensorLayer(c, layer);
+    imgEl.src = imageFor(c, layer);
+    imgEl.alt = `${v.label} ${c.id} (${lmeta.badge})`;
+    badgeEl.textContent = avail ? lmeta.badge : `${lmeta.badge} (RGB fallback)`;
+    mediaBtn.classList.toggle("is-sensor", Boolean(lmeta.sensor && avail));
+    camFramesEl.hidden = layer !== "camera";
+    cardTabBtns.forEach((b) => b.classList.toggle("is-on", b.dataset.layer === layer));
+  }
+
+  for (const key of LAYER_KEYS) {
+    const avail = hasSensorLayer(c, key);
+    if (!avail) continue;
+    const btn = el("button", {
+      type: "button",
+      class: "card-layer-btn",
+      "data-layer": key,
+      text: LAYER_META[key].short,
+      onclick: (ev) => { ev.stopPropagation(); applyCardLayer(key); },
+    });
+    cardTabBtns.push(btn);
+  }
+  applyCardLayer(initialLayer);
 
   const m = c.measurements || {};
   const vp = m.visible_pixels || {};
@@ -856,6 +901,8 @@ function tile(c) {
     ? `A ${fmt(vp.wrist?.A ?? vp.exo?.A)} · B ${fmt(vp.wrist?.B ?? vp.exo?.B)} px`
     : "Verified";
   const yawText = p?.wrist_azimuth_deg != null ? `${fmt(p.wrist_azimuth_deg, 0)}°` : (c.seed != null ? `Seed ${c.seed}` : "—");
+  const optErrs = m.optical_fit_error_mm ? Object.values(m.optical_fit_error_mm).filter((x) => typeof x === "number") : [];
+  const optText = optErrs.length ? `${fmt(Math.max(...optErrs), 3)} mm fit` : null;
 
   const chips = [
     el("div", { class: "param-chip" }, [el("span", { text: "Skill · Tier" }), el("b", { text: `${skillShort}${tierVal ? ` · T${tierVal}` : ""}` })]),
@@ -863,19 +910,14 @@ function tile(c) {
     el("div", { class: "param-chip" }, [el("span", { text: `Balls (${radiusMm} mm)` }), el("b", {}, [colorDot(ballA), `${ballA} / `, colorDot(ballB), ballB])]),
     el("div", { class: "param-chip" }, [el("span", { text: "Stands (A/B)" }), el("b", { text: standsText })]),
     el("div", { class: "param-chip" }, [el("span", { text: "Visible pixels" }), el("b", { text: pixText })]),
-    el("div", { class: "param-chip" }, [el("span", { text: p?.wrist_azimuth_deg != null ? "Wrist yaw · Seed" : "Scene seed" }), el("b", { text: p?.wrist_azimuth_deg != null ? `${yawText}${c.seed != null ? ` · #${c.seed}` : ""}` : (c.seed != null ? `#${c.seed}` : "—") })]),
+    el("div", { class: "param-chip" }, [el("span", { text: optText ? "Optical fit · Yaw" : "Wrist yaw · Seed" }), el("b", { text: optText ? `${optText} · ${yawText}` : `${yawText}${c.seed != null ? ` · #${c.seed}` : ""}` })]),
   ];
 
+  const artifacts = ["RGB ×2", "Blueprint", ...(hasSensorLayer(c, "depth") ? ["Depth", "Seg", "3D Fit"] : []), "JSONL", "Harbor"];
+
   return el("article", { class: "task-card" }, [
-    el("button", {
-      type: "button",
-      class: `task-card-media${lmeta.sensor && avail ? " is-sensor" : ""}`,
-      onclick: () => openTask(c),
-      "aria-label": `Inspect ${c.id}, ${v.label}, answer ${c.answer}`,
-    }, [
-      el("img", { src: imgSrc, alt: `${v.label} ${c.id} (${lmeta.badge})`, loading: "lazy", decoding: "async" }),
-      el("span", { class: "layer-badge", text: avail ? lmeta.badge : `${lmeta.badge} (fallback RGB)` }),
-    ]),
+    mediaBtn,
+    el("div", { class: "card-layer-strip", role: "group", "aria-label": `Switch rendered layer for ${c.id}` }, cardTabBtns),
     el("div", { class: "task-card-body" }, [
       el("div", { class: "task-card-top" }, [
         el("div", { class: "task-card-meta" }, [
@@ -886,6 +928,7 @@ function tile(c) {
       ]),
       el("p", { class: "task-card-q", text: c.question }),
       el("div", { class: "param-chips" }, chips),
+      el("div", { class: "artifact-tags", "aria-label": "Artifacts generated for this task" }, artifacts.map((a) => el("span", { text: a }))),
       el("div", { class: "task-card-actions" }, [
         el("button", { type: "button", class: "btn-secondary", text: "Inspect all views", onclick: () => openTask(c) }),
         el("button", { type: "button", class: "btn-quiet", text: "Ask AI model", onclick: () => openTask(c, true) }),
@@ -896,6 +939,50 @@ function tile(c) {
 
 const ORDER = { base: 0, critical_flip: 1, nuisance_keep: 2 };
 
+function renderProductShelf(batch) {
+  const shelf = $("product-shelf");
+  if (!shelf) return;
+  const n = batch.cases.length;
+  const hasSensors = batch.cases.some((c) => hasSensorLayer(c, "depth"));
+  const g = sumGates(batch.gates);
+  const items = [
+    {
+      num: "01",
+      title: "Multi-View Visual Tasks",
+      stat: `${fmt(n)} tasks · ${fmt(n * 2)} renders`,
+      detail: "Paired Room + Wrist 3D camera views, 2D orthographic blueprints, locked questions, and verified answers.",
+      action: el("button", { type: "button", class: "shelf-btn", text: "Toggle RGB / Blueprint", onclick: () => setGlobalLayer(currentView() === "blueprint" ? "camera" : "blueprint") }),
+    },
+    {
+      num: "02",
+      title: "Optical Sensor Tensors",
+      stat: hasSensors ? `${fmt(n * 6)} sensor & fit maps` : "Verified depth checks",
+      detail: "Axial metric depth, integer object segmentation masks, and independent G2 3D sphere-fit overlays.",
+      action: el("button", { type: "button", class: "shelf-btn", text: hasSensors ? "Show Depth Maps Now" : "Open Data Lab", onclick: () => (hasSensors ? setGlobalLayer("depth") : window.PL3D_NAV?.go("data")) }),
+    },
+    {
+      num: "03",
+      title: "Verified Eval & Training Packs",
+      stat: `5 artifacts · ${fmt(g.pass)} checks`,
+      detail: "Leak-checked test JSONL, separate answer key, full training JSONL, Harbor .zip tasks, and SHA-256 manifest.",
+      action: el("a", { class: "shelf-btn", href: "#export", text: "Download Pack →" }),
+    },
+    {
+      num: "04",
+      title: "Live Frontier VLM Diagnostics",
+      stat: batch.kind === "reference" ? "7 live models · 1,128 traces" : "7 live models ready",
+      detail: "Score Claude 4.5/4.6/5.5 & Vertex AI Gemini 3 directly on these newly rendered tasks (Camera, Blueprint, or Blind).",
+      action: el("a", { class: "shelf-btn", href: "#models", text: "Score Batch Live →" }),
+    },
+  ];
+  shelf.replaceChildren(...items.map((it) => el("div", { class: "shelf-card" }, [
+    el("div", { class: "shelf-top" }, [el("span", { class: "shelf-num", text: it.num }), el("span", { class: "shelf-stat", text: it.stat })]),
+    el("strong", { text: it.title }),
+    el("p", { text: it.detail }),
+    it.action,
+  ])));
+}
+
 function renderGalleryHeader(batch) {
   const g = sumGates(batch.gates);
   const n = batch.cases.length;
@@ -905,12 +992,12 @@ function renderGalleryHeader(batch) {
 
   if ($("gallery-kicker")) {
     $("gallery-kicker").textContent = batch.kind === "live"
-      ? `Live MuJoCo Batch · Seed ${batch.recipe.seed}`
-      : "Verified Reference Batch · Seed 42";
+      ? `LIVE CHURNED BATCH · SEED ${batch.recipe.seed} · ${batch.wall ? batch.wall.toFixed(1) + " s" : "VERIFIED"}`
+      : "VERIFIED FACTORY OUTPUT · SEED 42 REFERENCE";
   }
-  if ($("puzzles-title")) $("puzzles-title").textContent = `${batch.title} — ${n} Visual Tasks`;
+  if ($("puzzles-title")) $("puzzles-title").textContent = `${batch.title} — ${n} Churned-Out Visual Products`;
   if ($("gallery-summary-line")) {
-    $("gallery-summary-line").textContent = `Showing every generated image, question, verified answer, and 3D scene parameter. Switch image layers above (Camera, Blueprint, Depth, Object Seg, 3D Fit) or click any card to inspect or query a frontier AI model.`;
+    $("gallery-summary-line").textContent = "Every card below is a verified visual task artifact produced by MuJoCo physics and independent optical depth verification. Flip any card between RGB, Blueprint, Depth, Segmentation, and 3D Fit — or churn a fresh seed in the bar above.";
   }
   if ($("gallery-facts")) {
     const facts = [
@@ -923,6 +1010,7 @@ function renderGalleryHeader(batch) {
     if (batch.wall) facts.push(["Build time", `${batch.wall.toFixed(1)} s`]);
     $("gallery-facts").replaceChildren(...facts.map(([k, val, cls]) => el("div", {}, [el("dt", { text: k }), el("dd", { class: cls || null, text: val })])));
   }
+  renderProductShelf(batch);
 }
 
 function renderGroups(batch) {
@@ -1645,9 +1733,40 @@ function init() {
   }));
   document.querySelectorAll(".media-tabs button").forEach((b) => b.addEventListener("click", () => setMedia(b.dataset.media)));
   $("task-dialog").addEventListener("click", (e) => { if (e.target === $("task-dialog")) $("task-dialog").close(); });
+  // Quick-Churn bar right on the Factory Floor
+  $("qc-random")?.addEventListener("click", () => {
+    $("qc-seed").value = String(Math.floor(Math.random() * 1_000_000));
+  });
+  $("quick-churn-form")?.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const seed = Number($("qc-seed").value);
+    if (!Number.isInteger(seed) || seed < 0 || seed > 999999) {
+      toast("Seed must be a whole number between 0 and 999,999");
+      $("qc-seed").focus();
+      return;
+    }
+    const skillVal = $("qc-skill").value;
+    const recipe = normalizeRecipe({
+      seed,
+      triplets: Number($("qc-triplets").value) || 2,
+      routes: skillVal === "both" ? ROUTE_IDS.slice() : [skillVal],
+      tier: null,
+      occluded: null,
+      objects: $("qc-objects").value === "varied" ? "varied" : null,
+      audit: $("qc-audit").checked,
+    });
+    fillForm(recipe);
+    build(recipe);
+  });
+
   initTooltips();
   checkEngine();
   loadModels();
+  // Auto-load the verified Seed-42 Factory Output immediately so visual products are on screen at 0.0s!
+  const initHash = location.hash.replace("#", "");
+  if (initHash !== "build" && initHash !== "scale") {
+    openReference();
+  }
 }
 
 // Shared surface for the feature modules in site/modules/. They read from it and never mutate state.
