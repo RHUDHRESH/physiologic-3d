@@ -6,13 +6,16 @@
 
 **Innodata AI Hackathon 2026 | Track 2: Visual Task Factory | *Beyond the Caption* for Physical AI**
 
-[![Open In Colab](https://img.shields.io/badge/Open_in_Colab-Zero--Docker_Live_Demo-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)
-[![Live Factory](https://img.shields.io/badge/Live_Web_Demo-Visual_Task_Factory-0284C7?style=for-the-badge)](https://rhudhresh.github.io/physiologic-3d/)
-[![Interactive Pitch Deck](https://img.shields.io/badge/Live_Pitch_Deck-10_Interactive_Slides-0EA5E9?style=for-the-badge)](https://rhudhresh.github.io/physiologic-3d/deck.html)
+[![Live Production App](https://img.shields.io/badge/Live_App-Vercel_%2B_Cloud_Run_MuJoCo-0284C7?style=for-the-badge&logo=vercel&logoColor=white)](https://physiologic-3d.vercel.app)
+[![Interactive Pitch Deck](https://img.shields.io/badge/Live_Pitch_Deck-10_Interactive_Slides-0EA5E9?style=for-the-badge)](https://physiologic-3d.vercel.app/deck)
+[![Live Export API](https://img.shields.io/badge/Live_Export_API-JSONL_%7C_Harbor_%7C_Summary-0F766E?style=for-the-badge)](https://physiologic-3d.vercel.app/api/export?format=summary)
+[![Open In Colab](https://img.shields.io/badge/Open_in_Colab-Zero--Docker_Proof_Lab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)
 [![CI Verification](https://img.shields.io/github/actions/workflow/status/RHUDHRESH/physiologic-3d/ci.yml?style=for-the-badge&label=CI%20Proof%20%26%20Tests)](https://github.com/RHUDHRESH/physiologic-3d/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-15803D?style=for-the-badge)](LICENSE)
 
-[See the Demo](#see-the-live-demo) · [How It Works (4 Pictures)](#the-core-test-revise-preserve-or-abstain) · [Zero-Randomness Proof](#deterministic-engineering-and-testing-0-ai-generated) · [Our Evaluations](#our-evaluations-what-we-tested-and-what-we-caught) · [Innodata Rubric](#innodata-judging-rubric-alignment-100-mapped) · [Run in Colab](#run-it-yourself-zero-docker-google-colab) · [Files](#repository-structure-and-documentation)
+> **120 verified seeds · 2,200 puzzles · 68,640/68,640 checks passed · 480/480 planted mistakes killed · 1,128 CircularEval model traces · Live Cloud Run MuJoCo + 7 Frontier Models**
+
+[Live App](https://physiologic-3d.vercel.app) · [The Factory in Pictures](#the-factory-in-pictures) · [Data Lab](#the-data-lab-every-picture-every-number-and-the-seed-behind-them) · [How It Works](#the-core-test-revise-preserve-or-abstain) · [Zero-Randomness Proof](#deterministic-engineering-and-testing-0-ai-generated) · [Frontier & Open-Model Evals](#our-evaluations-what-we-tested-and-what-we-caught) · [Innodata Rubric](#innodata-judging-rubric-alignment-100-mapped) · [Run in Colab](#run-it-yourself-zero-docker-google-colab) · [Files](#repository-structure-and-documentation)
 
 </div>
 
@@ -91,14 +94,17 @@ Under every batch, the site has a **Data Lab** with four tabs. It works on the e
 
 ```python
 import pandas as pd
-df = pd.read_csv("https://<your-deployment>/evidence/datalab/table.csv")   # 40 rows x 39 columns
+df = pd.read_csv("https://physiologic-3d.vercel.app/evidence/datalab/table.csv")   # 40 rows x 39 columns
 df.groupby("variant")["margin_mm"].describe()
 ```
 
 ```bash
-# Live engine: add include_sensors to get depth, object and checker previews plus exact pixel-change counts
-curl -s https://<your-deployment>/api/mujoco -H 'content-type: application/json' \
-  -d '{"action":"factory","seed":42,"triplets":4,"audit":false,"include_images":true,"include_sensors":true}' -o batch.json
+# Live Cloud Run MuJoCo engine via keyless Vercel OIDC: add include_sensors for depth, seg, checker overlays & pixel diffs
+curl -s https://physiologic-3d.vercel.app/api/mujoco -H 'content-type: application/json' \
+  -d '{"action":"factory","seed":42,"triplets":2,"audit":false,"include_images":true,"include_sensors":true,"objects":"varied"}' -o batch.json
+
+# Enterprise Export API: download verified JSONL, Harbor task bundles, or SHA-256 summary directly
+curl -s "https://physiologic-3d.vercel.app/api/export?format=jsonl&triplets=2" | head -n 1
 ```
 
 The page also includes a numpy snippet that re-measures a ball from the raw `depth.npy` and `seg_id.npy`. It finds 2,499 pixels and a centre at (115.7, 15.0, 256.8) mm with a radius of 31.8 mm. The checker gives the same centre, and physics gives (115.7, 14.9, 256.7) mm.
@@ -126,7 +132,10 @@ Vision-Language Models (VLMs), Vision-Language-Action (VLA) policies, and World 
 
 ## See the Live Demo
 
-Try it right now with zero installs via the **[Live Visual Task Factory](https://rhudhresh.github.io/physiologic-3d/)** (the 5-Chapter Judge Showcase and Beat-the-VLM Quiz are served by `demo/server.py` at `/showcase`), step through our **[Live 10-Slide Interactive Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**, or launch the **[1-Click Google Colab Live Proof Lab](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** to generate new seeds and run the 20/20 corruption audit live.
+Try the full production stack right now with zero installs:
+- **[Live Production Visual Task Factory (`physiologic-3d.vercel.app`)](https://physiologic-3d.vercel.app)**: 6-page sidebar workspace (**Overview · Puzzles · Data Lab · Models · Scale · Export**) backed by a private **Google Cloud Run MuJoCo physics engine** authenticated via keyless **Vercel OIDC Workload Identity Federation**, plus **7 live frontier models** on *"Ask model"* across Anthropic Claude (`claude-sonnet-4-6`, `claude-haiku-4-5`, `claude-opus-4-6`, `claude-sonnet-5-5`, `claude-haiku-5-5`) and Google Vertex AI Gemini 3 (`gemini-3-flash-preview`, `gemini-3.1-pro-preview`).
+- **[Live 10-Slide Interactive Pitch Deck](https://physiologic-3d.vercel.app/deck)** & **[Live Enterprise Export API](https://physiologic-3d.vercel.app/api/export?format=summary)** (`?format=jsonl|harbor|summary`).
+- **[Static GitHub Pages Mirror](https://rhudhresh.github.io/physiologic-3d/)** & **[1-Click Google Colab Live Proof Lab](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** (local FastAPI `demo/server.py` also serves the 5-Chapter Judge Showcase at `/showcase`).
 
 ### Interactive Geometry Proof Lab (`demo/server.py` → `/`)
 Type any seed to synthesize a fresh counterfactual triplet and occluded case on the fly, toggle **Exocentric/Wrist 3D views** against **2D Plan/Elevation Blueprints**, inspect the **independent depth and segmentation measurements**, and click **Run corruption audit** to watch all 20 verifier self-tests execute live.
@@ -222,21 +231,27 @@ This 3-panel summary shows **how** we evaluate models and **why** pooled accurac
 </p>
 </details>
 
-### C. Two-Model Counterfactual Proof Pilot (`CircularEval` · 4 Cyclic Option Rotations · 84 Requests Each)
-Catching that majority collapse drove us to evaluate both **Qwen2.5-VL-3B-Instruct** (NF4) and **SmolVLM2-2.2B** (BF16) under strict JSON contracts, post-fence sensitivity, and **4-way cyclic option rotations (`CircularEval`)** across 3D Camera, 2D Blueprint, and Question-Only inputs. Neither model solved a single scene consistently across all four option rotations (`0/7`), exposing both schema fragility and placement bias:
+### C. Four-Model Frontier-to-Edge Counterfactual Evaluation (`CircularEval` · 1,128 Live Requests)
+Catching that majority collapse drove us to evaluate **four real VLMs spanning frontier cloud models to edge open weights** under strict JSON contracts, post-fence normalization, and **4-way cyclic option rotations (`CircularEval`)** across **3D Camera**, **2D Blueprint**, and **Question-Only (Blind)** inputs — **480 live calls each** on the full 40-case Seed-42 pack for **Claude Sonnet 4.6** and **Claude Haiku 4.5**, alongside **84-call** edge pilots for **Qwen2.5-VL-3B-Instruct** (NF4) and **SmolVLM2-2.2B-Instruct** (BF16).
+
+The headline finding is stark: **even frontier Claude Sonnet 4.6** achieves `100%` strict JSON compliance (`160/160`), `77.5%` visual accuracy (`124/160`, `+32.5 pp` above its blind baseline), and `100%` occluded abstention (`16/16`), yet **only `62.5%` (`25/40`) survive all 4 option rotations**, **only `47.5%` (`19/40`) revise when physics flips**, and **only `33.3%` (`16/48`) solve all three versions of a counterfactual triplet consistently**. **Claude Haiku 4.5** drops to `15.0%` 4-rotation visual consistency (`6/40`) and hallucinates on `14/16` occluded puzzles (`12.5%` abstention), while the edge models score `0/7` on 4-rotation consistency. Full interactive breakdowns across 25+ charts live in the **[Models tab](https://physiologic-3d.vercel.app)** and [`results/frontier_claude_sonnet46_40case/`](results/frontier_claude_sonnet46_40case/).
+
+| Model | Scope (Calls) | Modality | Strict JSON | Post-Fence Accuracy | All 4 Rotations | Full Triplet | Flip on Flip | Occluded Abstain |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Claude Sonnet 4.6** | 40 cases (480) | Camera Views | 160 / 160 | **124 / 160 (77.5%)** | **25 / 40 (62.5%)** | **16 / 48 (33.3%)** | 19 / 40 (47.5%) | **16 / 16 (100%)** |
+| **Claude Sonnet 4.6** | 40 cases (480) | 2D Blueprint | 160 / 160 | 116 / 160 (72.5%) | 28 / 40 (70.0%) | 22 / 48 (45.8%) | 22 / 30 (73.3%) | 16 / 16 (100%) |
+| **Claude Sonnet 4.6** | 40 cases (480) | Question-Only | 160 / 160 | 72 / 160 (45.0%) | 9 / 40 (22.5%) | 0 / 48 (0.0%) | 0 / 24 (0.0%) | 0 / 16 (0.0%) |
+| **Claude Haiku 4.5** | 40 cases (480) | Camera Views | 0 / 160 *(fenced)* | 92 / 160 (57.5%) | 6 / 40 (15.0%) | 12 / 48 (25.0%) | 15 / 30 (50.0%) | 2 / 16 (12.5%) |
+| **Claude Haiku 4.5** | 40 cases (480) | 2D Blueprint | 0 / 160 *(fenced)* | 76 / 160 (47.5%) | 16 / 40 (40.0%) | 10 / 48 (20.8%) | 10 / 18 (55.6%) | 0 / 16 (0.0%) |
+| **Claude Haiku 4.5** | 40 cases (480) | Question-Only | 0 / 160 *(fenced)* | 16 / 160 (10.0%) | 4 / 40 (10.0%) | 0 / 48 (0.0%) | 0 / 0 (—) | 16 / 16 (100%) |
+| **Qwen2.5-VL-3B-Instruct** *(NF4)* | 7 cases (84) | Camera Views | 0 / 28 *(fenced)* | 12 / 28 (42.9%) | **0 / 7 (0.0%)** | 1 / 8 (12.5%) | 1 / 4 (25.0%) | 1 / 4 (25.0%) |
+| **Qwen2.5-VL-3B-Instruct** *(NF4)* | 7 cases (84) | 2D Blueprint | 0 / 28 *(fenced)* | 13 / 28 (46.4%) | **0 / 7 (0.0%)** | 2 / 8 (25.0%) | 2 / 4 (50.0%) | 1 / 4 (25.0%) |
+| **Qwen2.5-VL-3B-Instruct** *(NF4)* | 7 cases (84) | Question-Only | 0 / 28 *(fenced)* | 11 / 28 (39.3%) | **0 / 7 (0.0%)** | 0 / 8 (0.0%) | 0 / 4 (0.0%) | 2 / 4 (50.0%) |
+| **SmolVLM2-2.2B** *(BF16)* | 7 cases (84) | Camera / BP / Blind | 0 / 28 · 1 / 28 · 0 / 28 | 0 / 28 *(unreadable)* | **0 / 7 (0.0%)** | 0 / 8 (0.0%) | 0 / 0 (—) | 0 / 4 (0.0%) |
 
 <p align="center">
-  <img src="figures/circulareval_diagnostic_dashboard.png" alt="Two-Model Counterfactual Proof Pilot CircularEval Diagnostic Dashboard comparing Qwen2.5-VL-3B-Instruct and SmolVLM2-2.2B across Strict JSON Validity, Post-Fence Validity, Post-Fence Accuracy, and 0/7 All-4-Rotations Consistency" width="94%">
+  <img src="figures/circulareval_diagnostic_dashboard.png" alt="Edge-Model Counterfactual Proof Pilot CircularEval Diagnostic Dashboard comparing Qwen2.5-VL-3B-Instruct and SmolVLM2-2.2B across Strict JSON Validity, Post-Fence Validity, Post-Fence Accuracy, and 0/7 All-4-Rotations Consistency" width="94%">
 </p>
-
-| Model (Precision) | Modality | Strict JSON Valid | Post-Fence Valid | Post-Fence Accuracy | All 4 Option Rotations Correct |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Qwen2.5-VL-3B-Instruct** *(4-bit NF4)* | Camera Views | 0 / 28 | 28 / 28 | 12 / 28 *(42.9%)* | **0 / 7** |
-| **Qwen2.5-VL-3B-Instruct** *(4-bit NF4)* | 2D Blueprint | 0 / 28 | 28 / 28 | 13 / 28 *(46.4%)* | **0 / 7** |
-| **Qwen2.5-VL-3B-Instruct** *(4-bit NF4)* | Question-Only | 0 / 28 | 28 / 28 | 11 / 28 *(39.3%)* | **0 / 7** |
-| **SmolVLM2-2.2B** *(BF16)* | Camera Views | 0 / 28 | 0 / 28 | 0 / 28 *(0.0%)* | **0 / 7** |
-| **SmolVLM2-2.2B** *(BF16)* | 2D Blueprint | 1 / 28 | 1 / 28 | 0 / 28 *(0.0%)* | **0 / 7** |
-| **SmolVLM2-2.2B** *(BF16)* | Question-Only | 0 / 28 | 0 / 28 | 0 / 28 *(0.0%)* | **0 / 7** |
 
 ### D. Four-Pillar Physical AI Scene Diversity & Rejection Funnel
 Across **Exo-to-Ego Wrist Frame** (`P1`), **Counterfactual Stack Contact Dynamics** (`P2`), **Grasp Affordance & Clearance** (`P3`), and **Rollout Failure & RLVR Recovery** (`P4`), every candidate scene passes strict visibility, collision, and separation filters (`500 / 613` eval attempts and `1,500 / 1,808` SFT attempts accepted):
@@ -262,7 +277,7 @@ Across **Exo-to-Ego Wrist Frame** (`P1`), **Counterfactual Stack Contact Dynamic
 | **2. Accuracy & Validation** | **25%** | **Integrity by construction via dual-route verification**: fresh MuJoCo replay at **2 ms & 1 ms** (`G1`, `6.8 µm` max delta, `196` checks) cross-checked against **independent 3D optical sphere back-projection** (`G2`, `0.074 mm` median / `0.103 mm` max across `144` fits, `624` checks, zero simulator poses), visibility (`G3`, `196`), separation margins (`G4`, `49.0 mm` min, `112`), triplet integrity (`G6`, `114`), and **20/20 corruptions killed** (`G7`). Four-pillar corpus passes **46/46** checks; recovery corpus passes **30/30**. | [`results/proof_gate_report.json`](results/proof_gate_report.json) · [`results/proof_mutation_report.json`](results/proof_mutation_report.json) · [`data/dataset_audit.json`](data/dataset_audit.json) · [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md) |
 | **3. Meaningful Variation** | **20%** | **3,540 audited rows** across locked minimal-pair `base` / `critical_flip` / `nuisance_keep` triplets (**3D frame chirality** & height), dual-world byte-identical **epistemic occlusion**, paired **3D Camera + 2D Blueprint** modalities, and a **2,000-scene 4-pillar × 5-tier** Physical AI corpus (TF-IDF prompt diversity `p99 = 0.7027 < 0.72`). | [`results/proof_seed42_release/manifest.json`](results/proof_seed42_release/manifest.json) · [`figures/render_verification_grid.png`](figures/render_verification_grid.png) · [`figures/validator_funnel.png`](figures/validator_funnel.png) |
 | **4. Originality & Engineering** | **15%** | **Independent 3D optical auditing** breaks circular self-grading and eliminates **2D pixel-grid approximation error**; **counterworld replay** certifies `CANNOT_DETERMINE` mathematically; **4-rotation `CircularEval`** exposes placement bias; **Stack Majority-Shortcut Auditing** catches hidden silent failures instead of inflating headline accuracy. | [`validator/sensor_geometry.py`](validator/sensor_geometry.py) · [`validator/mutation_audit.py`](validator/mutation_audit.py) · [`results/qwen3b_constrained/stack_shortcut_audit.json`](results/qwen3b_constrained/stack_shortcut_audit.json) |
-| **5. Practical Impact & Clarity** | **15%** | Closes the full **Physical AI / Embodied AI post-training lifecycle** (*eval → failure-mode analysis → targeted data mitigation → SFT/RLVR post-training → re-evaluation*) with `375` mm-precision signed recovery vectors + deterministic `recovery_reward.py`, plus a live 5-Chapter Showcase, Beat-the-VLM Quiz, and 10-Slide Web Pitch Deck. | [`PROOF_EDITION_REPORT.md`](PROOF_EDITION_REPORT.md) · [`SUBMISSION_REPORT.md`](SUBMISSION_REPORT.md) · [`docs/RECOVERY_CORPUS.md`](docs/RECOVERY_CORPUS.md) · [Live Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html) |
+| **5. Practical Impact & Clarity** | **15%** | Closes the full **Physical AI / Embodied AI post-training lifecycle** (*eval → failure-mode analysis → targeted data mitigation → SFT/RLVR post-training → re-evaluation*) with `375` mm-precision signed recovery vectors + deterministic `recovery_reward.py`, plus a live 5-Chapter Showcase, Beat-the-VLM Quiz, and 10-Slide Web Pitch Deck. | [`PROOF_EDITION_REPORT.md`](PROOF_EDITION_REPORT.md) · [`SUBMISSION_REPORT.md`](SUBMISSION_REPORT.md) · [`docs/RECOVERY_CORPUS.md`](docs/RECOVERY_CORPUS.md) · [Live Pitch Deck](https://physiologic-3d.vercel.app/deck) |
 
 ### How PhysioLogic-3D Compares Against Existing Visual Task Factories
 
@@ -290,9 +305,12 @@ No Docker, no local GPU, and no Linux OpenGL setup required.
    - **Cell 4**: Starts the **FastAPI Geometry Proof Lab + 5-Chapter Judge Showcase** with a public HTTPS URL (`https://<random>.trycloudflare.com/showcase` and `/`).
 3. *(Optional)* Set `LAUNCH_GRADIO_EXPLORER = True` in **Cell 5** to open the **Gradio 4-Pillar Explorer** (`share=True`).
 
-### Option 2: Live GPU VLM Inference & 4-Bit NF4 QLoRA (Colab T4 / L4 GPU)
-1. Click **[Open in Google Colab: GPU VLM Eval & QLoRA](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_GPU_VLM_Eval_and_QLoRA.ipynb)** and choose **Runtime → T4 GPU**.
-2. Set `RUN_VLM = True` (and `RUN_QLORA = True` to train) to run Qwen2.5-VL-3B evaluation, derivation QLoRA adaptation, and stack shortcut auditing on Colab GPU.
+### Option 2: Live GPU VLM Inference, RLVR & 4-Bit NF4 QLoRA (Colab T4 / L4 GPU)
+1. Click **[Open in Google Colab: GPU VLM Eval & QLoRA](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_GPU_VLM_Eval_and_QLoRA.ipynb)** and choose **Runtime → T4 / L4 GPU**.
+2. Set `RUN_VLM = True` (and `RUN_QLORA = True` to train) to run Qwen2.5-VL-3B evaluation, derivation QLoRA adaptation, RLVR recovery reward scoring, and stack shortcut auditing on Colab GPU.
+
+### Option 2B: Industrial Scale Factory Sweep (Colab A100 / Multi-Core CPU)
+1. Click **[Open in Google Colab: Industrial Factory Scale Sweep](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_A100_Industrial_Factory_Sweep.ipynb)** to reproduce multi-seed throughput, determinism, and 20/20 mutation sweeps at scale (matching our 120-seed / 2,200-puzzle / 68,640-check study in [`results/scale_study/`](results/scale_study/)).
 
 ### Option 3: One-Command Native Python CPU Replay (Linux / CI with OSMesa)
 ```bash
@@ -340,8 +358,8 @@ flowchart LR
     D2 --> E
     D3 --> E
 
-    E --> F["Certified Visual Task Factory & Closed-Loop Outputs<br/>Harbor 0.25.0 Pack · Live Proof Lab · RLVR Recovery Corpus (375 Vectors)"]
-    F --> G["Anti-Shortcut VLM / VLA / World Model Harness<br/>CircularEval (Placement Bias) · Grounding Gap (A-B) · Majority Audit · ECE"]
+    E --> F["Certified Visual Task Factory & Cloud Serving<br/>Vercel + Keyless OIDC → Private Cloud Run MuJoCo · Export API · Harbor 0.25.0 · RLVR (375 Vectors)"]
+    F --> G["Anti-Shortcut VLM / VLA / World Model Harness<br/>CircularEval (1,128 Traces) · 7 Live Frontier Models (Claude & Gemini 3) · Majority Audit · ECE"]
 ```
 
 ---
@@ -350,24 +368,32 @@ flowchart LR
 
 ```text
 .
+├── api/
+│   ├── mujoco.js                                       # Keyless Vercel OIDC → GCP WIF proxy to private Cloud Run MuJoCo engine
+│   ├── eval-claude.js                                  # Live server-side inference proxy for 7 frontier models (Claude + Vertex Gemini 3)
+│   └── export.js                                       # Live Enterprise Export API (?format=jsonl|harbor|summary)
+├── site/
+│   ├── index.html                                      # 6-page sidebar Visual Task Factory (Overview, Puzzles, Data, Models, Scale, Export)
+│   ├── app.js, factory.js & modules/                   # Modular UI: Data Lab, Model Insights, Scale Study, Angle Inspector & Exports
+│   ├── evidence/                                       # Precomputed Seed-42 pack, Data Lab (561 files), 120-seed Scale & Model Insights
+│   └── deck.html                                       # 10-Slide Interactive HTML Pitch Deck
 ├── notebooks/
 │   ├── Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb   # Zero-Docker Colab CPU live demo, 7-gate proof & 20/20 audit
-│   └── Colab_GPU_VLM_Eval_and_QLoRA.ipynb              # Colab T4/L4 GPU VLM evaluation, CircularEval & 4-bit NF4 QLoRA
-├── site/
-│   ├── index.html                                      # Live GitHub Pages Visual Task Factory (build, check, download batches)
-│   └── deck.html                                       # Live GitHub Pages 10-Slide Interactive HTML Pitch Deck
-├── proof/                      # Minimal-pair counterfactual triplet & dual-world occlusion MuJoCo generator + optical renderer
+│   ├── Colab_GPU_VLM_Eval_and_QLoRA.ipynb              # Colab T4/L4 GPU VLM evaluation, CircularEval, RLVR & 4-bit NF4 QLoRA
+│   └── Colab_A100_Industrial_Factory_Sweep.ipynb       # Multi-seed scale sweep, throughput & mutation verification notebook
+├── proof/                      # Counterfactual triplet & occlusion MuJoCo generator, varied objects & sensor view renderers
 ├── validator/                  # 7-gate independent verifier (G1-G7), depth sphere-fit back-projection & 20-mutant audit
 ├── generator/                  # 4-pillar Physical AI scene composer, MuJoCo physics verifier & Set-of-Mark renderer
-├── evaluator/                  # Paired ablation harness, CircularEval proof protocol, Qwen/SmolVLM & QLoRA scripts
-├── demo/                       # FastAPI Geometry Proof Lab + 5-Chapter Rubric Judge Showcase
+├── evaluator/                  # Paired ablation harness, CircularEval proof protocol, Frontier/Qwen/SmolVLM & QLoRA scripts
+├── scripts/                    # Data Lab builder, 120-seed scale study, model insights, answer scorer & HF Parquet exporter
+├── samples/seed42/             # Ready-to-use Seed-42 test set, answer key, HF Parquet splits & model score reports
+├── demo/                       # FastAPI Geometry Proof Lab + Cloud Run container backend (Dockerfile.demo, cloudbuild.demo.yaml)
 ├── judges/                     # Offline judge verifier CLI + Harbor 0.25.0 verified sample tasks & reports
-├── results/                    # Machine-readable gate, mutation, Colab, Harbor, CPU probe, Qwen3B & SmolVLM2 audit reports
-├── figures/                    # 300-DPI verification grids, sensor telemetry, heatmaps, forest plots & walkthrough GIF
-├── demo-review/                # Verified desktop & mobile screenshots of the live interactive demos
-├── docs/                       # Technical explanation, validation evidence, recovery corpus & deck outline
-├── tests/                      # Automated unit tests (run by CI on every push)
-├── app_gradio.py               # Interactive Gradio 4-Pillar Physical AI scene & prediction explorer
+├── results/                    # Gate, mutation, 120-seed scale study, Claude Sonnet 4.6 / Haiku 4.5, Qwen3B & SmolVLM2 reports
+├── figures/ & docs/screenshots/ # Tour GIF, 6-page factory screenshots, 300-DPI telemetry, heatmaps & forest plots
+├── docs/                       # Data Scientist Guide, Technical Explanation, Validation Evidence & Recovery Corpus
+├── tests/                      # Automated Python (pytest/unittest) & Node.js tests run by GitHub Actions CI
+├── vercel.json                 # Vercel production routing, caching & serverless function bundling
 ├── JUDGES_START_HERE.md        # Concise judge quickstart & verification checklist
 ├── PROOF_EDITION_REPORT.md     # Geometric Proof Edition technical report & scope bounds
 ├── SUBMISSION_REPORT.md        # Four-Pillar benchmark & Qwen2.5-VL-3B QLoRA technical report
@@ -375,9 +401,9 @@ flowchart LR
 └── CITATION.cff                # Structured academic citation metadata
 ```
 
+- **[Live Production App (`physiologic-3d.vercel.app`)](https://physiologic-3d.vercel.app)** · **[Interactive Pitch Deck](https://physiologic-3d.vercel.app/deck)** · **[Live Export API](https://physiologic-3d.vercel.app/api/export?format=summary)** · **[Static GitHub Pages Mirror](https://rhudhresh.github.io/physiologic-3d/)**
+- **[Data Scientist Guide (`docs/DATA_SCIENTIST_GUIDE.md`)](docs/DATA_SCIENTIST_GUIDE.md)**: Fields, parameter spec, scoring a model, and leakage-safe Hugging Face splits.
 - **[Judge Quickstart (`JUDGES_START_HERE.md`)](JUDGES_START_HERE.md)**: Zero-Docker Colab and native CPU replay, Harbor 0.25.0 verification, and evidence index.
 - **[Validation Evidence (`docs/VALIDATION_EVIDENCE.md`)](docs/VALIDATION_EVIDENCE.md)**: Exact assertion counts (`1,242` passed subchecks across `G1–G6`), depth sphere-fit formulation, and `20/20` mutation breakdown.
 - **[Technical Explanation (`docs/TECHNICAL_EXPLANATION.md`)](docs/TECHNICAL_EXPLANATION.md)**: Dual-route verification design and scope boundaries.
 - **[Proof Edition Report (`PROOF_EDITION_REPORT.md`)](PROOF_EDITION_REPORT.md)** & **[Four-Pillar Report (`SUBMISSION_REPORT.md`)](SUBMISSION_REPORT.md)**: Full empirical findings, paired bootstrap intervals, and experimental limits.
-- **[Live Visual Task Factory](https://rhudhresh.github.io/physiologic-3d/)** & **[Live 10-Slide Interactive Pitch Deck](https://rhudhresh.github.io/physiologic-3d/deck.html)**: Zero-install factory and slides.
-- **[Data Scientist Guide (`docs/DATA_SCIENTIST_GUIDE.md`)](docs/DATA_SCIENTIST_GUIDE.md)**: Fields, parameter spec, scoring a model and leakage-safe splits.

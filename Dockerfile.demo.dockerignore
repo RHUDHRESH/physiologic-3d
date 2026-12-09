@@ -5,8 +5,10 @@
 !generator/som_renderer.py
 !proof/
 !proof/generate.py
+!proof/objects.py
 !proof/optical.py
 !proof/scenes.py
+!proof/sensor_views.py
 !validator/
 !validator/gates.py
 !validator/mutation_audit.py

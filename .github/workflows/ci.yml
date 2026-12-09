@@ -34,10 +34,15 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements-colab-demo.txt
+          python -m pip install -r requirements-colab-demo.txt pytest httpx
 
-      - name: Run automated unit test suite
-        run: python -m unittest discover -s tests -v
+      - name: Run automated Python test suite
+        run: python -m pytest -v tests
+
+      - name: Run automated JS proxy & export tests
+        run: |
+          node --test tests/mujoco_proxy.test.js
+          node tests/test_exports_js.mjs
 
       - name: Run live proof generation, 7-gate verifier & 20/20 mutation audit
         run: python -m judges.run_offline_check --seed 42 --triplets 2 --output /tmp/ci_proof_check

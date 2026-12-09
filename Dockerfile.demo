@@ -15,7 +15,7 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: -r demo/requirement
 
 FROM runtime AS demo
 COPY generator/physics_verifier.py generator/scene_composer.py generator/som_renderer.py /app/generator/
-COPY proof/generate.py proof/optical.py proof/scenes.py /app/proof/
+COPY proof/generate.py proof/objects.py proof/optical.py proof/scenes.py proof/sensor_views.py /app/proof/
 COPY validator/gates.py validator/mutation_audit.py validator/sanity_checks.py validator/sensor_geometry.py /app/validator/
 COPY demo/server.py /app/demo/server.py
 COPY demo/static/ /app/demo/static/
