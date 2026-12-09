@@ -15,7 +15,7 @@
       "includeFiles": "site/evidence/workspace.json"
     },
     "api/mujoco.js": {
-      "maxDuration": 60
+      "maxDuration": 120
     }
   },
   "headers": [

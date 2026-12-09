@@ -637,5 +637,5 @@
     if (evidence !== null) render();
     else load().then(render);
   });
-  document.addEventListener("DOMContentLoaded", () => { load(); });
+  document.addEventListener("DOMContentLoaded", () => { load().then(render); });
 })();

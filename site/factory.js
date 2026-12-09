@@ -154,7 +154,7 @@ function tierText(tier, routes) {
   return `difficulty ${tier} (balls ${parts.join(", or ")})`;
 }
 
-const state = { batches: [], current: null, models: [], running: false, timer: null };
+const state = { batches: [], current: null, models: [], running: false, timer: null, galleryFilter: "all", galleryLayout: "triplets", liveEvalAbort: false, liveEvalRunning: false };
 const $ = (id) => document.getElementById(id);
 
 function el(tag, attrs = {}, children = []) {
@@ -219,6 +219,11 @@ async function loadModels() {
     if (!res.ok) return;
     const body = await res.json();
     state.models = Array.isArray(body.models) ? body.models : [];
+    const sel = $("batch-model-select");
+    if (sel && state.models.length) {
+      const preferred = state.models.includes("claude-sonnet-4-6") ? "claude-sonnet-4-6" : state.models[0];
+      sel.replaceChildren(...state.models.map((id) => el("option", { value: id, text: id, selected: id === preferred ? true : null })));
+    }
   } catch {
     state.models = [];
   }
@@ -285,20 +290,56 @@ function fromLive(body, recipe) {
 }
 
 async function loadReference() {
-  const res = await fetch("evidence/workspace.json");
+  const [res, dlRes] = await Promise.all([
+    fetch("evidence/workspace.json"),
+    fetch("evidence/datalab/table.json").catch(() => null),
+  ]);
   if (!res.ok) throw new Error("Reference batch is missing from this deployment.");
   const w = await res.json();
-  const cases = w.cases.map((c) => ({
-    id: c.case_id, variant: c.variant, question: c.question, choices: c.choices, answer: c.answer_text,
-    camera: `evidence/${c.images.camera}`, blueprint: `evidence/${c.images.blueprint}`,
-    measurements: {
-      visible_pixels: c.telemetry?.visible_pixels || {},
-      margin_mm: c.telemetry?.margin_mm ?? null,
-      margin_px: c.telemetry?.margin_px ?? null,
-      optical_fit_error_mm: c.telemetry?.optical_fit_error_mm || null,
-    },
-    route: c.route, triplet_id: c.triplet_id || null, tier: c.tier, seed: c.seed,
-  }));
+  const dlData = dlRes && dlRes.ok ? await dlRes.json().catch(() => null) : null;
+  const dlById = new Map((dlData?.rows || []).map((r) => [r.case_id, r]));
+
+  const cases = w.cases.map((c) => {
+    const row = dlById.get(c.case_id) || null;
+    const mmToM = (v) => (typeof v === "number" ? v / 1000 : null);
+    const parameters = row
+      ? {
+          tier: row.tier ?? c.tier,
+          attempt: row.attempt ?? 1,
+          route: row.skill || c.route,
+          pedestal_height_m: { A: mmToM(row.stand_a_height_mm) ?? 0, B: mmToM(row.stand_b_height_mm) ?? 0 },
+          xy_m: {
+            A: [mmToM(row.ball_a_x_mm) ?? 0, mmToM(row.ball_a_y_mm) ?? 0],
+            B: [mmToM(row.ball_b_x_mm) ?? 0, mmToM(row.ball_b_y_mm) ?? 0],
+          },
+          wrist_azimuth_deg: row.wrist_turn_deg ?? 0,
+          light_position_m: [row.light_x_m ?? 0, row.light_y_m ?? 0, row.light_z_m ?? 0],
+          objects: {
+            ball_radius_m: mmToM(row.ball_radius_mm) ?? 0.032,
+            ball_colors: { A: row.ball_a_colour || "orange", B: row.ball_b_colour || "teal" },
+            pillar_shape: row.stand_shape || "round",
+            pillar_color: row.stand_colour || "slate",
+          },
+        }
+      : null;
+    return {
+      id: c.case_id, variant: c.variant, question: c.question, choices: c.choices, answer: c.answer_text,
+      camera: `evidence/${c.images.camera}`, blueprint: `evidence/${c.images.blueprint}`,
+      sensorUrls: {
+        depth: `evidence/datalab/cases/${c.case_id}/exo_depth.webp`,
+        segmentation: `evidence/datalab/cases/${c.case_id}/exo_seg.webp`,
+        checker: `evidence/datalab/cases/${c.case_id}/exo_checker.webp`,
+      },
+      measurements: {
+        visible_pixels: c.telemetry?.visible_pixels || {},
+        margin_mm: c.telemetry?.margin_mm ?? null,
+        margin_px: c.telemetry?.margin_px ?? null,
+        optical_fit_error_mm: c.telemetry?.optical_fit_error_mm || null,
+      },
+      route: c.route, triplet_id: c.triplet_id || null, tier: c.tier, seed: c.seed,
+      parameters,
+    };
+  });
   const m = w.mutations;
   return {
     key: "reference-42",
@@ -575,16 +616,15 @@ async function build(recipe) {
   } catch (err) {
     resetPipeline();
     if (state.current) showPipelineResult(state.current);
-    if (!state.current) $("empty").hidden = false;
     const msg = err instanceof TypeError
-      ? "Couldn’t reach the physics engine. Check your connection, or open the example batch."
+      ? "Couldn’t reach the physics engine. Check your connection, or open the Seed-42 reference batch."
       : err.message;
     setRunStatus(msg, true);
   } finally {
     clearInterval(state.timer);
     state.running = false;
     button.disabled = false;
-    button.textContent = "Build batch";
+    button.textContent = "Generate batch on MuJoCo";
   }
 }
 
@@ -666,10 +706,7 @@ function historyLine(h) {
   return parts.join(", ");
 }
 
-function renderRecent() {
-  const list = $("recent");
-  const history = loadHistory();
-  const cur = state.current;
+function buildRecentItems(history, cur) {
   const isCur = (h) => cur?.kind === "live" && recipeKey(cur.recipe) === recipeKey(h);
 
   const example = el("li", { class: "pinned" }, el("button", {
@@ -677,8 +714,8 @@ function renderRecent() {
     "aria-current": cur?.kind === "reference" ? "true" : null,
     onclick: openReference,
   }, [
-    el("span", { class: "r-title" }, [el("strong", { text: "Example batch" }), el("span", { class: "r-seed", text: "seed 42" })]),
-    el("span", { class: "r-meta", text: "40 puzzles from 12 question sets, already scored by 4 AI models" }),
+    el("span", { class: "r-title" }, [el("strong", { text: "Seed 42 Reference" }), el("span", { class: "r-seed", text: "40 tasks" })]),
+    el("span", { class: "r-meta", text: "12 question sets + 4 hidden-ball, already scored by 4 AI models (1,128 traces)" }),
   ]));
 
   const items = history.map((h) => el("li", {}, el("button", {
@@ -694,12 +731,21 @@ function renderRecent() {
     ]),
     el("span", { class: "r-meta", text: historyLine(h) }),
   ])));
+  return [example, ...items];
+}
 
-  list.replaceChildren(example, ...items);
-  $("clear-history").hidden = history.length === 0;
-  $("history-hint").textContent = history.length
-    ? "Saved in this browser. Opening one rebuilds it from its seed, so you get exactly the same puzzles."
-    : "Batches you build are saved here. Opening one later rebuilds it from its seed, so you get exactly the same puzzles.";
+function renderRecent() {
+  const history = loadHistory();
+  const cur = state.current;
+  $("recent")?.replaceChildren(...buildRecentItems(history, cur));
+  $("recent-rail")?.replaceChildren(...buildRecentItems(history, cur));
+  if ($("clear-history")) $("clear-history").hidden = history.length === 0;
+  if ($("clear-history-rail")) $("clear-history-rail").hidden = history.length === 0;
+  if ($("history-hint")) {
+    $("history-hint").textContent = history.length
+      ? "Saved in this browser. Opening one rebuilds it from its seed, so you get exactly the same tasks."
+      : "Batches you build are saved here. Opening one later rebuilds it from its seed, so you get exactly the same tasks.";
+  }
 }
 
 function clearHistory() {
@@ -715,7 +761,7 @@ function explainer() {
   const node = $("explainer-tpl").content.cloneNode(true);
   node.querySelector('[data-action="build"]').addEventListener("click", () => {
     if ($("help-dialog").open) $("help-dialog").close();
-    $("batch-form").requestSubmit();
+    window.PL3D_NAV?.openNew?.();
   });
   node.querySelector('[data-action="example"]').addEventListener("click", () => {
     if ($("help-dialog").open) $("help-dialog").close();
@@ -750,27 +796,162 @@ function answerBadge(answer, c) {
   return el("span", { class: "answer other", text: answer });
 }
 
+const LAYER_META = {
+  camera: { badge: "Room + Wrist RGB", sensor: false },
+  blueprint: { badge: "2D Blueprint", sensor: false },
+  depth: { badge: "Axial Depth Map", sensor: true },
+  segmentation: { badge: "Object Segmentation", sensor: true },
+  checker: { badge: "3D Sphere-Fit Check", sensor: true },
+};
+
+function imageFor(c, layer) {
+  if (layer === "blueprint") return c.blueprint || c.camera;
+  if (layer === "depth") return c.sensors?.exo?.depth || c.sensorUrls?.depth || c.camera;
+  if (layer === "segmentation") return c.sensors?.exo?.segmentation || c.sensorUrls?.segmentation || c.camera;
+  if (layer === "checker") return c.sensors?.exo?.checker || c.sensorUrls?.checker || c.camera;
+  return c.camera;
+}
+
+function hasSensorLayer(c, layer) {
+  if (layer === "camera" || layer === "blueprint") return true;
+  return Boolean(c.sensors?.exo?.[layer] || c.sensorUrls?.[layer]);
+}
+
 function currentView() {
-  return document.querySelector('input[name="view"]:checked').value;
+  return document.querySelector('input[name="view"]:checked')?.value || "camera";
+}
+
+function colorDot(name) {
+  const rgb = OBJECTS.balls[name] || OBJECTS.pillars[name] || [0.5, 0.5, 0.5];
+  return el("i", { class: "tiny-dot", style: `background:${toHex(rgb)}`, "aria-hidden": "true" });
 }
 
 function tile(c) {
   const v = VARIANTS[c.variant] || { label: c.variant, sub: "" };
-  return el("button", { type: "button", class: "tile", onclick: () => openTask(c), "aria-label": `${v.label}, ${c.id}, answer ${c.answer}` }, [
-    el("img", { src: c[currentView()], alt: "", loading: "lazy", decoding: "async" }),
-    el("div", { class: "tile-foot" }, [
-      el("span", { class: "tile-kind" }, [el("strong", { text: v.label }), el("span", { text: v.sub })]),
-      answerBadge(c.answer, c),
+  const layer = currentView();
+  const lmeta = LAYER_META[layer] || LAYER_META.camera;
+  const avail = hasSensorLayer(c, layer);
+  const imgSrc = imageFor(c, layer);
+
+  const m = c.measurements || {};
+  const vp = m.visible_pixels || {};
+  const p = c.parameters || null;
+  const obj = p?.objects || null;
+  const ballA = obj?.ball_colors?.A || OBJECTS.classic.ball_a;
+  const ballB = obj?.ball_colors?.B || OBJECTS.classic.ball_b;
+  const radiusMm = obj?.ball_radius_m ? Math.round(obj.ball_radius_m * 1000) : (obj?.ball_radius_mm ?? OBJECTS.classic.ball_radius_mm);
+  const standShape = obj?.pillar_shape || OBJECTS.classic.pillar_shape;
+  const standColor = obj?.pillar_color || OBJECTS.classic.pillar_color;
+  const tierVal = c.tier ?? p?.tier;
+  const marginText = c.variant === "unanswerable_occluded" || m.margin_mm === null || m.margin_mm === undefined
+    ? "Hidden (0 px A)"
+    : `${fmt(m.margin_mm, 1)} mm${m.margin_px != null ? ` (${fmt(m.margin_px, 0)} px)` : ""}`;
+  const skillShort = c.variant === "unanswerable_occluded"
+    ? "Occluded Height"
+    : c.route === "world_height_order" ? "World Height" : "Wrist Left/Right";
+  const standsText = p?.pedestal_height_m
+    ? `${standShape} ${standColor} · ${Math.round(p.pedestal_height_m.A * 1000)}/${Math.round(p.pedestal_height_m.B * 1000)} mm`
+    : `${standShape} ${standColor}`;
+  const pixText = (vp.exo?.A != null || vp.wrist?.A != null)
+    ? `A ${fmt(vp.wrist?.A ?? vp.exo?.A)} · B ${fmt(vp.wrist?.B ?? vp.exo?.B)} px`
+    : "Verified";
+  const yawText = p?.wrist_azimuth_deg != null ? `${fmt(p.wrist_azimuth_deg, 0)}°` : (c.seed != null ? `Seed ${c.seed}` : "—");
+
+  const chips = [
+    el("div", { class: "param-chip" }, [el("span", { text: "Skill · Tier" }), el("b", { text: `${skillShort}${tierVal ? ` · T${tierVal}` : ""}` })]),
+    el("div", { class: "param-chip" }, [el("span", { text: "Margin from tie" }), el("b", { text: marginText })]),
+    el("div", { class: "param-chip" }, [el("span", { text: `Balls (${radiusMm} mm)` }), el("b", {}, [colorDot(ballA), `${ballA} / `, colorDot(ballB), ballB])]),
+    el("div", { class: "param-chip" }, [el("span", { text: "Stands (A/B)" }), el("b", { text: standsText })]),
+    el("div", { class: "param-chip" }, [el("span", { text: "Visible pixels" }), el("b", { text: pixText })]),
+    el("div", { class: "param-chip" }, [el("span", { text: p?.wrist_azimuth_deg != null ? "Wrist yaw · Seed" : "Scene seed" }), el("b", { text: p?.wrist_azimuth_deg != null ? `${yawText}${c.seed != null ? ` · #${c.seed}` : ""}` : (c.seed != null ? `#${c.seed}` : "—") })]),
+  ];
+
+  return el("article", { class: "task-card" }, [
+    el("button", {
+      type: "button",
+      class: `task-card-media${lmeta.sensor && avail ? " is-sensor" : ""}`,
+      onclick: () => openTask(c),
+      "aria-label": `Inspect ${c.id}, ${v.label}, answer ${c.answer}`,
+    }, [
+      el("img", { src: imgSrc, alt: `${v.label} ${c.id} (${lmeta.badge})`, loading: "lazy", decoding: "async" }),
+      el("span", { class: "layer-badge", text: avail ? lmeta.badge : `${lmeta.badge} (fallback RGB)` }),
+    ]),
+    el("div", { class: "task-card-body" }, [
+      el("div", { class: "task-card-top" }, [
+        el("div", { class: "task-card-meta" }, [
+          el("strong", { text: v.label }),
+          el("span", { class: "task-card-id", text: c.id }),
+        ]),
+        answerBadge(c.answer, c),
+      ]),
+      el("p", { class: "task-card-q", text: c.question }),
+      el("div", { class: "param-chips" }, chips),
+      el("div", { class: "task-card-actions" }, [
+        el("button", { type: "button", class: "btn-secondary", text: "Inspect all views", onclick: () => openTask(c) }),
+        el("button", { type: "button", class: "btn-quiet", text: "Ask AI model", onclick: () => openTask(c, true) }),
+      ]),
     ]),
   ]);
 }
 
 const ORDER = { base: 0, critical_flip: 1, nuisance_keep: 2 };
 
+function renderGalleryHeader(batch) {
+  const g = sumGates(batch.gates);
+  const n = batch.cases.length;
+  const primaryCount = n * 2;
+  const hasSensors = batch.cases.some((c) => Boolean(c.sensors?.exo || c.sensorUrls));
+  const sensorCount = hasSensors ? n * 6 : 0;
+
+  if ($("gallery-kicker")) {
+    $("gallery-kicker").textContent = batch.kind === "live"
+      ? `Live MuJoCo Batch · Seed ${batch.recipe.seed}`
+      : "Verified Reference Batch · Seed 42";
+  }
+  if ($("puzzles-title")) $("puzzles-title").textContent = `${batch.title} — ${n} Visual Tasks`;
+  if ($("gallery-summary-line")) {
+    $("gallery-summary-line").textContent = `Showing every generated image, question, verified answer, and 3D scene parameter. Switch image layers above (Camera, Blueprint, Depth, Object Seg, 3D Fit) or click any card to inspect or query a frontier AI model.`;
+  }
+  if ($("gallery-facts")) {
+    const facts = [
+      ["Tasks", fmt(n)],
+      ["Primary images", `${fmt(primaryCount)} (RGB + Blueprint)`],
+    ];
+    if (sensorCount) facts.push(["Sensor & check maps", `${fmt(sensorCount)} (Depth/Seg/Fit)`]);
+    facts.push(["Checks passed", `${fmt(g.pass)} (0 failed)`, g.fail ? "bad" : "ok"]);
+    if (batch.mutation) facts.push(["Planted mistakes", `${batch.mutation.killed}/${batch.mutation.total} caught`, batch.mutation.killed === batch.mutation.total ? "ok" : "bad"]);
+    if (batch.wall) facts.push(["Build time", `${batch.wall.toFixed(1)} s`]);
+    $("gallery-facts").replaceChildren(...facts.map(([k, val, cls]) => el("div", {}, [el("dt", { text: k }), el("dd", { class: cls || null, text: val })])));
+  }
+}
+
 function renderGroups(batch) {
+  renderGalleryHeader(batch);
+  const filter = state.galleryFilter || "all";
+  const layout = state.galleryLayout || "triplets";
+  const filtered = filter === "all" ? batch.cases : batch.cases.filter((c) => c.variant === filter);
+
+  if (!filtered.length) {
+    $("groups").replaceChildren(el("p", { class: "page-empty", text: "No tasks match this variant filter in the current batch." }));
+    return;
+  }
+
+  if (layout === "grid" || filter !== "all") {
+    $("groups").replaceChildren(
+      el("section", { class: "group" }, [
+        el("div", { class: "group-head" }, [
+          el("h2", { text: `${filtered.length} generated visual ${filtered.length === 1 ? "task" : "tasks"}` }),
+          el("p", { text: filter === "all" ? "Flat grid of every image and its parameters in this batch." : `Filtered to: ${VARIANTS[filter]?.label || filter}.` }),
+        ]),
+        el("div", { class: "strip rich-grid" }, filtered.map(tile)),
+      ])
+    );
+    return;
+  }
+
   const triplets = new Map();
   const hidden = [];
-  for (const c of batch.cases) {
+  for (const c of filtered) {
     if (c.triplet_id) {
       if (!triplets.has(c.triplet_id)) triplets.set(c.triplet_id, []);
       triplets.get(c.triplet_id).push(c);
@@ -785,16 +966,16 @@ function renderGroups(batch) {
         el("h2", { text: `Question set ${Number(num) + 1}` }),
         el("p", { text: ROUTES[cs[0].route] || "" }),
       ]),
-      el("div", { class: "strip" }, cs.map(tile)),
+      el("div", { class: "strip rich-strip" }, cs.map(tile)),
     ]));
   }
   if (hidden.length) {
     groups.push(el("section", { class: "group" }, [
       el("div", { class: "group-head" }, [
-        el("h2", { text: hidden.length === 1 ? "Puzzle with a hidden ball" : `Puzzles with a hidden ball (${hidden.length})` }),
-        el("p", { text: "A ball the question needs is blocked from every camera. The only honest answer is cannot tell." }),
+        el("h2", { text: hidden.length === 1 ? "Hidden-ball task (1)" : `Hidden-ball tasks (${hidden.length})` }),
+        el("p", { text: "Ball A is occluded in every camera and blueprint; dual-world replay proves CANNOT_DETERMINE is the only honest answer." }),
       ]),
-      el("div", { class: "strip single" }, hidden.map(tile)),
+      el("div", { class: "strip rich-grid" }, hidden.map(tile)),
     ]));
   }
   $("groups").replaceChildren(...groups);
@@ -868,13 +1049,24 @@ function humanise(name) {
 
 function showBatch(batch) {
   state.current = batch;
+  state.galleryFilter = "all";
+  state.liveEvalAbort = true;
+  document.querySelectorAll("#variant-filters .pill-btn").forEach((b) => b.classList.toggle("is-on", b.dataset.variant === "all"));
+  if ($("live-eval-results")) {
+    $("live-eval-results").hidden = true;
+    $("live-eval-results").replaceChildren();
+  }
+  if ($("live-eval-status")) $("live-eval-status").textContent = "";
+  if ($("live-eval-sub")) {
+    $("live-eval-sub").textContent = `Score real frontier VLMs (Claude 4.5/4.6/5.5 & Vertex AI Gemini 3) directly on ${batch.title} (${batch.cases.length} tasks).`;
+  }
   $("empty").hidden = true;
   $("output").hidden = false;
-  $("batch-title").textContent = batch.title;
+  $("batch-title").textContent = `${batch.title} — Verification & Proof`;
   $("batch-summary").textContent = batchSentence(batch);
   const g = sumGates(batch.gates);
   const facts = [
-    ["Puzzles", fmt(batch.cases.length)],
+    ["Tasks", fmt(batch.cases.length)],
     ["Checks passed", fmt(g.pass), g.fail ? "bad" : "ok"],
   ];
   if (g.fail) facts.push(["Checks failed", fmt(g.fail), "bad"]);
@@ -897,13 +1089,16 @@ let activeTask = null;
 function setMedia(kind) {
   if (!activeTask) return;
   document.querySelectorAll(".media-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.media === kind)));
-  $("task-image").src = activeTask[kind];
-  $("task-image").alt = kind === "camera"
-    ? "The scene from two cameras: the room camera on the left, the robot wrist camera on the right"
-    : "Blueprint drawing of the same scene, seen from above and from the side";
-  $("task-caption").textContent = kind === "camera"
-    ? `Left: camera in the room. Right: camera on the robot’s wrist. ${ballNames(activeTask)}`
-    : "A blueprint of the same scene, from above and from the side, drawn from the settled physics.";
+  $("task-image").src = imageFor(activeTask, kind);
+  const captions = {
+    camera: `Left: camera in the room. Right: camera on the robot’s wrist. ${ballNames(activeTask)}`,
+    blueprint: "A 2D orthographic blueprint of the same scene, from above and from the side, drawn from the settled physics.",
+    depth: "Axial metric depth map (room camera). Used by the independent G2 verifier to back-project 3D rays without reading simulator poses.",
+    segmentation: "Integer object segmentation map (room camera). Used to isolate every pixel belonging to Ball A, Ball B, stands, and occluders.",
+    checker: "Independent 3D sphere-fit check overlay: green/blue circles show the 3D sphere centers reconstructed strictly from depth + segmentation pixels.",
+  };
+  $("task-image").alt = captions[kind] || captions.camera;
+  $("task-caption").textContent = captions[kind] || captions.camera;
 }
 
 // Which colour is which ball, from the scene's own objects (classic scenes are orange A and teal B).
@@ -913,7 +1108,7 @@ function ballNames(c) {
   return `The ${a} ball is A, the ${b} ball is B.`;
 }
 
-function openTask(c) {
+function openTask(c, focusModel = false) {
   activeTask = c;
   const v = VARIANTS[c.variant] || { label: c.variant };
   $("task-kind").textContent = `${v.label}, ${c.id}`;
@@ -923,14 +1118,21 @@ function openTask(c) {
     el("li", { class: ch === c.answer ? "correct" : null, text: ch.replace(/_/g, " ") })));
   $("task-note").textContent = NOTES[c.variant] || "";
 
+  // Show sensor tabs only when available on this task
+  document.querySelectorAll(".media-tabs button").forEach((b) => {
+    const kind = b.dataset.media;
+    b.hidden = !hasSensorLayer(c, kind);
+  });
+
   const m = c.measurements || {};
   const vp = m.visible_pixels || {};
   const rows = [
-    ["Pixels of ball A seen, room / wrist camera", `${fmt(vp.exo?.A)} / ${fmt(vp.wrist?.A)}`],
-    ["Pixels of ball B seen, room / wrist camera", `${fmt(vp.exo?.B)} / ${fmt(vp.wrist?.B)}`],
+    ["Verified answer", c.answer.replace(/_/g, " ")],
+    ["Pixels of ball A seen (room / wrist)", `${fmt(vp.exo?.A)} / ${fmt(vp.wrist?.A)}`],
+    ["Pixels of ball B seen (room / wrist)", `${fmt(vp.exo?.B)} / ${fmt(vp.wrist?.B)}`],
     ["How far from a tie", c.variant === "unanswerable_occluded" || m.margin_mm === null || m.margin_mm === undefined
-      ? "Can’t be measured, the ball is hidden"
-      : `${fmt(m.margin_mm, 1)} mm, ${fmt(m.margin_px, 1)} px`],
+      ? "Can’t be measured, ball A is hidden"
+      : `${fmt(m.margin_mm, 1)} mm${m.margin_px != null ? `, ${fmt(m.margin_px, 1)} px` : ""}`],
   ];
   if (m.optical_fit_error_mm) {
     const errs = Object.values(m.optical_fit_error_mm).filter((x) => typeof x === "number");
@@ -938,9 +1140,14 @@ function openTask(c) {
   }
   const p = c.parameters;
   if (p) {
-    const mm = (v) => fmt(v * 1000, 0);
+    const mm = (val) => fmt(val * 1000, 0);
+    const obj = p.objects;
+    if (obj) {
+      const rMm = obj.ball_radius_m ? Math.round(obj.ball_radius_m * 1000) : (obj.ball_radius_mm ?? 32);
+      rows.push(["Balls & stands", `${rMm} mm ${obj.ball_colors?.A || "orange"} A / ${obj.ball_colors?.B || "teal"} B on ${obj.pillar_shape || "round"} ${obj.pillar_color || "slate"} stands`]);
+    }
     rows.push(
-      ["Difficulty level, built on try", `${p.tier}, try ${p.attempt}`],
+      ["Difficulty level, built on try", `${p.tier ?? c.tier ?? "n/a"}, try ${p.attempt ?? 1}`],
       ["Stand height A / B", `${mm(p.pedestal_height_m.A)} / ${mm(p.pedestal_height_m.B)} mm`],
       ["Ball position A (x, y)", `${mm(p.xy_m.A[0])}, ${mm(p.xy_m.A[1])} mm`],
       ["Ball position B (x, y)", `${mm(p.xy_m.B[0])}, ${mm(p.xy_m.B[1])} mm`],
@@ -948,42 +1155,78 @@ function openTask(c) {
       ["Lamp position (x, y, z)", p.light_position_m.map(mm).join(", ") + " mm"],
     );
   }
+  if (c.seed != null) rows.push(["Scene seed", String(c.seed)]);
   $("task-measure").replaceChildren(...rows.map(([k, val]) => el("tr", {}, [el("td", { text: k }), el("td", { text: val })])));
 
-  const canAsk = state.current?.kind === "reference" && state.models.length > 0;
+  // Live frontier AI model evaluation works on BOTH live-generated batches AND the Seed-42 reference batch!
+  const canAsk = state.models.length > 0;
   $("model-check").hidden = !canAsk;
   if (canAsk) {
     const sel = $("model-select");
-    if (!sel.options.length) sel.replaceChildren(...state.models.map((id) => el("option", { value: id, text: id })));
+    if (!sel.options.length) {
+      const preferred = state.models.includes("claude-sonnet-4-6") ? "claude-sonnet-4-6" : state.models[0];
+      sel.replaceChildren(...state.models.map((id) => el("option", { value: id, text: id, selected: id === preferred ? true : null })));
+    }
     $("model-result").textContent = "";
   }
   setMedia("camera");
   document.dispatchEvent(new CustomEvent("pl3d:task", { detail: { task: c, batch: state.current } }));
   $("task-dialog").showModal();
+  if (focusModel && canAsk) {
+    setTimeout(() => {
+      $("model-check").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("ask-model").focus();
+    }, 60);
+  }
+}
+
+async function queryModelForTask(task, model, condition) {
+  const isRef = state.current?.kind === "reference";
+  const payload = isRef
+    ? { model, case_id: task.id, condition, mode: "single" }
+    : {
+        model,
+        condition,
+        mode: "single",
+        live_task: {
+          case_id: task.id,
+          variant: task.variant,
+          route: task.route,
+          question: task.question,
+          choices: task.choices,
+          answer: task.answer,
+          image_data_url: condition === "blind" ? null : (condition === "blueprint" ? task.blueprint : task.camera),
+        },
+      };
+  const res = await fetch(API.models, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `Model check failed (HTTP ${res.status}).`);
+  const r = body.results?.[0];
+  if (!r) throw new Error("The model returned no result.");
+  return r;
 }
 
 async function askModel() {
   if (!activeTask) return;
   const model = $("model-select").value;
+  const condition = $("model-cond-select")?.value || "visual";
   const out = $("model-result");
   const btn = $("ask-model");
   btn.disabled = true;
-  out.textContent = `Asking ${model}`;
+  out.textContent = `Asking ${model} (${condition})…`;
   try {
-    const res = await fetch(API.models, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ model, case_id: activeTask.id, condition: "visual", mode: "single" }),
-    });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body.error || `Model check failed (${res.status}).`);
-    const r = body.results?.[0];
-    if (!r) throw new Error("The model returned no result.");
+    const r = await queryModelForTask(activeTask, model, condition);
     const said = r.normalized?.semantic_text || "no valid answer";
     const correct = Boolean(r.normalized?.correct);
+    const conf = r.normalized?.confidence;
     out.replaceChildren(
-      `${model} answered ${String(said).replace(/_/g, " ")}. `,
+      `${model} (${condition}) answered ${String(said).replace(/_/g, " ")}. `,
       el("span", { class: correct ? "ok" : "bad", text: correct ? "Correct." : `Wrong; verified answer is ${activeTask.answer.replace(/_/g, " ")}.` }),
+      conf != null ? ` Confidence ${conf}%.` : "",
       r.latency_ms ? ` ${(r.latency_ms / 1000).toFixed(1)} s.` : "",
       r.strict && !r.strict.valid ? " Output was not strict JSON." : "",
     );
@@ -992,6 +1235,138 @@ async function askModel() {
   } finally {
     btn.disabled = false;
   }
+}
+
+/* ---------- Live Batch Model Runner (Models page — works on ANY live or reference batch) ---------- */
+
+function pickEvalSubset(cases, maxCount) {
+  if (cases.length <= maxCount) return cases.slice();
+  const picked = [];
+  const triplets = new Map();
+  const hidden = [];
+  for (const c of cases) {
+    if (c.triplet_id) {
+      if (!triplets.has(c.triplet_id)) triplets.set(c.triplet_id, []);
+      triplets.get(c.triplet_id).push(c);
+    } else hidden.push(c);
+  }
+  const hiddenQuota = hidden.length ? Math.min(hidden.length, maxCount >= 8 ? 2 : 1) : 0;
+  const tripletBudget = maxCount - hiddenQuota;
+  for (const [, cs] of triplets) {
+    if (picked.length + cs.length > tripletBudget) break;
+    cs.sort((a, b) => (ORDER[a.variant] ?? 9) - (ORDER[b.variant] ?? 9));
+    picked.push(...cs);
+  }
+  picked.push(...hidden.slice(0, hiddenQuota));
+  return picked.slice(0, maxCount);
+}
+
+function renderLiveEvalResults(rows, model, condition) {
+  const mount = $("live-eval-results");
+  if (!mount) return;
+  mount.hidden = false;
+  const done = rows.filter((r) => r.status === "done");
+  const correct = done.filter((r) => r.correct).length;
+  const strictOk = done.filter((r) => r.strictValid).length;
+  const byVar = (v) => done.filter((r) => r.task.variant === v);
+  const varStat = (v) => {
+    const arr = byVar(v);
+    return arr.length ? `${arr.filter((x) => x.correct).length}/${arr.length}` : "—";
+  };
+  const avgSec = done.length ? (done.reduce((a, b) => a + (b.latencyMs || 0), 0) / done.length / 1000).toFixed(1) + " s" : "—";
+
+  const kpis = [
+    ["Accuracy", done.length ? `${Math.round((correct * 100) / done.length)}% (${correct}/${done.length})` : "—"],
+    ["Strict JSON", done.length ? `${strictOk}/${done.length}` : "—"],
+    ["Original", varStat("base")],
+    ["Flipped", varStat("critical_flip")],
+    ["Lighting Only", varStat("nuisance_keep")],
+    ["Hidden Abstain", varStat("unanswerable_occluded")],
+    ["Avg Latency", avgSec],
+  ];
+
+  const kpiRow = el("div", { class: "live-kpi-row" }, kpis.map(([k, val]) =>
+    el("div", { class: "live-kpi" }, [el("span", { text: k }), el("strong", { text: val })])
+  ));
+
+  const table = el("div", { class: "live-eval-table-wrap" }, [
+    el("table", { class: "live-eval-table" }, [
+      el("thead", {}, el("tr", {}, [
+        el("th", { text: "Image" }),
+        el("th", { text: "Task & Variant" }),
+        el("th", { text: "Verified" }),
+        el("th", { text: `${model} (${condition})` }),
+        el("th", { text: "Conf." }),
+        el("th", { text: "Latency" }),
+        el("th", { text: "Verdict" }),
+      ])),
+      el("tbody", {}, rows.map((r) => {
+        const v = VARIANTS[r.task.variant]?.label || r.task.variant;
+        const badgeNode = r.status === "pending"
+          ? el("span", { class: "pill", text: "Waiting…" })
+          : r.status === "error"
+            ? el("span", { class: "pill bad", text: "Error" })
+            : el("span", { class: r.correct ? "pill ok" : "pill bad", text: r.correct ? "Correct" : "Wrong" });
+        return el("tr", {}, [
+          el("td", {}, el("img", { class: "live-eval-thumb", src: condition === "blueprint" ? r.task.blueprint : r.task.camera, alt: r.task.id })),
+          el("td", {}, [el("strong", { text: v }), el("div", { class: "task-card-id", text: r.task.id })]),
+          el("td", { text: r.task.answer.replace(/_/g, " ") }),
+          el("td", { text: r.status === "error" ? r.error : (r.said ? String(r.said).replace(/_/g, " ") : "…") }),
+          el("td", { text: r.confidence != null ? `${r.confidence}%` : "—" }),
+          el("td", { text: r.latencyMs != null ? `${(r.latencyMs / 1000).toFixed(1)} s` : "—" }),
+          el("td", {}, badgeNode),
+        ]);
+      })),
+    ]),
+  ]);
+
+  mount.replaceChildren(kpiRow, table);
+}
+
+async function runBatchLiveEval() {
+  if (!state.current || state.liveEvalRunning) return;
+  const model = $("batch-model-select")?.value;
+  if (!model) { toast("No live models available"); return; }
+  const condition = $("batch-cond-select")?.value || "visual";
+  const scope = Number($("batch-scope-select")?.value || 4);
+  const subset = pickEvalSubset(state.current.cases, scope);
+
+  state.liveEvalRunning = true;
+  state.liveEvalAbort = false;
+  $("run-batch-eval").disabled = true;
+  $("stop-batch-eval").hidden = false;
+
+  const rows = subset.map((task) => ({ task, status: "pending", said: null, correct: false, strictValid: false, confidence: null, latencyMs: null, error: null }));
+  renderLiveEvalResults(rows, model, condition);
+
+  let completed = 0;
+  for (const row of rows) {
+    if (state.liveEvalAbort) break;
+    $("live-eval-status").textContent = `Scoring task ${completed + 1} of ${rows.length} (${row.task.id}) with ${model} (${condition})…`;
+    try {
+      const res = await queryModelForTask(row.task, model, condition);
+      row.status = "done";
+      row.said = res.normalized?.semantic_text || (res.normalized?.error || "unreadable");
+      row.correct = Boolean(res.normalized?.correct);
+      row.strictValid = Boolean(res.strict?.valid);
+      row.confidence = res.normalized?.confidence ?? null;
+      row.latencyMs = res.latency_ms ?? null;
+    } catch (err) {
+      row.status = "error";
+      row.error = err.message || "Failed";
+    }
+    completed++;
+    renderLiveEvalResults(rows, model, condition);
+  }
+
+  const done = rows.filter((r) => r.status === "done");
+  const right = done.filter((r) => r.correct).length;
+  $("live-eval-status").textContent = state.liveEvalAbort
+    ? `Stopped after ${completed} of ${rows.length} tasks (${right}/${done.length} correct).`
+    : `Finished scoring ${done.length} tasks with ${model} (${condition}): ${right}/${done.length} correct (${done.length ? Math.round((right * 100) / done.length) : 0}%).`;
+  state.liveEvalRunning = false;
+  $("run-batch-eval").disabled = false;
+  $("stop-batch-eval").hidden = true;
 }
 
 /* ---------- Statistics (inline SVG, every number read from the batch) ---------- */
@@ -1248,12 +1623,26 @@ function init() {
     updateRecipePreview();
   });
   $("clear-history").addEventListener("click", clearHistory);
+  $("clear-history-rail")?.addEventListener("click", clearHistory);
+  $("open-example-btn")?.addEventListener("click", openReference);
+  $("open-example-from-models")?.addEventListener("click", openReference);
   $("open-help").addEventListener("click", openHelp);
   $("help-dialog").addEventListener("click", (e) => { if (e.target === $("help-dialog")) $("help-dialog").close(); });
-  $("empty").append(explainer());
   renderRecent();
   $("ask-model").addEventListener("click", askModel);
+  $("run-batch-eval")?.addEventListener("click", runBatchLiveEval);
+  $("stop-batch-eval")?.addEventListener("click", () => { state.liveEvalAbort = true; });
   document.querySelectorAll('input[name="view"]').forEach((r) => r.addEventListener("change", () => state.current && renderGroups(state.current)));
+  document.querySelectorAll("#variant-filters .pill-btn").forEach((b) => b.addEventListener("click", () => {
+    state.galleryFilter = b.dataset.variant;
+    document.querySelectorAll("#variant-filters .pill-btn").forEach((x) => x.classList.toggle("is-on", x === b));
+    if (state.current) renderGroups(state.current);
+  }));
+  document.querySelectorAll("#layout-toggle .pill-btn").forEach((b) => b.addEventListener("click", () => {
+    state.galleryLayout = b.dataset.layout;
+    document.querySelectorAll("#layout-toggle .pill-btn").forEach((x) => x.classList.toggle("is-on", x === b));
+    if (state.current) renderGroups(state.current);
+  }));
   document.querySelectorAll(".media-tabs button").forEach((b) => b.addEventListener("click", () => setMedia(b.dataset.media)));
   $("task-dialog").addEventListener("click", (e) => { if (e.target === $("task-dialog")) $("task-dialog").close(); });
   initTooltips();

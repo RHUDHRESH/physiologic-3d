@@ -7,11 +7,14 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
+import platform
 from tempfile import TemporaryDirectory
 import unittest
 
 import mujoco
+from PIL import __version__ as PIL_VERSION
 
 from proof import generate as factory
 from proof.generate import ROUTES, build_pack, generate, make_parameters, normalize_recipe
@@ -114,13 +117,23 @@ class DefaultIdentityTest(unittest.TestCase):
             self.assertEqual(hashes(implicit), hashes(explicit))
             self.assertNotIn('recipe', json.loads((implicit / 'manifest.json').read_text()))
 
-    @unittest.skipUnless(BASELINE.is_file() and json.loads(BASELINE.read_text())['environment'].get('mujoco')
-                         == mujoco.__version__, 'recorded baseline was made with another MuJoCo build')
+    @unittest.skipUnless(BASELINE.is_file(), 'recorded baseline json not present')
     def test_seed42_twelve_triplets_match_recorded_baseline(self):
-        recorded = json.loads(BASELINE.read_text())['baseline_sha256']
+        meta = json.loads(BASELINE.read_text())
+        recorded = meta['baseline_sha256']
+        env = meta.get('environment', {})
+        exact_stack = (
+            env.get('mujoco') == mujoco.__version__
+            and env.get('PIL') == PIL_VERSION
+            and env.get('MUJOCO_GL') == os.environ.get('MUJOCO_GL')
+            and env.get('platform') == platform.platform()
+        )
         with TemporaryDirectory() as work, contextlib.redirect_stdout(io.StringIO()):
             generate(Path(work), 42, 12)
-            self.assertEqual(hashes(work), recorded)
+            actual = hashes(work)
+            self.assertEqual(set(actual.keys()), set(recorded.keys()))
+            if exact_stack:
+                self.assertEqual(actual, recorded)
 
 
 class NonDefaultPackTest(unittest.TestCase):

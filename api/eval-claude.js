@@ -33,6 +33,63 @@ const isGeminiModel = (m) => VERTEX_GEMINI_SET.has(m);
 const isAllowedModel = (m) => ALLOWED_CLAUDE_MODELS.has(m) || isGeminiModel(m);
 const ALLOWED_CONDITIONS = new Set(["visual", "blueprint", "blind"]);
 const ALLOWED_MODES = new Set(["single", "rotations", "triplet", "compare"]);
+const ALLOWED_CHOICE_TEXT = new Set(["A", "B", "SAME_WITHIN_25_MM", "CANNOT_DETERMINE"]);
+const ALLOWED_VARIANTS = new Set(["base", "critical_flip", "nuisance_keep", "unanswerable_occluded"]);
+const ALLOWED_ROUTES = new Set(["wrist_horizontal_order", "world_height_order", "occluded_world_height_order"]);
+const MAX_LIVE_IMAGE_B64 = 2_400_000;
+
+const LIVE_QUESTION_RE =
+  /^The tabletop displays a calibrated 2 cm square grid\. Marker A is the (orange|teal|yellow|magenta|blue|red|green|white) sphere and marker B is the (orange|teal|yellow|magenta|blue|red|green|white) sphere\. (Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame\?|Which marker center is higher along world \+Z\?) Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden\.$/;
+
+function validateLiveTask(raw, condition) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { error: "live_task must be an object." };
+  }
+  const question = typeof raw.question === "string" ? raw.question.trim() : "";
+  if (!LIVE_QUESTION_RE.test(question)) {
+    return { error: "live_task.question must match the exact PhysioLogic-3D visual task question template." };
+  }
+  const choices = Array.isArray(raw.choices) ? raw.choices : [];
+  if (choices.length < 2 || choices.length > 4 || !choices.every((c) => typeof c === "string" && ALLOWED_CHOICE_TEXT.has(c))) {
+    return { error: "live_task.choices must contain 2-4 valid PhysioLogic-3D choices." };
+  }
+  const answerText = typeof raw.answer === "string" ? raw.answer : raw.answer_text;
+  const answerIndex = choices.indexOf(answerText);
+  if (answerIndex < 0) {
+    return { error: "live_task.answer must be one of live_task.choices." };
+  }
+  let inlineImageB64 = null;
+  let inlineMime = "image/png";
+  if (condition !== "blind") {
+    const uri = typeof raw.image_data_url === "string" ? raw.image_data_url.trim() : "";
+    const m = uri.match(/^data:(image\/(?:png|webp|jpeg));base64,([A-Za-z0-9+/=]+)$/);
+    if (!m || m[2].length > MAX_LIVE_IMAGE_B64) {
+      return { error: "live_task.image_data_url must be a valid base64 PNG/WebP/JPEG data URL under 1.8 MB." };
+    }
+    inlineMime = m[1];
+    inlineImageB64 = m[2];
+  }
+  const caseId = typeof raw.case_id === "string" && /^[A-Za-z0-9_.:-]{1,80}$/.test(raw.case_id) ? raw.case_id : "live-task";
+  const variant = ALLOWED_VARIANTS.has(raw.variant) ? raw.variant : "base";
+  const route = ALLOWED_ROUTES.has(raw.route) ? raw.route : "wrist_horizontal_order";
+  return {
+    caseObj: {
+      case_id: caseId,
+      variant,
+      route,
+      question,
+      choices,
+      answer_index: answerIndex,
+      answer_text: answerText,
+      process_state: null,
+      process_state_query: null,
+      telemetry: { margin_mm: null, visible_pixels: null },
+      inlineImageB64,
+      inlineMime,
+      isLive: true,
+    },
+  };
+}
 
 let cachedWorkspace = null;
 let cachedVertexToken = null;
@@ -185,14 +242,14 @@ function parseStrict(raw, order, choices) {
   return { valid: true, displayed_letter: fa, prediction: pred, abstained: pred === cannotIdx, process: payload[PROCESS_KEY], confidence: conf };
 }
 
-async function callProvider(req, model, prompt, imgB64) {
+async function callProvider(req, model, prompt, imgB64, imgMime = "image/png") {
   const sys =
     "You are a strict JSON visual-evaluation endpoint. Respond with ONLY one raw JSON object matching the requested keys—no reasoning prose, no markdown fences, and no trailing text.";
 
   if (isGeminiModel(model)) {
     const accessToken = await getVertexAccessToken(req);
     const parts = [];
-    if (imgB64) parts.push({ inlineData: { mimeType: "image/png", data: imgB64 } });
+    if (imgB64) parts.push({ inlineData: { mimeType: imgMime, data: imgB64 } });
     parts.push({ text: prompt });
     const res = await fetch(
       `https://aiplatform.googleapis.com/v1/projects/${VERTEX_PROJECT}/locations/global/publishers/google/models/${encodeURIComponent(model)}:generateContent`,
@@ -222,7 +279,7 @@ async function callProvider(req, model, prompt, imgB64) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not configured on the server.");
   const content = [];
-  if (imgB64) content.push({ type: "image", source: { type: "base64", media_type: "image/png", data: imgB64 } });
+  if (imgB64) content.push({ type: "image", source: { type: "base64", media_type: imgMime, data: imgB64 } });
   content.push({ type: "text", text: prompt });
 
   const reqPayload = {
@@ -249,20 +306,26 @@ async function callProvider(req, model, prompt, imgB64) {
 }
 
 async function runSingle(req, model, caseObj, condition, shift, fresh = false) {
-  const cacheKey = `${model}|${caseObj.case_id}|${condition}|${shift}`;
-  if (!fresh && responseCache.has(cacheKey)) {
+  const cacheKey = caseObj.isLive ? null : `${model}|${caseObj.case_id}|${condition}|${shift}`;
+  if (cacheKey && !fresh && responseCache.has(cacheKey)) {
     return { ...responseCache.get(cacheKey), cached: true };
   }
   const { prompt, order } = buildPrompt(caseObj, shift);
   let imgB64 = null;
+  let imgMime = "image/png";
   if (condition === "visual" || condition === "blueprint") {
-    const imgRel = condition === "visual" ? caseObj.images.camera : caseObj.images.blueprint;
-    const imgPath = path.join(process.cwd(), "site", "evidence", imgRel);
-    imgB64 = fs.readFileSync(imgPath).toString("base64");
+    if (caseObj.isLive) {
+      imgB64 = caseObj.inlineImageB64;
+      imgMime = caseObj.inlineMime || "image/png";
+    } else {
+      const imgRel = condition === "visual" ? caseObj.images.camera : caseObj.images.blueprint;
+      const imgPath = path.join(process.cwd(), "site", "evidence", imgRel);
+      imgB64 = fs.readFileSync(imgPath).toString("base64");
+    }
   }
 
   const t0 = Date.now();
-  const { raw, servedModel } = await callProvider(req, model, prompt, imgB64);
+  const { raw, servedModel } = await callProvider(req, model, prompt, imgB64, imgMime);
   const latency_ms = Date.now() - t0;
   const strict = parseStrict(raw, order, caseObj.choices);
   const { text: stripped, hadFence } = stripOuterFence(raw);
@@ -314,10 +377,12 @@ async function runSingle(req, model, caseObj, condition, shift, fresh = false) {
       error: norm.error || null,
     },
   };
-  if (responseCache.size >= MAX_CACHE) {
-    responseCache.delete(responseCache.keys().next().value);
+  if (cacheKey) {
+    if (responseCache.size >= MAX_CACHE) {
+      responseCache.delete(responseCache.keys().next().value);
+    }
+    responseCache.set(cacheKey, result);
   }
-  responseCache.set(cacheKey, result);
   return result;
 }
 
@@ -354,9 +419,21 @@ module.exports = async function handler(req, res) {
   }
 
   const { casesById, cases } = getWorkspace();
-  const baseObj = casesById.get(body.case_id);
-  if (!baseObj) {
-    return res.status(400).json({ error: "Invalid or unknown case_id (must be one of the 40 verified Seed-42 cases)." });
+  let baseObj = null;
+  if (body.live_task) {
+    if (mode === "triplet") {
+      return res.status(400).json({ error: "Use single, compare, or rotations mode for live_task evaluations." });
+    }
+    const checked = validateLiveTask(body.live_task, condition);
+    if (checked.error) {
+      return res.status(400).json({ error: checked.error });
+    }
+    baseObj = checked.caseObj;
+  } else {
+    baseObj = casesById.get(body.case_id);
+    if (!baseObj) {
+      return res.status(400).json({ error: "Invalid or unknown case_id (must be one of the 40 verified Seed-42 cases, or pass a valid live_task)." });
+    }
   }
 
   const ip = (req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
