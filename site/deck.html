@@ -1682,7 +1682,7 @@
         <button class="chrome-btn" id="fsToggle" type="button" aria-pressed="false" title="Toggle Fullscreen (F)">
           Fullscreen <span class="kbd-hint">F</span>
         </button>
-        <a class="showcase-link" href="./index.html">5-Chapter Showcase ↗</a>
+        <a class="showcase-link" href="/">Live Visual Factory ↗</a>
       </div>
     </header>
 
@@ -2545,7 +2545,7 @@
                   </div>
                   <div class="cta-btn-group">
                     <a class="cta-btn" href="https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
-                    <a class="cta-btn is-secondary" href="./index.html">Showcase ↗</a>
+                    <a class="cta-btn is-secondary" href="/">Live Visual Factory ↗</a>
                   </div>
                 </div>
               </div>
@@ -2925,6 +2925,15 @@
       window.addEventListener("hashchange", () => goTo(parseHash(), false));
 
       goTo(parseHash(), false);
+
+      try {
+        if (!sessionStorage.getItem("pl3d_deck_notified")) {
+          sessionStorage.setItem("pl3d_deck_notified", "1");
+          const ref = document.referrer ? new URL(document.referrer).hostname : "direct";
+          const payload = JSON.stringify({ event: "deck_open", page: "/deck", referrer_host: ref });
+          if (navigator.sendBeacon) navigator.sendBeacon("/api/visit", new Blob([payload], { type: "application/json" }));
+        }
+      } catch {}
     })();
   </script>
 </body>

@@ -16,6 +16,9 @@
     },
     "api/mujoco.js": {
       "maxDuration": 120
+    },
+    "api/visit.js": {
+      "maxDuration": 15
     }
   },
   "headers": [

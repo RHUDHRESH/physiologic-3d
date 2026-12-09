@@ -3,7 +3,27 @@
 const API = {
   engine: "/api/mujoco",
   models: "/api/eval-claude",
+  visit: "/api/visit",
 };
+
+function notifyDemoVisit(event, detail = "") {
+  try {
+    if (event === "page_open") {
+      if (sessionStorage.getItem("pl3d_visit_notified")) return;
+      sessionStorage.setItem("pl3d_visit_notified", "1");
+    }
+    let referrerHost = "direct";
+    if (document.referrer) {
+      try { referrerHost = new URL(document.referrer).hostname; } catch {}
+    }
+    const payload = JSON.stringify({ event, page: location.pathname + (location.hash || ""), detail, referrer_host: referrerHost });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(API.visit, new Blob([payload], { type: "application/json" }));
+    } else {
+      fetch(API.visit, { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+    }
+  } catch { /* ignore telemetry errors */ }
+}
 
 const VARIANTS = {
   base: { label: "Original", sub: "The starting scene" },
@@ -612,6 +632,7 @@ async function build(recipe) {
     batch.wall = (performance.now() - started) / 1000;
     addBatch(batch);
     showBatch(batch);
+    notifyDemoVisit("batch_built", `seed=${recipe.seed} tasks=${batch.cases.length}`);
     setRunStatus(`Built in ${batch.wall.toFixed(1)} s. ${batch.gatesPassed ? "Every puzzle passed every check." : "Some checks failed; see the full check report on the Export page."}`);
   } catch (err) {
     resetPipeline();
@@ -1308,6 +1329,7 @@ async function askModel() {
   out.textContent = `Asking ${model} (${condition})…`;
   try {
     const r = await queryModelForTask(activeTask, model, condition);
+    notifyDemoVisit("model_eval", `${model} (${condition}) on ${activeTask.id}`);
     const said = r.normalized?.semantic_text || "no valid answer";
     const correct = Boolean(r.normalized?.correct);
     const conf = r.normalized?.confidence;
@@ -1762,6 +1784,7 @@ function init() {
   initTooltips();
   checkEngine();
   loadModels();
+  notifyDemoVisit("page_open");
   // Auto-load the verified Seed-42 Factory Output immediately so visual products are on screen at 0.0s!
   const initHash = location.hash.replace("#", "");
   if (initHash !== "build" && initHash !== "scale") {
