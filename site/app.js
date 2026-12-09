@@ -4,8 +4,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const P = () => window.PL3D;
-  const PAGES = ["build", "puzzles", "overview", "data", "models", "scale", "export"];
-  const ALWAYS_OPEN = new Set(["build", "scale"]);
+  const PAGES = ["build", "puzzles", "overview", "data", "models", "scale", "robotics", "export"];
+  const ALWAYS_OPEN = new Set(["build", "scale", "robotics"]);
   const body = document.body;
 
   /* ---------- Balls and stands controls (built before factory.js reads the form) ---------- */

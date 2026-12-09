@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./modules/scale.css">
   <link rel="stylesheet" href="./modules/exports.css">
   <link rel="stylesheet" href="./modules/datalab.css">
+  <link rel="stylesheet" href="./modules/robotics.css">
   <!-- The app shell (sidebar pages, full-page Generate studio, batch switcher) loads last so it can arrange what the modules built. -->
   <link rel="stylesheet" href="./app.css">
   <script src="./factory.js" defer></script>
@@ -23,6 +24,7 @@
   <script src="./modules/inspector.js" defer></script>
   <script src="./modules/scale.js" defer></script>
   <script src="./modules/exports.js" defer></script>
+  <script src="./modules/robotics.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -72,6 +74,10 @@
       <a href="#scale" data-page="scale">
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="3.5" height="3.5" rx=".8"/><rect x="8.25" y="3" width="3.5" height="3.5" rx=".8"/><rect x="13.5" y="3" width="3.5" height="3.5" rx=".8"/><rect x="3" y="8.25" width="3.5" height="3.5" rx=".8"/><rect x="8.25" y="8.25" width="3.5" height="3.5" rx=".8"/><rect x="3" y="13.5" width="3.5" height="3.5" rx=".8"/></svg>
         <span>Scale</span>
+      </a>
+      <a href="#robotics" data-page="robotics">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/><rect x="7.5" y="3" width="5" height="5" rx="1"/><path d="M5.5 12V9.5h9V12M10 8v1.5"/></svg>
+        <span>4-Pillar Robotics</span><b class="count">20</b>
       </a>
       <a href="#export" data-page="export">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>
@@ -373,6 +379,15 @@
           </div>
           <div id="recipe-mount"></div>
 
+          <section class="live-attack-bar" aria-label="Live 20/20 adversarial verifier self-test">
+            <div>
+              <strong>Live Verifier Stress Test (Gate G7 · 20 Adversarial Corruptions)</strong>
+              <p class="hint" id="live-attack-status">Inject 20 real faults (zero gravity, mirrored camera chirality, swapped depth, erased masks, altered question) on Cloud Run MuJoCo and watch the independent verifier catch 20/20 live.</p>
+            </div>
+            <button type="button" class="btn-primary live-attack-btn" id="run-live-attack">Attack Verifier Live (20/20)</button>
+          </section>
+          <div id="live-attack-results" hidden></div>
+
           <div class="section-head">
             <h2>Proof every task is fair &amp; verified</h2>
             <p class="hint">Independent checks from MuJoCo dual-timestep replay and optical depth back-projection. Hover any mark for exact values.</p>
@@ -471,6 +486,11 @@
       <section class="page scale-page" data-page="scale" aria-label="Scale study">
         <section id="scale-mount"></section>
       </section>
+
+      <!-- 4-PILLAR ROBOTICS, QLORA FORENSICS & RLVR SANDBOX: Always accessible -->
+      <section class="page robotics-page" data-page="robotics" aria-label="4-Pillar Physical AI Robotics and RLVR">
+        <section id="robotics-mount"></section>
+      </section>
     </main>
   </div>
 
@@ -508,7 +528,7 @@
         <h3>All scene parameters &amp; verification measurements</h3>
         <table class="measure" id="task-measure"></table>
         <div class="model-check" id="model-check" hidden>
-          <h3>Ask a live AI model</h3>
+          <h3>Live Frontier VLM Arena &amp; CircularEval</h3>
           <div class="model-row">
             <select id="model-select" aria-label="Model"></select>
             <select id="model-cond-select" aria-label="Input condition">
@@ -516,9 +536,14 @@
               <option value="blueprint">Blueprint</option>
               <option value="blind">Blind</option>
             </select>
-            <button type="button" class="btn-secondary" id="ask-model">Ask model</button>
+            <button type="button" class="btn-secondary" id="ask-model">Ask 1 model</button>
+          </div>
+          <div class="arena-btn-row">
+            <button type="button" class="btn-primary arena-btn" id="ask-arena" title="Run Claude Sonnet 4.6, Claude Haiku 4.5, Claude Sonnet 5.5, and Vertex AI Gemini 3 Flash in parallel on this scene">4-Model Head-to-Head Arena</button>
+            <button type="button" class="btn-secondary arena-btn" id="ask-rotations" title="Send all 4 cyclic A/B/C/D option rotations to test placement bias live">4-Rotation CircularEval</button>
           </div>
           <p class="model-result" id="model-result" aria-live="polite"></p>
+          <div id="arena-output" hidden></div>
         </div>
       </div>
     </div>

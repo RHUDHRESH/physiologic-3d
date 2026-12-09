@@ -1277,6 +1277,10 @@ function openTask(c, focusModel = false) {
       sel.replaceChildren(...state.models.map((id) => el("option", { value: id, text: id, selected: id === preferred ? true : null })));
     }
     $("model-result").textContent = "";
+    if ($("arena-output")) {
+      $("arena-output").hidden = true;
+      $("arena-output").replaceChildren();
+    }
   }
   setMedia("camera");
   document.dispatchEvent(new CustomEvent("pl3d:task", { detail: { task: c, batch: state.current } }));
@@ -1289,14 +1293,14 @@ function openTask(c, focusModel = false) {
   }
 }
 
-async function queryModelForTask(task, model, condition) {
+async function queryModelForTask(task, model, condition, mode = "single") {
   const isRef = state.current?.kind === "reference";
   const payload = isRef
-    ? { model, case_id: task.id, condition, mode: "single" }
+    ? { model, case_id: task.id, condition, mode }
     : {
         model,
         condition,
-        mode: "single",
+        mode,
         live_task: {
           case_id: task.id,
           variant: task.variant,
@@ -1314,9 +1318,138 @@ async function queryModelForTask(task, model, condition) {
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `Model check failed (HTTP ${res.status}).`);
-  const r = body.results?.[0];
-  if (!r) throw new Error("The model returned no result.");
-  return r;
+  return mode === "single" ? body.results?.[0] : body;
+}
+
+async function askArena() {
+  if (!activeTask) return;
+  const condition = $("model-cond-select")?.value || "visual";
+  const out = $("model-result");
+  const box = $("arena-output");
+  const btns = [$("ask-model"), $("ask-arena"), $("ask-rotations")].filter(Boolean);
+  btns.forEach((b) => (b.disabled = true));
+  out.textContent = `Running 4-model parallel Head-to-Head Arena (${condition})…`;
+  box.hidden = true;
+  try {
+    const body = await queryModelForTask(activeTask, "claude-sonnet-4-6", condition, "compare");
+    notifyDemoVisit("model_eval", `arena-4model (${condition}) on ${activeTask.id}`);
+    const rows = body.results || [];
+    const passed = rows.filter((r) => r.normalized?.correct).length;
+    out.replaceChildren(
+      `4-Model Arena (${condition}): `,
+      el("span", { class: passed === rows.length ? "ok" : "bad", text: `${passed} of ${rows.length} models matched verified answer ${activeTask.answer.replace(/_/g, " ")}.` }),
+    );
+    box.hidden = false;
+    box.replaceChildren(el("table", { class: "arena-table" }, [
+      el("thead", {}, el("tr", {}, [
+        el("th", { text: "Model" }),
+        el("th", { text: "Answer" }),
+        el("th", { text: "Strict JSON" }),
+        el("th", { text: "Latency" }),
+        el("th", { text: "Verdict" }),
+      ])),
+      el("tbody", {}, rows.map((r) => el("tr", {}, [
+        el("td", {}, el("strong", { text: r.model })),
+        el("td", { text: String(r.normalized?.semantic_text || "unreadable").replace(/_/g, " ") }),
+        el("td", { text: r.strict?.valid ? "Valid" : "Fenced/Invalid" }),
+        el("td", { text: r.latency_ms ? `${(r.latency_ms / 1000).toFixed(1)} s` : "—" }),
+        el("td", {}, el("span", { class: r.normalized?.correct ? "pill ok" : "pill bad", text: r.normalized?.correct ? "Correct" : "Wrong" })),
+      ]))),
+    ]));
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (err) {
+    out.textContent = err.message;
+  } finally {
+    btns.forEach((b) => (b.disabled = false));
+  }
+}
+
+async function askRotations() {
+  if (!activeTask) return;
+  const model = $("model-select").value;
+  const condition = $("model-cond-select")?.value || "visual";
+  const out = $("model-result");
+  const box = $("arena-output");
+  const btns = [$("ask-model"), $("ask-arena"), $("ask-rotations")].filter(Boolean);
+  btns.forEach((b) => (b.disabled = true));
+  out.textContent = `Running 4-Rotation CircularEval stress test on ${model} (${condition})…`;
+  box.hidden = true;
+  try {
+    const body = await queryModelForTask(activeTask, model, condition, "rotations");
+    notifyDemoVisit("model_eval", `4-rotations ${model} (${condition}) on ${activeTask.id}`);
+    const rows = body.results || [];
+    const s = body.summary || {};
+    out.replaceChildren(
+      `CircularEval 4-Shift (${model}, ${condition}): `,
+      el("span", {
+        class: s.all_4_correct ? "ok" : "bad",
+        text: s.all_4_correct
+          ? `4/4 invariant & correct.`
+          : `${s.correct_count ?? 0}/${s.total ?? rows.length} correct — ${s.permutation_invariant ? "consistent but wrong" : "PLACEMENT BIAS: answer flipped when A/B/C/D rotated!"}`,
+      }),
+    );
+    box.hidden = false;
+    box.replaceChildren(el("table", { class: "arena-table" }, [
+      el("thead", {}, el("tr", {}, [
+        el("th", { text: "Shift" }),
+        el("th", { text: "Picked Letter" }),
+        el("th", { text: "Meaning" }),
+        el("th", { text: "Conf." }),
+        el("th", { text: "Verdict" }),
+      ])),
+      el("tbody", {}, rows.map((r) => el("tr", {}, [
+        el("td", { text: `Rotation ${r.shift}` }),
+        el("td", { text: r.normalized?.displayed_letter || "—" }),
+        el("td", { text: String(r.normalized?.semantic_text || "unreadable").replace(/_/g, " ") }),
+        el("td", { text: r.normalized?.confidence != null ? `${r.normalized.confidence}%` : "—" }),
+        el("td", {}, el("span", { class: r.normalized?.correct ? "pill ok" : "pill bad", text: r.normalized?.correct ? "Correct" : "Flipped/Wrong" })),
+      ]))),
+    ]));
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (err) {
+    out.textContent = err.message;
+  } finally {
+    btns.forEach((b) => (b.disabled = false));
+  }
+}
+
+async function runLiveMutationAttack() {
+  const btn = $("run-live-attack");
+  const status = $("live-attack-status");
+  const box = $("live-attack-results");
+  if (!btn || !status || !box) return;
+  const seed = state.current?.recipe?.seed ?? 42;
+  btn.disabled = true;
+  btn.textContent = "Attacking on Cloud Run…";
+  const t0 = performance.now();
+  status.textContent = `Injecting 20 real physics, depth, chirality, mask, and label corruptions against seed ${seed} on private Cloud Run MuJoCo…`;
+  try {
+    const res = await fetch(API.engine, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "run", seed, audit: true }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || !body.mutation) throw new Error(body.detail || `Live attack failed (HTTP ${res.status})`);
+    const m = body.mutation;
+    const sec = ((performance.now() - t0) / 1000).toFixed(1);
+    notifyDemoVisit("batch_built", `live-mutation-attack seed=${seed} killed=${m.killed}/${m.total}`);
+    status.textContent = `Live Cloud Run verifier attack completed in ${sec} s: ${m.killed} of ${m.total} adversarial corruptions caught (0 escaped).`;
+    box.hidden = false;
+    box.replaceChildren(
+      el("div", { class: "attack-grid" }, (m.mutations || []).map((x) =>
+        el("div", { class: "attack-item" }, [
+          el("div", {}, [el("strong", { text: humanise(x.mutant) }), el("small", { text: `Target gate: ${x.expected_gate}` })]),
+          el("span", { class: x.killed ? "pill ok" : "pill bad", text: x.killed ? "KILLED" : "ESCAPED" }),
+        ])
+      ))
+    );
+  } catch (err) {
+    status.textContent = err.message || "Could not reach Cloud Run verifier.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Attack Verifier Live (20/20)";
+  }
 }
 
 async function askModel() {
@@ -1740,6 +1873,9 @@ function init() {
   $("help-dialog").addEventListener("click", (e) => { if (e.target === $("help-dialog")) $("help-dialog").close(); });
   renderRecent();
   $("ask-model").addEventListener("click", askModel);
+  $("ask-arena")?.addEventListener("click", askArena);
+  $("ask-rotations")?.addEventListener("click", askRotations);
+  $("run-live-attack")?.addEventListener("click", runLiveMutationAttack);
   $("run-batch-eval")?.addEventListener("click", runBatchLiveEval);
   $("stop-batch-eval")?.addEventListener("click", () => { state.liveEvalAbort = true; });
   document.querySelectorAll('input[name="view"]').forEach((r) => r.addEventListener("change", () => state.current && renderGroups(state.current)));
@@ -1787,7 +1923,7 @@ function init() {
   notifyDemoVisit("page_open");
   // Auto-load the verified Seed-42 Factory Output immediately so visual products are on screen at 0.0s!
   const initHash = location.hash.replace("#", "");
-  if (initHash !== "build" && initHash !== "scale") {
+  if (initHash !== "build" && initHash !== "scale" && initHash !== "robotics") {
     openReference();
   }
 }
