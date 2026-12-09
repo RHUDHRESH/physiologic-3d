@@ -112,8 +112,22 @@
           <form id="batch-form" class="build-card" novalidate>
             <div class="build-section">
               <div class="build-section-head">
-                <h2>1. Seed &amp; Task Mix</h2>
-                <p class="hint">Same seed + options produces the exact same 3D scenes and answers on any machine.</p>
+                <h2>Quick Engineering Presets</h2>
+                <p class="hint">Load a pre-engineered stress configuration in one click, then tune any physical parameter below.</p>
+              </div>
+              <div class="preset-bar" id="recipe-presets" role="group" aria-label="Factory recipe presets">
+                <button type="button" class="preset-btn" data-preset="stress">Hardest Stress (Tier 5 · 49 mm · Varied · 20/20)</button>
+                <button type="button" class="preset-btn" data-preset="diversity">Max Diversity (4 Sets · 4 Hidden · Varied)</button>
+                <button type="button" class="preset-btn" data-preset="chirality">Wrist Chirality (Tier 4 · 36 mm Yellow/Blue · Square Clay)</button>
+                <button type="button" class="preset-btn" data-preset="occlusion">Abstention Stress (1 Set + 4 Hidden · 28 mm Magenta/Green)</button>
+                <button type="button" class="preset-btn" data-preset="fast">Fast Smoke (1 Set · Classic · ~8 s)</button>
+              </div>
+            </div>
+
+            <div class="build-section">
+              <div class="build-section-head">
+                <h2>1. Seed, Geometry Margin &amp; Task Mix</h2>
+                <p class="hint">Same seed + options produces the exact same 3D scenes, sensor tensors, and answers on any machine.</p>
               </div>
               <div class="build-grid-2">
                 <div class="field">
@@ -171,13 +185,14 @@
               </div>
               <p class="hint" id="skill-hint" hidden></p>
               <p class="hint" id="tier-hint"></p>
+              <div class="eng-gauge" id="tier-gauge" aria-live="polite"></div>
               <p class="hint" id="occluded-hint">Hidden-ball tasks block Ball A from every camera so the only verified answer is “cannot tell”.</p>
             </div>
 
             <div class="build-section">
               <div class="build-section-head">
-                <h2>2. Balls &amp; Stands</h2>
-                <p class="hint">Vary ball radius (26–36 mm), colors, and stand shapes across question sets or pick a custom look.</p>
+                <h2>2. Balls, Stands &amp; Optical Contrast Constraints</h2>
+                <p class="hint">Hyper-tune ball radius (26–36 mm), 8 ball colors, stand geometry, and 4 stand colors with real-time RGB separation telemetry.</p>
               </div>
               <fieldset class="field objects" id="objects-field" aria-describedby="objects-hint">
                 <legend class="sr-only">Balls and stands</legend>
@@ -204,6 +219,7 @@
                   <div class="field"><span class="label">Stand colour</span><div class="swatches" id="obj-pillar" role="radiogroup" aria-label="Stand colour"></div></div>
                 </div>
                 <div class="objects-preview" id="objects-preview" aria-hidden="true"></div>
+                <div class="contrast-telemetry" id="contrast-telemetry" aria-live="polite"></div>
               </fieldset>
             </div>
 
@@ -352,11 +368,12 @@
               </div>
             </div>
             <div class="toolbar-group">
-              <span class="toolbar-label">Layout</span>
+              <span class="toolbar-label">Layout &amp; Data</span>
               <div class="filter-pills" id="layout-toggle" role="group" aria-label="Gallery layout">
                 <button type="button" class="pill-btn is-on" data-layout="triplets">By Triplet</button>
                 <button type="button" class="pill-btn" data-layout="grid">All Products Grid</button>
               </div>
+              <button type="button" class="pill-btn" id="toggle-all-specs" aria-pressed="false">Expand All 22+ Data Points</button>
             </div>
           </div>
 

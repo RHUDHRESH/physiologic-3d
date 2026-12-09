@@ -245,6 +245,67 @@ body:not([data-running]) .runbar .run-status:empty { display: none; }
   color: var(--muted); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px;
 }
 
+/* Counterfactual Parameter Delta Pills + 24-Point Live Data Spec Drawer inside every Product Card */
+.delta-pill {
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 650;
+  padding: 5px 8px; border-radius: 6px; line-height: 1.35;
+}
+.delta-pill.is-flip { background: rgba(217, 115, 26, .12); color: #9A4B0A; border: 1px solid rgba(217, 115, 26, .35); }
+.delta-pill.is-keep { background: rgba(19, 138, 138, .10); color: #0B5F5F; border: 1px solid rgba(19, 138, 138, .32); }
+.delta-pill.is-occ { background: rgba(24, 34, 45, .08); color: var(--ink); border: 1px solid var(--rule-strong); }
+
+.card-datapoints {
+  border: 1px solid var(--rule); border-radius: 7px; background: var(--panel); overflow: hidden;
+}
+.card-datapoints summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 6px 10px; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--ink);
+  background: var(--paper); list-style: none;
+}
+.card-datapoints summary::-webkit-details-marker { display: none; }
+.card-datapoints summary > span::before { content: "+ "; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.card-datapoints[open] summary > span::before { content: "− "; }
+.dp-copy { padding: 2px 7px; font-size: 11px; }
+.dp-list {
+  margin: 0; padding: 6px 10px 8px; display: flex; flex-direction: column; gap: 3px;
+  max-height: 280px; overflow-y: auto; border-top: 1px solid var(--rule);
+}
+.dp-list div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  padding: 2px 0; border-bottom: 1px dashed rgba(24, 34, 45, .08); font-size: 11.5px;
+}
+.dp-list div:last-child { border-bottom: 0; }
+.dp-list dt { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--muted); flex: none; }
+.dp-list dd { margin: 0; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600; color: var(--ink); text-align: right; word-break: break-word; }
+
+/* Hyper-Engineering Recipe Studio: Presets, Physical Margin Gauge & Contrast Telemetry */
+.preset-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-btn {
+  padding: 7px 11px; border-radius: 7px; border: 1px solid var(--rule-strong); background: var(--paper);
+  color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.preset-btn:hover { border-color: var(--ink); background: #fff; }
+.preset-btn.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.eng-gauge {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.eng-gauge-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+.eng-gauge-row span { font-weight: 700; color: var(--muted); }
+.eng-gauge-row strong { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink); }
+.eng-bar { position: relative; height: 8px; background: #DDE3E8; border-radius: 999px; overflow: hidden; }
+.eng-bar-floor { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(184, 50, 50, .35); z-index: 2; border-right: 2px solid var(--fail); }
+.eng-bar-val { position: relative; height: 100%; background: var(--pass); border-radius: 999px; z-index: 1; }
+
+.contrast-telemetry { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ct-chip {
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 650;
+  padding: 4px 8px; border-radius: 5px; background: var(--paper); border: 1px solid var(--rule); color: var(--ink);
+}
+.ct-chip.ok { background: var(--pass-soft); color: var(--pass); border-color: rgba(35, 121, 74, .3); }
+.ct-chip.bad { background: var(--fail-soft); color: var(--fail); border-color: rgba(184, 50, 50, .35); }
+
 .task-card-actions { display: flex; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule); }
 .task-card-actions button { flex: 1; padding: 7px 10px; font-size: 13px; }
 .task-card-actions button:active { transform: translateY(1px); }

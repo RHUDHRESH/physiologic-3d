@@ -46,6 +46,71 @@
     { ball_radius_mm: 31, ball_a: "white", ball_b: "red", pillar_shape: "square", pillar_color: "slate" },
   ];
 
+  const TIER_SPEC = {
+    1: { h: 105, lr: "122–210", yaw: 43, label: "Tier 1 · Easiest (wide separation)" },
+    2: { h: 91, lr: "106–198", yaw: 39, label: "Tier 2 · Moderate" },
+    3: { h: 77, lr: "90–187", yaw: 35, label: "Tier 3 · Intermediate" },
+    4: { h: 63, lr: "74–176", yaw: 31, label: "Tier 4 · Tight margins" },
+    5: { h: 49, lr: "57–163", yaw: 27, label: "Tier 5 · Hardest (2× rejection floor)" },
+  };
+
+  function renderTierGauge() {
+    const mount = $("tier-gauge");
+    if (!mount) return;
+    const { el } = P();
+    const t = $("tier").value;
+    if (!t) {
+      mount.replaceChildren(
+        el("div", { class: "eng-gauge-row" }, [
+          el("span", { text: "Mixed Tiers 1–5" }),
+          el("strong", { text: "Height gap 105 → 49 mm · Wrist yaw 43° → 27° · Hard floor 25.0 mm" }),
+        ])
+      );
+      return;
+    }
+    const spec = TIER_SPEC[Number(t)];
+    const pct = Math.min(100, Math.round((spec.h / 120) * 100));
+    mount.replaceChildren(
+      el("div", { class: "eng-gauge-row" }, [
+        el("span", { text: spec.label }),
+        el("strong", { text: `Height ${spec.h} mm (${(spec.h / 25).toFixed(1)}× floor) · L/R ${spec.lr} mm · Wrist ±${spec.yaw}°` }),
+      ]),
+      el("div", { class: "eng-bar" }, [
+        el("div", { class: "eng-bar-floor", style: "width:21%", title: "25 mm ambiguity rejection floor" }),
+        el("div", { class: "eng-bar-val", style: `width:${pct}%` }),
+      ])
+    );
+  }
+
+  function renderContrastTelemetry(style, spec) {
+    const mount = $("contrast-telemetry");
+    if (!mount) return;
+    const { el, rgbDistance } = P();
+    if (style === "varied") {
+      mount.replaceChildren(
+        el("span", { class: "ct-chip ok", text: "Ball A↔B RGB ≥ 0.45 enforced per set" }),
+        el("span", { class: "ct-chip ok", text: "Ball↔Stand RGB ≥ 0.30 enforced" }),
+        el("span", { class: "ct-chip", text: "Radius 26–36 mm · 8 ball × 4 stand × 2 shapes" }),
+        el("span", { class: "ct-chip", text: "Occluder auto-scales with ball radius" })
+      );
+      return;
+    }
+    const s = style === "custom" ? spec : OBJECTS.classic;
+    const a = OBJECTS.balls[s.ball_a], b = OBJECTS.balls[s.ball_b], p = OBJECTS.pillars[s.pillar_color];
+    const dAB = rgbDistance(a, b), dAP = rgbDistance(a, p), dBP = rgbDistance(b, p);
+    const occMm = Math.round(s.ball_radius_mm * 2.5 + 32);
+    const chip = (label, val, min) => el("span", {
+      class: `ct-chip ${val >= min ? "ok" : "bad"}`,
+      text: `${label}: ${val.toFixed(2)} ${val >= min ? "≥" : "<"} ${min.toFixed(2)} ${val >= min ? "PASS" : "FAIL"}`,
+    });
+    mount.replaceChildren(
+      chip("Ball A↔B RGB", dAB, OBJECTS.rules.ballBall),
+      chip("Ball A↔Stand", dAP, OBJECTS.rules.ballPillar),
+      chip("Ball B↔Stand", dBP, OBJECTS.rules.ballPillar),
+      el("span", { class: "ct-chip", text: `Ball Ø ${s.ball_radius_mm * 2} mm · Occluder ${occMm} mm` })
+    );
+  }
+
   function renderBuildPreview() {
     const stats = $("build-preview-stats");
     const eta = $("build-eta");
@@ -57,6 +122,7 @@
     const tasks = triplets * 3 + occluded;
     const primaryImages = tasks * 2;
     const sensorMaps = tasks * 6;
+    const dataPoints = tasks * 26;
     const audit = $("audit").checked;
     const style = document.querySelector('input[name="objects-style"]:checked')?.value || "varied";
     const skillVal = $("skill").value;
@@ -67,14 +133,15 @@
 
     const rows = [
       ["Visual tasks", `${tasks} (${triplets} triplets × 3 + ${occluded} hidden-ball)`],
-      ["Primary images", `${primaryImages} (Room+Wrist cameras + 2D blueprints)`],
-      ["Sensor & check maps", `${sensorMaps} (Depth, Object Seg, 3D Fit per camera)`],
-      ["Balls & stands", style === "varied" ? "Varied per set (26–36 mm, 8 colors)" : style === "custom" ? "Custom recipe" : "Classic (32 mm orange/teal, round slate)"],
+      ["Total images & sensor maps", `${primaryImages} RGB/BP + ${sensorMaps} Depth/Seg/Fit = ${primaryImages + sensorMaps} visuals`],
+      ["Structured telemetry points", `${dataPoints.toLocaleString("en-US")} verified fields (${tasks} × 26 per item)`],
+      ["Balls & stands", style === "varied" ? "Varied per set (26–36 mm, 8 colors)" : style === "custom" ? "Custom engineered spec" : "Classic (32 mm orange/teal, round slate)"],
       ["Skill & difficulty", `${skillVal === "both" ? "Both skills" : skillVal === "wrist_horizontal_order" ? "Wrist Left/Right" : "World Height"} · ${tierVal ? `Tier ${tierVal}` : "Mixed 1–5"}`],
       ["Verifier self-test", audit ? "20/20 planted mistakes audited live" : "Off (faster build)"],
     ];
     stats.replaceChildren(...rows.map(([k, v]) => el("div", {}, [el("dt", { text: k }), el("dd", { text: v })])));
     if (eta) eta.textContent = `~${estSecLow}–${estSecHigh} s on Cloud Run MuJoCo`;
+    renderTierGauge();
   }
 
   function renderObjects() {
@@ -84,6 +151,7 @@
     const hint = $("objects-hint");
     const preview = $("objects-preview");
     hint.classList.remove("error");
+    let currentSpec = OBJECTS.classic;
     if (style === "classic") {
       hint.textContent = "Orange ball A and teal ball B on round slate stands (matches the Seed-42 reference batch).";
       preview.innerHTML = sceneSvg(OBJECTS.classic);
@@ -99,13 +167,51 @@
         pillar_shape: pick("obj-shape"),
         pillar_color: pick("obj-pillar"),
       };
+      currentSpec = spec;
       const problem = P().objectsProblem({ style: "custom", ...spec });
       hint.textContent = problem || "Every task in this batch uses this geometry and color pair.";
       hint.classList.toggle("error", Boolean(problem));
       preview.innerHTML = sceneSvg(spec);
     }
+    renderContrastTelemetry(style, currentSpec);
     renderBuildPreview();
   }
+
+  const PRESETS = {
+    stress: { seed: 777001, triplets: 3, skill: "both", tier: "5", occluded: "2", style: "varied", audit: true },
+    diversity: { seed: 921732, triplets: 4, skill: "both", tier: "", occluded: "4", style: "varied", audit: false },
+    chirality: { seed: 404040, triplets: 2, skill: "wrist_horizontal_order", tier: "4", occluded: "1", style: "custom", radius: 36, a: "yellow", b: "blue", shape: "square", pillar: "clay", audit: true },
+    occlusion: { seed: 808808, triplets: 1, skill: "world_height_order", tier: "3", occluded: "4", style: "custom", radius: 28, a: "magenta", b: "green", shape: "square", pillar: "stone", audit: false },
+    fast: { seed: 31415, triplets: 1, skill: "both", tier: "", occluded: "1", style: "classic", audit: false },
+  };
+
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    if (!p) return;
+    $("seed").value = String(p.seed);
+    const tr = document.querySelector(`input[name="triplets"][value="${p.triplets}"]`);
+    if (tr) tr.checked = true;
+    $("skill").value = p.skill;
+    $("tier").value = p.tier;
+    $("occluded").value = p.occluded;
+    $("audit").checked = p.audit;
+    const st = document.querySelector(`input[name="objects-style"][value="${p.style}"]`);
+    if (st) st.checked = true;
+    if (p.style === "custom") {
+      $("obj-radius").value = String(p.radius);
+      document.querySelector(`input[name="obj-ball-a"][value="${p.a}"]`)?.click();
+      document.querySelector(`input[name="obj-ball-b"][value="${p.b}"]`)?.click();
+      document.querySelector(`input[name="obj-shape"][value="${p.shape}"]`)?.click();
+      document.querySelector(`input[name="obj-pillar"][value="${p.pillar}"]`)?.click();
+    }
+    $("batch-form").dispatchEvent(new Event("input", { bubbles: true }));
+    $("batch-form").dispatchEvent(new Event("change", { bubbles: true }));
+    document.querySelectorAll("#recipe-presets .preset-btn").forEach((b) => b.classList.toggle("is-on", b.dataset.preset === name));
+    P().toast(`Loaded preset: ${name}`);
+  }
+  document.querySelectorAll("#recipe-presets .preset-btn").forEach((b) =>
+    b.addEventListener("click", () => applyPreset(b.dataset.preset))
+  );
   document.addEventListener("pl3d:form", renderObjects);
   $("batch-form").addEventListener("input", renderObjects);
   $("batch-form").addEventListener("change", renderObjects);

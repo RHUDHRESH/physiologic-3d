@@ -13,7 +13,7 @@
 [![CI Verification](https://img.shields.io/github/actions/workflow/status/RHUDHRESH/physiologic-3d/ci.yml?style=for-the-badge&label=CI%20Proof%20%26%20Tests)](https://github.com/RHUDHRESH/physiologic-3d/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-15803D?style=for-the-badge)](LICENSE)
 
-> **120 verified seeds · 2,200 puzzles · 68,640/68,640 checks passed · 480/480 planted mistakes killed · 1,128 CircularEval model traces · Live Cloud Run MuJoCo + 7 Frontier Models**
+> **3,540 audited Physical AI rows · 120 verified seeds · 68,640/68,640 checks passed · 480/480 planted mistakes killed · Live 4-Model Frontier Arena & 4-Rotation CircularEval · Live 20/20 Cloud Run Verifier Attack · 4-Pillar Robotics & Interactive RLVR**
 
 [Live App](https://physiologic-3d.vercel.app) · [The Factory in Pictures](#the-factory-in-pictures) · [Data Lab](#the-data-lab-every-picture-every-number-and-the-seed-behind-them) · [How It Works](#the-core-test-revise-preserve-or-abstain) · [Zero-Randomness Proof](#deterministic-engineering-and-testing-0-ai-generated) · [Frontier & Open-Model Evals](#our-evaluations-what-we-tested-and-what-we-caught) · [Innodata Rubric](#innodata-judging-rubric-alignment-100-mapped) · [Run in Colab](#run-it-yourself-zero-docker-google-colab) · [Files](#repository-structure-and-documentation)
 
@@ -47,7 +47,14 @@ Submission checklist
 
 ## The factory, in pictures
 
-The web app is in [`site/`](site/); its engine is [`demo/server.py`](demo/server.py). It works like a SaaS app: a sidebar with six pages (Overview, Puzzles, Data, Models, Scale, Export), a switcher for your saved batches, and a **New batch** panel that needs only a seed. Every number on these screens is read from a file in this repo or computed by the engine while you watch.
+The live production app (**[physiologic-3d.vercel.app](https://physiologic-3d.vercel.app)**, source in [`site/`](site/)) connects directly to a private **Google Cloud Run MuJoCo physics engine** ([`demo/server.py`](demo/server.py)) via keyless **Vercel OIDC** and **7 live frontier VLMs** (Anthropic Claude 4.5/4.6/5.5 + Vertex AI Gemini 3). It opens straight onto the **Factory Floor** with real churned-out visual products, a live **Quick-Churn Production Line**, a **Hyper-Engineering Recipe Studio** (presets, live 25 mm margin gauge, live RGB contrast telemetry), **24 structured live data points & delta pills on every card**, a **Live 4-Model Head-to-Head Arena**, a **1-Click Live 20/20 Verifier Attack**, and an interactive **4-Pillar Tabletop Robotics & RLVR** station. Every number on these screens is read from verified repo files or computed live while you watch.
+
+| | |
+|---|---|
+| <img src="docs/screenshots/factory-floor-datapoints.png" alt="Factory Floor product cards with live Counterfactual Delta Pills, per-card RGB/Blueprint/Depth/Seg/3D-Fit switcher, and 24 live telemetry data points with Copy JSON" width="100%"> | <img src="docs/screenshots/live-4model-arena.png" alt="Live 4-Model Head-to-Head Frontier Arena running Claude Sonnet 4.6, Claude Haiku 4.5, Claude Sonnet 5.5, and Vertex AI Gemini 3 Flash in parallel on a verified 3D scene" width="100%"> |
+| **Product-First Factory Floor (24 Live Data Points per Card).** Every card shows live Counterfactual Delta Pills (`Δ PHYSICAL FLIP` / `Δ LIGHTING ONLY`), an inline `RGB · Blueprint · Depth · Seg · 3D Fit` switcher, all 24 structured telemetry points, and one-click `Copy JSON`. | **Live 4-Model Frontier Arena & 4-Rotation CircularEval.** Race Claude Sonnet 4.6, Haiku 4.5, Sonnet 5.5, and Vertex AI Gemini 3 Flash in parallel on any Seed-42 or freshly churned scene — here **2 of 4 frontier models fail live**. |
+| <img src="docs/screenshots/live-20of20-attack.png" alt="1-Click Live 20/20 Adversarial Verifier Attack running on private Cloud Run MuJoCo showing all 20 injected corruptions killed with 0 escapes" width="100%"> | <img src="docs/screenshots/robotics-4pillar.png" alt="4-Pillar Tabletop Robotics station showing Exo-to-Ego Wrist, 1s Stack Contact Dynamics, Cluttered Grasp Clearance, and 4-Frame Rollout Failure with Raw RGB and Set-of-Mark toggles" width="100%"> |
+| **1-Click Live 20/20 Verifier Attack on Cloud Run.** Click **Attack Verifier Live** on Verification to inject 20 real physics, depth, chirality, mask, and label corruptions on Cloud Run and watch **20/20 get killed live** (0 escaped). | **4-Pillar Tabletop Robotics, QLoRA Forensics & RLVR.** Browse all 20 representative scenes across 4 robotics pillars with `Raw RGB / Set-of-Mark` toggles, 4-frame rollout scrubbers, QLoRA shortcut forensics, and an interactive `recovery_reward.py` RLVR sandbox. |
 
 <p align="center">
   <img src="docs/screenshots/tour.gif" alt="Short tour of the factory app: the welcome screen, the example batch overview, the Puzzles, Data, Models, Scale and Export pages, and the New batch panel with custom balls and stands" width="96%">
@@ -133,7 +140,7 @@ Vision-Language Models (VLMs), Vision-Language-Action (VLA) policies, and World 
 ## See the Live Demo
 
 Try the full production stack right now with zero installs:
-- **[Live Production Visual Task Factory (`physiologic-3d.vercel.app`)](https://physiologic-3d.vercel.app)**: 6-page sidebar workspace (**Overview · Puzzles · Data Lab · Models · Scale · Export**) backed by a private **Google Cloud Run MuJoCo physics engine** authenticated via keyless **Vercel OIDC Workload Identity Federation**, plus **7 live frontier models** on *"Ask model"* across Anthropic Claude (`claude-sonnet-4-6`, `claude-haiku-4-5`, `claude-opus-4-6`, `claude-sonnet-5-5`, `claude-haiku-5-5`) and Google Vertex AI Gemini 3 (`gemini-3-flash-preview`, `gemini-3.1-pro-preview`).
+- **[Live Production Visual Task Factory (`physiologic-3d.vercel.app`)](https://physiologic-3d.vercel.app)**: 8-station workspace (**Factory Floor · Recipe Studio · Verification · Data Lab · Models · Scale · 4-Pillar Robotics · Export**) backed by a private **Google Cloud Run MuJoCo physics engine** authenticated via keyless **Vercel OIDC**, featuring **24 live data points & delta pills per product card**, a **Hyper-Engineering Recipe Studio** (presets + live margin/contrast gauges), **Live 4-Model Head-to-Head Arena**, **Live 4-Rotation CircularEval**, **1-Click Live 20/20 Verifier Attack**, and **7 live frontier models** across Anthropic Claude (`claude-sonnet-4-6`, `claude-haiku-4-5`, `claude-opus-4-6`, `claude-sonnet-5-5`, `claude-haiku-5-5`) and Google Vertex AI Gemini 3 (`gemini-3-flash-preview`, `gemini-3.1-pro-preview`).
 - **[Live 10-Slide Interactive Pitch Deck](https://physiologic-3d.vercel.app/deck)** & **[Live Enterprise Export API](https://physiologic-3d.vercel.app/api/export?format=summary)** (`?format=jsonl|harbor|summary`).
 - **[Static GitHub Pages Mirror](https://rhudhresh.github.io/physiologic-3d/)** & **[1-Click Google Colab Live Proof Lab](https://colab.research.google.com/github/RHUDHRESH/physiologic-3d/blob/main/notebooks/Colab_PhysioLogic3D_Live_Demo_and_Proof.ipynb)** (local FastAPI `demo/server.py` also serves the 5-Chapter Judge Showcase at `/showcase`).
 
@@ -371,7 +378,8 @@ flowchart LR
 ├── api/
 │   ├── mujoco.js                                       # Keyless Vercel OIDC → GCP WIF proxy to private Cloud Run MuJoCo engine
 │   ├── eval-claude.js                                  # Live server-side inference proxy for 7 frontier models (Claude + Vertex Gemini 3)
-│   └── export.js                                       # Live Enterprise Export API (?format=jsonl|harbor|summary)
+│   ├── export.js                                       # Live Enterprise Export API (?format=jsonl|harbor|summary)
+│   └── visit.js                                        # Privacy-respecting demo activity telemetry & owner alert hook
 ├── site/
 │   ├── index.html                                      # 6-page sidebar Visual Task Factory (Overview, Puzzles, Data, Models, Scale, Export)
 │   ├── app.js, factory.js & modules/                   # Modular UI: Data Lab, Model Insights, Scale Study, Angle Inspector & Exports

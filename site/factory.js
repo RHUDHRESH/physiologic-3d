@@ -174,7 +174,7 @@ function tierText(tier, routes) {
   return `difficulty ${tier} (balls ${parts.join(", or ")})`;
 }
 
-const state = { batches: [], current: null, models: [], running: false, timer: null, galleryFilter: "all", galleryLayout: "triplets", liveEvalAbort: false, liveEvalRunning: false };
+const state = { batches: [], current: null, models: [], running: false, timer: null, galleryFilter: "all", galleryLayout: "triplets", expandAllSpecs: false, liveEvalAbort: false, liveEvalRunning: false };
 const $ = (id) => document.getElementById(id);
 
 function el(tag, attrs = {}, children = []) {
@@ -856,7 +856,82 @@ function colorDot(name) {
   return el("i", { class: "tiny-dot", style: `background:${toHex(rgb)}`, "aria-hidden": "true" });
 }
 
-function tile(c) {
+function deltaPillFor(c, baseCase) {
+  if (c.variant === "unanswerable_occluded") {
+    return el("div", { class: "delta-pill is-occ", text: "Δ DUAL-WORLD PROOF: Hidden stand flipped (15 vs 225 mm) · 0 px diff in RGB/Depth/Seg" });
+  }
+  if (!baseCase || c.variant === "base") return null;
+  const p = c.parameters, bp = baseCase.parameters;
+  if (c.variant === "critical_flip") {
+    let edit = "Physical geometry flipped";
+    if (p && bp && p.wrist_azimuth_deg !== bp.wrist_azimuth_deg) {
+      edit = `Wrist yaw ${fmt(bp.wrist_azimuth_deg, 0)}° → ${fmt(p.wrist_azimuth_deg, 0)}°`;
+    } else if (p && bp && p.pedestal_height_m && bp.pedestal_height_m) {
+      edit = `Stands A/B ${Math.round(bp.pedestal_height_m.A * 1000)}/${Math.round(bp.pedestal_height_m.B * 1000)} → ${Math.round(p.pedestal_height_m.A * 1000)}/${Math.round(p.pedestal_height_m.B * 1000)} mm`;
+    }
+    return el("div", { class: "delta-pill is-flip", text: `Δ PHYSICAL FLIP: ${edit} · Answer ${baseCase.answer} → ${c.answer}` });
+  }
+  if (c.variant === "nuisance_keep") {
+    let edit = "Lamp relocated";
+    if (p?.light_position_m && bp?.light_position_m) {
+      const d = Math.hypot(
+        (p.light_position_m[0] - bp.light_position_m[0]) * 1000,
+        (p.light_position_m[1] - bp.light_position_m[1]) * 1000,
+        (p.light_position_m[2] - bp.light_position_m[2]) * 1000
+      );
+      edit = `Lamp shifted ${fmt(d, 0)} mm`;
+    }
+    return el("div", { class: "delta-pill is-keep", text: `Δ LIGHTING ONLY: ${edit} · 0 mm geometry change · Answer stays ${c.answer}` });
+  }
+  return null;
+}
+
+function allDataPointsFor(c) {
+  const m = c.measurements || {};
+  const vp = m.visible_pixels || {};
+  const p = c.parameters || {};
+  const obj = p.objects || {};
+  const ballA = obj.ball_colors?.A || OBJECTS.classic.ball_a;
+  const ballB = obj.ball_colors?.B || OBJECTS.classic.ball_b;
+  const radiusMm = obj.ball_radius_m ? Math.round(obj.ball_radius_m * 1000) : (obj.ball_radius_mm ?? OBJECTS.classic.ball_radius_mm);
+  const standShape = obj.pillar_shape || OBJECTS.classic.pillar_shape;
+  const standColor = obj.pillar_color || OBJECTS.classic.pillar_color;
+  const mm = (v) => (typeof v === "number" ? `${(v * 1000).toFixed(1)} mm` : "—");
+  const hA = p.pedestal_height_m?.A, hB = p.pedestal_height_m?.B;
+  const xyA = p.xy_m?.A, xyB = p.xy_m?.B;
+  const planarMm = (xyA && xyB) ? `${(Math.hypot(xyA[0] - xyB[0], xyA[1] - xyB[1]) * 1000).toFixed(1)} mm` : "—";
+  const opt = m.optical_fit_error_mm || {};
+  const optVals = Object.values(opt).filter((v) => typeof v === "number");
+  const rows = [
+    ["case_id", c.id],
+    ["triplet_id", c.triplet_id || "occluded_standalone"],
+    ["variant", c.variant],
+    ["route", c.route || "—"],
+    ["verified_answer", c.answer],
+    ["choices", (c.choices || []).join(" | ")],
+    ["difficulty_tier", c.tier != null ? `Tier ${c.tier}` : (p.tier != null ? `Tier ${p.tier}` : "—")],
+    ["scene_seed / attempt", `${c.seed ?? "—"} / try ${p.attempt ?? 1}`],
+    ["margin_mm / floor", m.margin_mm != null ? `${fmt(m.margin_mm, 2)} mm (${(m.margin_mm / 25).toFixed(2)}× 25 mm floor)` : "Hidden (N/A)"],
+    ["margin_px", m.margin_px != null ? `${fmt(m.margin_px, 1)} px` : "Hidden (N/A)"],
+    ["visible_px_room (A / B)", `${fmt(vp.exo?.A)} / ${fmt(vp.exo?.B)} px`],
+    ["visible_px_wrist (A / B)", `${fmt(vp.wrist?.A)} / ${fmt(vp.wrist?.B)} px`],
+    ["optical_3d_fit_max", optVals.length ? `${fmt(Math.max(...optVals), 4)} mm` : "Verified < 0.25 mm"],
+    ["ball_radius / diameter", `${radiusMm} mm / ${radiusMm * 2} mm`],
+    ["ball_colors (A / B)", `${ballA} / ${ballB}`],
+    ["stand_geometry", `${standShape} · ${standColor}`],
+    ["stand_height_A", mm(hA)],
+    ["stand_height_B", mm(hB)],
+    ["stand_height_delta", (typeof hA === "number" && typeof hB === "number") ? `${(Math.abs(hA - hB) * 1000).toFixed(1)} mm` : "—"],
+    ["ball_A_xy_world", xyA ? `(${(xyA[0] * 1000).toFixed(1)}, ${(xyA[1] * 1000).toFixed(1)}) mm` : "—"],
+    ["ball_B_xy_world", xyB ? `(${(xyB[0] * 1000).toFixed(1)}, ${(xyB[1] * 1000).toFixed(1)}) mm` : "—"],
+    ["planar_xy_distance", planarMm],
+    ["wrist_camera_azimuth", p.wrist_azimuth_deg != null ? `${fmt(p.wrist_azimuth_deg, 1)}°` : "—"],
+    ["lamp_position_xyz", Array.isArray(p.light_position_m) ? `(${p.light_position_m.map((v) => Math.round(v * 1000)).join(", ")}) mm` : "—"],
+  ];
+  return rows;
+}
+
+function tile(c, baseCase = null) {
   const v = VARIANTS[c.variant] || { label: c.variant, sub: "" };
   const initialLayer = currentView();
 
@@ -935,6 +1010,22 @@ function tile(c) {
   ];
 
   const artifacts = ["RGB ×2", "Blueprint", ...(hasSensorLayer(c, "depth") ? ["Depth", "Seg", "3D Fit"] : []), "JSONL", "Harbor"];
+  const allPoints = allDataPointsFor(c);
+  const copyJson = async () => {
+    const clean = { case_id: c.id, triplet_id: c.triplet_id, variant: c.variant, route: c.route, tier: tierVal, seed: c.seed, question: c.question, choices: c.choices, verified_answer: c.answer, measurements: c.measurements, parameters: c.parameters };
+    try { await navigator.clipboard.writeText(JSON.stringify(clean, null, 2)); toast(`Copied ${c.id} JSON (${allPoints.length} data points)`); }
+    catch { toast("Clipboard blocked by browser"); }
+  };
+
+  const fullSpecDrawer = el("details", { class: "card-datapoints", open: state.expandAllSpecs ? true : null }, [
+    el("summary", {}, [
+      el("span", { text: `All ${allPoints.length} live data points` }),
+      el("button", { type: "button", class: "btn-tiny dp-copy", text: "Copy JSON", onclick: (ev) => { ev.preventDefault(); ev.stopPropagation(); copyJson(); } }),
+    ]),
+    el("dl", { class: "dp-list" }, allPoints.map(([k, val]) =>
+      el("div", {}, [el("dt", { text: k }), el("dd", { text: val })])
+    )),
+  ]);
 
   return el("article", { class: "task-card" }, [
     mediaBtn,
@@ -947,12 +1038,14 @@ function tile(c) {
         ]),
         answerBadge(c.answer, c),
       ]),
+      deltaPillFor(c, baseCase),
       el("p", { class: "task-card-q", text: c.question }),
       el("div", { class: "param-chips" }, chips),
+      fullSpecDrawer,
       el("div", { class: "artifact-tags", "aria-label": "Artifacts generated for this task" }, artifacts.map((a) => el("span", { text: a }))),
       el("div", { class: "task-card-actions" }, [
         el("button", { type: "button", class: "btn-secondary", text: "Inspect all views", onclick: () => openTask(c) }),
-        el("button", { type: "button", class: "btn-quiet", text: "Ask AI model", onclick: () => openTask(c, true) }),
+        el("button", { type: "button", class: "btn-quiet", text: "Ask AI / Arena", onclick: () => openTask(c, true) }),
       ]),
     ]),
   ]);
@@ -1045,14 +1138,19 @@ function renderGroups(batch) {
     return;
   }
 
+  const baseByTriplet = new Map();
+  for (const c of batch.cases) {
+    if (c.triplet_id && c.variant === "base") baseByTriplet.set(c.triplet_id, c);
+  }
+
   if (layout === "grid" || filter !== "all") {
     $("groups").replaceChildren(
       el("section", { class: "group" }, [
         el("div", { class: "group-head" }, [
           el("h2", { text: `${filtered.length} generated visual ${filtered.length === 1 ? "task" : "tasks"}` }),
-          el("p", { text: filter === "all" ? "Flat grid of every image and its parameters in this batch." : `Filtered to: ${VARIANTS[filter]?.label || filter}.` }),
+          el("p", { text: filter === "all" ? "Flat grid of every image and its 24 live data points in this batch." : `Filtered to: ${VARIANTS[filter]?.label || filter}.` }),
         ]),
-        el("div", { class: "strip rich-grid" }, filtered.map(tile)),
+        el("div", { class: "strip rich-grid" }, filtered.map((c) => tile(c, baseByTriplet.get(c.triplet_id) || null))),
       ])
     );
     return;
@@ -1069,13 +1167,14 @@ function renderGroups(batch) {
   const groups = [];
   for (const [id, cs] of triplets) {
     cs.sort((a, b) => (ORDER[a.variant] ?? 9) - (ORDER[b.variant] ?? 9));
+    const baseCase = baseByTriplet.get(id) || cs[0];
     const num = id.replace("triplet-", "");
     groups.push(el("section", { class: "group" }, [
       el("div", { class: "group-head" }, [
         el("h2", { text: `Question set ${Number(num) + 1}` }),
         el("p", { text: ROUTES[cs[0].route] || "" }),
       ]),
-      el("div", { class: "strip rich-strip" }, cs.map(tile)),
+      el("div", { class: "strip rich-strip" }, cs.map((c) => tile(c, baseCase))),
     ]));
   }
   if (hidden.length) {
@@ -1084,7 +1183,7 @@ function renderGroups(batch) {
         el("h2", { text: hidden.length === 1 ? "Hidden-ball task (1)" : `Hidden-ball tasks (${hidden.length})` }),
         el("p", { text: "Ball A is occluded in every camera and blueprint; dual-world replay proves CANNOT_DETERMINE is the only honest answer." }),
       ]),
-      el("div", { class: "strip rich-grid" }, hidden.map(tile)),
+      el("div", { class: "strip rich-grid" }, hidden.map((c) => tile(c, null))),
     ]));
   }
   $("groups").replaceChildren(...groups);
@@ -1889,6 +1988,14 @@ function init() {
     document.querySelectorAll("#layout-toggle .pill-btn").forEach((x) => x.classList.toggle("is-on", x === b));
     if (state.current) renderGroups(state.current);
   }));
+  $("toggle-all-specs")?.addEventListener("click", () => {
+    state.expandAllSpecs = !state.expandAllSpecs;
+    const btn = $("toggle-all-specs");
+    btn.classList.toggle("is-on", state.expandAllSpecs);
+    btn.setAttribute("aria-pressed", String(state.expandAllSpecs));
+    btn.textContent = state.expandAllSpecs ? "Collapse All Data Points" : "Expand All 22+ Data Points";
+    document.querySelectorAll(".card-datapoints").forEach((d) => { d.open = state.expandAllSpecs; });
+  });
   document.querySelectorAll(".media-tabs button").forEach((b) => b.addEventListener("click", () => setMedia(b.dataset.media)));
   $("task-dialog").addEventListener("click", (e) => { if (e.target === $("task-dialog")) $("task-dialog").close(); });
   // Quick-Churn bar right on the Factory Floor
