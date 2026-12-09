@@ -2932,6 +2932,7 @@
           const ref = document.referrer ? new URL(document.referrer).hostname : "direct";
           const payload = JSON.stringify({ event: "deck_open", page: "/deck", referrer_host: ref });
           if (navigator.sendBeacon) navigator.sendBeacon("/api/visit", new Blob([payload], { type: "application/json" }));
+          fetch("/api/mujoco", { cache: "no-store" }).catch(() => {});
         }
       } catch {}
     })();
