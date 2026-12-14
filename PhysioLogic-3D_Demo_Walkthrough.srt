@@ -1,0 +1,215 @@
+1
+00:00:00,250 --> 00:00:04,309
+Meet PhysioLogic 3D, a live 3D Physical AI visual task factory.
+
+2
+00:00:04,309 --> 00:00:08,045
+Open the app and real verified products are immediately on
+
+3
+00:00:08,045 --> 00:00:12,040
+the factory floor, backed by headless MuJoCo physics on Google
+
+4
+00:00:12,040 --> 00:00:12,684
+Cloud Run.
+
+5
+00:00:13,084 --> 00:00:16,465
+Every single visual product ships with live counterfactual
+
+6
+00:00:16,465 --> 00:00:20,021
+delta pills showing exact physical edits versus lighting-only
+
+7
+00:00:20,021 --> 00:00:23,519
+edits, plus 24 structured telemetry data points right inside
+
+8
+00:00:23,519 --> 00:00:25,501
+the card with one-click JSON copy.
+
+9
+00:00:25,901 --> 00:00:29,957
+Flip any individual card in place across Room and Wrist RGB,
+
+10
+00:00:29,957 --> 00:00:34,555
+2D Blueprints, axial metric depth maps, integer object segmentation,
+
+11
+00:00:34,555 --> 00:00:38,070
+and independent 3D sphere-fit verification overlays.
+
+12
+00:00:38,470 --> 00:00:42,527
+Click 4-Model Head-to-Head Arena on any task to race Claude
+
+13
+00:00:42,527 --> 00:00:46,584
+Sonnet 4.6, Claude Haiku 4.5, Claude Sonnet 5.5, and Vertex
+
+14
+00:00:46,584 --> 00:00:48,991
+AI Gemini 3 Flash in parallel live.
+
+15
+00:00:48,991 --> 00:00:53,186
+Here two of four frontier models fail a clean 3D wrist-camera
+
+16
+00:00:53,186 --> 00:00:55,111
+scene right in front of you.
+
+17
+00:00:55,511 --> 00:00:59,393
+In the Hyper-Engineering Recipe Studio, load one-click stress
+
+18
+00:00:59,393 --> 00:01:03,465
+presets or dial every physical constraint live: seed, difficulty
+
+19
+00:01:03,465 --> 00:01:07,156
+margin gauge against the 25 millimeter floor, ball radius,
+
+20
+00:01:07,156 --> 00:01:11,037
+color contrast pairs, stand geometry, and hidden-ball counts.
+
+21
+00:01:11,437 --> 00:01:15,368
+Hit Churn New Batch with seed 921732 and varied objects.
+
+22
+00:01:15,368 --> 00:01:19,791
+Private Cloud Run MuJoCo settles fresh 3D scenes live and pours
+
+23
+00:01:19,791 --> 00:01:24,424
+brand-new yellow and magenta tasks on square stone stands straight
+
+24
+00:01:24,424 --> 00:01:26,039
+onto the factory floor.
+
+25
+00:01:26,439 --> 00:01:29,314
+We never trust circular simulator self-grading.
+
+26
+00:01:29,314 --> 00:01:32,985
+Click Attack Verifier Live to inject 20 real physics, depth,
+
+27
+00:01:32,985 --> 00:01:36,533
+chirality, and mask corruptions on Cloud Run and watch all
+
+28
+00:01:36,533 --> 00:01:38,796
+20 get killed live with zero escapes.
+
+29
+00:01:39,196 --> 00:01:42,751
+Beyond spheres on pedestals, our 4-Pillar Robotics station
+
+30
+00:01:42,751 --> 00:01:46,307
+spans 2,000 audited scenes across exo-to-ego wrist frames,
+
+31
+00:01:46,307 --> 00:01:50,046
+one-second stack contact dynamics, cluttered grasp clearance,
+
+32
+00:01:50,046 --> 00:01:53,908
+and four-frame manipulation rollouts with Set-of-Mark overlays.
+
+33
+00:01:54,308 --> 00:01:58,454
+When QLoRA lifted Qwen 2.5 VL by 18 percentage points, our
+
+34
+00:01:58,454 --> 00:02:02,742
+shortcut audit proved it predicted the majority class on all
+
+35
+00:02:02,742 --> 00:02:06,959
+125 stack scenes while real grounding rose just 0.8 points.
+
+36
+00:02:06,959 --> 00:02:11,677
+Our 1,500-row RLVR corpus closes the loop with millimeter recovery
+
+37
+00:02:11,677 --> 00:02:12,249
+rewards.
+
+38
+00:02:12,649 --> 00:02:16,684
+In Data Lab, inspect every image the model sees versus what
+
+39
+00:02:16,684 --> 00:02:21,130
+only the checker sees, magenta pixel-difference maps, a 39-column
+
+40
+00:02:21,130 --> 00:02:25,370
+filterable CSV table, and ready-to-run pandas, curl, and numpy
+
+41
+00:02:25,370 --> 00:02:25,986
+snippets.
+
+42
+00:02:26,386 --> 00:02:31,148
+On Models, score any live batch or explore 1,128 CircularEval
+
+43
+00:02:31,148 --> 00:02:31,616
+calls.
+
+44
+00:02:31,616 --> 00:02:36,144
+Even Claude Sonnet 4.6 at 78 percent visual accuracy drops
+
+45
+00:02:36,144 --> 00:02:40,828
+to 63 percent across option rotations and 33 percent on full
+
+46
+00:02:40,828 --> 00:02:42,702
+counterfactual triplets.
+
+47
+00:02:43,102 --> 00:02:49,307
+Across 120 fresh seeds, PhysioLogic 3D generated 2,200 puzzles
+
+48
+00:02:49,307 --> 00:02:55,312
+with zero failures across 68,640 verification checks, 480 of
+
+49
+00:02:55,312 --> 00:03:01,116
+480 planted mistakes caught, and 996 of 996 byte-identical
+
+50
+00:03:01,116 --> 00:03:02,517
+rebuilt files.
+
+51
+00:03:02,917 --> 00:03:07,437
+Download leak-checked test JSONL, separate answer keys, full
+
+52
+00:03:07,437 --> 00:03:11,958
+training rows, Harbor task bundles, and SHA-256 manifests in
+
+53
+00:03:11,958 --> 00:03:12,711
+one click.
+
+54
+00:03:12,711 --> 00:03:17,156
+Try PhysioLogic 3D live today at physiologic-3d.vercel.app.
