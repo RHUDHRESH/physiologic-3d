@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" font-family="Arial, sans-serif">
+<title>A perfect wrist score can hide height errors</title><desc>Sonnet 4.6 and Opus 4.6 each got all 45 wrist views right but missed 5 of 15 height comparisons. Revise and preserve include only correct originals. Full sets require a correct original, physical change and relit view. Hidden measures correct abstention. Two missing Sonnet 5.5 replies count as misses. The columns overlap.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="white"/>
+<text x="60" y="55" fill="#006e61" font-size="20" font-weight="700" text-anchor="start">PHYSIOLOGIC–3D     /     CAMERA STUDY     /     70 SCENES     /     SEED 2026</text>
+<text x="60" y="124" fill="#112d39" font-size="49" font-weight="700" text-anchor="start">A perfect wrist score can hide height errors</text>
+<text x="60" y="173" fill="#47636e" font-size="26" font-weight="400" text-anchor="start">Sonnet 4.6 and Opus 4.6 each got all 45 wrist views right but missed 5 of 15 height comparisons.</text>
+<text x="60" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="start">Model</text>
+<text x="473" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Wrist order</text>
+<text x="663" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Height</text>
+<text x="853" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Hidden</text>
+<text x="1043" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Revise</text>
+<text x="1233" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Preserve</text>
+<text x="1423" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Full sets</text>
+<text x="60" y="298" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Gemini 3 Flash</text>
+<g><title>Gemini 3 Flash · Wrist order · 45/45</title>
+<rect x="382" y="260" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="473" y="299" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">45/45</text>
+</g>
+<g><title>Gemini 3 Flash · Height · 15/15</title>
+<rect x="572" y="260" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="663" y="299" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">15/15</text>
+</g>
+<g><title>Gemini 3 Flash · Hidden · 10/10</title>
+<rect x="762" y="260" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="853" y="299" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">10/10</text>
+</g>
+<g><title>Gemini 3 Flash · Revise · 20/20</title>
+<rect x="952" y="260" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1043" y="299" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">20/20</text>
+</g>
+<g><title>Gemini 3 Flash · Preserve · 20/20</title>
+<rect x="1142" y="260" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1233" y="299" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">20/20</text>
+</g>
+<g><title>Gemini 3 Flash · Full sets · 20/20</title>
+<rect x="1332" y="260" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1423" y="299" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">20/20</text>
+</g>
+<text x="60" y="364" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Gemini 3.1 Pro</text>
+<g><title>Gemini 3.1 Pro · Wrist order · 45/45</title>
+<rect x="382" y="326" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="473" y="365" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">45/45</text>
+</g>
+<g><title>Gemini 3.1 Pro · Height · 14/15</title>
+<rect x="572" y="326" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="663" y="365" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">14/15</text>
+</g>
+<g><title>Gemini 3.1 Pro · Hidden · 10/10</title>
+<rect x="762" y="326" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="853" y="365" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">10/10</text>
+</g>
+<g><title>Gemini 3.1 Pro · Revise · 20/20</title>
+<rect x="952" y="326" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1043" y="365" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">20/20</text>
+</g>
+<g><title>Gemini 3.1 Pro · Preserve · 19/20</title>
+<rect x="1142" y="326" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1233" y="365" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">19/20</text>
+</g>
+<g><title>Gemini 3.1 Pro · Full sets · 19/20</title>
+<rect x="1332" y="326" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1423" y="365" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">19/20</text>
+</g>
+<text x="60" y="430" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Claude Sonnet 5.5</text>
+<g><title>Claude Sonnet 5.5 · Wrist order · 44/45</title>
+<rect x="382" y="392" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="473" y="431" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">44/45</text>
+</g>
+<g><title>Claude Sonnet 5.5 · Height · 15/15</title>
+<rect x="572" y="392" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="663" y="431" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">15/15</text>
+</g>
+<g><title>Claude Sonnet 5.5 · Hidden · 8/10</title>
+<rect x="762" y="392" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="853" y="431" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">8/10</text>
+</g>
+<g><title>Claude Sonnet 5.5 · Revise · 20/20</title>
+<rect x="952" y="392" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1043" y="431" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">20/20</text>
+</g>
+<g><title>Claude Sonnet 5.5 · Preserve · 19/20</title>
+<rect x="1142" y="392" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1233" y="431" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">19/20</text>
+</g>
+<g><title>Claude Sonnet 5.5 · Full sets · 19/20</title>
+<rect x="1332" y="392" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1423" y="431" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">19/20</text>
+</g>
+<text x="60" y="496" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Claude Sonnet 4.6</text>
+<g><title>Claude Sonnet 4.6 · Wrist order · 45/45</title>
+<rect x="382" y="458" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="473" y="497" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">45/45</text>
+</g>
+<g><title>Claude Sonnet 4.6 · Height · 10/15</title>
+<rect x="572" y="458" width="182" height="60" rx="6" fill="#f9e1c6"/>
+<text x="663" y="497" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">10/15</text>
+</g>
+<g><title>Claude Sonnet 4.6 · Hidden · 10/10</title>
+<rect x="762" y="458" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="853" y="497" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">10/10</text>
+</g>
+<g><title>Claude Sonnet 4.6 · Revise · 16/18</title>
+<rect x="952" y="458" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1043" y="497" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">16/18</text>
+</g>
+<g><title>Claude Sonnet 4.6 · Preserve · 18/18</title>
+<rect x="1142" y="458" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1233" y="497" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">18/18</text>
+</g>
+<g><title>Claude Sonnet 4.6 · Full sets · 16/20</title>
+<rect x="1332" y="458" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1423" y="497" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">16/20</text>
+</g>
+<text x="60" y="562" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Claude Opus 4.6</text>
+<g><title>Claude Opus 4.6 · Wrist order · 45/45</title>
+<rect x="382" y="524" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="473" y="563" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">45/45</text>
+</g>
+<g><title>Claude Opus 4.6 · Height · 10/15</title>
+<rect x="572" y="524" width="182" height="60" rx="6" fill="#f9e1c6"/>
+<text x="663" y="563" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">10/15</text>
+</g>
+<g><title>Claude Opus 4.6 · Hidden · 10/10</title>
+<rect x="762" y="524" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="853" y="563" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">10/10</text>
+</g>
+<g><title>Claude Opus 4.6 · Revise · 16/18</title>
+<rect x="952" y="524" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1043" y="563" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">16/18</text>
+</g>
+<g><title>Claude Opus 4.6 · Preserve · 18/18</title>
+<rect x="1142" y="524" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1233" y="563" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">18/18</text>
+</g>
+<g><title>Claude Opus 4.6 · Full sets · 16/20</title>
+<rect x="1332" y="524" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1423" y="563" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">16/20</text>
+</g>
+<text x="60" y="628" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Claude Haiku 4.5</text>
+<g><title>Claude Haiku 4.5 · Wrist order · 24/45</title>
+<rect x="382" y="590" width="182" height="60" rx="6" fill="#a24126"/>
+<text x="473" y="629" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">24/45</text>
+</g>
+<g><title>Claude Haiku 4.5 · Height · 15/15</title>
+<rect x="572" y="590" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="663" y="629" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">15/15</text>
+</g>
+<g><title>Claude Haiku 4.5 · Hidden · 8/10</title>
+<rect x="762" y="590" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="853" y="629" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">8/10</text>
+</g>
+<g><title>Claude Haiku 4.5 · Revise · 9/9</title>
+<rect x="952" y="590" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1043" y="629" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">9/9</text>
+</g>
+<g><title>Claude Haiku 4.5 · Preserve · 8/9</title>
+<rect x="1142" y="590" width="182" height="60" rx="6" fill="#bce7da"/>
+<text x="1233" y="629" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">8/9</text>
+</g>
+<g><title>Claude Haiku 4.5 · Full sets · 8/20</title>
+<rect x="1332" y="590" width="182" height="60" rx="6" fill="#a24126"/>
+<text x="1423" y="629" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">8/20</text>
+</g>
+<text x="60" y="694" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">Claude Haiku 5.5</text>
+<g><title>Claude Haiku 5.5 · Wrist order · 19/45</title>
+<rect x="382" y="656" width="182" height="60" rx="6" fill="#a24126"/>
+<text x="473" y="695" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">19/45</text>
+</g>
+<g><title>Claude Haiku 5.5 · Height · 10/15</title>
+<rect x="572" y="656" width="182" height="60" rx="6" fill="#f9e1c6"/>
+<text x="663" y="695" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">10/15</text>
+</g>
+<g><title>Claude Haiku 5.5 · Hidden · 10/10</title>
+<rect x="762" y="656" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="853" y="695" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">10/10</text>
+</g>
+<g><title>Claude Haiku 5.5 · Revise · 5/5</title>
+<rect x="952" y="656" width="182" height="60" rx="6" fill="#096c5d"/>
+<text x="1043" y="695" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">5/5</text>
+</g>
+<g><title>Claude Haiku 5.5 · Preserve · 2/5</title>
+<rect x="1142" y="656" width="182" height="60" rx="6" fill="#a24126"/>
+<text x="1233" y="695" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">2/5</text>
+</g>
+<g><title>Claude Haiku 5.5 · Full sets · 2/20</title>
+<rect x="1332" y="656" width="182" height="60" rx="6" fill="#a24126"/>
+<text x="1423" y="695" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">2/20</text>
+</g>
+<text x="60" y="770" fill="#112d39" font-size="21" font-weight="700" text-anchor="start">Correct / tested</text>
+<rect x="310" y="751" width="28" height="22" rx="4" fill="#096c5d"/>
+<text x="349" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">100%</text>
+<rect x="545" y="751" width="28" height="22" rx="4" fill="#bce7da"/>
+<text x="584" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">80 to &lt;100%</text>
+<rect x="780" y="751" width="28" height="22" rx="4" fill="#f9e1c6"/>
+<text x="819" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">60 to &lt;80%</text>
+<rect x="1015" y="751" width="28" height="22" rx="4" fill="#a24126"/>
+<text x="1054" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">&lt;60%</text>
+<text x="1260" y="770" fill="#47636e" font-size="20" font-weight="400" text-anchor="start">N/A = no trials</text>
+<rect x="60" y="794" width="1480" height="1" rx="0" fill="#cededc"/>
+<text x="60" y="832" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">Revise and preserve include only correct originals. Full sets require a correct original, physical change and relit view.</text>
+<text x="60" y="864" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">Hidden measures correct abstention. Two missing Sonnet 5.5 replies count as misses. The columns overlap.</text>
+</svg>

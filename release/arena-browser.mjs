@@ -135,7 +135,11 @@ try {
     await wait('location.hash==="#arena" && document.querySelector("[data-pick]")')
     await capture('live-arena', 390, 844)
     await call('Page.navigate', {url:new URL('report.html', url).href})
-    await wait('document.querySelector("#judges") && document.images.length===4')
+    await wait('document.querySelector("#judges") && document.readyState==="complete"')
+    assert.equal(await js('document.querySelectorAll("details.model").length'),12)
+    await click('#models button')
+    assert.equal(await js('document.querySelectorAll("details.model[open]").length'),12)
+    await js('document.getElementById("models").scrollIntoView()')
     await capture('live-findings', 390, 844)
     await capture('live-findings', 1440, 900)
   } else if (!process.argv.includes('--create-only')) {

@@ -10,6 +10,8 @@ node research/vision-limits/score.mjs
 node release/build-desk.mjs
 node research/vision-limits/pilot-figure.mjs
 node research/vision-limits/astra-figure.mjs
+node research/vision-limits/heatmaps.mjs
+node research/vision-limits/inference.mjs
 node research/vision-limits/report.mjs
 ```
 

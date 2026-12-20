@@ -2,6 +2,7 @@ import {readFileSync as read,writeFileSync as write} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {zipStore} from '../../release/zip.mjs'
 import {score} from './score.mjs'
+import {profiles,profileMarkup} from './profiles.mjs'
 import assert from 'node:assert/strict'
 process.chdir(fileURLToPath(new URL('../../',import.meta.url)))
 const out='site/findings/'
@@ -14,16 +15,27 @@ for(const b of [standard,hard]){
  assert.equal(flash.accuracy.hits,expected.flash.hits)
  assert.equal(flash.accuracy.n,expected.flash.n)
 }
-const source=['pilot.svg','pilot.json','astra.svg','evidence.json','sonnet-base.png','sonnet-critical_flip.png']
+const source=['pilot.svg','pilot.json','astra.svg','evidence.json','sonnet-base.png','sonnet-critical_flip.png','inference.csv','inference.svg','camera-skills.svg','gpt-skills.svg']
 const save=(name,value)=>{write(out+name,value);source.push(name)}
 const csv=(name,rows)=>save(name+'.csv',rows.map(row=>row.join(',')).join('\n')+'\n')
 const ratio=v=>[v.hits,v.n]
+const html=read('site/report.html','utf8').replace(/<!--profiles:start-->[\s\S]*?<!--profiles:end-->/,()=> '<!--profiles:start-->\n'+profileMarkup()+'\n<!--profiles:end-->')
+assert.equal(html.match(/<details class="model">/g).length,12)
+write('site/report.html',html)
+csv('profiles',[['model','study','observed_strength','observed_limit','proposed_inference_test','validation_metric'],...profiles.map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"'))])
+csv('review',[['seed','model','min_confidence_pct','scenes','accepted','accepted_correct','accepted_wrong','deferred_including_invalid','coverage_pct','accepted_accuracy_pct','p90_roundtrip_ms','ece'],
+ ...[standard,hard].flatMap(b=>b.models.map(m=>{
+  const bin=m.calibration.bins.at(-1)
+  assert.equal(bin.lo,0.9)
+  const correct=Math.round(bin.n*bin.accuracy)
+  return [b.settings.seed,m.id,90,b.scenes,bin.n,correct,bin.n-correct,b.scenes-bin.n,(100*bin.n/b.scenes).toFixed(1),bin.n?(100*correct/bin.n).toFixed(1):'undefined',m.latency.p90Ms,m.calibration.ece]
+ }))])
 csv('camera',[['seed','model','correct','n','complete','sets','wrist_right','wrist_n','height_right','height_n','hidden_right','hidden_n','invalid','confidence_auroc','median_ms'],
  ...[standard,hard].flatMap(b=>b.models.map(m=>[b.settings.seed,m.id,...ratio(m.accuracy),...ratio(m.sets),...['wrist_horizontal_order','world_height_order','occluded_world_height_order'].flatMap(k=>ratio(m.byRoute.find(r=>r.route===k))),m.invalid,m.auroc?.value??'undefined',m.latency.medianMs]))])
 csv('matched',[['model','correct','n','original_right','original_n','revise_right','revise_n','preserve_right','preserve_n','gap_pp','complete','sets','hidden_right','hidden_n','hidden_guesses','hidden_invalid'],...audit.map(m=>[m.id,...ratio(m.all),...ratio(m.base),...ratio(m.revise),...ratio(m.preserve),m.gap.toFixed(2),...ratio(m.complete),...ratio(m.hidden),m.guesses,m.hiddenInvalid])])
 const batches=[score('pilot'),score('stress'),score('stress',true)]
 csv('direct',[['tier','order','model','id','task','variant','reference','reply','correct'],...batches.flatMap(b=>b.models.flatMap(m=>b.cases.map(q=>[b.tier,b.order,m.model,q.id,q.triplet,q.variant,q.answer,m.replies[q.id],Number(q.answer===m.replies[q.id])])) )])
-for(const [file,key] of Object.entries({'task-misses':'heatmap','intervals':'leaderboard','latency':'speed','confidence':'roc'})){
+for(const [file,key] of Object.entries({'task-misses':'heatmap','intervals':'leaderboard','latency':'speed','confidence':'roc','calibration':'calibration'})){
  const svg=f[key](standard).match(/<svg[\s\S]*?<\/svg>/)[0]
  const [,w,h]=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
  save(file+'.svg',svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('width="100%"',`width="${w*2}" height="${h*2}"`).replace('font-family:inherit','font-family:Arial,sans-serif'))

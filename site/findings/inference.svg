@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Arial, sans-serif" role="img"><title>Claude camera response voting on 40 scenes</title>
+<rect x="0" y="0" width="1600" height="900" fill="white"/>
+<text x="64" y="58" font-size="21" fill="#007360" font-weight="700" text-anchor="start">PHYSIOLOGIC-3D    /    INFERENCE REPLAY     •     SEED 42</text>
+<text x="64" y="126" font-size="49" fill="#132e38" font-weight="700" text-anchor="start">Voting corrected three Haiku answers and none for Sonnet</text>
+<text x="64" y="177" font-size="25" fill="#47616b" font-weight="400" text-anchor="start">Each model saw the same 40 scenes in four option orders. We compared the first answer with a vote across all four.</text>
+<rect x="64" y="215" width="1472" height="2" fill="#dce7e7"/>
+<text x="64" y="266" font-size="20" fill="#47616b" font-weight="700" text-anchor="start">CORRECT SCENES OUT OF 40</text>
+<text x="1090" y="266" font-size="20" fill="#47616b" font-weight="700" text-anchor="start">ORDER SENSITIVITY</text>
+<text x="64" y="330" font-size="31" fill="#132e38" font-weight="700" text-anchor="start">Claude Sonnet 4.6</text>
+<text x="64" y="382" font-size="23" fill="#132e38" font-weight="400" text-anchor="start">First order</text>
+<rect x="252" y="358" width="680" height="29" fill="#edf2f2"/>
+<rect x="252" y="358" width="561" height="29" fill="#132e38"/>
+<text x="1025" y="382" font-size="26" fill="#132e38" font-weight="700" text-anchor="end">33/40</text>
+<text x="64" y="434" font-size="23" fill="#132e38" font-weight="400" text-anchor="start">Four votes</text>
+<rect x="252" y="410" width="680" height="29" fill="#edf2f2"/>
+<rect x="252" y="410" width="561" height="29" fill="#007360"/>
+<text x="1025" y="434" font-size="26" fill="#007360" font-weight="700" text-anchor="end">33/40</text>
+<text x="1090" y="330" font-size="25" fill="#132e38" font-weight="700" text-anchor="start">25/40 right in every order</text>
+<text x="1090" y="377" font-size="23" fill="#47616b" font-weight="400" text-anchor="start">4 tied votes</text>
+<text x="1090" y="419" font-size="24" fill="#007360" font-weight="700" text-anchor="start">0 corrected</text>
+<text x="1285" y="419" font-size="24" fill="#a44224" font-weight="700" text-anchor="start">0 regressed</text>
+<rect x="64" y="482" width="1472" height="2" fill="#dce7e7"/>
+<text x="64" y="542" font-size="31" fill="#132e38" font-weight="700" text-anchor="start">Claude Haiku 4.5</text>
+<text x="64" y="594" font-size="23" fill="#132e38" font-weight="400" text-anchor="start">First order</text>
+<rect x="252" y="570" width="680" height="29" fill="#edf2f2"/>
+<rect x="252" y="570" width="391" height="29" fill="#132e38"/>
+<text x="1025" y="594" font-size="26" fill="#132e38" font-weight="700" text-anchor="end">23/40</text>
+<text x="64" y="646" font-size="23" fill="#132e38" font-weight="400" text-anchor="start">Four votes</text>
+<rect x="252" y="622" width="680" height="29" fill="#edf2f2"/>
+<rect x="252" y="622" width="442" height="29" fill="#007360"/>
+<text x="1025" y="646" font-size="26" fill="#007360" font-weight="700" text-anchor="end">26/40</text>
+<text x="1090" y="542" font-size="25" fill="#132e38" font-weight="700" text-anchor="start">6/40 right in every order</text>
+<text x="1090" y="589" font-size="23" fill="#47616b" font-weight="400" text-anchor="start">10 tied votes</text>
+<text x="1090" y="631" font-size="24" fill="#007360" font-weight="700" text-anchor="start">3 corrected</text>
+<text x="1285" y="631" font-size="24" fill="#a44224" font-weight="700" text-anchor="start">0 regressed</text>
+<rect x="64" y="694" width="1472" height="2" fill="#dce7e7"/>
+<text x="64" y="748" font-size="25" fill="#132e38" font-weight="700" text-anchor="start">Four inferences per scene instead of one. The replay uses 160 archived replies per model.</text>
+<text x="64" y="794" font-size="23" fill="#47616b" font-weight="400" text-anchor="start">We removed one optional Markdown fence, decoded each rotation and chose the most frequent semantic answer.</text>
+<text x="64" y="832" font-size="23" fill="#47616b" font-weight="400" text-anchor="start">Ties went to the earliest tied answer in rotation order. Each result uses 12 related triplets and four hidden scenes.</text>
+<text x="64" y="870" font-size="23" fill="#47616b" font-weight="400" text-anchor="start">The observed gain needs a fresh test. This replay does not estimate billing or latency.</text>
+</svg>

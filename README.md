@@ -2,6 +2,10 @@
 
 # PhysioLogic-3D
 
+[12 model profiles and capability heatmaps](https://physiologic-3d.vercel.app/report#models) · [Inference experiments](https://physiologic-3d.vercel.app/report#inference) · [Download profile data](site/findings/profiles.csv)
+
+Replaying four answer orders per scene raised Haiku 4.5 from 23/40 to 26/40 and left Sonnet 4.6 at 33/40. The vote needs four replies. [Inspect the 80 scene and model comparisons](site/findings/inference.csv).
+
 **[Three measured vision failures and the next experiments](https://physiologic-3d.vercel.app/report)** · [Download the public evidence pack](https://physiologic-3d.vercel.app/PhysioLogic-Evidence.zip)
 
 [Live factory](https://physiologic-3d.vercel.app/) · [Where the models missed](https://physiologic-3d.vercel.app/#results) · [GPT vision tests](https://physiologic-3d.vercel.app/#limits) · [Direct-agent recordings and verification](research/vision-limits/README.md)
