@@ -16,12 +16,12 @@ function compile(name){
 import { profiles } from '../research/vision-limits/profiles.mjs'
 const optional=name=>fs.existsSync(new URL(name,base))?read(name):''
 const js='(async()=>{"use strict";const modules={},binary="'+read('vendor/mujoco.wasm','base64')+'";\n'+
- ['zip','rigid','rigid-view','scene-engine','camera-core','camera-check'].map(compile).join('\n')+
+ ['zip','rigid','rigid-view','scene-engine','camera-core','camera-check','camera-harder'].map(compile).join('\n')+
  'const engine=modules["scene-engine"],camera=modules["camera-core"],profiles='+JSON.stringify(profiles)+';\n'+
- ['workcell','lab-analysis','camera-chat','camera-results','camera-app'].map(k=>optional(k+'.js')).join('\n')+
- 'window.makeStudy=()=>camera.study(engine);})().catch(e=>{document.body.append(e.message);console.error(e)});'
+ ['workcell','lab-analysis','camera-chat','camera-results','camera-extensions','camera-app'].map(k=>optional(k+'.js')).join('\n')+
+ 'window.makeStudy=()=>camera.study(engine);window.captureSettings=async(settings,group)=>(await engine.sceneSet(settings)).map(item=>camera.capture(engine,item,group));})().catch(e=>{document.body.append(e.message);console.error(e)});'
 new Function(js)
-const style='@font-face{font-family:DM Sans;src:url(data:font/woff2;base64,'+read('fonts/dm-sans-latin.woff2','base64')+') format("woff2");font-weight:400 700}/* '+read('fonts/OFL.txt')+' */\n'+['camera-app','workcell','lab-analysis'].map(k=>optional(k+'.css')).join('\n')
+const style='@font-face{font-family:DM Sans;src:url(data:font/woff2;base64,'+read('fonts/dm-sans-latin.woff2','base64')+') format("woff2");font-weight:400 700}/* '+read('fonts/OFL.txt')+' */\n'+['camera-app','workcell','lab-analysis','camera-chat','camera-review'].map(k=>optional(k+'.css')).join('\n')
 const license='<details style="padding:12px 2%"><summary>MuJoCo license</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+read('vendor/mujoco-LICENSE.txt').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></details>'
 const template=optional('camera-template.txt')||'<body></body>'
 const html=template.replace('</body>',()=>license+'<style>'+style+'</style><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body>')

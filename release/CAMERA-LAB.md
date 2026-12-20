@@ -42,9 +42,22 @@ Run these commands from the repository root with Node 24 and Chromium. They do n
 node release/build-camera.mjs
 node release/camera-pixels.mjs
 node release/camera-report.mjs
+node release/extend-report.mjs
 node --test --test-isolation=none release/camera-check.test.mjs release/camera-plan.test.mjs release/scene-engine.test.mjs release/camera-pixels.test.mjs release/lab-analysis.test.mjs
 node release/camera-browser.mjs --verify-images
 node release/chat-browser.mjs
 ```
 
 The browser image check uses byte equality and may depend on the browser version, installed fonts and operating system. The server-side planner uses ANTHROPIC_API_KEY. Model credentials stay on the server. Live planner requests send the request and current plan to Haiku. Evaluation sends the selected camera images and question to the chosen provider. The application scores raw responses separately.
+
+## Make a harder follow-up
+
+From **Analysis** or **Benchmark**, choose **Extend successes**. Select the model, inspect the proposed changes, give the batch a distinct name and generate it. Only fully correct triplets qualify. New images get new identifiers. Each batch keeps its own response log and report. Use the batch picker to switch between studies in the current tab. Download each report before closing the tab.
+
+| Separate study | Images correct | Full triplets | What happened |
+| --- | ---: | ---: | --- |
+| [Haiku 5.5](../site/extensions/haiku/README.md) | 6/9 | 1/3 | Missed a relit height comparison and two wrist cases |
+| [Sonnet 4.6](../site/extensions/sonnet/README.md) | 4/6 | 1/2 | Called both visible 34 mm comparisons ties in the occlusion set |
+| [Gemini 3 Flash](../site/extensions/gemini/README.md) | 12/12 | 4/4 | No observed miss on the qualifying follow-up |
+
+The models saw different selections. Twelve unique composites account for 27 requests. No true tie qualified, so these scores say nothing about improved tie detection. Both margin and light changed. A follow-up isolating one variable at a time would help identify why a response changed.

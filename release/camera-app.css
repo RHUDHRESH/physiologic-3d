@@ -1,4 +1,9 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f8f8;color:#142c35;font:14px/1.45 'DM Sans',sans-serif;font-variant-numeric:tabular-nums}
+.cb-ui [hidden]{display:none!important}.cb-ui .cb-row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.cb-ui select[aria-label="Switch batch or report"]{max-width:min(315px,100%)}.cb-ui .cb-working{margin:32px 0 16px}
+.cb-working .cb-chip{display:flex;align-items:center;gap:9px}
+.cb-working .cb-chip:before{content:'';width:14px;height:14px;border:2px solid #c0e8dd;border-right-color:#006954;border-radius:50%;animation:cbspin .85s linear infinite}
+@keyframes cbspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.cb-working .cb-chip:before{animation:none}}
 button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.55}
 .cb-head,.cb-head nav,.cb-logo,.cb-row,.cb-inline{display:flex;align-items:center;gap:12px}
 .cb-head{background:#122b35;padding:0 max(20px,calc((100vw - 1520px)/2));height:62px;color:white;gap:38px}

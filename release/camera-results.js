@@ -77,15 +77,16 @@ function saveBatch(privateData){
  }
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([modules.zip.zipStore(files)],{type:'application/zip'}))
- link.download=(privateData?'verified':'blind')+'-camera.zip';link.click()
+ link.download=(privateData?'verified':'blind')+'-'+(batch.name||'camera').replace(/[^A-Za-z0-9_-]+/g,'-')+'.zip';link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),8000)
 }
 function showBatch(){
  const {scenes,runs}=batch,n=scenes.length
- content.innerHTML=ui(`<div class="cb-row"><div><div class="cb-chip">Verified in MuJoCo · ${scenes[0].settings.views} camera views</div><h1>${batch.retest?'Missed sets':taskNames[scenes[0].task]} · ${n} scenes</h1></div>
+ content.innerHTML=ui(`<div class="cb-row"><div><div class="cb-chip">Verified in MuJoCo · ${scenes[0].settings.views} camera views</div><h1>${safe(batch.name)} · ${n} scenes</h1></div>
  <div class="cb-inline"><button id="cbAudit">Check data</button><button id="cbBlind">Blind ZIP</button><button id="cbProof">Evidence ZIP</button>${runs.length?'<a class="cb-link" href="#results">Analysis</a>':''}<button id="cbEval" class="cb-go">Evaluate</button></div></div>
  <p>Each row is a matched triplet. Select an image to check the question, answer and geometry. This tab holds your current batch. Export it before leaving or replacing it.</p>
- ${batch.retest?'<p>Selected for earlier errors. Test repeatability using the same images.</p>':objective(scenes[0].settings)}<div id="cbSets"></div><div class="cb-row"><button id="cbPrev">Previous</button><b id="cbPage"></b><button id="cbNext">Next</button></div>`)
+ ${batch.extension?'<p>Harder versions of fully correct sets. This batch has its own answers and report.</p>':batch.retest?'<p>Selected for earlier errors. Test repeatability using the same images.</p>':objective(scenes[0].settings)}<div id="cbSets"></div><div class="cb-row"><button id="cbPrev">Previous</button><b id="cbPage"></b><button id="cbNext">Next</button></div>`)
+ batchPicker(cb('Eval').parentElement)
  cb('Blind').onclick=()=>saveBatch(false);cb('Proof').onclick=()=>saveBatch(true)
  cb('Eval').onclick=chooseModels
  cb('Audit').onclick=()=>dataAudit(batch)
@@ -145,10 +146,10 @@ function measures(m){
 }
 function analysis(data,isRecord){
  const results=labMetrics(data.scenes,data.runs).models
- topbar.innerHTML=ui(`<div class="cb-row"><div><div class="cb-chip">${isRecord?'Recorded · original three tasks':data.retest?'Retest · selected for prior errors':'Current batch · '+taskNames[data.scenes[0].task]}</div><h1>${isRecord?'Camera benchmark':'Evaluation results'}</h1></div>
+ topbar.innerHTML=ui(`<div class="cb-row"><div><div class="cb-chip">${data.extension?'Separate follow-up':isRecord?'Recorded · original three tasks':data.retest?'Retest · selected for prior errors':'Current batch'}</div><h1>${safe(data.name||'Camera benchmark')}</h1></div>
  <div class="cb-inline">${isRecord?'<a href="/study-v2/answers.csv">Answers CSV</a><a href="https://github.com/RHUDHRESH/physiologic-3d/tree/main/site/study-v2">Study report</a>':'<a class="cb-link" href="#batch">Evaluate more models</a>'}<button id="cbAudit">Check data</button><button id="cbReview">AI review</button></div></div>
- <p>${isRecord?'Six matched triplets · Three API models received one image per request. Astra received all 18 images in a separate direct session with explicit tie instructions. Compare protocols separately.':'Scores include missing answers as misses. Reopen Evaluate to finish partial runs.'}</p>
- ${isRecord||data.retest?'':objective(data.scenes[0].settings,results)}
+ <p>${data.extension?'Only fully correct sets qualified for a harder version. Results apply to this selected batch. Each follow-up has a different mix of scenes.':isRecord?'Six matched triplets · Three API models received one image per request. Astra received all 18 images in a separate direct session with explicit tie instructions. Compare protocols separately.':'Scores include missing answers as misses. Reopen Evaluate to finish partial runs.'}</p>
+ ${isRecord||data.retest||data.extension?'':objective(data.scenes[0].settings,results)}
  <details class="cb-panel"><summary>Strengths, misses and what to test next</summary>${results.map((m,i)=>{
  const slices=m.tasks.flatMap(t=>t.variants.filter(v=>v.n).map(v=>({...v,name:taskNames[t.task]+' / '+variantNames[v.variant]}))).sort((a,b)=>a.accuracy-b.accuracy)
  const weak=slices[0],best=slices.at(-1),miss=m.rows.find(r=>r.status==='wrong')
@@ -181,8 +182,7 @@ function analysis(data,isRecord){
       if(!action.isConnected)return
       scenes.push({...s,settings:{...engine.sceneDefaults(s.task,s.tier),...s.settings},id:crypto.randomUUID(),camera:url})
      }
-     batch={scenes,runs:[],rows:[],model:m.id,retest:true}
-     cb('Batch').textContent='Batch ('+scenes.length+')';closeBox();go('batch')
+     closeBox();openBatch({scenes,runs:[],rows:[],model:m.id,retest:true})
     }catch(e){action.textContent=e.message}
    }
   }
@@ -201,5 +201,6 @@ function analysis(data,isRecord){
    }catch(e){reply.textContent=e.message}
   }
  }
- mountAnalysis(content,data.scenes,data.runs,(id,run)=>inspect(data,id,run))
+ benchmarkTools(data,isRecord)
+ mountAnalysis(content,data.scenes,data.runs,(id,run)=>inspect(data,id,run),data.name||'Original camera benchmark')
 }

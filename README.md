@@ -6,6 +6,8 @@
 
 **All three API models picked a side on the same 16.748 mm wrist comparison under both lighting conditions.** The specified tie band is 25 mm. A separate [PNG audit](site/study-v2/pixel-audit.json) recovered 18/18 reference answers using the saved camera calibration. This small study contains six matched triplets.
 
+**[Extend successes](https://physiologic-3d.vercel.app/camera#benchmark)** generates a separate challenge from each model’s fully correct triplets. See the [Haiku 5.5 report](site/extensions/haiku/README.md), [Sonnet 4.6 report](site/extensions/sonnet/README.md) and [Gemini 3 Flash report](site/extensions/gemini/README.md). The 27 follow-up replies cover 12 distinct images. The models qualified for different sets.
+
 **[Browse the evidence on GitHub](site/findings/README.md)** · [Download the 58-file evidence ZIP](https://github.com/RHUDHRESH/physiologic-3d/raw/refs/heads/main/site/PhysioLogic-Evidence.zip) · [Build and verify locally](release/BUILD.md)
 
 [12 model profiles and capability heatmaps](https://physiologic-3d.vercel.app/report#models) · [Inference experiments](https://physiologic-3d.vercel.app/report#inference) · [Download profile data](site/findings/profiles.csv)

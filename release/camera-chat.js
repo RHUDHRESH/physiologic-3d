@@ -29,7 +29,7 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     complete:'Triplets with all three answers correct'
   }
   const root = document.createElement('section')
-  root.className = 'cb-ui'
+  root.className = 'cb-ui cb-chat'
   host.replaceChildren(root)
   function add(parent, name, text = '', cls = '') {
     const el = document.createElement(name)
@@ -44,33 +44,34 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     el.onclick = action
     return el
   }
-  let previous, settings, busy = false, selected = 0, matches = [], pending = ''
+  let previous, settings, busy = false, selected = 0, matches = [], pending = '', controller
   const heading = add(root,'div','New batch','cb-chip')
   const title = add(root,'h2','What would you like to test?')
-  const intro = add(root,'p','Choose a question for 2 balls on 2 pillars. Set the terrain and use 1–3 cameras.')
-  const example = add(root,'div','','cb-panel')
-  add(example,'strong','Example · '+questions.height)
-  add(example,'div','Choose A or B. A difference of 25 mm or less counts as a tie. Change the pillar heights, then relight the original scene.','cb-sub')
-  const request = add(root,'p')
+  const intro = add(root,'p','Describe a test with 2 balls, 2 pillars and up to 3 cameras.','cc-meta')
+  const request = add(root,'p','','cc-request')
   request.style.overflowWrap = 'anywhere'
   request.hidden = true
-  const preview = add(root,'div')
+  const preview = add(root,'div','','cc-scene')
   const form = add(root,'form','','cb-prompt')
   const input = add(form,'textarea')
   input.maxLength = 600
   input.placeholder = 'Compare ball heights in 10 triplets with two cameras…'
   input.setAttribute('aria-label','Describe your camera benchmark')
-  const choices = add(form,'div','','cb-inline')
-  const controls = add(form,'div','','cb-inline')
-  controls.style.marginTop = '8px'
-  button(controls,'/ Commands',() => {
+  const tools = add(form,'div','','cc-tools')
+  const controls = add(tools,'div','','cb-inline')
+  const choices = add(tools,'div','','cb-inline')
+  const commandsButton = button(controls,'/ Commands',() => {
     input.setRangeText((input.value.trim() ? ' ' : '')+'/',input.selectionStart,input.selectionEnd,'end')
     input.focus()
     update()
   })
-  add(controls,'small','Type / for tests or @ for controls.')
-  const footer = add(root,'div','','cb-row')
-  const manual = button(footer,'Manual setup',() => close())
+  const working = add(root,'div','','cc-working')
+  working.hidden = true
+  const progress = add(working,'span')
+  progress.setAttribute('role','status')
+  button(working,'Cancel',() => controller?.abort())
+  const footer = add(root,'div','','cb-row cc-footer')
+  const manual = button(footer,'Manual setup',() => close(),'cc-manual')
   const position = onPosition && button(footer,'Position objects',() => onPosition(settings,previous.count,previous.model))
   const actions = add(footer,'div','','cb-inline')
   const submit = button(actions,'Preview scene',null,'cb-go')
@@ -98,17 +99,19 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     input.maxLength = 600
     input.placeholder = previous ? 'What would you like to change?' : 'Describe your test…'
   }
-  const examples = add(root,'div')
-  add(examples,'hr')
-  add(examples,'p','Try an example or type @ to insert a control.')
-  const chips = add(examples,'div','','cb-inline')
-  for (const text of ['Can it still tell which ball is higher under dimmer light with at least 90% reliability?','Compare pillar widths in 12 triplets','Test wrist order at tier 4','Can it abstain on hidden balls?']) {
+  const examples = add(root,'div','','cc-examples')
+  add(examples,'small','Start with an example')
+  const chips = add(examples,'div','','cc-samples')
+  for (const text of ['Compare heights in dim light with 90% reliability','Compare pillar widths in 12 triplets','Test wrist order at tier 4','Can it abstain on hidden balls?']) {
     button(chips,text,() => {
       input.value = text
       input.focus()
       update()
     }).dataset.example = text
   }
+  const example = add(examples,'div','','cc-rule')
+  add(example,'strong','Example · '+questions.height+' ')
+  add(example,'span','Choose A or B. A difference of 25 mm or less is a tie. Change the pillar heights, then relight the original scene.')
 
   function token() {
     return input.value.slice(0,input.selectionStart).match(/(?:^|\s)([@/][a-z]*)$/i)?.[1]
@@ -160,11 +163,20 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
       manual.hidden = !position.hidden
     }
     submit.hidden = !confirm.hidden
+    root.classList.toggle('cc-busy',busy)
+    form.setAttribute('aria-busy',String(busy))
+    working.hidden = !busy
+    progress.textContent = busy ? previous ? 'Updating your scene…' : 'Planning your scene…' : ''
+    footer.hidden = busy
+    examples.hidden = busy || !!previous || !!pending
+    commandsButton.disabled = busy
+    clarify.inert = busy
+    preview.inert = busy
     for (const b of chips.children) b.disabled = busy
   }
   input.oninput = input.onclick = update
   input.onkeydown = e => {
-    if (e.isComposing) return
+    if (e.isComposing || busy) return
     if (token() != null && matches.length && ['ArrowDown','ArrowUp','Enter','Tab'].includes(e.key) && !e.shiftKey) {
       e.preventDefault()
       if (e.key === 'Tab' || e.key === 'Enter') return insert(matches[selected])
@@ -187,7 +199,7 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     let items = engine.scenePreview(next)
     const cameras = views === 1 ? [task === 'wrist' ? 'wrist' : 'room'] : ['room','wrist','extra'].slice(0,views)
     const content = document.createDocumentFragment()
-    const success = add(content,'p')
+    const success = add(content,'p','','cc-success')
     add(success,'strong','Success measure · ')
     add(success,'span',measures[plan.metric ?? 'accuracy']+
       (plan.threshold == null ? ' · Report the score' : ' · At least '+plan.threshold+'%'))
@@ -197,15 +209,15 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
       hidden:'Cover '+next.cover+' with an opaque enclosure.',
       width:'Change the pillar widths.'
     }
-    const rule = add(content,'p')
+    const rule = add(content,'p','','cc-rule')
     add(rule,'strong','A is '+next.colorA+' and B is '+next.colorB+'. ')
     add(rule,'span','Choose A or B. A difference of 25 mm or less is a tie.'+
       (task === 'hidden' ? ' If a ball is hidden, choose “Cannot determine”.' : ''))
-    const change = add(content,'p',changes[task]+' Then relight the original scene.')
-    const variants = add(content,'div','','cb-inline')
+    const change = add(content,'p',changes[task]+' Then relight the original scene.','cc-change')
+    const variants = add(content,'div','','cb-inline cc-switch')
     const grid = add(content,'div','','cb-preview')
     const labels = task==='hidden'?['Show both','Cover A','Cover B','Relit']:['Original','Comparison','Relit']
-    const hint = add(content,'small','Drag any camera image to aim it, or focus it and use the arrow keys.')
+    const hint = add(content,'small','','cc-hint')
     function edit(key,value){
       next[key]=value
       overrides[key]=value
@@ -216,7 +228,7 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
       grid.replaceChildren()
       const item = items[index]
       const flipped=task==='wrist' && index===1
-      hint.textContent=flipped?'The wrist turn is derived from the original. Select Original to adjust it.':'Drag a camera image to aim it, or focus it and use the arrow keys.'
+      hint.textContent=flipped?'Select Original to adjust the wrist angle.':'Drag a view or use the arrow keys to aim the camera.'
       for (const view of cameras) {
         const figure = add(grid,'figure')
         const canvas = add(figure,'canvas')
@@ -277,15 +289,14 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     preview.replaceChildren(content)
     previous = plan
     settings = next
-    examples.hidden = true
-    example.hidden = true
+    root.classList.add('cc-edit')
     heading.textContent = 'Scene preview · Objective'
     title.textContent = questions[task]
     intro.textContent = '2 balls · 2 '+(next.shape === 'box' ? 'box' : 'cylindrical')+' pillars · '+
       ({flat:'Flat terrain',steps:'Steps',ridge:'Ridge'})[next.terrain]+' · '+views+' camera'+(views===1?'':'s')+
       ' · '+count+' triplet'+(count === 1 ? '' : 's')+' · '+count*3+' scenes · Tier '+tier
     input.value = ''
-    input.placeholder = 'What would you like to change? Try “Move the pillars 400 mm apart.”'
+    input.placeholder = 'Describe a change, like “Move the pillars 400 mm apart.”'
     input.style.height = '56px'
   }
 
@@ -299,15 +310,19 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
       return
     }
     busy = input.readOnly = true
+    controller = new AbortController()
+    const modal = root.closest('dialog')
+    const cancel = () => controller.abort()
+    modal?.addEventListener('close',cancel,{once:true})
     status.textContent = ''
     update()
     try {
       const response = await fetch('/api/camera-plan',{
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({text,previous}), signal:AbortSignal.timeout(30000)
+        body:JSON.stringify({text,previous}), signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])
       })
       const result = await response.json()
-      if (!root.isConnected) return
+      if (!root.isConnected || controller.signal.aborted) return
       if (!response.ok || !result.plan) {
         status.textContent = result.error || 'Try another description or use manual setup.'
         if (result.unsupported === 'objective' && text.length < 560) {
@@ -329,9 +344,12 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
       show(result.plan)
       request.textContent = 'You asked · '+text
       request.hidden = false
+      if (modal) modal.scrollTop = 0
     } catch {
-      status.textContent = 'Preview unavailable. Try again or use manual setup.'
+      status.textContent = controller.signal.aborted ? '' : 'Preview unavailable. Try again or use manual setup.'
     } finally {
+      modal?.removeEventListener('close',cancel)
+      controller = null
       status.className = status.textContent ? 'cb-error' : ''
       busy = input.readOnly = false
       update()

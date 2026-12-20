@@ -113,7 +113,7 @@ function labMetrics(scenes, runs) {
   return {models,comparisons};
 }
 
-function mountAnalysis(host,scenes,runs,inspect) {
+function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   const {models,comparisons}=labMetrics(scenes,runs);
   if(!models.length || !scenes.length){
     host.innerHTML='<div class="la"><p>Score a run on this batch to compare responses with the reference answers.</p></div>';
@@ -293,7 +293,7 @@ function mountAnalysis(host,scenes,runs,inspect) {
   }
   function thumbnail(i,j){
     const src=scenes[i].camera;
-    const safe=typeof src==='string'&&(/^(?:\/)?study-v2\/public\/[\w-]+\.png$/.test(src)||/^data:image\/png;base64,[a-z0-9+/]+=*$/i.test(src));
+    const safe=typeof src==='string'&&(/^(?:\/)?(?:study-v2|extensions\/(?:gemini|haiku|sonnet))\/public\/[\w-]+\.png$/.test(src)||/^data:image\/png;base64,[a-z0-9+/]+=*$/i.test(src));
     return `<button type="button" class="la-photo" aria-label="View scene ${esc(scenes[i].id)} for ${esc(models[j].label)}" data-la-inspect="${i}" data-la-run="${j}">${safe?`<img loading="lazy" decoding="async" alt="Camera view for ${esc(scenes[i].id)}" src="${src}">`:'View scene'}</button>`;
   }
   function showRows(){
@@ -352,7 +352,7 @@ function mountAnalysis(host,scenes,runs,inspect) {
       JSON.stringify({schema:'lab-analysis-v1',method,models,comparisons},null,2);
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
-    link.download='batch-results.'+format;
+    link.download=reportName.replace(/[^a-zA-Z0-9_-]+/g,'-')+'.'+format;
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1500);
   }

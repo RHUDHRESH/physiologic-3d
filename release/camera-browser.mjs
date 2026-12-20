@@ -180,6 +180,18 @@ try {
       await snap('charts-'+width)
       assert(await js('document.documentElement.scrollWidth<=innerWidth+1'),'Overflow at '+width)
     }
+    for(const [slug,n] of [['sonnet','4/6'],['haiku','6/9'],['gemini','12/12']]){
+      await change('#cbStudyPicker',slug)
+      await wait("!!document.querySelector('.la tbody')?.innerText.includes('"+n+"')")
+      await wait("!!document.querySelector('.la-preview img')?.naturalWidth")
+    }
+    await click('#cbExtend')
+    await wait("document.querySelector('#cbChallengePics canvas')")
+    await snap('extend')
+    await click('#cbExtendNow')
+    await wait("document.querySelectorAll('#cbSets img').length===12")
+    assert(await js("document.querySelector('[aria-label=\"Switch batch or report\"]').options.length===2"))
+    console.log('Verified three separate follow-ups and a fresh 12-scene extension')
   }
   console.log('Camera browser checks passed',live?'live':'local')
   assert.deepEqual(errors,[])

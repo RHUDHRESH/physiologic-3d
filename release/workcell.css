@@ -176,3 +176,18 @@
  .workcell .wc-segment button{padding-inline:5px}
 }
 @media(prefers-reduced-motion:reduce){.workcell button{transition:none}}
+.workcell .wc-pane>.wc-flex:has([data-align]){
+ padding-bottom:6px;border-bottom:1px solid var(--wc-line)
+}
+.workcell .wc-pane>.wc-flex:has([data-align]):not(:first-child){margin-top:6px}
+.workcell .wc-control input[type=number]{width:53px;font-variant-numeric:tabular-nums}
+.workcell .wc-control:focus-within label{color:var(--wc-green)}
+.workcell .wc-control:focus-within input[type=number]{border-color:var(--wc-green)}
+.workcell .wc-control input[type=range]:focus-visible{outline-offset:0;border-radius:3px}
+.workcell #wc-seed{width:108px}
+@media(max-width:625px){
+ .workcell .wc-control input[type=number]{width:64px}
+ .workcell .wc-control [data-vary],.workcell [data-align]{min-height:32px;padding-inline:11px}
+ .workcell .wc-tip button[data-action]{min-height:32px}
+ .workcell .wc-pane{gap:12px}
+}

@@ -102,7 +102,7 @@ function review(input,n){
 }
 function start(title,total){
  working=true;stop=false;cb('Close').hidden=true
- box(`<h2>${title}</h2><progress max="${total}" value="0" id="cbProgress"></progress><p id="cbDone" role="status">Starting…</p><button id="cbStop">Stop</button>`)
+ box(`<section class="cb-working"><div class="cb-chip">${title.startsWith('Testing')?'Model inference':'MuJoCo · Local simulation'}</div><h2>${title}</h2><progress max="${total}" value="0" id="cbProgress"></progress><div class="cb-row"><p id="cbDone" role="status">Starting…</p><button id="cbStop">Stop</button></div></section>`)
  cb('Stop').onclick=()=>{stop=true;cb('Stop').disabled=true;cb('Done').textContent='Finishing the current request…'}
 }
 function finish(){working=false;cb('Close').hidden=false;closeBox()}
@@ -122,19 +122,18 @@ async function generate(s,n){
   }
   finish()
   if(stop)return
-  batch={scenes,runs:[],rows:[],model}
-  cb('Batch').textContent='Batch ('+scenes.length+')';go('batch')
+  openBatch({scenes,runs:[],rows:[],model})
  }catch(e){finish();review(s,n);cb('Warning').textContent='Set '+(Math.floor(scenes.length/3)+1)+' failed. '+e.message}
 }
 async function render(){
  const page=route(),seq=++token
- document.querySelectorAll('.cb-head nav a').forEach(el=>el.hash==='#'+page?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'))
+ document.querySelectorAll('.cb-head nav a').forEach(el=>el.hash==='#'+(Object.hasOwn(cbStudies,page)?'benchmark':page)?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'))
  topbar.replaceChildren();content.replaceChildren();window.scrollTo(0,0)
  try{
-  if(page==='benchmark'){
+  if(Object.hasOwn(cbStudies,page)){
    content.textContent='Loading recorded scenes and raw replies…'
-   recorded??=await getRecorded()
-   if(seq===token)analysis(recorded,true)
+   const study=page==='benchmark'?(recorded??=await getRecorded()):await readExtension(page)
+   if(seq===token)analysis(study,true)
   }else if(page==='batch'||page==='results'){
    if(!batch||(!batch.runs.length&&page==='results')){
     content.innerHTML=ui(`<div class="cb-panel"><h2>${batch?'Choose models to score your batch':'Start with a camera test'}</h2><p>Generate a batch and test a model to see the heatmaps, confidence curves and answer audit.</p><div class="cb-inline"><button class="cb-go" id="cbStart">${batch?'Test batch':'New batch'}</button><a href="#benchmark">Explore recorded benchmark</a></div></div>`)
