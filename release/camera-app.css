@@ -29,3 +29,8 @@ button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:poi
 #cbStatus{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);max-width:94%;padding:12px 18px;background:#132c35;color:#fff;border-radius:10px;z-index:50}
 .cb-ui progress{width:100%;accent-color:#05765c}.cb-ui .cb-line{border-top:1px solid #d7e2e3;padding:14px 0}.cb-ui .cb-line p{margin:4px 0}
 @media(max-width:850px){.cb-head{height:auto;flex-wrap:wrap;padding:10px 12px 0;gap:4px}.cb-head nav{order:3;flex-basis:100%;justify-content:space-between;height:44px;gap:0}.cb-head nav a{padding:0 5px;font-size:13px}#cbMain{padding:12px}.cb-bar small{flex-basis:100%}.cb-grid{grid-template-columns:1fr}.cb-panel,#cbModal{padding:15px}.cb-logo{font-size:16px}.cb-ui select{max-width:100%}.cb-ui .cb-fields{gap:7px}.cb-preview{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}}
+.cb-ui.cb-findings{margin:28px 0 40px;padding:24px clamp(12px,3vw,36px);background:#fff;border:1px solid #cbdedc;border-radius:10px;scroll-margin-top:12px}
+.cb-findings article{padding:16px 0;border-top:1px solid #cedfdf;overflow-wrap:anywhere}
+.cb-findings article p{margin:6px 0;max-width:110ch}
+.cb-findings article strong{color:#075949;margin-right:6px}
+.cb-findings article button{margin-top:9px}

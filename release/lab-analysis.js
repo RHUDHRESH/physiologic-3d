@@ -169,31 +169,30 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     rateBar(t.complete,t.n,'#077993'),t.answered+'/'+t.n]);
   const consistencyTable=rows=>table('Flip consistency',['Run or task','Original right','Flip correct','Keep correct','Gap (pp)','All three right','All three valid'],rows);
   const colors=['#ffffd9','#edf8b1','#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#253494','#081d58'];
-  const legend=`<div class="la-legend" aria-label="Accuracy color scale"><i style="background:linear-gradient(to right,${colors.join(',')})"></i><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
+  const legend=`<div class="la-legend" aria-label="Accuracy scale from zero to one"><i style="background:linear-gradient(to top,${colors.join(',')})"></i>${[1,.8,.6,.4,.2,0].map(t=>`<span style="top:${(1-t)*100}%">${t.toFixed(1)}</span>`).join('')}</div>`;
   const comparison=`<div class="la-comparison">
-    <h4>Accuracy and calibration by model</h4>
-    <div class="la-key"><span>Accuracy</span><span>Expected calibration error (ECE)</span></div>
-    <div class="la-pair la-ticks" aria-hidden="true"><span></span><span>${[0,25,50,75,100].map(t=>`<small style="left:${t}%">${t}%</small>`).join('')}</span></div>
+    <h4>B. Overall accuracy and calibration</h4>
+    <div class="la-pair-chart">
     ${models.map((m,i)=>{
       const c=m.confidence;
       const label=`${esc(m.label)} · Accuracy ${pct(m.accuracy)} · ECE ${c.n?pct(c.ece):'unavailable'} · ${c.n} answers with confidence`;
       return `<button class="la-pair" type="button" data-la-model="${i}" aria-label="${label}" title="${label}">
         <span>${esc(m.label)}</span>
-        <span class="la-pair-bars"><i style="width:${100*m.accuracy}%"></i>${c.n?`<i style="width:${100*c.ece}%"></i>`:'<small>No confidence</small>'}</span>
-        <span class="la-pair-values"><span>${pct(m.accuracy)}</span><span>${pct(c.ece)}</span></span>
+        <span class="la-pair-bars"><i style="width:${100*m.accuracy}%"><b>${m.accuracy.toFixed(3)}</b></i>${c.n?`<i style="width:${100*c.ece}%"><b>${c.ece.toFixed(3)}</b></i>`:'<small>No confidence</small>'}</span>
       </button>`;
     }).join('')}
-    <p>Lower ECE means confidence is closer to observed accuracy. ECE uses valid replies with confidence. Select a model to inspect it.</p>
+    </div><div class="la-pair la-ticks" aria-hidden="true"><span></span><span>${[0,.25,.5,.75,1,1.25].map(t=>`<small style="left:${t*80}%">${t}</small>`).join('')}</span></div>
+    <div class="la-key"><span>Accuracy (higher is better)</span><span>Expected calibration error (ECE) · lower is better</span></div>
   </div>`;
-  const dims={model:'Model run',task:'Task',variant:'Edit',tier:'Tier',light:'Light multiplier',marginMm:'Margin (mm)'};
+  const dims={model:'Model',test:'Task × edit',task:'Task',variant:'Edit',tier:'Tier',light:'Light multiplier',marginMm:'Margin (mm)'};
   const dimension=(axis,selected)=>`<label>${axis} <select aria-label="Heatmap ${axis} axis" data-la-h${axis.toLowerCase()}>${Object.keys(dims).map(key=>`<option value="${key}" ${selected===key?'selected':''}>${dims[key]}</option>`).join('')}</select></label>`;
   const matrixKeys={
-    model:(_,j)=>j,task:r=>r.task,variant:r=>r.variant,tier:r=>r.tier,
+    model:(_,j)=>j,test:r=>r.task+'/'+r.variant,task:r=>r.task,variant:r=>r.variant,tier:r=>r.tier,
     light:r=>r.light===null?-1:r.light<0.5?0:r.light<0.75?1:r.light<1?2:r.light<1.25?3:4,
     marginMm:r=>r.marginMm===null?-1:r.marginMm<=25?0:r.marginMm<=50?1:r.marginMm<=100?2:r.marginMm<=150?3:4
   };
   const matrixLabels={
-    model:j=>esc(models[j].label),task:taskName,variant:variantName,tier:t=>'T'+esc(t),
+    model:j=>esc(models[j].label),test:v=>taskName(v.split("/")[0])+" · "+variantName(v.split("/")[1]),task:taskName,variant:variantName,tier:t=>'T'+esc(t),
     light:v=>['&lt;0.5','0.5–&lt;0.75','0.75–&lt;1','1–&lt;1.25','≥1.25'][v]??'Unknown',
     marginMm:v=>['≤25','&gt;25–50','&gt;50–100','&gt;100–150','&gt;150'][v]??'Unknown'
   };
@@ -229,10 +228,10 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       ${table('Matched outcomes',['First → Second','Shared','Wins','Losses','Both right','Both wrong','Delta'],comparisons.map(c=>tr([esc(models[c.first].label)+' → '+esc(models[c.second].label),c.n+'/'+scenes.length,c.wins,c.losses,c.bothRight,c.bothWrong,pp(c.delta)])).join(''))}</details>`:''}
     <div data-la-dock><div data-la-board>
     <div class="la-line"><h3>Accuracy heatmap</h3><button type="button" data-la-expand>Full screen</button></div>
-    <div class="la-actions">${dimension('X','task')}${dimension('Y','model')}
-      <label>Display <select data-la-display aria-label="Heatmap display"><option value="percent">Accuracy %</option><option value="counts">Correct / total</option></select></label>
+    <div class="la-actions">${dimension('X','model')}${dimension('Y','test')}
+      <label>Display <select data-la-display aria-label="Heatmap display"><option value="decimal">Accuracy (0–1)</option><option value="percent">Accuracy %</option><option value="counts">Correct / total</option></select></label>
     </div>
-    <p>Hover or focus a square to preview a scene. Select it to see every response. Without a model axis, counts pool responses across runs.</p>
+    <p>Select a cell to see the images, reference answers and replies. Hover for sample size.</p>
     <div data-la-matrix class="la-heat"></div>
     </div></div><dialog data-la-full aria-label="Accuracy heatmap and model comparison"></dialog>
     <div class="la-line" data-la-focus><h3>Inspect a run</h3><select data-la-select aria-label="Inspect run">${models.map((m,i)=>`<option value="${i}">${esc(m.label)}</option>`).join('')}</select></div>
@@ -279,10 +278,12 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       const k=Math.round(hits/n*(colors.length-1)),index=cells.length;
       const hint=`${name} · ${hits} right of ${n} · ${pct(hits/n)}`;
       cells.push({name,entries,score:hits/n,model:x==='model'?a:y==='model'?b:null});
-      return `<td><button type="button" data-la-slice="${index}" aria-label="${hint}" title="${hint}" style="background:${colors[k]};color:${k>=6?'white':'#041b2a'}">${display.value==='counts'?hits+'/'+n:pct(hits/n)}<small>${display.value==='counts'?'correct':'n = '+n}</small></button></td>`;
+      return `<td><button type="button" data-la-slice="${index}" aria-label="${hint}" title="${hint}" style="background:${colors[k]};color:${k>=6?'white':'#041b2a'}">${display.value==='counts'?hits+'/'+n+'<small>correct</small>':display.value==='percent'?pct(hits/n):(hits/n).toFixed(2)}</button></td>`;
     };
-    const grid=table('Accuracy by '+dims[x]+' and '+dims[y],[dims[x]+' →<br>'+dims[y]+' ↓',...cols.map(matrixLabels[x])],
-      sorted(y,buckets.keys()).map(b=>`<tr><th scope="row">${y==='model'?choose(b):matrixLabels[y](b)}</th>${cols.map(a=>tile(a,b)).join('')}</tr>`).join(''));
+    const rows=sorted(y,buckets.keys());
+    const grid=`<div class="la-grid-scroll" tabindex="0" role="region" aria-label="Accuracy by ${dims[x]} and ${dims[y]}">
+      <table><tbody>${rows.map(b=>`<tr><th scope="row">${y==='model'?choose(b):matrixLabels[y](b)}</th>${cols.map(a=>tile(a,b)).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr><td></td>${cols.map(a=>`<th scope="col"><span>${matrixLabels[x](a)}</span></th>`).join('')}</tr></tfoot></table></div>`;
     const low=cells.reduce((a,b)=>b.score<a.score?b:a);
     const preview=cell=>{
       const [j,i]=cell.entries.find(([m,k])=>models[m].rows[k].status==='wrong')??cell.entries[0];
@@ -292,7 +293,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
         <span>${esc(models[j].label)} · <strong class="la-${row.status}">${esc(row.reply??row.status)}</strong> &nbsp; / &nbsp; Reference · ${esc(row.answer)}</span>`;
     };
     const matrix=el('matrix');
-    matrix.innerHTML=`<div class="la-matrix-grid">${grid}${legend}</div>${comparison}<aside class="la-example" data-la-example></aside>`;
+    matrix.innerHTML=`<div class="la-figure"><strong class="la-figure-title">Camera vision benchmark · ${scenes.length} scenes per model</strong><div class="la-matrix-grid" style="--rows:${rows.length};--cols:${cols.length}"><h4>A. Accuracy by ${dims[y].toLowerCase()} and ${dims[x].toLowerCase()}</h4>${grid}${legend}</div>${comparison}</div><aside class="la-example" data-la-example></aside>`;
     let shown=low;
     preview(shown);
     matrix.onmouseover=matrix.onfocusin=event=>{
@@ -446,7 +447,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   select.onchange=()=>{slice=null;show(Number(select.value));};
   el('curve').onchange=chart;
   el('cutoff').oninput=()=>{chart();if(slice?.cutoff){slice=null;page=0;showRows();}};
-  hx.value='task';hy.value='model';
+  hx.value='model';hy.value='test';
   hx.onchange=hy.onchange=event=>{
     if(hx.value===hy.value){
       const other=event.target===hx?hy:hx;

@@ -160,18 +160,33 @@ function analysis(data,isRecord){
  <div class="cb-inline">${isRecord?'<a href="/study-v2/answers.csv">Answers CSV</a><a href="https://github.com/RHUDHRESH/physiologic-3d/tree/main/site/study-v2">Study report</a>':'<a class="cb-link" href="#batch">Evaluate more models</a>'}<button id="cbAudit">Check data</button></div></div>
  <p>${data.extension?'Only fully correct sets qualified for a harder version. Results apply to this selected batch. Each follow-up has a different mix of scenes.':isRecord?'Six matched triplets · Three API models received one image per request. Astra received all 18 images in a separate direct session with explicit tie instructions. Compare protocols separately.':'Scores include missing answers as misses. Reopen Evaluate to finish partial runs.'}</p>
  ${isRecord||data.retest||data.extension?'':objective(data.scenes[0].settings,results)}
- <details class="cb-panel"><summary>Strengths, misses and what to test next</summary>
- ${results.map((m,i)=>{
- const slices=m.tasks.flatMap(t=>t.variants.filter(v=>v.n).map(v=>({...v,name:taskNames[t.task]+' / '+variantNames[v.variant]}))).sort((a,b)=>a.accuracy-b.accuracy)
- const weak=slices[0],best=slices.at(-1),miss=m.rows.find(r=>r.status==='wrong')
- const tip=m.blocked.guesses?'Check visibility before selecting a marker.':m.visible.falseRefusals?'Require a visibility check in each view before abstaining.':miss?.task==='wrist'?'Estimate the horizontal gap in millimeters before applying the tie rule.':'Measure both pillars separately using grid squares, then apply the tie rule.'
- return `<div class="cb-line"><b>${safe(m.label)}</b><p>Best slice · ${best.name} ${best.hits}/${best.n}. Lowest slice · ${weak.name} ${weak.hits}/${weak.n}.</p><p>Proposed next test · ${m.missing?'Finish the missing trials before drawing conclusions.':!miss?'Increase difficulty and repeat on unseen seeds.':tip}</p>
- ${miss?`<button data-miss="${i}">Open a missed scene</button>`:''}</div>`
- }).join('')}</details>`)
- topbar.querySelectorAll('[data-miss]').forEach(b=>b.onclick=()=>{const m=results[+b.dataset.miss];inspect(data,m.rows.find(r=>r.status==='wrong').id,m.id)})
+ <button class="cb-go" id="cbFindings">View model report ↓</button>`)
+ const report=document.createElement('section')
+ report.className='cb-ui cb-findings'
+ report.tabIndex=-1
+ const scope=isRecord&&!data.extension?'Astra used a separate direct session. Compare the API runs separately.':data.extension?'Only previously successful triplets were selected.':'These findings apply to this batch.'
+ const summaries=results.map(m=>cameraFinding(m))
+ report.innerHTML=`<div class="cb-row"><h2>Model report</h2><button id="cbSaveFindings">Download report</button></div>
+ <p>${scope} Proposed fixes need a controlled retest.</p>${summaries.map((summary,i)=>`<article>
+ <h3>${safe(results[i].label)} · ${results[i].hits}/${results[i].n} correct</h3>
+ ${summary.lines.map(([label,text])=>`<p><strong>${label}</strong> ${safe(text)}</p>`).join('')}
+ ${summary.miss?`<button data-miss="${i}">Inspect missed scene</button>`:''}</article>`).join('')}`
+ cb('Findings').onclick=()=>{report.focus({preventScroll:true});report.scrollIntoView({block:'start'})}
+ report.querySelectorAll('[data-miss]').forEach(b=>b.onclick=()=>{const i=+b.dataset.miss;inspect(data,summaries[i].miss.id,results[i].id)})
+ report.querySelector('#cbSaveFindings').onclick=()=>{
+  const lines=['# '+(data.name||'Camera benchmark')+' · Model report',scope,'Gap = Keep minus Flip among correct originals. Proposed fixes need a controlled retest.']
+  summaries.forEach(({lines:items,miss},i)=>{
+   const m=results[i]
+   lines.push('## '+m.label+' · '+m.hits+'/'+m.n+' correct',...items.map(([key,text])=>'**'+key+'** '+text))
+   if(miss)lines.push('Evidence ID · '+miss.id)
+  })
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([lines.join('\\n\\n')],{type:'text/markdown;charset=utf-8'}))
+  link.download='camera-model-report.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ }
  cb('Audit').onclick=()=>dataAudit(data)
  if(!isRecord)addTestButton()
- for(const b of topbar.querySelectorAll('[data-miss]')){
+ for(const b of report.querySelectorAll('[data-miss]')){
   const m=results[+b.dataset.miss]
   const missed=new Set(m.rows.filter(r=>r.status==='wrong').map(r=>r.group))
   const retry=document.createElement('button')
@@ -203,4 +218,33 @@ function analysis(data,isRecord){
  }
  benchmarkTools(data,isRecord)
  mountAnalysis(content,data.scenes,data.runs,(id,run)=>inspect(data,id,run),data.name||'Original camera benchmark')
+ content.append(report)
+}
+function cameraFinding(m){
+ const t=m.consistency
+ const parts=m.tasks.length>1?m.tasks:m.tasks[0].variants.filter(v=>v.n)
+ const name=p=>p.task?taskNames[p.task]:variantNames[p.variant]
+ const ranked=parts.slice().sort((a,b)=>a.hits/a.n-b.hits/b.n)
+ const low=ranked[0],high=ranked.at(-1)
+ const same=(a,b)=>a.n*b.hits===b.n*a.hits
+ const scores=p=>ranked.filter(x=>same(x,p)).map(x=>name(x)+' ('+x.hits+'/'+x.n+')').join(', ')
+ const misses=m.rows.filter(r=>r.status==='wrong')
+ const miss=misses.find(r=>low.task?low.task===r.task:low.variant===r.variant)||misses[0]
+ const gap=t.eligible?(t.gap>0?'+':'')+(100*t.gap).toFixed(1)+' pp':'undefined because no original was correct'
+ const lines=[['Triplets',t.complete+'/'+t.n+' fully correct. '+(t.eligible?'Flip '+t.revise+'/'+t.eligible+' and Keep '+t.preserve+'/'+t.eligible+'. ':'')+'Gap '+gap+'.']]
+ if(m.missing||m.invalid)lines.push(['Coverage',m.missing+' missing and '+m.invalid+' invalid. These count as misses. Finish or repair those responses before drawing conclusions.'])
+ lines.push(['Strongest result',!m.hits?'No correct answers in this run.':same(low,high)?'All measured groups tied. '+scores(high)+'.':scores(high)+'.'])
+ const wrongOnTie=misses.filter(r=>r.answer==='SAME_WITHIN_25_MM').length
+ const issue=!miss?'No incorrect valid reply was observed.':(same(low,high)?'No single group was weaker. ':'Lowest accuracy on '+scores(low)+'. ')+(wrongOnTie?wrongOnTie+' missed tie'+(wrongOnTie===1?'':'s')+' within the 25 mm tolerance.':'')
+ lines.push(['Weakness or limit',issue])
+ if(miss)lines.push(['Example','Triplet '+miss.group+' · '+taskNames[miss.task]+' · '+variantNames[miss.variant]+'. Predicted '+miss.reply+', expected '+miss.answer+(miss.marginMm==null?'':'. Margin '+miss.marginMm.toFixed(1)+' mm')+'.'])
+ const fix=!miss?m.missing||m.invalid?'Validate the answer format and repeat missing trials.':'Probe smaller differences near 25 mm to find where accuracy drops.'
+ :miss.answer==='CANNOT_DETERMINE'?'Require a visibility check before comparing. Abstain when a required marker is hidden.'
+ :miss.reply==='CANNOT_DETERMINE'?'Check each selected camera for both targets before abstaining. Include visible controls under the same lighting.'
+ :miss.task==='wrist'?'Compare horizontal center positions in the wrist view only. Use the grid to estimate separation and apply the 25 mm tie rule.'
+ :miss.task==='width'?'Measure the pillar edges against the grid and apply the 25 mm tie rule before choosing the wider pillar.'
+ :'Estimate the two highest center heights from the table plane. Return a tie when the difference is at most 25 mm.'
+ lines.push([miss?'Fix to test':'Next step',fix])
+ lines.push(['Retest',miss?'Run the original and revised instructions on the same held-out triplets. Keep images, model and answer order fixed. Compare complete triplets, Flip and Keep.':'Use fresh seeds and change one parameter at a time. Compare complete triplets.'])
+ return {lines,miss}
 }

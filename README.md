@@ -2,6 +2,8 @@
 
 # PhysioLogic-3D
 
+**[Model findings and controlled retests](release/MODEL-FINDINGS.md)** · [Heatmap and calibration](release/camera-proof/reference-heatmap.png) · [End-of-run report](release/camera-proof/model-findings.png)
+
 **[Open the visual editor](https://physiologic-3d.vercel.app/camera#design)** · [Interactive benchmark](https://physiologic-3d.vercel.app/camera#benchmark) · [72 decisions with raw replies, images and scoring](site/study-v2/README.md) · [Camera lab walkthrough](release/CAMERA-LAB.md)
 
 **Design a test.** Choose **Relative height**, enter 4 triplets and select **Cube** as the marker shape. Adjust the pillars and cameras in the preview. Open **Review test**, select one scoring goal and check the models to evaluate. You can set an optional percentage target before confirming.

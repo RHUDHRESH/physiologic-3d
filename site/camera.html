@@ -337,6 +337,11 @@ button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:poi
 #cbStatus{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);max-width:94%;padding:12px 18px;background:#132c35;color:#fff;border-radius:10px;z-index:50}
 .cb-ui progress{width:100%;accent-color:#05765c}.cb-ui .cb-line{border-top:1px solid #d7e2e3;padding:14px 0}.cb-ui .cb-line p{margin:4px 0}
 @media(max-width:850px){.cb-head{height:auto;flex-wrap:wrap;padding:10px 12px 0;gap:4px}.cb-head nav{order:3;flex-basis:100%;justify-content:space-between;height:44px;gap:0}.cb-head nav a{padding:0 5px;font-size:13px}#cbMain{padding:12px}.cb-bar small{flex-basis:100%}.cb-grid{grid-template-columns:1fr}.cb-panel,#cbModal{padding:15px}.cb-logo{font-size:16px}.cb-ui select{max-width:100%}.cb-ui .cb-fields{gap:7px}.cb-preview{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}}
+.cb-ui.cb-findings{margin:28px 0 40px;padding:24px clamp(12px,3vw,36px);background:#fff;border:1px solid #cbdedc;border-radius:10px;scroll-margin-top:12px}
+.cb-findings article{padding:16px 0;border-top:1px solid #cedfdf;overflow-wrap:anywhere}
+.cb-findings article p{margin:6px 0;max-width:110ch}
+.cb-findings article strong{color:#075949;margin-right:6px}
+.cb-findings article button{margin-top:9px}
 
 
 /* One editor, with the same controls at every breakpoint. */
@@ -588,50 +593,60 @@ button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:poi
 .la [data-la-board]>.la-actions{justify-content:flex-start;gap:10px 18px}
 .la [data-la-full]{margin:0;border:0;padding:clamp(12px,3vw,48px);background:#f5f8f8;color:inherit;width:100vw;height:100dvh;max-width:none;max-height:none;overscroll-behavior:contain}
 .la [data-la-full] [data-la-board]{max-width:1660px;margin-inline:auto}
-.la [data-la-full] .la-heat{--tile:clamp(66px,min(10cqw,15dvh),146px)}
-.la-legend{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12px;font-weight:600;gap:4px;margin:12px 0 0 auto;max-width:360px}
-.la-legend i{flex-basis:100%;height:14px;border-radius:3px;border:1px solid #142c3520}
-.la-matrix-grid{min-width:0}
-.la .la-comparison{min-width:0;background:white;border:1px solid #d7e4e4;border-radius:9px;padding:clamp(12px,1.7cqw,24px)}
-.la .la-comparison h4{margin:0}
-.la .la-comparison p{font-size:13px;margin:14px 0 0}
-.la-comparison .la-key span:first-child:before,.la-pair-bars i:first-child{background:#206ed5}
-.la-comparison .la-key span:nth-child(2):before,.la-pair-bars i:nth-child(2){background:#df404a}
-.la .la-pair{display:grid;grid-template-columns:minmax(78px,24%) minmax(0,1fr) 52px;gap:12px;align-items:center;width:100%;border:0;border-radius:4px;padding:0;color:#142c35;text-align:left;line-height:1.3}
-.la .la-ticks{height:32px}
-.la-ticks>span{position:relative}
-.la-ticks small{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:11px;white-space:nowrap}
-.la-pair-bars,.la-pair-values{display:grid;grid-template-rows:repeat(2,18px);gap:5px;align-content:center;min-height:clamp(62px,6cqw,88px)}
-.la-pair-bars{background:repeating-linear-gradient(to right,#d8e4ed 0 1px,transparent 1px 25%);border-right:1px solid #d8e4ed}
-.la-pair-bars i{border-radius:0 3px 3px 0}
-.la-pair-bars small{white-space:nowrap}
-.la-pair-values{text-align:right;color:#104fa5}
-.la-pair-values span:last-child{color:#b32336}
-.la .la-heat table{width:max-content;min-width:0}
-.la .la-heat td,.la .la-heat thead th:not(:first-child){text-align:center}
-.la .la-heat thead th:not(:first-child){padding:7px 4px;max-width:88px;white-space:normal;line-height:1.3}
+.la .la-figure{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:4px 2.2%;padding:16px 2% 12px;background:white;border:1px solid #ccd8dc;border-radius:6px;--plot:clamp(295px,30cqw,426px);font-size:clamp(11px,1cqw,14px);font-variant-numeric:tabular-nums;color:#101b25}
+.la .la-figure-title{grid-column:1/-1;text-align:center;font-size:1.28em;font-weight:600}
+.la .la-figure h4{grid-column:1/-1;text-align:center;margin:0 0 12px;font-weight:500;font-size:1.14em;line-height:1.35}
+.la .la-matrix-grid{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 12px}
+.la-grid-scroll{max-width:100%;overflow:auto}
+.la .la-grid-scroll table{table-layout:fixed;min-width:calc(134px + var(--cols)*58px);border-spacing:0;border-radius:0}
+.la .la-grid-scroll th,.la .la-grid-scroll td{border:0;background:white;margin:0;padding:0;font-size:1em;font-weight:400;line-height:1.1;text-align:right}
+.la .la-grid-scroll th:first-child{min-width:0;max-width:none;width:clamp(128px,12cqw,172px);padding-right:8px}
+.la .la-grid-scroll th button{color:inherit;text-align:right;font-weight:400;font-size:inherit}
+.la .la-grid-scroll tfoot th{position:relative;height:78px}
+.la .la-grid-scroll tfoot span{position:absolute;top:6px;right:40%;transform-origin:100% 0;transform:rotate(-25deg);white-space:nowrap;font-size:.91em}
+.la .la-grid-scroll tbody td{background:#f2f4f6;vertical-align:middle;text-align:center}
+.la .la-grid-scroll td button{display:block;width:100%;height:calc(var(--plot)/var(--rows));min-height:0;padding:0;border:none;border-radius:0;font-weight:700;font-size:1em;line-height:1}
+.la .la-grid-scroll td button:hover,.la .la-grid-scroll td button:focus-visible{box-shadow:inset 0 0 0 2px white,inset 0 0 0 4px #142c35;outline:none}
+.la .la-grid-scroll td small{display:none}
+.la-legend{position:relative;height:var(--plot)}
+.la-legend i{position:absolute;inset:0 auto 0 0;width:14px;border:1px solid #425361}
+.la-legend span{position:absolute;left:20px;transform:translateY(-50%);font-size:.9em}
+.la-legend span:before{content:"";position:absolute;top:50%;left:-6px;width:4px;border-top:1px solid #324049}
+.la .la-comparison{min-width:0;--names:clamp(102px,10cqw,155px)}
+.la .la-pair-chart{height:var(--plot);display:grid;grid-auto-rows:1fr}
+.la .la-pair{display:grid;grid-template-columns:var(--names) minmax(0,1fr);gap:8px;width:100%;align-items:stretch;border:none;border-radius:0;color:inherit;font-size:.93em;line-height:1.2;padding:0;text-align:right;min-height:0}
+.la .la-pair>span:first-child{align-self:center}
+.la-pair-bars{display:flex;flex-direction:column;justify-content:center;gap:3px;background:repeating-linear-gradient(to right,#dae1e5 0 1px,transparent 1px 20%);border-inline:1px solid #263947}
+.la-pair-chart .la-pair:first-child .la-pair-bars{border-top:1px solid #263947}
+.la-pair-chart .la-pair:last-child .la-pair-bars{border-bottom:1px solid #263947}
+.la-pair-bars i{display:block;position:relative;height:30%;max-height:28px;background:#0852a1;max-width:100%;transform:scaleX(.8);transform-origin:left}
+.la-pair-bars i+ i{background:#c83432}
+.la-pair-bars b{font-weight:600;font-style:normal;position:absolute;left:100%;padding-left:5px;top:50%;transform:translateY(-50%) scaleX(1.25);transform-origin:left}
+.la .la-ticks{height:30px}
+.la .la-ticks small,.la .la-pair-bars b{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.la .la-pair-bars b{font-size:.94em}
+.la .la-ticks>span{position:relative}
+.la .la-ticks small{position:absolute;top:4px;transform:translateX(-50%);font-size:.95em;color:inherit}
+.la .la-comparison .la-key{display:grid;justify-content:center;gap:4px;color:inherit;font-size:.9em;margin:4px 0 0}
+.la .la-comparison .la-key span:before{content:"";display:inline-block;background:#0852a1;width:18px;height:9px;border-radius:0;margin-right:7px}
+.la .la-comparison .la-key span+span:before{background:#c83432}
 .la [data-la-cutoff]{width:clamp(96px,18cqw,240px);accent-color:#c24308;height:30px;padding:0;margin:0}
 .la [data-la-cutoff-label]{min-width:37px}
-.la .la-heat th[scope=row]{width:145px}
-.la .la-heat td{padding:2px;border:0}
-.la .la-heat td button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:var(--tile);height:var(--tile);min-width:var(--tile);border:0;font-size:clamp(14px,1.6cqw,19px);line-height:1.2;font-weight:700;border-radius:5px;padding:0}
-.la-heat td button:hover,.la-heat td button:focus-visible{outline:2px solid #132f37;outline-offset:0;box-shadow:inset 0 0 0 3px white}
-.la-heat td small{font-weight:400;color:inherit}
-.la .la-heat{--tile:clamp(66px,8cqw,108px);display:grid;grid-template-columns:minmax(0,max-content) minmax(max(42%,370px),1fr);gap:18px;align-items:start}
+.la .la-heat{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .la .la-example{grid-column:1/-1;display:grid;grid-template-columns:minmax(145px,22%) 1fr;align-items:center;gap:4px 18px;border-radius:9px;background:#fff;border:1px solid #d7e4e4;padding:12px}
 .la .la-example b{align-self:end}
 .la .la-example>span{align-self:start}
 .la .la-example .la-preview{grid-row:1/3;grid-column:1}
 .la .la-preview{padding:0;border:0;overflow:hidden;max-width:100%;display:block}
 .la .la-preview img{display:block;width:100%;max-height:260px;object-fit:contain}
-@container (max-width:810px){
- .la .la-heat{grid-template-columns:minmax(0,1fr)}
- .la .la-matrix-grid{max-width:100%;justify-self:center}
+@container (max-width:900px){
+ .la .la-figure{grid-template-columns:minmax(0,1fr);gap:8px;--plot:310px;padding:14px 8px}
+ .la .la-matrix-grid{grid-template-columns:minmax(0,1fr) 36px;column-gap:6px}
+ .la .la-comparison{--plot:245px;--names:92px}
 }
 @container (max-width:520px){
  .la .la-example{grid-template-columns:minmax(0,1fr);text-align:center}
  .la .la-example .la-preview{grid-row:2;justify-self:center}
- .la .la-pair{gap:7px;font-size:12px;grid-template-columns:76px minmax(0,1fr) 45px}
  .la-ticks small{font-size:10px}
 }
 .la details{padding:10px 0;margin:8px 0;border-bottom:1px solid #dbe7e6}
@@ -683,8 +698,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:poi
  .la-bins button:enabled span:nth-child(3){grid-column:2;grid-row:2;text-align:left}
  .la-bins button:disabled span:nth-child(2){grid-column:2}
  .la-bins button small{grid-column:3;grid-row:1}
- .la .la-heat{--tile:62px}
- .la .la-heat th:first-child{width:92px;min-width:92px;max-width:92px}
+
 }
 
 /* Place each camera beside its own controls at narrow widths. */
@@ -2743,31 +2757,30 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     rateBar(t.complete,t.n,'#077993'),t.answered+'/'+t.n]);
   const consistencyTable=rows=>table('Flip consistency',['Run or task','Original right','Flip correct','Keep correct','Gap (pp)','All three right','All three valid'],rows);
   const colors=['#ffffd9','#edf8b1','#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#253494','#081d58'];
-  const legend=`<div class="la-legend" aria-label="Accuracy color scale"><i style="background:linear-gradient(to right,${colors.join(',')})"></i><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
+  const legend=`<div class="la-legend" aria-label="Accuracy scale from zero to one"><i style="background:linear-gradient(to top,${colors.join(',')})"></i>${[1,.8,.6,.4,.2,0].map(t=>`<span style="top:${(1-t)*100}%">${t.toFixed(1)}</span>`).join('')}</div>`;
   const comparison=`<div class="la-comparison">
-    <h4>Accuracy and calibration by model</h4>
-    <div class="la-key"><span>Accuracy</span><span>Expected calibration error (ECE)</span></div>
-    <div class="la-pair la-ticks" aria-hidden="true"><span></span><span>${[0,25,50,75,100].map(t=>`<small style="left:${t}%">${t}%</small>`).join('')}</span></div>
+    <h4>B. Overall accuracy and calibration</h4>
+    <div class="la-pair-chart">
     ${models.map((m,i)=>{
       const c=m.confidence;
       const label=`${esc(m.label)} · Accuracy ${pct(m.accuracy)} · ECE ${c.n?pct(c.ece):'unavailable'} · ${c.n} answers with confidence`;
       return `<button class="la-pair" type="button" data-la-model="${i}" aria-label="${label}" title="${label}">
         <span>${esc(m.label)}</span>
-        <span class="la-pair-bars"><i style="width:${100*m.accuracy}%"></i>${c.n?`<i style="width:${100*c.ece}%"></i>`:'<small>No confidence</small>'}</span>
-        <span class="la-pair-values"><span>${pct(m.accuracy)}</span><span>${pct(c.ece)}</span></span>
+        <span class="la-pair-bars"><i style="width:${100*m.accuracy}%"><b>${m.accuracy.toFixed(3)}</b></i>${c.n?`<i style="width:${100*c.ece}%"><b>${c.ece.toFixed(3)}</b></i>`:'<small>No confidence</small>'}</span>
       </button>`;
     }).join('')}
-    <p>Lower ECE means confidence is closer to observed accuracy. ECE uses valid replies with confidence. Select a model to inspect it.</p>
+    </div><div class="la-pair la-ticks" aria-hidden="true"><span></span><span>${[0,.25,.5,.75,1,1.25].map(t=>`<small style="left:${t*80}%">${t}</small>`).join('')}</span></div>
+    <div class="la-key"><span>Accuracy (higher is better)</span><span>Expected calibration error (ECE) · lower is better</span></div>
   </div>`;
-  const dims={model:'Model run',task:'Task',variant:'Edit',tier:'Tier',light:'Light multiplier',marginMm:'Margin (mm)'};
+  const dims={model:'Model',test:'Task × edit',task:'Task',variant:'Edit',tier:'Tier',light:'Light multiplier',marginMm:'Margin (mm)'};
   const dimension=(axis,selected)=>`<label>${axis} <select aria-label="Heatmap ${axis} axis" data-la-h${axis.toLowerCase()}>${Object.keys(dims).map(key=>`<option value="${key}" ${selected===key?'selected':''}>${dims[key]}</option>`).join('')}</select></label>`;
   const matrixKeys={
-    model:(_,j)=>j,task:r=>r.task,variant:r=>r.variant,tier:r=>r.tier,
+    model:(_,j)=>j,test:r=>r.task+'/'+r.variant,task:r=>r.task,variant:r=>r.variant,tier:r=>r.tier,
     light:r=>r.light===null?-1:r.light<0.5?0:r.light<0.75?1:r.light<1?2:r.light<1.25?3:4,
     marginMm:r=>r.marginMm===null?-1:r.marginMm<=25?0:r.marginMm<=50?1:r.marginMm<=100?2:r.marginMm<=150?3:4
   };
   const matrixLabels={
-    model:j=>esc(models[j].label),task:taskName,variant:variantName,tier:t=>'T'+esc(t),
+    model:j=>esc(models[j].label),test:v=>taskName(v.split("/")[0])+" · "+variantName(v.split("/")[1]),task:taskName,variant:variantName,tier:t=>'T'+esc(t),
     light:v=>['&lt;0.5','0.5–&lt;0.75','0.75–&lt;1','1–&lt;1.25','≥1.25'][v]??'Unknown',
     marginMm:v=>['≤25','&gt;25–50','&gt;50–100','&gt;100–150','&gt;150'][v]??'Unknown'
   };
@@ -2803,10 +2816,10 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       ${table('Matched outcomes',['First → Second','Shared','Wins','Losses','Both right','Both wrong','Delta'],comparisons.map(c=>tr([esc(models[c.first].label)+' → '+esc(models[c.second].label),c.n+'/'+scenes.length,c.wins,c.losses,c.bothRight,c.bothWrong,pp(c.delta)])).join(''))}</details>`:''}
     <div data-la-dock><div data-la-board>
     <div class="la-line"><h3>Accuracy heatmap</h3><button type="button" data-la-expand>Full screen</button></div>
-    <div class="la-actions">${dimension('X','task')}${dimension('Y','model')}
-      <label>Display <select data-la-display aria-label="Heatmap display"><option value="percent">Accuracy %</option><option value="counts">Correct / total</option></select></label>
+    <div class="la-actions">${dimension('X','model')}${dimension('Y','test')}
+      <label>Display <select data-la-display aria-label="Heatmap display"><option value="decimal">Accuracy (0–1)</option><option value="percent">Accuracy %</option><option value="counts">Correct / total</option></select></label>
     </div>
-    <p>Hover or focus a square to preview a scene. Select it to see every response. Without a model axis, counts pool responses across runs.</p>
+    <p>Select a cell to see the images, reference answers and replies. Hover for sample size.</p>
     <div data-la-matrix class="la-heat"></div>
     </div></div><dialog data-la-full aria-label="Accuracy heatmap and model comparison"></dialog>
     <div class="la-line" data-la-focus><h3>Inspect a run</h3><select data-la-select aria-label="Inspect run">${models.map((m,i)=>`<option value="${i}">${esc(m.label)}</option>`).join('')}</select></div>
@@ -2853,10 +2866,12 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       const k=Math.round(hits/n*(colors.length-1)),index=cells.length;
       const hint=`${name} · ${hits} right of ${n} · ${pct(hits/n)}`;
       cells.push({name,entries,score:hits/n,model:x==='model'?a:y==='model'?b:null});
-      return `<td><button type="button" data-la-slice="${index}" aria-label="${hint}" title="${hint}" style="background:${colors[k]};color:${k>=6?'white':'#041b2a'}">${display.value==='counts'?hits+'/'+n:pct(hits/n)}<small>${display.value==='counts'?'correct':'n = '+n}</small></button></td>`;
+      return `<td><button type="button" data-la-slice="${index}" aria-label="${hint}" title="${hint}" style="background:${colors[k]};color:${k>=6?'white':'#041b2a'}">${display.value==='counts'?hits+'/'+n+'<small>correct</small>':display.value==='percent'?pct(hits/n):(hits/n).toFixed(2)}</button></td>`;
     };
-    const grid=table('Accuracy by '+dims[x]+' and '+dims[y],[dims[x]+' →<br>'+dims[y]+' ↓',...cols.map(matrixLabels[x])],
-      sorted(y,buckets.keys()).map(b=>`<tr><th scope="row">${y==='model'?choose(b):matrixLabels[y](b)}</th>${cols.map(a=>tile(a,b)).join('')}</tr>`).join(''));
+    const rows=sorted(y,buckets.keys());
+    const grid=`<div class="la-grid-scroll" tabindex="0" role="region" aria-label="Accuracy by ${dims[x]} and ${dims[y]}">
+      <table><tbody>${rows.map(b=>`<tr><th scope="row">${y==='model'?choose(b):matrixLabels[y](b)}</th>${cols.map(a=>tile(a,b)).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr><td></td>${cols.map(a=>`<th scope="col"><span>${matrixLabels[x](a)}</span></th>`).join('')}</tr></tfoot></table></div>`;
     const low=cells.reduce((a,b)=>b.score<a.score?b:a);
     const preview=cell=>{
       const [j,i]=cell.entries.find(([m,k])=>models[m].rows[k].status==='wrong')??cell.entries[0];
@@ -2866,7 +2881,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
         <span>${esc(models[j].label)} · <strong class="la-${row.status}">${esc(row.reply??row.status)}</strong> &nbsp; / &nbsp; Reference · ${esc(row.answer)}</span>`;
     };
     const matrix=el('matrix');
-    matrix.innerHTML=`<div class="la-matrix-grid">${grid}${legend}</div>${comparison}<aside class="la-example" data-la-example></aside>`;
+    matrix.innerHTML=`<div class="la-figure"><strong class="la-figure-title">Camera vision benchmark · ${scenes.length} scenes per model</strong><div class="la-matrix-grid" style="--rows:${rows.length};--cols:${cols.length}"><h4>A. Accuracy by ${dims[y].toLowerCase()} and ${dims[x].toLowerCase()}</h4>${grid}${legend}</div>${comparison}</div><aside class="la-example" data-la-example></aside>`;
     let shown=low;
     preview(shown);
     matrix.onmouseover=matrix.onfocusin=event=>{
@@ -3020,7 +3035,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   select.onchange=()=>{slice=null;show(Number(select.value));};
   el('curve').onchange=chart;
   el('cutoff').oninput=()=>{chart();if(slice?.cutoff){slice=null;page=0;showRows();}};
-  hx.value='task';hy.value='model';
+  hx.value='model';hy.value='test';
   hx.onchange=hy.onchange=event=>{
     if(hx.value===hy.value){
       const other=event.target===hx?hy:hx;
@@ -3275,18 +3290,33 @@ function analysis(data,isRecord){
  <div class="cb-inline">${isRecord?'<a href="/study-v2/answers.csv">Answers CSV</a><a href="https://github.com/RHUDHRESH/physiologic-3d/tree/main/site/study-v2">Study report</a>':'<a class="cb-link" href="#batch">Evaluate more models</a>'}<button id="cbAudit">Check data</button></div></div>
  <p>${data.extension?'Only fully correct sets qualified for a harder version. Results apply to this selected batch. Each follow-up has a different mix of scenes.':isRecord?'Six matched triplets · Three API models received one image per request. Astra received all 18 images in a separate direct session with explicit tie instructions. Compare protocols separately.':'Scores include missing answers as misses. Reopen Evaluate to finish partial runs.'}</p>
  ${isRecord||data.retest||data.extension?'':objective(data.scenes[0].settings,results)}
- <details class="cb-panel"><summary>Strengths, misses and what to test next</summary>
- ${results.map((m,i)=>{
- const slices=m.tasks.flatMap(t=>t.variants.filter(v=>v.n).map(v=>({...v,name:taskNames[t.task]+' / '+variantNames[v.variant]}))).sort((a,b)=>a.accuracy-b.accuracy)
- const weak=slices[0],best=slices.at(-1),miss=m.rows.find(r=>r.status==='wrong')
- const tip=m.blocked.guesses?'Check visibility before selecting a marker.':m.visible.falseRefusals?'Require a visibility check in each view before abstaining.':miss?.task==='wrist'?'Estimate the horizontal gap in millimeters before applying the tie rule.':'Measure both pillars separately using grid squares, then apply the tie rule.'
- return `<div class="cb-line"><b>${safe(m.label)}</b><p>Best slice · ${best.name} ${best.hits}/${best.n}. Lowest slice · ${weak.name} ${weak.hits}/${weak.n}.</p><p>Proposed next test · ${m.missing?'Finish the missing trials before drawing conclusions.':!miss?'Increase difficulty and repeat on unseen seeds.':tip}</p>
- ${miss?`<button data-miss="${i}">Open a missed scene</button>`:''}</div>`
- }).join('')}</details>`)
- topbar.querySelectorAll('[data-miss]').forEach(b=>b.onclick=()=>{const m=results[+b.dataset.miss];inspect(data,m.rows.find(r=>r.status==='wrong').id,m.id)})
+ <button class="cb-go" id="cbFindings">View model report ↓</button>`)
+ const report=document.createElement('section')
+ report.className='cb-ui cb-findings'
+ report.tabIndex=-1
+ const scope=isRecord&&!data.extension?'Astra used a separate direct session. Compare the API runs separately.':data.extension?'Only previously successful triplets were selected.':'These findings apply to this batch.'
+ const summaries=results.map(m=>cameraFinding(m))
+ report.innerHTML=`<div class="cb-row"><h2>Model report</h2><button id="cbSaveFindings">Download report</button></div>
+ <p>${scope} Proposed fixes need a controlled retest.</p>${summaries.map((summary,i)=>`<article>
+ <h3>${safe(results[i].label)} · ${results[i].hits}/${results[i].n} correct</h3>
+ ${summary.lines.map(([label,text])=>`<p><strong>${label}</strong> ${safe(text)}</p>`).join('')}
+ ${summary.miss?`<button data-miss="${i}">Inspect missed scene</button>`:''}</article>`).join('')}`
+ cb('Findings').onclick=()=>{report.focus({preventScroll:true});report.scrollIntoView({block:'start'})}
+ report.querySelectorAll('[data-miss]').forEach(b=>b.onclick=()=>{const i=+b.dataset.miss;inspect(data,summaries[i].miss.id,results[i].id)})
+ report.querySelector('#cbSaveFindings').onclick=()=>{
+  const lines=['# '+(data.name||'Camera benchmark')+' · Model report',scope,'Gap = Keep minus Flip among correct originals. Proposed fixes need a controlled retest.']
+  summaries.forEach(({lines:items,miss},i)=>{
+   const m=results[i]
+   lines.push('## '+m.label+' · '+m.hits+'/'+m.n+' correct',...items.map(([key,text])=>'**'+key+'** '+text))
+   if(miss)lines.push('Evidence ID · '+miss.id)
+  })
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([lines.join('\\n\\n')],{type:'text/markdown;charset=utf-8'}))
+  link.download='camera-model-report.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ }
  cb('Audit').onclick=()=>dataAudit(data)
  if(!isRecord)addTestButton()
- for(const b of topbar.querySelectorAll('[data-miss]')){
+ for(const b of report.querySelectorAll('[data-miss]')){
   const m=results[+b.dataset.miss]
   const missed=new Set(m.rows.filter(r=>r.status==='wrong').map(r=>r.group))
   const retry=document.createElement('button')
@@ -3318,6 +3348,35 @@ function analysis(data,isRecord){
  }
  benchmarkTools(data,isRecord)
  mountAnalysis(content,data.scenes,data.runs,(id,run)=>inspect(data,id,run),data.name||'Original camera benchmark')
+ content.append(report)
+}
+function cameraFinding(m){
+ const t=m.consistency
+ const parts=m.tasks.length>1?m.tasks:m.tasks[0].variants.filter(v=>v.n)
+ const name=p=>p.task?taskNames[p.task]:variantNames[p.variant]
+ const ranked=parts.slice().sort((a,b)=>a.hits/a.n-b.hits/b.n)
+ const low=ranked[0],high=ranked.at(-1)
+ const same=(a,b)=>a.n*b.hits===b.n*a.hits
+ const scores=p=>ranked.filter(x=>same(x,p)).map(x=>name(x)+' ('+x.hits+'/'+x.n+')').join(', ')
+ const misses=m.rows.filter(r=>r.status==='wrong')
+ const miss=misses.find(r=>low.task?low.task===r.task:low.variant===r.variant)||misses[0]
+ const gap=t.eligible?(t.gap>0?'+':'')+(100*t.gap).toFixed(1)+' pp':'undefined because no original was correct'
+ const lines=[['Triplets',t.complete+'/'+t.n+' fully correct. '+(t.eligible?'Flip '+t.revise+'/'+t.eligible+' and Keep '+t.preserve+'/'+t.eligible+'. ':'')+'Gap '+gap+'.']]
+ if(m.missing||m.invalid)lines.push(['Coverage',m.missing+' missing and '+m.invalid+' invalid. These count as misses. Finish or repair those responses before drawing conclusions.'])
+ lines.push(['Strongest result',!m.hits?'No correct answers in this run.':same(low,high)?'All measured groups tied. '+scores(high)+'.':scores(high)+'.'])
+ const wrongOnTie=misses.filter(r=>r.answer==='SAME_WITHIN_25_MM').length
+ const issue=!miss?'No incorrect valid reply was observed.':(same(low,high)?'No single group was weaker. ':'Lowest accuracy on '+scores(low)+'. ')+(wrongOnTie?wrongOnTie+' missed tie'+(wrongOnTie===1?'':'s')+' within the 25 mm tolerance.':'')
+ lines.push(['Weakness or limit',issue])
+ if(miss)lines.push(['Example','Triplet '+miss.group+' · '+taskNames[miss.task]+' · '+variantNames[miss.variant]+'. Predicted '+miss.reply+', expected '+miss.answer+(miss.marginMm==null?'':'. Margin '+miss.marginMm.toFixed(1)+' mm')+'.'])
+ const fix=!miss?m.missing||m.invalid?'Validate the answer format and repeat missing trials.':'Probe smaller differences near 25 mm to find where accuracy drops.'
+ :miss.answer==='CANNOT_DETERMINE'?'Require a visibility check before comparing. Abstain when a required marker is hidden.'
+ :miss.reply==='CANNOT_DETERMINE'?'Check each selected camera for both targets before abstaining. Include visible controls under the same lighting.'
+ :miss.task==='wrist'?'Compare horizontal center positions in the wrist view only. Use the grid to estimate separation and apply the 25 mm tie rule.'
+ :miss.task==='width'?'Measure the pillar edges against the grid and apply the 25 mm tie rule before choosing the wider pillar.'
+ :'Estimate the two highest center heights from the table plane. Return a tie when the difference is at most 25 mm.'
+ lines.push([miss?'Fix to test':'Next step',fix])
+ lines.push(['Retest',miss?'Run the original and revised instructions on the same held-out triplets. Keep images, model and answer order fixed. Compare complete triplets, Flip and Keep.':'Use fresh seeds and change one parameter at a time. Compare complete triplets.'])
+ return {lines,miss}
 }
 
 // Follow-ups are separate datasets. The caption is their only link to an earlier run.

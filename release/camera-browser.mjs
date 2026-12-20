@@ -103,6 +103,14 @@ try {
   const canGenerate="!!document.querySelector('.wc-generate:not(:disabled)')"
   if(offline){
     await wait("document.querySelectorAll('[data-la-gap]').length===4")
+    await click('#cbFindings')
+    assert.equal(await js("document.querySelectorAll('.cb-findings article').length"),4)
+    assert.match(await js("document.querySelector('.cb-findings').innerText"),/Fix to test/)
+    await snap('model-findings')
+    await click('[data-la-expand]')
+    await snap('reference-heatmap')
+    await click('[data-la-slice]')
+    await wait("document.querySelectorAll('.la-gallery img').length===2")
     await js("Array.from(document.querySelectorAll('[data-la-gap]')).find(node=>node.innerText.includes('+25.0')).click()")
     await wait("document.querySelectorAll('.la-triplets img').length===12")
     await js("Promise.all(Array.from(document.querySelectorAll('.la-triplets img'),img=>{img.loading='eager';return img.decode()})).then(()=>true)")
@@ -321,7 +329,7 @@ try {
     await change('[data-la-hy]','task')
     await change('[data-la-display]','counts')
     assert.equal(await js("document.querySelectorAll('[data-la-slice]').length"),9)
-    assert(await js("Array.from(document.querySelectorAll('[data-la-slice]')).every(b=>Math.abs(b.offsetWidth-b.offsetHeight)<=1)"))
+    assert(await js("Array.from(document.querySelectorAll('[data-la-slice]')).every(b=>getComputedStyle(b).borderRadius==='0px' && b.offsetWidth>=40 && b.offsetHeight>=30)"))
     await js("document.querySelector('[data-la-hx]').scrollIntoView({block:'center'})")
     await snap('heatmap')
     await click('[data-la-slice]')
