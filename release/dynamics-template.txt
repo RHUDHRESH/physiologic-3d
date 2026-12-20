@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D experiments · PhysioLogic-3D</title><style>/* STYLE */</style></head>
+<body>
+<header><a class="brand" href="Factory.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/><path fill="#102934" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#d36e30" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic-3D</a>
+<nav><a href="Factory.html">Factory</a><a aria-current="page" href="Dynamics.html">3D experiments</a><a href="Motion.html">Motion</a><a href="Annotate.html">Annotate</a><a href="Data.html">Data lab</a><a href="Trials.html">Trials</a></nav><span class="local">Offline · MuJoCo</span></header>
+<main>
+<aside><div class="row"><h2>Scene</h2><button id="reset" class="text">Reset</button></div>
+<label>Starting scene<select id="preset"><option value="push">Push a slider</option><option value="stack">Remove a support</option><option value="drop">Release a ball</option><option value="single">Single object</option><option value="custom" disabled>Imported scene</option></select></label>
+<div class="row"><button id="importScene">Open JSON</button><button id="saveScene">Save JSON</button></div><input type="file" accept=".json" id="upload" hidden>
+<hr><div class="row"><h2>Objects</h2><button id="remove" class="text">Delete selected</button></div>
+<div id="objects"></div>
+<div class="row"><select id="newShape" aria-label="New object shape"><option>Box</option><option>Sphere</option><option>Cylinder</option></select><button id="add">+ Add</button></div>
+<div id="edit"></div>
+</aside>
+<article>
+<div class="row"><div><small id="overline">RIGID BODY EXPERIMENT</small><h1 id="title">Push a slider</h1></div><button id="simulate" class="primary">Run physics</button></div>
+<div id="notice" role="status">Loading offline simulation…</div>
+<div id="stage">
+<div class="row"><div class="group"><button id="angle">Orbit</button><button id="overhead">Top</button><button id="side">Side</button></div><div class="group"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></div></div>
+<canvas id="camera" width="1080" height="700" aria-label="Interactive 3D view. Use arrow keys to orbit." tabindex="0"></canvas>
+<div class="row"><span id="status">Initial scene</span><button class="text" id="png">Save view PNG ↓</button></div>
+</div>
+<div class="row" id="player"><button id="play">Play</button><input type="range" id="time" min="0" max="1" value="0" aria-label="Trajectory frame"><output id="clock">0.00 s</output></div>
+<div class="stats"><div>Final position<strong id="result">—</strong></div><div>Displacement<strong id="travel">—</strong></div><div>Peak contacts<strong id="contacts">—</strong></div></div>
+<div id="note"></div>
+<section><div class="row"><h2>Parameter sweep</h2><a href="Data.html">Analyze CSV ↗</a></div><p>Change one input and replay every outcome. Each trial starts from the same initial poses. <a href="Push.html">Explore 840 recorded force trials ↗</a></p>
+<div class="row sweep"><label>Input<select id="factor"><option value="force">Push X (N)</option><option value="mass">Target kg</option><option value="friction">Friction</option><option value="gravity">Gravity</option></select></label><label>From<input id="low" type="number" step="any" value="8"></label><label>To<input id="high" type="number" step="any" value="24"></label><label>Trials<input id="count" type="number" min="2" max="100" value="17"></label></div>
+<div class="row"><button id="sweep">Run sweep</button><button id="csv" disabled>Save CSV</button><button id="evidence" disabled>Audit ZIP</button></div>
+<div id="summary" role="status"></div><div id="bars"></div>
+<p>Make visual tests from final poses. The top view marks the target center and the goal boundary. Ambiguous or repeated views are excluded.</p>
+<div class="row"><button id="blind" disabled>Evaluation ZIP</button><button id="keys" disabled>Private keys ZIP</button></div>
+<p id="report" role="status"></p></section>
+</article>
+<aside class="right"><h2>Physics</h2><div id="settings"></div>
+<hr><h2>Visual dataset</h2><p>Save two views of the current frame with visible object masks and bounding boxes. Export the entire motion separately.</p>
+<button id="images">RGB + masks ZIP</button><button id="project">Editable boxes for Annotate</button><button id="trace">Scene + replay JSON</button>
+<p><a href="Annotate.html">Review images ↗</a></p>
+<details><summary>What counts as inside?</summary><p>The final XY center of the target must fall inside the green circle, including its edge. Height and speed do not affect this test. The verifier recalculates the verdict and 3D displacement from exported poses.</p></details>
+</aside></main><script>/* BUNDLE */</script></body></html>

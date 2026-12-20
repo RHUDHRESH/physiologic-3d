@@ -7,6 +7,24 @@
   const PAGES = ["build", "puzzles", "overview", "data", "models", "scale", "robotics", "export"];
   const ALWAYS_OPEN = new Set(["build", "scale", "robotics"]);
   const body = document.body;
+  // Three destinations keep every original deep link and its batch context.
+  const sections = {
+    build: { build: "Recipe", robotics: "Robotics" },
+    puzzles: { puzzles: "Tasks", scale: "Scale" },
+    data: { data: "Dataset", overview: "Verification", models: "Models", export: "Export" }
+  };
+  function sectionLinks(page) {
+    const parent = Object.keys(sections).find(key => page in sections[key]);
+    const links = Object.entries(sections[parent]).map(([key, title]) => {
+      const link = document.createElement("a");
+      link.textContent = title;
+      link.href = "#" + key;
+      if (page === key) link.setAttribute("aria-current", "page");
+      return link;
+    });
+    $("section-nav").replaceChildren(...links);
+    return parent;
+  }
 
   /* ---------- Balls and stands controls (built before factory.js reads the form) ---------- */
 
@@ -222,10 +240,11 @@
     let page = location.hash.replace("#", "");
     if (!PAGES.includes(page)) page = ("hasBatch" in body.dataset) ? "puzzles" : "build";
     if (!("hasBatch" in body.dataset) && !ALWAYS_OPEN.has(page)) page = "build";
+    const parent = sectionLinks(page);
     body.dataset.page = page;
     document.querySelectorAll(".work .page").forEach((p) => p.classList.toggle("is-active", p.dataset.page === page));
     document.querySelectorAll(".sidenav a").forEach((a) => {
-      if (a.dataset.page === page) {
+      if (a.dataset.page === parent) {
         a.setAttribute("aria-current", "page");
         a.scrollIntoView({ block: "nearest", inline: "nearest" });
       } else {
@@ -244,6 +263,10 @@
   }
 
   window.addEventListener("hashchange", () => {
+    const requested = location.hash.slice(1);
+    if (!("hasBatch" in body.dataset) && PAGES.includes(requested) && !ALWAYS_OPEN.has(requested)) {
+      $("open-example-btn").click();
+    }
     route();
     window.scrollTo({ top: 0 });
     $("work").focus({ preventScroll: true });
@@ -278,7 +301,7 @@
     body.dataset.running = "";
     if (batches.open) batches.close();
     const qcBtn = $("qc-go");
-    if (qcBtn) { qcBtn.disabled = true; qcBtn.textContent = "Churning…"; }
+    if (qcBtn) { qcBtn.disabled = true; qcBtn.textContent = "Generating…"; }
     window.scrollTo({ top: 0 });
   });
 
@@ -287,7 +310,7 @@
     if (!$("generate").disabled) {
       delete body.dataset.running;
       const qcBtn = $("qc-go");
-      if (qcBtn) { qcBtn.disabled = false; qcBtn.textContent = "Churn New Batch"; }
+      if (qcBtn) { qcBtn.disabled = false; qcBtn.textContent = "Generate batch"; }
     }
   }).observe($("generate"), { attributes: true, attributeFilter: ["disabled"] });
 

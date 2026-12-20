@@ -1,0 +1,13 @@
+.sweep{display:grid;grid-template-columns:minmax(0,336px) minmax(0,1fr);gap:26px;font-variant-numeric:tabular-nums}
+.sweepView img{display:block;width:100%;height:auto;border-radius:9px}
+.sweepView label{display:flex;justify-content:space-between;margin:12px 0 4px}
+.sweepControls{display:flex;gap:9px;align-items:center}
+.sweepControls button{padding:0 10px}
+.sweepControls #sweepAngle{flex:1;min-width:0;accent-color:var(--green);border:0;margin:0;padding:0;cursor:pointer}
+.sweepReadout p,.sweepNumbers{font-size:13px;color:var(--dim)}
+.sweepReadout h3{font-size:22px;margin:2px 0 6px}
+.sweepReadout h4{margin:16px 0 0;font-weight:600}
+.sweepReadout svg{width:100%;height:auto;display:block;fill:var(--dim);font-size:11px}
+.sweepNumbers{display:flex;justify-content:space-between;gap:6px;padding:10px 0;margin:10px 0;border-block:1px solid var(--line)}
+.sweepNumbers strong{display:block;font-size:16px;color:var(--ink)}
+@media(max-width:735px){.sweep{grid-template-columns:1fr;gap:14px}.sweepView img{max-width:min(260px,34dvh);margin:auto}.sweepReadout svg{max-width:380px;margin:auto}.sweepNumbers strong{font-size:14px}}

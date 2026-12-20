@@ -1,0 +1,28 @@
+.genstrip{container-type:inline-size;display:grid;gap:13px;min-width:0;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.genstrip.box{padding:18px 21px}
+.genstrip .gs-head,.genstrip .gs-meta,.genstrip figcaption,.genstrip .gs-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.genstrip .gs-head{flex-wrap:wrap}
+.genstrip .gs-frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.genstrip .gs-frames button{background:#f6f9fa;border-color:#e1e8ea;padding:0 0 6px;display:grid;gap:0;grid-template-columns:minmax(0,1fr);overflow:hidden;transition:background .15s,border-color .15s}
+.genstrip .gs-frames button:is(:hover,[aria-pressed=true]){background:#f1fbf7;border-color:var(--green)}
+.genstrip .gs-frames svg{display:block;width:100%;height:clamp(48px,11cqi,92px);pointer-events:none}
+.genstrip .gs-meta{font-size:11px;gap:2px;padding:0 6px;color:#647681}
+.genstrip .gs-meta b{font-weight:500}
+.genstrip .gs-meta span{font-weight:600;color:var(--tone);overflow:hidden;text-overflow:ellipsis}
+.genstrip .gs-tone-0{--tone:#027660}
+.genstrip .gs-tone-1{--tone:#a7561a}
+.genstrip .gs-tone-2{--tone:#446ca2}
+.genstrip .gs-tone-3{--tone:#855880}
+.genstrip .gs-tone-4{--tone:#657a28}
+.genstrip .gs-tone-5{--tone:#79544b}
+.genstrip .gs-footer{font-size:12px;color:var(--dim);gap:12px;flex-wrap:wrap}
+.genstrip .gs-meter{display:flex;flex:1;min-width:52px;height:6px;border-radius:5px;gap:2px;overflow:hidden}
+.genstrip .gs-meter i{background:var(--tone)}
+.genstrip .gs-compare{display:flex;gap:10px}
+.genstrip figure{min-width:0;flex:1;margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.genstrip figure svg{width:100%;height:clamp(205px,40cqi,38vh);display:block}
+.genstrip figcaption{background:var(--wash);padding:10px 12px;font-size:13px}
+.genstrip figcaption b{color:var(--green)}
+.genstrip .gs-change{color:#95460b;font-weight:500}
+@container (max-width:560px){.genstrip .gs-frames{grid-template-columns:repeat(3,minmax(0,1fr))}.genstrip .gs-frames svg{height:64px}.genstrip .gs-meter{order:3;flex-basis:100%}.genstrip .gs-compare{flex-direction:column}.genstrip figure svg{height:180px}}
+@media(max-width:600px){.genstrip.box{padding:15px}}

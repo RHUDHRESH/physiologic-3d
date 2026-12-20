@@ -1,0 +1,33 @@
+.sgen{display:grid;gap:20px;color:#17272f;min-width:0;line-height:1.5}
+.sgen h2,.sgen h3,.sgen p,.sgen figure{margin:0}
+.sgen h2{font-size:19px;font-weight:600;letter-spacing:-.035em}
+.sgen h3{font-size:15px;font-weight:600}
+.sgen p,.sgen small,.sgen figcaption,.sgen .sgen-info span{color:#53656c;font-size:13px}
+.sgen .sgen-config,.sgen article{border:1px solid #dce4e4;background:#fff;border-radius:12px;min-width:0}
+.sgen .sgen-config{display:grid;padding:clamp(15px,2vw,24px);gap:10px}
+.sgen .sgen-config>p{max-width:82ch}
+.sgen fieldset{margin:8px 0 16px;border:0;padding:0;display:grid;grid-template-columns:1fr 1.65fr 1.2fr 1fr 1fr;gap:12px;min-width:0}
+.sgen label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500}
+.sgen fieldset label{display:grid;min-width:0}
+.sgen input[type=number],.sgen select{width:100%;background-color:white;min-height:39px}
+.sgen input[type=checkbox]{margin:0;accent-color:#007761;width:16px;height:16px;flex:none}
+.sgen .sgen-links,.sgen .sgen-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sgen .sgen-row{justify-content:space-between}
+.sgen .sgen-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;color:#007761}
+.sgen .sgen-links a:hover{text-decoration:underline}
+.sgen .sgen-output,.sgen .sgen-info{display:grid;gap:12px;min-width:0}
+.sgen .sgen-output:empty{display:none}
+.sgen .sgen-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.sgen article{overflow:hidden}
+.sgen article>.sgen-row,.sgen .sgen-info{padding:14px 16px}
+.sgen img{width:100%;display:block}
+.sgen strong{font-size:13px;color:#007761;overflow-wrap:anywhere}
+.sgen .sgen-error{color:#994512}
+.sgen details{min-width:0;border-top:1px solid #e1e7e7;padding-top:10px}
+.sgen summary{font-size:13px}
+.sgen details[open]>summary{margin-bottom:10px}
+.sgen pre{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;max-height:320px;padding:12px;background:#f5f8f8;border-radius:6px;font-size:12px;margin:6px 0 0}
+.sgen .sgen-sensors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sgen figcaption{font-size:11px;overflow-wrap:anywhere;margin-top:3px}
+@media(max-width:850px){.sgen fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}.sgen fieldset label:nth-child(2){grid-row:1;grid-column:1/-1}}
+@media(max-width:540px){.sgen .sgen-links,.sgen .sgen-row{gap:10px 6px}.sgen button[type=submit]{width:100%}.sgen .sgen-sensors{grid-template-columns:repeat(2,minmax(0,1fr))}}

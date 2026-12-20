@@ -1,0 +1,362 @@
+{
+  "triplet-000-base": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-000-critical_flip": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM",
+      "B"
+    ],
+    "answer_index": 0
+  },
+  "triplet-000-nuisance_keep": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-001-base": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "triplet-001-critical_flip": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 0
+  },
+  "triplet-001-nuisance_keep": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "triplet-002-base": {
+    "choices": [
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 2
+  },
+  "triplet-002-critical_flip": {
+    "choices": [
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 0
+  },
+  "triplet-002-nuisance_keep": {
+    "choices": [
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 2
+  },
+  "triplet-003-base": {
+    "choices": [
+      "B",
+      "A",
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 1
+  },
+  "triplet-003-critical_flip": {
+    "choices": [
+      "B",
+      "A",
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 0
+  },
+  "triplet-003-nuisance_keep": {
+    "choices": [
+      "B",
+      "A",
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 1
+  },
+  "triplet-004-base": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 0
+  },
+  "triplet-004-critical_flip": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-004-nuisance_keep": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 0
+  },
+  "triplet-005-base": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-005-critical_flip": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 0
+  },
+  "triplet-005-nuisance_keep": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-006-base": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-006-critical_flip": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 0
+  },
+  "triplet-006-nuisance_keep": {
+    "choices": [
+      "A",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B"
+    ],
+    "answer_index": 3
+  },
+  "triplet-007-base": {
+    "choices": [
+      "SAME_WITHIN_25_MM",
+      "A",
+      "B",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 1
+  },
+  "triplet-007-critical_flip": {
+    "choices": [
+      "SAME_WITHIN_25_MM",
+      "A",
+      "B",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 2
+  },
+  "triplet-007-nuisance_keep": {
+    "choices": [
+      "SAME_WITHIN_25_MM",
+      "A",
+      "B",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 1
+  },
+  "triplet-008-base": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "triplet-008-critical_flip": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 0
+  },
+  "triplet-008-nuisance_keep": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "triplet-009-base": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A"
+    ],
+    "answer_index": 1
+  },
+  "triplet-009-critical_flip": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A"
+    ],
+    "answer_index": 3
+  },
+  "triplet-009-nuisance_keep": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A"
+    ],
+    "answer_index": 1
+  },
+  "triplet-010-base": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 0
+  },
+  "triplet-010-critical_flip": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "triplet-010-nuisance_keep": {
+    "choices": [
+      "A",
+      "CANNOT_DETERMINE",
+      "B",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 0
+  },
+  "triplet-011-base": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "B",
+      "A",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "triplet-011-critical_flip": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "B",
+      "A",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 1
+  },
+  "triplet-011-nuisance_keep": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "B",
+      "A",
+      "SAME_WITHIN_25_MM"
+    ],
+    "answer_index": 2
+  },
+  "occluded-000": {
+    "choices": [
+      "SAME_WITHIN_25_MM",
+      "A",
+      "B",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 3
+  },
+  "occluded-001": {
+    "choices": [
+      "B",
+      "SAME_WITHIN_25_MM",
+      "A",
+      "CANNOT_DETERMINE"
+    ],
+    "answer_index": 3
+  },
+  "occluded-002": {
+    "choices": [
+      "CANNOT_DETERMINE",
+      "SAME_WITHIN_25_MM",
+      "B",
+      "A"
+    ],
+    "answer_index": 0
+  },
+  "occluded-003": {
+    "choices": [
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE",
+      "B",
+      "A"
+    ],
+    "answer_index": 1
+  }
+}

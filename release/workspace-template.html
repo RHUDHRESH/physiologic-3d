@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-type="software"><head><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhysioLogic · Visual task factory</title>
+<style>/*CSS*/</style></head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="#007761" d="M16 1 31 9 16 17 1 9Z"/><path fill="#15312e" d="M1 13 16 21 31 13V18L16 26 1 18Z"/><path fill="#64baa5" d="m1 21 15 8 15-8v3l-15 8-15-8Z"/></svg>PhysioLogic<span>3D</span></div>
+<div class="navlabel">Visual task factory</div>
+<nav aria-label="Dataset factory"><button id="settings" data-icon="sliders">Settings</button><button id="generate" data-icon="layers">Generate</button><button id="data" data-icon="db">Data <span id="count"></span></button></nav>
+<div class="device"><span data-icon="device"></span><div id="storage">Local workspace<small>Saved in this browser</small></div></div>
+</aside>
+<section class="shell"><header><div class="crumb" id="crumb"></div><div class="line"><button id="new" data-icon="plus">Create</button><button id="menu" aria-label="Workspace tools" title="Workspace tools" data-icon="more"></button></div></header>
+<main id="main"></main></section>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="upload" accept=".json" hidden>
+<template id="toolLinks"><!--TOOLS--></template>
+<script>/*APP*/</script></body></html>

@@ -1,0 +1,182 @@
+function visionStudio(){
+ const {makeVision,verifyVision}=modules['vision-maker'],{visionFiles,visionGrade}=modules['vision-kit'];
+ const names={right:'Which part is on the right?',higher:'Which part is taller?',clearance:'Can the gripper fit around it?',count:'How many parts are on the right?',occlusion:'Is the line of sight blocked?',nearest:'Which part is closest to the target?',mixed:'Mix all six questions'};
+ const short={reach:'Arm reach',limits:'Joint limits',grip:'Gripper opening',collision:'Fixture collision',pick:'Pick feasibility',right:'Left and right',higher:'Height',clearance:'Gripper fit',count:'Counting',occlusion:'Line of sight',nearest:'Distance',mixed:'Mixed skills'};
+ const base={family:'right',seed:42,count:100,angle:25,spread:0,objects:5,tolerance:10,grip:50,lighting:false};
+ const bounds={seed:[0,999999],count:[1,500],angle:[-90,90],spread:[0,90],objects:[2,8],tolerance:[0,50],grip:[10,100]};
+ function normalize(obj){
+  const clean={};
+  for(const key of Object.keys(base)){
+   const v=obj[key],b=bounds[key];
+   if(b?(!Number.isInteger(v)||v<b[0]||v>b[1]):key==='lighting'?typeof v!=='boolean':typeof v!=='string'||!Object.hasOwn(names,v))throw Error('Invalid '+key+'. Check the test settings.');
+   clean[key]=v
+  }
+  return clean
+ }
+ let armRun=false,armInitial,armDeep=location.hash==='#arm'||!location.hash;
+ let spec={...base},run,elapsed,grade,currentIndex=0,filter='all',show=false;
+ try{spec=normalize(JSON.parse(localStorage.getItem('vision-draft-v1')))}catch{}
+ function rememberDraft(){try{localStorage.setItem('vision-draft-v1',JSON.stringify(spec))}catch{}}
+ function arm(family){
+  if(location.hash)history.replaceState(null,'','#arm');
+  armDesigner(main,input=>{armInitial=copy(input);generate(input)},armInitial,{family:typeof family==='string'?family:undefined,back:()=>create('arm')})
+ }
+ function custom(){main.innerHTML='<section id="myRules"></section>';customRecipe($('myRules'))}
+ function openMode(which){create(which)}
+ function create(initial){
+  if(busy)return;
+  setStudio(false,true);
+  screen='settings';
+  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-current',el.id==='settings'?'page':'false');
+  $('count').hidden=true;
+  for(const id of ['modeGrid','modeSensors','modeVision'])$(id).setAttribute('aria-pressed',id==='modeVision');
+  guideCreate({
+   back:create,
+   arm:family=>{armInitial=undefined;arm(family)},
+   parts:family=>{spec={...base,family};rememberDraft();history.replaceState(null,'','#parts');design()},
+   floor:family=>{
+    if(family==='rules')return custom();
+    const d=templateDraft(family==='sizing'?4:family==='visibility'?1:['capacity','placement','groups'].includes(family)?5:0);
+    d.spec.family=family;d.spec.mode='standard';d.name=families[family];d.autoName=false;
+    setStudio(false);start(d)
+   },
+   camera:family=>{
+    setStudio(true);go('generate');
+    const form=main.querySelector('.sgen form');
+    form.elements.route.value=family==='hidden'?'':family;
+    form.elements.occluded.value=family==='hidden'?3:0;
+    form.dispatchEvent(new Event('input'))
+   }
+  },typeof initial==='string'?initial:undefined)
+ }
+ function design(){
+  history.replaceState(null,'','#parts');
+  const slider=(id,title,unit='')=>rangeRow('v_'+id,title,...bounds[id],spec[id],unit);
+  main.innerHTML=heading('Create vision tests','Choose a skill. Adjust the scene. Make a set of questions with a separate answer key.',btn('vArm','Pick-and-place arm','cube','primary')+btn('vLoad','Load settings','upload')+btn('vSave','Save settings','download'))+
+  '<div class="vDesign"><div class="vLeft"><section class="box vPlate"><div class="row vTop"><div class="line"><span class="vDot"></span><b>Test preview</b><small id="vFamily"></small></div>'+btn('vShuffle','New layout','rotate','ghost green')+'</div>'+
+  '<div id="vScene"></div><div class="vCaption"><div class="row"><b>What the AI sees</b>'+btn('vReveal','Show answer','','ghost green')+'</div><p id="vQuestion"></p><p id="vAnswer" class="note" hidden></p></div></section>'+
+  '<div class="vAlso"><h2>Other tests you can make</h2><div class="vLinks">'+btn('vCamera','3D camera tests','cube')+btn('vFloor','Routes and pallets','grid')+btn('vRules','Combine pass rules','sliders')+'</div></div></div>'+
+  '<form id="vConfig" class="box vConfig">'+select('vSkill','What should the robot work out?',names,spec.family)+
+  '<div class="vDials">'+slider('angle','Camera angle','°')+slider('objects','Parts on the table')+
+  '<div id="vTie">'+slider('tolerance','Call it a tie within',' mm')+'</div><div id="vGrip">'+slider('grip','Gripper opening',' mm')+'</div></div>'+
+  '<div class="rule vDials"><b>What changes between tests?</b><small>Each test places the parts in new positions.</small>'+slider('spread','Vary camera angle by up to','°')+
+  '<label class="vCheck"><input type="checkbox" id="vLight" '+(spec.lighting?'checked':'')+'> Vary the lighting</label></div>'+
+  pair(input('vCount','Tests · up to 500',spec.count,1,500),input('vSeed','Layout seed',spec.seed,0,999999))+
+  '<small>Reuse a seed and settings to recreate a set.</small><button id="vMake" class="primary" type="submit"></button><small id="vIssue" role="status"></small></form></div>'+
+  '<input id="vRecipe" type="file" accept=".json" hidden>';
+  function preview(){
+   const valid=$('vConfig').checkValidity();
+   $('vMake').disabled=!valid;
+   if(!valid)return;
+   spec.family=$('vSkill').value;spec.lighting=$('vLight').checked;spec.count=+$('vCount').value;spec.seed=+$('vSeed').value;
+   for(const key of ['angle','objects','tolerance','grip','spread']){
+    const el=$('v_'+key),n=spec[key]=+el.value;
+    el.style.setProperty('--fill',100*(n-el.min)/(el.max-el.min)+'%');
+    $(el.id+'Value').textContent=n+(['angle','spread'].includes(key)?'°':key==='objects'?'':' mm')
+   }
+   $('vTie').hidden=!['right','higher','mixed'].includes(spec.family);
+   $('vGrip').hidden=!['clearance','mixed'].includes(spec.family);
+   $('vMake').innerHTML='Generate '+spec.count+(spec.count===1?' test':' tests')+icon('next');
+   try{
+    const row=makeVision({...spec,count:1}).rows[0];
+    if(!verifyVision(row))throw Error('Unable to verify this layout. Choose another seed.');
+    $('vScene').innerHTML=row.svg;
+    $('vFamily').textContent=short[row.meta.family]+' · '+(+row.meta.angle.toFixed(1))+'°';
+    $('vQuestion').textContent=row.question;
+    $('vAnswer').textContent='Answer · '+row.answer;
+    $('vIssue').textContent='';rememberDraft()
+   }catch(e){$('vIssue').textContent=e.message;$('vMake').disabled=true;$('vScene').replaceChildren();$('vQuestion').textContent='';$('vAnswer').textContent=''}
+  }
+  $('vConfig').oninput=preview;
+  $('vConfig').onsubmit=e=>{e.preventDefault();preview();if(!$('vMake').disabled)generate()};
+  on('vShuffle',()=>{$('vSeed').value=(spec.seed+1)%1000000;preview()});
+  on('vReveal',()=>{$('vAnswer').hidden=!$('vAnswer').hidden;$('vReveal').textContent=$('vAnswer').hidden?'Show answer':'Hide answer'});
+  on('vArm',arm);on('vCamera',()=>openMode('camera'));on('vFloor',()=>openMode('floor'));on('vRules',custom);
+  on('vSave',()=>{if(!$('vConfig').reportValidity())return;saveBlob('vision-settings.json',JSON.stringify(spec,null,2),'application/json')});
+  on('vLoad',()=>$('vRecipe').click());
+  $('vRecipe').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';try{
+    if(f.size>64000)throw Error('Choose a small test settings file.');
+    spec=normalize(JSON.parse(await f.text()));design()
+   }catch(error){report(error.message)}};
+  preview()
+ }
+ function generate(input){
+  const requested=copy(input||spec);
+  const maker=input?modules.arm.makeArm:makeVision,check=input?modules.arm.verifyArm:verifyVision;
+  busy=true;main.innerHTML='<div class="box empty" role="status"><h2>Building '+requested.count+' tests</h2><p>Checking the drawings and answers…</p></div>';
+  setTimeout(()=>{
+   try{
+    const start=performance.now(),next=maker(requested);
+    if(next.rows.length!==requested.count||new Set(next.rows.map(r=>r.id)).size!==next.rows.length||!next.rows.every(r=>check(r)))throw Error('The batch did not pass verification. Change the seed and try again.');
+    armRun=!!input;run=next;elapsed=performance.now()-start;grade=null;filter='all';show=armRun&&run.spec.family==='pick';currentIndex=0;
+    busy=false;go('data')
+   }catch(e){busy=false;if(input)arm();else go('settings');report(e.message)}
+  },40)
+ }
+ function download(kind){
+  try{
+   if(!run.rows.every(r=>(armRun?modules.arm.verifyArm:verifyVision)(r)))throw Error('Verification failed.');
+   saveBlob((kind==='blind'?'':'PRIVATE-')+(armRun?'arm-':'vision-')+kind+'-'+run.spec.seed+'.zip',modules.zip.zipStore(visionFiles(run,kind)),'application/zip')
+  }catch(e){report(e.message)}
+ }
+ function results(){
+  if(!run){main.innerHTML=heading('Your tests','Start by choosing what the robot needs to work out.')+'<div class="box empty">'+btn('vStart','Create a test','plus','primary')+'</div>';on('vStart',()=>go('settings'));return}
+  const total=run.rows.length,answers=new Map(),counts=new Map();
+  for(const r of run.rows){
+   answers.set(r.answer,1+(answers.get(r.answer)||0));
+   counts.set(r.meta.family,1+(counts.get(r.meta.family)||0))
+  }
+  const fullPick=armRun&&run.spec.family==='pick';
+  const distinct=new Set(run.rows.map(r=>r.svg.replaceAll(r.id,'scene'))).size;
+  const sorted=[...answers].sort((a,b)=>b[1]-a[1]),common=sorted[0];
+  main.innerHTML=heading(fullPick?total+' proposed picks':total+(armRun?' arm':' vision')+(total===1?' test':' tests'),short[run.spec.family]+' · Seed '+run.spec.seed+' · '+elapsed.toFixed(1)+' ms to generate and check',btn('vEdit','Change settings','sliders')+btn('vPrint','Print report','doc'))+
+  (fullPick?'<section class="box pad" id="pickReport" style="margin-bottom:18px"></section>':'')+
+  '<div class="vDesign"><div class="vLeft"><section class="box vPlate"><div class="row vTop"><div class="line">'+tool('vPrev','Previous test','back')+'<b id="vIdx"></b>'+tool('vNext','Next test','next')+'</div><label class="vCheck" '+(grade?.missed.length?'':'hidden')+'><input id="vFails" type="checkbox" '+(filter==='fail'?'checked':'')+'> Mistakes only</label><span class="pill">'+icon('check')+' '+total+' checked</span></div><div id="vScene"></div><div class="vCaption"><div class="note" id="whyPick" hidden></div><p id="vQuestion"></p><div class="row"><strong id="vTruth"></strong>'+btn('vToggle','Show answer','','ghost green')+'</div><details><summary>Object measurements</summary><pre id="vMeta"></pre></details></div></section></div>'+
+  '<div class="stack"><section class="box pad stack"><h2>Download your set</h2><small>Test an AI with the questions only. Keep the key and training data separate.</small>'+btn('vblind','Test without answers','download','primary')+btn('vprivate','Private key and settings','lock')+pair(btn('vtrain','Train · JSONL','download'),btn('vcsv','Train · CSV','download'))+'<small>Each image is an SVG drawing. Render it before sending it to a vision model. Use a different set for training.</small></section>'+
+  '<section class="box pad stack"><h2>Grade a model</h2><small>Fill in predictions.jsonl from the test ZIP. Missing answers count as wrong.</small>'+btn('vGrade','Import predictions','upload')+'<input id="vPredictions" type="file" accept=".jsonl,.ndjson" hidden>'+(grade?'<b>'+grade.correct+' / '+total+' correct</b>'+btn('vMarks','Download results','download'):'')+'</section></div></div>'+
+  '<section class="box pad vAudit"><h2>Quality report</h2><p>'+distinct+' distinct drawings · '+(total-distinct)+' repeated · '+counts.size+' skills · '+total+' answers checked against geometry</p>'+
+  '<p class="muted">Always answering “'+esc(common[0])+'” would score '+(100*common[1]/total).toFixed(1)+'% across this set. '+(common[1]/total>.7?'One answer dominates. Try changing the limits or varying the question.':'')+'</p>'+
+  sorted.map(([name,n])=>'<div class="vBar"><strong>'+esc(name)+'</strong><span><i style="width:'+100*n/total+'%"></i></span><b>'+n+'</b></div>').join('')+
+  '<p class="muted">These are generated drawings. Checks verify the diagram and its answer. A physical grasp still needs separate testing.</p></section>';
+  const rows=filter==='fail'?run.rows.filter(r=>grade.missed.includes(r.id)):run.rows;
+  function paint(){
+   currentIndex=(currentIndex+rows.length)%rows.length;
+   const item=rows[currentIndex];
+   $('vScene').innerHTML=item.svg;$('vQuestion').textContent=item.question;
+   if(fullPick){$('whyPick').hidden=!show;$('whyPick').textContent=armReason(item);$('vQuestion').textContent='Can this arm pick up the part without exceeding its limits or hitting the post?'}
+   $('vIdx').textContent=(currentIndex+1)+' of '+rows.length;
+   $('vTruth').textContent=(show?'Answer · '+item.answer:short[item.meta.family])+(grade?(grade.missed.includes(item.id)?' · Missed':' · Correct'):'');
+   $('vToggle').textContent=show?'Hide answer':'Show answer';
+   $('vMeta').textContent=JSON.stringify({id:item.id,...item.meta},null,2);
+   $('vPrev').disabled=$('vNext').disabled=rows.length<2
+  }
+  if(fullPick)armResults($('pickReport'),run,i=>{currentIndex=i;show=true;if(filter==='fail'){filter='all';results()}else paint();$('vScene').scrollIntoView({block:'center'})});
+  paint();
+  on('vPrev',()=>{currentIndex--;paint()});on('vNext',()=>{currentIndex++;paint()});on('vToggle',()=>{show=!show;paint()});
+  $('vFails').onchange=e=>{filter=e.target.checked?'fail':'all';currentIndex=0;results()};
+  on('vEdit',()=>{if(armRun){armInitial=copy(run.spec);armDeep=true;go('settings')}else{spec=copy(run.spec);history.replaceState(null,'','#parts');go('settings')}});
+  on('vPrint',()=>window.print());
+  for(const kind of ['blind','private','train','csv'])on('v'+kind,()=>download(kind));
+  on('vGrade',()=>$('vPredictions').click());
+  if(grade)on('vMarks',()=>saveBlob('vision-score.json',JSON.stringify({spec:run.spec,...grade},null,2),'application/json'));
+  $('vPredictions').onchange=async e=>{
+   const f=e.target.files[0],target=run;if(!f)return;e.target.value='';
+   try{
+    if(f.size>2000000)throw Error('Choose a predictions file under 2 MB.');
+    const score=visionGrade(target,await f.text());
+    if(target!==run||!$('vPredictions'))return;
+    grade=score;filter='all';currentIndex=0;results()
+   }catch(err){report(err.message)}
+  }
+ }
+ return {create,render(dest){
+   if(dest==='generate'&&main.querySelector('.guide')){report('Choose what to test first.');$('generate').setAttribute('aria-current','false');$('settings').setAttribute('aria-current','page');return}
+   if(dest==='settings'&&(armDeep||!location.hash||location.hash==='#arm')){armDeep=false;return arm()}
+   if(dest==='settings'&&location.hash==='#create')return create();
+   if(dest==='generate'&&$('armGenerate'))return $('armGenerate').click();
+   if(dest==='generate'&&$('crRules')){report('Use the generation controls in your custom floor test.');return}
+   if(dest==='generate'&&armRun&&$('vblind'))return arm();
+   if(dest==='generate'&&$('vConfig')&&!$('vConfig').reportValidity())return;
+   return dest==='settings'?design():dest==='generate'?generate():results()
+  }}
+}

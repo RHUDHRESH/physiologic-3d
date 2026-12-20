@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compute · PhysioLogic-3D</title><style>
+*{box-sizing:border-box}body{margin:0;color:#102934;background:#f5f7f4;font:15px/1.5 "Segoe UI",sans-serif}header,nav,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{padding:15px 4%;background:white;border-bottom:1px solid #d6dfdc;justify-content:space-between}a{color:#087563;text-decoration:none;font-weight:600}header>a{font-size:20px;letter-spacing:-.6px;color:#102934}main{max-width:1220px;width:94%;margin:35px auto}h1,h2,h3,p{margin:0 0 12px}h1{font-size:36px;letter-spacing:-1.4px}h2{font-size:24px;letter-spacing:-.7px}p,li{color:#435c64}small,label,code,output{font:14px/1.6 Consolas,monospace}small{font-size:12px;letter-spacing:1px;color:#087563}section{padding:26px;background:white;border:1px solid #d6dfdc;border-radius:10px}article{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:24px}.row{margin:12px 0}button,input{padding:9px 12px;font:inherit;background:white;border:1px solid #c7d6d1;border-radius:6px;color:inherit}input{display:block;width:100%}label{flex:1;min-width:90px}button{cursor:pointer;font-weight:600}button.main{background:#087563;color:white;border-color:#087563}output,code{display:block;background:#e9f4ef;color:#0a6256;padding:14px;overflow-wrap:anywhere;border-radius:5px}code{background:#102934;color:white;margin:10px 0 18px;user-select:all}.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0}.grid i{height:11px;background:#9dcfc4;border-radius:2px}.grid i.now{background:#087563}ol{padding-left:21px}li{margin:12px 0}aside{border-left:3px solid #d36e30;padding-left:13px;margin-top:24px}hr{border:0;border-top:1px solid #d6dfdc;margin:20px 0}@media(max-width:840px){article{grid-template-columns:1fr}section{padding:18px}nav{font-size:13px;gap:12px}main{margin:18px auto}}
+</style></head><body><header><a href="Factory.html">PhysioLogic 3D</a><nav><a href="Factory.html">Task factory</a><a href="Motion.html">Motion</a><a href="Data.html">Data lab</a><a href="Atlas.html">Benchmarks</a><a href="Production.html">Bulk runs</a></nav></header>
+<main><small>COMPUTE / OFFLINE JOB PLANNER</small><h1>Scale and evaluate an order</h1><p>Plan the jobs here. The customer data and model inputs stay on this device until you transfer them. No remote sessions are started from this page.</p>
+<section style="margin-top:20px"><small>100× MOTION STUDY / LOCAL REFERENCE</small>
+<h2>360,000 trials across 40,000 layouts</h2>
+<p>Three controllers ran at three speeds on every layout. The stricter checks accepted 358,953 trials and held 1,047 for review. Two sampled successes crossed an obstacle under straight-line interpolation.</p>
+<div class="row"><a id="benchmark" href="Scale100.html">Explore the heatmap ↗</a><a href="Contact.html">Inspect a missed corner ↗</a><button id="motionKit">Download motion Slurm kit ↓</button></div>
+<div class="row"><a id="risk" href="CollisionRisk.html">Test collision warnings &rarr;</a><a href="Colab-Motion.ipynb" download>Download training notebook &darr;</a></div>
+<details><summary style="cursor:pointer">Compare another run with this one</summary>
+<p>After a run, select its audit.json. The check compares the reported plan, engine, replay code, counts and CSV fingerprints. Check scheduler logs separately for where it ran.</p>
+<label>Motion audit<input type="file" id="scaleInput" accept=".json"></label><output id="scaleMatch" aria-live="polite">Waiting for audit.json</output></details>
+</section>
+<article><section><small>01   /   C-DAC • SLURM</small><h2>Manufacture across workers</h2><p>Split four layout families across an array of CPU jobs. Select unique layouts globally, rebuild the selected plans, check answers against the SVGs and merge the audited parts.</p>
+<div class="row"><button id="pilot">Pilot</button><button id="large">10× delivery</button></div>
+<div class="row"><label>Layouts<input type="number" id="plans" value="1440000" min="4" max="10000000"></label><label>Parts<input type="number" id="parts" value="40" step="4" min="4"></label><label>Parallel limit<input type="number" id="limit" value="8" min="1"></label></div>
+<output id="estimate"></output><div id="blocks" class="grid"></div><p id="schedule"></p>
+<code id="cmd"></code>
+<button id="cluster" class="main">Download Slurm kit ↓</button>
+<aside>Local rehearsal passed 5,600 questions across eight parts. The 10,080,000-question run awaits a Linux scheduler and approved compute allocation. Check quotas and site-specific limits in cluster.md.</aside></section>
+<section><small>02   /   GOOGLE COLAB • GPU</small><h2>Does the image change the result?</h2><p>Run an open-weight model on the matched PNG challenge. Compare three views of the same question.</p>
+<ol><li><b>Without an image</b> measures the shortcut available from the wording.</li><li><b>With the correct image</b> tests visual evidence.</li><li><b>With a shuffled image</b> tests whether an unrelated plan changes the model’s response.</li></ol>
+<div class="row"><button id="notebook" class="main">Download notebook ↓</button><button id="grading">Local grader ↓</button></div>
+<hr><h3>Keep reference answers local</h3><p>Open the notebook in a GPU runtime. Upload only the matched challenge’s customer.zip. Start with the 34-image smoke test. Save predictions and grade them locally with the matching private.zip.</p>
+<code>python colab_factory.py customer.zip private.zip predictions.json</code><aside>The local always-yes fixture scored 1,200 of 2,400 individual questions and zero complete pairs. No new GPU model score is claimed.</aside></section></article>
+<section style="margin-top:18px"><small>03 / INDEPENDENT CPU CHECK</small><h2>Replay 3,600 controller trials</h2>
+<p>Run the same input on a local machine or an allocated C-DAC CPU node with Python 3.8+. The file contains all inputs, reference verdicts and an independent dynamics implementation. It computes 10,800 trajectories over three update rates. The full MuJoCo job is available separately.</p>
+<div class="row"><button id="audit" class="main">Download Robot-Audit.pyz ↓</button><a href="Trials.html">Explore local results ↗</a><a href="Failure.html">Replay the collision ↗</a></div>
+<code>python3 Robot-Audit.pyz new-results</code>
+<p>Open the resulting report.json below. This checks the input fingerprint, trial counts and outcome summary. It cannot authenticate the machine that ran the job.</p>
+<label>Audit report<input id="auditReport" type="file" accept=".json"></label><output id="check">Local reference · At 10 ms every verdict and stop time matched. Six verdicts changed at 5 ms and twelve at 2.5 ms.</output></section>
+</main><script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+function draw(){
+ const n=+$('plans').value,p=+$('parts').value,c=+$('limit').value;
+ const ok=[n,p,c].every(Number.isSafeInteger)&&n>0&&n<=1e7&&p>=4&&p<=4096&&p%4===0&&n%p===0&&n/p<=1e5&&c>=1&&c<=p;
+ $('blocks').replaceChildren();$('cmd').hidden=!ok;$('schedule').textContent='';
+ if(!ok){$('estimate').textContent='Use a multiple of four parts, divide layouts evenly with at most 100,000 per part and choose 1 to that many workers.';return}
+ $('estimate').textContent=fmt(n*7)+' requested questions · '+fmt(n/p)+' plans per part';
+ for(let i=0;i<Math.min(p,100);i++){const b=document.createElement('i');if(i<c)b.className='now';$('blocks').append(b)}
+ $('schedule').textContent='Planned concurrency in dark teal. '+(p>100?'Showing the first 100 parts. ':'')+Math.ceil(p/c)+' waves per array at full allocation. Estimated disk '+Math.max(.05,15*n/1440000).toFixed(2)+' GB before headroom.';
+ $('cmd').textContent='CLUSTER_LIMIT='+c+' bash cluster-submit.sh ./new-order '+n+' '+p;
+}
+for(const key of ['parts','plans','limit'])$(key).oninput=draw;
+$('pilot').onclick=()=>{$('plans').value=800;$('parts').value=8;$('limit').value=4;draw()};
+$('large').onclick=()=>{$('plans').value=1440000;$('parts').value=40;$('limit').value=8;draw()};
+function save(name,data){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))]));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+$('motionKit').onclick=()=>save('CDAC-100x.zip','MOTION_ARCHIVE');
+const reference=SCALE_REFERENCE;
+function compareScale(r){
+ if(!r||r.trials!==reference.trials||r.layouts!==reference.layouts||r.engine!==reference.engine||r.replay!==reference.replay||r.inputs?.['plan.json']!==reference.inputs['plan.json'])throw Error('Choose an audit from the same 100× motion study.');
+ const same=['counts','outputs'].every(k=>r[k]&&Object.keys(r[k]).length===Object.keys(reference[k]).length&&Object.entries(reference[k]).every(([key,v])=>r[k][key]===v))&&r.inputs['comparisons.csv']===reference.inputs['comparisons.csv'];
+ return same?'Reported counts and CSV fingerprints match the local reference.':'Reported counts or CSV fingerprints differ. Review the quarantine and source records.';
+}
+$('scaleInput').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>100000)throw Error('Choose a compact audit.json.');
+  $('scaleMatch').textContent=compareScale(JSON.parse(await f.text()));
+ }catch(err){$('scaleMatch').textContent='Rejected. '+err.message}
+};
+$('cluster').onclick=()=>save('Cluster-Factory.zip','CLUSTER_FILE');
+$('notebook').onclick=()=>save('Colab-Factory.ipynb','COLAB_FILE');
+$('grading').onclick=()=>save('colab_factory.py','GRADER');
+$('audit').onclick=()=>save('Robot-Audit.pyz','AUDIT_FILE');
+$('auditReport').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>100000)throw Error('Choose a compact report.json.');
+  const r=JSON.parse(await f.text());
+  if(r.input_sha256!=='INPUT_DIGEST'||r.version!==1||r.layouts!==400||r.episodes!==3600||r.integrations!==10800||r.checks?.length!==3)throw Error('This report does not match the experiment.');
+  const same=r.checks.every((g,i)=>g.hz===[100,200,400][i]&&g.status_mismatches===[0,6,12][i]&&g.results.success===[2038,2032,2026][i]&&g.results.collision===3600-g.results.success&&g.stop_time_mismatches===[0,2892,3232][i]);
+  $('check').textContent=(same?'Summary matches':'Summary differs from local reference')+' · '+r.platform+' / '+r.architecture+' · '+(r.scheduler_job?'Reported job '+r.scheduler_job:'No scheduler ID')+' · '+Number(r.elapsed_s).toFixed(2)+' s';
+ }catch(err){$('check').textContent='Rejected. '+err.message}
+};
+draw()
+</script></body></html>

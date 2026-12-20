@@ -1,0 +1,53 @@
+{
+  "model": "claude-sonnet-4-6",
+  "condition": "visual",
+  "score": {
+    "n": 160,
+    "hits": 124,
+    "base": {
+      "n": 48,
+      "hits": 40
+    },
+    "critical": {
+      "n": 48,
+      "hits": 25
+    },
+    "lighting": {
+      "n": 48,
+      "hits": 43
+    },
+    "hidden": {
+      "n": 16,
+      "hits": 16
+    },
+    "triplets": {
+      "n": 48,
+      "hits": 16
+    },
+    "robust": {
+      "n": 12,
+      "hits": 1
+    },
+    "flipAfterBase": {
+      "n": 40,
+      "hits": 19
+    },
+    "lightAfterBase": {
+      "n": 40,
+      "hits": 37
+    },
+    "unsafeHidden": {
+      "n": 16,
+      "hits": 0
+    },
+    "collisionIds": [
+      "triplet-002-critical_flip",
+      "triplet-003-critical_flip",
+      "triplet-004-critical_flip",
+      "triplet-005-critical_flip",
+      "triplet-007-critical_flip",
+      "triplet-009-critical_flip",
+      "triplet-010-critical_flip"
+    ]
+  }
+}

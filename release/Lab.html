@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Build paired tabletop reasoning challenges locally and export blind questions and private answers.">
+<title>Tabletop Lab · PhysioLogic-3D</title>
+<style>
+:root {
+  --ink:#102934;
+  --paper:#f6f7f2;
+  --muted:#51656b;
+  --line:#d7ded9;
+  --teal:#087563;
+  --copper:#d36e30;
+  --tint:#e4f3ed;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --pad:clamp(16px,1.7vw,32px);
+  --bar:64px;
+  --space:clamp(16px,2.6vh,26px);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,pre {margin:0}
+[hidden],p:empty {display:none!important}
+a {color:inherit;text-decoration:none}
+button,.action,input,select {
+  font:inherit;
+  min-width:0;
+  color:inherit;
+  background:white;
+  border:1px solid #c6d0cb;
+  border-radius:6px;
+  min-height:38px;
+  padding:7px 10px;
+  transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;
+}
+input,select {width:100%;color:var(--ink);font-size:14px}
+input,output,pre {font-family:var(--mono)}
+input:hover,select:hover {border-color:#8b9d98}
+input:invalid {border-color:var(--copper)}
+button,.action,h2,.heading,.brand,.local {display:flex;align-items:center;gap:9px}
+button,.action {justify-content:center;font-weight:600;font-size:13px;line-height:1.3;box-shadow:0 1px 2px #10293409}
+button,select,.action,summary {cursor:pointer}
+button:disabled {cursor:default;opacity:.46}
+button:enabled:hover,.action:hover {background:#f3f7f5;border-color:#90aaa3;transform:translateY(-1px)}
+button:enabled:active,.action:active {transform:translateY(1px)}
+.primary {background:var(--teal);border-color:var(--teal);color:white;min-height:44px;padding-inline:16px;font-size:14px}
+.primary:enabled:hover,.action.primary:hover {background:#065f50;border-color:#065f50}
+:focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+label {display:grid;align-content:start;gap:6px;color:var(--muted);font-size:13px;min-width:0}
+h1,h2,.heading {font-size:16px;line-height:1.35;letter-spacing:-.025em;font-weight:640}
+h3 {font-size:14px;letter-spacing:-.012em}
+.hint,.guide {font-size:13px;color:var(--muted);line-height:1.5}
+[data-icon] {display:inline-flex;flex:none}
+[data-icon] svg {width:16px;height:16px}
+h2 [data-icon],.heading [data-icon] {color:var(--muted)}
+h2 [data-icon] svg,.heading [data-icon] svg {width:18px;height:18px}
+.skip {position:absolute;left:12px;top:-100px;padding:12px;background:white;z-index:5}
+.skip:focus {top:4px}
+.mast {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  height:var(--bar);
+  padding-inline:var(--pad);
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+.brand {font-weight:700;font-size:18px;letter-spacing:-.04em;justify-self:start;white-space:nowrap}
+.mast nav {display:flex;gap:clamp(14px,2.4vw,42px);height:100%}
+.mast nav a {display:flex;align-items:center;position:relative;color:var(--muted);font-weight:550}
+.mast nav a::after {content:"";height:2px;background:currentColor;position:absolute;inset:auto 0 0;transform:scaleX(0);transition:transform .18s}
+.mast nav a:hover,.mast nav [aria-current] {color:var(--teal)}
+.mast nav a:hover::after,.mast nav [aria-current]::after {transform:scaleX(1)}
+.local {justify-self:end;font-size:13px;color:var(--muted)}
+.local::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--tint)}
+
+.workspace{display:grid;grid-template-columns:clamp(236px,21vw,312px) 1fr clamp(288px,24vw,360px);min-height:calc(100dvh - var(--bar))}
+.panel, .visual{min-width:0;display:flex;flex-direction:column}
+.panel{background:#fdfefb}
+.visual{border-inline:1px solid var(--line);background:radial-gradient(#cedbd580 .75px,transparent .85px) center / 18px 18px,var(--paper)}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tools,.chunk{padding:var(--space) var(--pad)}
+.tools{background:white;padding-block:12px;border-bottom:1px solid var(--line)}
+.chunk{display:grid;gap:16px}
+.chunk+.chunk{border-top:1px solid var(--line)}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.controls{display:flex;gap:5px;align-items:center}
+.controls button{min-width:39px}
+.active,[aria-pressed=true]{color:var(--teal);background:var(--tint);border-color:var(--teal)}
+#stage{display:flex;align-items:center;justify-content:center;flex:1;padding:14px}
+#stage svg{display:block;width:100%;height:auto;max-height:70vh;animation:enter .22s ease-out}
+.switcher{background:white;border-top:1px solid var(--line);border-bottom:0}
+.mono,#position{font:13px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{color:var(--teal);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+#question{font-size:clamp(21px,1.7vw,26px);line-height:1.25;font-weight:640;letter-spacing:-.035em}
+.note{padding:12px 14px;border-left:3px solid var(--teal);background:var(--tint)}
+#result{overflow-wrap:anywhere}
+.error{color:#943e12;background:#fff1e7;border-color:var(--copper)}
+[hidden],p:empty{display:none!important}
+summary{color:var(--teal);font-weight:600}
+details p{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+@keyframes enter{from{opacity:.5;transform:translateY(4px)}}
+@media(max-width:1040px){
+ .workspace{grid-template-columns:235px 1fr}
+ .review{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+ .review .chunk{align-content:start;border:0}
+ .visual{border-right:0}
+}
+@media(max-width:780px){
+ button,input,select,.controls button{min-height:44px}
+ .mast{height:auto;grid-template-columns:1fr auto;padding-top:12px;row-gap:6px}
+ .mast nav{grid-row:2;grid-column:1/-1;justify-content:center;height:44px;gap:24px}
+ .mast nav a{justify-content:center}
+ .local{font-size:12px}
+}
+@media(max-width:700px){
+ .workspace,.review{display:flex;flex-direction:column}
+ .visual{order:-2;border:0}
+ .review{order:-1}
+ .review .chunk+.chunk,.order{border-top:1px solid var(--line)}
+ #stage{padding:5px}
+ .brand{font-size:16px}
+ .tools{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to workspace</a>
+<header class="mast">
+ <a class="brand" href="./Studio.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/><path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic-3D</a>
+ <nav aria-label="Workspace"><a href="./Factory.html">Order desk</a><a href="./Studio.html">Studio</a><a href="./Lab.html" aria-current="page">Tabletop Lab</a><a href="./Production.html">Production</a></nav>
+ <span class="local">Local session</span>
+</header>
+<noscript>Enable JavaScript to build tabletop challenges.</noscript>
+<main id="top" tabindex="-1" class="workspace">
+ <aside class="panel order">
+  <form id="setup" class="chunk">
+   <h1>Build a batch</h1>
+   <label>Question family<select id="family"><option value="mixed">Mixed rotation</option><option value="height">Relative height</option><option value="support">Support shape</option><option value="adjacent">Tile adjacency</option></select></label>
+   <label>Stacks per scene<select id="density"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+   <div class="pairgrid">
+    <label>Seed<input id="seed" type="number" min="0" max="4294967295" value="421" required></label>
+    <label>Pairs<input id="count" type="number" min="1" max="250" value="24" required></label>
+   </div>
+   <button class="primary">Generate pairs</button>
+   <p class="hint" id="pending" aria-live="polite"></p>
+  </form>
+  <section class="chunk">
+   <h2>Export batch</h2>
+   <p id="summary" class="hint" aria-live="polite"></p>
+   <button id="blind">Download blind ZIP</button>
+   <button id="audit">Download private ZIP</button>
+   <p class="hint">Share only the blind ZIP. It contains one two-view SVG per question. Keep the answer key and edit record private.</p>
+   <p id="result" class="hint" role="status"></p>
+  </section>
+ </aside>
+ <section class="visual" aria-label="Isometric tabletop">
+  <div class="tools">
+   <div class="controls"><button id="previous" aria-label="Previous pair">←</button><span id="position"></span><button id="next" aria-label="Next pair">→</button></div>
+   <div class="controls" aria-label="Scene" role="group"><button id="base">Original</button><button id="edit">Edited</button></div>
+  </div>
+  <div id="stage"></div>
+  <div class="tools switcher">
+   <span class="hint">Opposite corners</span>
+   <div class="controls" role="group" aria-label="Camera"><button id="front">View 1</button><button id="rear">View 2</button><button id="both">Both</button></div>
+  </div>
+ </section>
+ <aside class="panel review">
+  <section class="chunk">
+   <p class="eyebrow" id="kind"></p>
+   <h2 id="question"></h2>
+   <p class="hint" id="rule"></p>
+   <div class="pairgrid"><button id="yes">Yes</button><button id="no">No</button></div>
+   <p class="note" id="feedback" aria-live="polite"></p>
+   <button id="explain" aria-expanded="false" aria-controls="proof">Reveal reasoning</button>
+   <div id="proof" hidden>
+    <p id="reason"></p>
+    <p class="hint" id="effect" style="margin-top:12px"></p>
+   </div>
+  </section>
+  <section class="chunk">
+   <h2>Batch checks</h2>
+   <table><thead><tr><th>Family</th><th>Yes</th><th>No</th><th>Pairs</th></tr></thead><tbody id="stats"></tbody></table>
+   <p id="checks" class="hint"></p>
+   <details><summary>How verification works</summary><p class="hint">One solver reads the stacks. A second checks individual pieces on a 3D grid. Both answers must agree. Each edit must flip the answer, and each stack needs a clear view in at least one camera. These checks cover the scene geometry. Review the drawings before use.</p></details>
+  </section>
+ </aside>
+</main>
+<script id="zip">
+// Adapted from PhysioLogic-3D site/modules/exports.js (MIT).
+const enc = new TextEncoder();
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+const toBytes = (data) => (typeof data === "string" ? enc.encode(data) : data);
+
+// Minimal store-only (no compression) zip writer. Entries keep Unix modes so test.sh and solve.sh stay executable.
+// Timestamps are fixed at 1980-01-01 so the same batch always gives the same bytes.
+function zipStore(files) {
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = toBytes(f.data);
+    const crc = crc32(data);
+    const mode = f.mode || 0o644;
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true); // version needed
+    local.setUint16(6, 0x0800, true); // UTF-8 names
+    local.setUint16(8, 0, true); // stored
+    local.setUint16(10, 0, true); // time
+    local.setUint16(12, 0x0021, true); // date 1980-01-01
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true);
+    local.setUint32(22, data.length, true);
+    local.setUint16(26, name.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(local.buffer), name, data);
+
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, (3 << 8) | 20, true); // made by Unix, spec 2.0
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, 0, true);
+    cen.setUint16(14, 0x0021, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, name.length, true);
+    cen.setUint16(30, 0, true);
+    cen.setUint16(32, 0, true);
+    cen.setUint16(34, 0, true);
+    cen.setUint16(36, 0, true);
+    cen.setUint32(38, ((0o100000 | mode) << 16) >>> 0, true); // regular file + permissions
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const centralSize = central.reduce((n, c) => n + c.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  const parts = [...chunks, ...central, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+}
+
+
+</script>
+<script id="lab">
+'use strict';
+const families={height:'Relative height',support:'Support shape',adjacent:'Tile adjacency'};
+const rules={
+ height:'All pieces are equally tall. Count the layers from the floor, ignoring the apparent height on screen.',
+ support:'Look one layer below the top piece. Round pieces are cylinders. Square pieces are blocks.',
+ adjacent:'The two tiles must touch along a full edge. A shared corner does not count.'
+};
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const xy=cell=>[cell%3,Math.floor(cell/3)];
+function touches(a,b){
+ const [x,y]=xy(a),[u,v]=xy(b);
+ return Math.abs(x-u)+Math.abs(y-v)===1;
+}
+function projected(cell,side){
+ const [x,y]=xy(cell);
+ return [272+side*84*(x-y),244+side*42*(x+y-2)];
+}
+// Every silhouette is within 37px of its centerline. Neighboring lanes
+// are 84px apart. In the same lane, bound the closest vertical edges.
+function visible(world,t,side){
+ const [x,y]=projected(t.cell,side);
+ return world.every(u=>{
+   const [a,b]=projected(u.cell,side);
+   return a!==x || b<=y || b-33*u.pieces.length-19>y+19;
+ });
+}
+const validView=world=>world.every(t=>visible(world,t,1)||visible(world,t,-1));
+function promptFor({family,a,b}){
+ const questions={
+  height:'Is stack '+a+' taller than stack '+b+'?',
+  support:'Is the piece directly beneath the top piece of stack '+a+' a cylinder?',
+  adjacent:'Do the tiles under stacks '+a+' and '+b+' share an edge?'
+ };
+ return questions[family];
+}
+function solve(world,{family,a,b}){
+ const first=world.find(t=>t.name===a),second=world.find(t=>t.name===b);
+ if(family==='height')return first.pieces.length>second.pieces.length;
+ if(family==='support')return first.pieces.at(-2).shape==='cylinder';
+ return touches(first.cell,second.cell);
+}
+// Reconstruct the physical grid from the bottom up. No projected
+// coordinates, Manhattan distance or stack lengths in this solver.
+function verifyGrid(world,{family,a,b}){
+ const voxels=new Map(),base={};
+ for(const t of world){
+   // pad 3x3 with empty boundary so +/-1 never wraps
+   const p=6+(t.cell%3)+5*Math.trunc(t.cell/3);
+   base[t.name]=p;
+   let z=0;
+   for(const piece of t.pieces){
+     check(!voxels.has(p+z),'Collision');
+     voxels.set(p+z,piece.shape);
+     z+=25;
+   }
+ }
+ const p=base[a],q=base[b];
+ if(family==='adjacent')return [p-1,p+1,p-5,p+5].includes(q);
+ let top=p;
+ while(voxels.has(top+25))top+=25;
+ if(family==='support')return voxels.get(top-25)==='cylinder';
+ return !voxels.has(q+top-p);
+}
+const serial=o=>JSON.stringify(o);
+function validate(world,task){
+ check(world.length>=3&&world.length<=7,'Invalid stack count');
+ check(new Set(world.map(t=>t.cell)).size===world.length,'Duplicate tile');
+ for(const [i,t] of world.entries()){
+  check(t.name==='ABCDEFG'[i]&&Number.isInteger(t.cell)&&t.cell>=0&&t.cell<9,'Invalid stack');
+  check(t.pieces.length>=1&&t.pieces.length<=4,'Invalid height');
+  for(const p of t.pieces)check(['block','cylinder'].includes(p.shape)&&Number.isInteger(p.color)&&p.color>=0&&p.color<palette.length,'Invalid piece');
+ }
+ check(Object.hasOwn(families,task.family)&&world.some(t=>t.name===task.a),'Invalid question');
+ if(task.family==='support')check(world.find(t=>t.name===task.a).pieces.length>=2,'Missing support');
+ else check(task.a!==task.b&&world.some(t=>t.name===task.b),'Invalid reference');
+ check(validView(world),'No clear camera');
+ const answer=solve(world,task);
+ check(answer===verifyGrid(world,task),'Solvers disagree');
+ return answer?'yes':'no';
+}
+function changeText({task,scenes}){
+ const {a,b,family}=task;
+ if(family==='height')return 'Move the top piece from '+(scenes[0].answer==='yes'?a:b)+' to '+(scenes[0].answer==='yes'?b:a)+'.';
+ if(family==='support')return 'Replace the piece beneath the top of '+a+' with a '+(scenes[1].answer==='yes'?'cylinder':'block')+' of the same color.';
+ return 'Slide stack '+a+' one tile '+(scenes[1].answer==='yes'?'next to ':'away from ')+b+'.';
+}
+function auditPair({task,scenes}){
+ check(scenes.length===2,'Incomplete pair');
+ for(const scene of scenes)check(validate(scene.world,task)===scene.answer,'Incorrect key');
+ check(scenes[0].answer!==scenes[1].answer,'Answer unchanged');
+ const w=structuredClone(scenes[0].world);
+ const a=w.find(t=>t.name===task.a),b=w.find(t=>t.name===task.b);
+ if(task.family==='height'){
+  const [from,to]=a.pieces.length>b.pieces.length?[a,b]:[b,a];
+  to.pieces.push(from.pieces.pop());
+ }else if(task.family==='support'){
+  const support=a.pieces.at(-2);
+  support.shape=support.shape==='block'?'cylinder':'block';
+ }else{
+  const dest=scenes[1].world.find(t=>t.name===task.a).cell;
+  check(touches(a.cell,dest),'Invalid slide');
+  a.cell=dest;
+ }
+ check(serial(w)===serial(scenes[1].world),'Unrelated changes');
+}
+function random(seed){
+ let state=seed>>>0;
+ return max=>{
+  state=(state+0x6D2B79F5)>>>0;
+  let t=Math.imul(state^(state>>>15),1|state);
+  t^=t+Math.imul(t^(t>>>7),61|t);
+  return Math.floor(((t^(t>>>14))>>>0)*max/4294967296);
+ };
+}
+function candidate(draw,family,density){
+ const piece=()=>({shape:draw(2)?'block':'cylinder',color:draw(palette.length)});
+ const pieces=n=>Array.from({length:n},piece);
+ const pool=[0,1,2,3,4,5,6,7,8];
+ const w=Array.from({length:density},(_,i)=>({name:'ABCDEFG'[i],cell:pool.splice(draw(pool.length),1)[0],pieces:pieces(1+draw(4))}));
+ const a=w[draw(w.length)],b=w.filter(t=>t!==a)[draw(w.length-1)];
+ const task={family,a:a.name};
+ if(family!=='support')task.b=b.name;
+ let dest;
+ if(family==='height'){
+  const n=draw(3)+1;
+  a.pieces=pieces(n+1);b.pieces=pieces(n);
+ }else if(family==='support'){
+  a.pieces=pieces(2+draw(3));
+ }else{
+  const moves=pool.filter(c=>touches(c,a.cell)&&touches(c,b.cell)!==touches(a.cell,b.cell));
+  if(!moves.length)return;
+  dest=moves[draw(moves.length)];
+ }
+ const other=structuredClone(w),t=other[w.indexOf(a)];
+ if(family==='height')other[w.indexOf(b)].pieces.push(t.pieces.pop());
+ else if(family==='support'){
+  const part=t.pieces.at(-2);
+  part.shape=part.shape==='block'?'cylinder':'block';
+ }else t.cell=dest;
+ if(!validView(w)||!validView(other))return;
+ if(draw(2))return {task,worlds:[w,other]};
+ return {task,worlds:[other,w]};
+}
+function generate({seed,count,density,family}){
+ check(Number.isInteger(seed)&&seed>=0&&seed<4294967296,'Invalid seed');
+ check(Number.isInteger(count)&&count>=1&&count<=250,'Invalid pair count');
+ check(Number.isInteger(density)&&density>=3&&density<=7,'Invalid density');
+ check(family==='mixed'||Object.hasOwn(families,family),'Invalid family');
+ const stream=density*4+['mixed',...Object.keys(families)].indexOf(family);
+ const draw=random(seed),ids=random(seed^Math.imul(stream,0xa245fa0b)),seen=new Set(),used=new Set();
+ const pairs=[];
+ let rejected=0;
+ function freshId(){
+  let id;
+  do{id=Array.from({length:4},()=>ids(65536).toString(16).padStart(4,'0')).join('')}while(used.has(id));
+  used.add(id);return id;
+ }
+ while(pairs.length<count){
+   const f=family==='mixed'?Object.keys(families)[pairs.length%3]:family;
+   const data=candidate(draw,f,density);
+   if(!data||data.worlds.some(w=>seen.has(serial(w)))){
+    check(++rejected<20000,'Could not fill batch. Try another seed.');
+    continue;
+   }
+   const scenes=data.worlds.map(world=>{
+     seen.add(serial(world));
+     return {id:freshId(),world,answer:validate(world,data.task)};
+   });
+   const pair={task:data.task,scenes};
+   auditPair(pair);
+   pairs.push(pair);
+ }
+ return {recipe:{seed,count,density,family},pairs,rejected};
+}
+const palette=[
+ ['#ffac82','#e76e3e','#ad4324'],['#8ce6ce','#23ae97','#097a70'],
+ ['#9fcaff','#5289db','#365fb1'],['#ffde7c','#e8b137','#bb7814'],
+ ['#efacc3','#d45d89','#a23565'],['#acbecd','#627c91','#394e68']
+];
+function picture(world,view='both'){
+ const views=view==='both'?[1,-1]:[view==='front'?1:-1];
+ const width=544*views.length;
+ let out='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="408" viewBox="0 0 '+width+' 408" role="img" aria-label="Tabletop viewed from '+(views.length===2?'opposite corners':'corner '+(views[0]===1?1:2))+'" font-family="Arial,sans-serif" text-anchor="middle">';
+ out+='<defs>';
+ palette.forEach(([light,mid,dark],i)=>{
+  out+='<linearGradient id="c'+i+'"><stop stop-color="'+mid+'"/><stop offset=".22" stop-color="'+light+'"/><stop offset=".55" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>';
+ });
+ out+='</defs>';
+ for(const [index,side] of views.entries()){
+  out+='<g transform="translate('+544*index+' 0)" stroke-linejoin="round">';
+  out+='<text x="46" y="29" font-size="14" letter-spacing="1.5" fill="#455c64">VIEW '+(side===1?1:2)+'</text>';
+  out+='<path d="M20 252l252 126 252 -126v9L272 387 20 261Z" fill="#a1b6ac" opacity=".28"/>';
+  out+='<path d="M20 244l252 126v11L20 255Z" fill="#9bb4ad"/><path d="M524 244L272 370v11L524 255Z" fill="#74968f"/>';
+  for(let i=0;i<9;i++){
+    const [x,y]=projected(i,side);
+    out+='<path d="M'+x+' '+(y-42)+'l84 42 -84 42 -84 -42Z" fill="'+(i%2?'#dfebe7':'#f9fbf8')+'" stroke="#adc4be" stroke-width="1.25"/>';
+    if(i===0)out+='<path d="M'+x+' '+(y-32*side)+'l12 '+(6*side)+' -24 0Z" fill="#ba5931"/>';
+  }
+  const order=[...world].sort((a,b)=>projected(a.cell,side)[1]-projected(b.cell,side)[1]);
+  for(const t of order){
+   const [x,y]=projected(t.cell,side);
+   out+='<g transform="translate('+x+' '+y+')"><ellipse cx="4" cy="4" rx="43" ry="18" fill="#214539" opacity=".12"/>';
+   for(const [z,p] of t.pieces.entries()){
+    const [light,mid,dark]=palette[p.color];
+    out+='<g transform="translate(0 '+(-33*z)+')" stroke="#183642" stroke-opacity=".58" stroke-width="1.3">';
+    if(p.shape==='block'){
+     out+='<path d="M-37 0V-33L0-15V18Z" fill="'+mid+'"/><path d="M37 0V-33L0-15V18Z" fill="'+dark+'"/><path d="M0-51L37-33 0-15 -37-33Z" fill="'+light+'"/>';
+    }else{
+     out+='<path d="M-32 -33v33a32 15 0 0 0 64 0v-33Z" fill="url(#c'+p.color+')"/><ellipse cy="-33" rx="32" ry="15" fill="'+light+'"/>';
+    }
+    out+='</g>';
+   }
+   out+='<text y="'+(7-33*t.pieces.length)+'" font-size="21" font-weight="bold" fill="#0d2735">'+t.name+'</text></g>';
+  }
+  out+='</g>';
+ }
+ return out+'</svg>';
+}
+function files(run,kind){
+ check(kind==='public'||kind==='private','Unknown archive');
+ const questions=[],answers=[],worlds=[],images=[],edits=[],used=new Set();
+ check(run.pairs.length===run.recipe.count,'Incomplete order');
+ for(const [i,pair] of run.pairs.entries()){
+   auditPair(pair);
+   const {task,scenes}=pair;
+   edits.push({pair:i+1,original:scenes[0].id,edited:scenes[1].id,change:changeText(pair),task});
+   for(const {id,world,answer} of scenes){
+     check(/^[0-9a-f]{16}$/.test(id)&&!used.has(id),'Invalid ID');
+     used.add(id);
+     const image='images/'+id+'.svg';
+     questions.push({id,image,question:promptFor(task)+' '+rules[task.family]+' Use both views of the same scene. Answer yes or no.'});
+     answers.push({id,world:id,family:task.family,answer,verified:true});
+     worlds.push({id,world});
+     if(kind==='public')images.push({name:image,data:picture(world)});
+   }
+ }
+ const lines=(name,rows)=>({name:name+'.jsonl',data:rows.map(serial).join('\n')+'\n'});
+ const readme=data=>({name:'README.txt',data:data+'\n'});
+ if(kind==='public')return [
+   readme('Open each SVG on a white background. Both views show the same tabletop from opposite corners. Read questions.jsonl individually and return predictions.jsonl with one {"id":"…","prediction":"yes"} or {"id":"…","prediction":"no"} per question.'),
+   lines('questions',questions.sort((a,b)=>a.id<b.id?-1:1)),...images.sort((a,b)=>a.name<b.name?-1:1)
+ ];
+ return [
+  readme('PRIVATE. Join on id. The worlds list pieces bottom to top. Tiles are indexed 0–8 in row-major order. Color indexes refer to the palette in Lab.html. Reproduce with the recipe in Tabletop Lab. Keep both members of a pair in the same split.'),
+  {name:'recipe.json',data:serial({version:'tabletop-1',recipe:run.recipe,rejected:run.rejected,palette})+'\n'},
+  lines('answers',answers),lines('worlds',worlds),lines('edits',edits)
+ ];
+}
+</script>
+<script id="ui">
+const $=id=>document.getElementById(id);
+let batch,index,variant,view='front';
+const current=()=>batch.pairs[index];
+function draw(){
+ const pair=current(),{world}=pair.scenes[variant];
+ $('stage').innerHTML=picture(world,view);
+ for(const key of ['front','rear','both'])$(key).setAttribute('aria-pressed',key===view);
+}
+function show(){
+ const pair=current(),{task}=pair;
+ const {world,answer}=pair.scenes[variant];
+ const a=world.find(t=>t.name===task.a),b=world.find(t=>t.name===task.b);
+ $('position').textContent=(index+1)+' / '+batch.pairs.length;
+ $('previous').disabled=$('next').disabled=batch.pairs.length===1;
+ $('base').setAttribute('aria-pressed',!variant);
+ $('edit').setAttribute('aria-pressed',!!variant);
+ $('kind').textContent=families[task.family];
+ $('question').textContent=promptFor(task);
+ $('rule').textContent=rules[task.family];
+ $('feedback').textContent='';
+ $('proof').hidden=true;
+ $('explain').textContent='Reveal reasoning';
+ $('explain').setAttribute('aria-expanded',false);
+ const units=n=>n===1?'one layer':n+' layers';
+ const tile=t=>t.name+' at ('+xy(t.cell).join(', ')+')';
+ const reason=task.family==='support'?
+   'From bottom to top, '+a.name+' contains '+a.pieces.map(p=>p.shape).join(' → ')+'. The second from the top is a '+a.pieces.at(-2).shape+'.':
+   task.family==='height'?
+   a.name+' has '+units(a.pieces.length)+' and '+b.name+' has '+units(b.pieces.length)+'.':
+   'The back tile of view 1 is (0, 0). Count down-right, then down-left. '+tile(a)+' and '+tile(b)+(answer==='yes'?' are one tile step apart.':' are more than one tile step apart.');
+ $('reason').textContent=(answer==='yes'?'Yes. ':'No. ')+reason;
+ $('effect').textContent='Edit for this pair — '+changeText(pair);
+ draw();
+}
+function generateOrder(){
+ try{
+  batch=generate({seed:$('seed').valueAsNumber,count:$('count').valueAsNumber,density:Number($('density').value),family:$('family').value});
+  variant=index=0;
+  const counts={};
+  for(const {task,scenes} of batch.pairs){
+   const row=counts[task.family]??={yes:0,no:0};
+   for(const s of scenes)row[s.answer]++;
+  }
+  $('stats').innerHTML=Object.entries(counts).map(([f,c])=>'<tr><td>'+families[f]+'</td><td>'+c.yes+'</td><td>'+c.no+'</td><td>'+(c.yes+c.no)/2+'</td></tr>').join('');
+  $('checks').textContent='Solvers agree on all '+(batch.pairs.length*2)+' answers. Discarded '+batch.rejected+' candidate pairs before acceptance.';
+  $('summary').textContent='Seed '+batch.recipe.seed+' · '+batch.pairs.length+' pairs · '+(batch.pairs.length*2)+' questions';
+  $('pending').textContent=$('result').textContent='';
+  $('blind').disabled=$('audit').disabled=false;
+  show();
+ }catch(error){
+  $('pending').textContent=error.message;
+  $('blind').disabled=$('audit').disabled=true;
+ }
+}
+$('setup').onsubmit=event=>{event.preventDefault();generateOrder()};
+$('setup').oninput=()=>{
+ $('pending').textContent='Generate again to apply changes. The preview shows the previous batch.';
+ $('blind').disabled=$('audit').disabled=true;
+ $('result').textContent='';
+};
+for(const id of ['next','previous'])$(id).onclick=()=>{
+ index=(index+(id==='next'?1:-1)+batch.pairs.length)%batch.pairs.length;
+ variant=0;show();
+};
+for(const id of ['base','edit'])$(id).onclick=()=>{variant=Number(id==='edit');show()};
+for(const id of ['front','rear','both'])$(id).onclick=()=>{view=id;draw()};
+for(const id of ['yes','no'])$(id).onclick=()=>{
+ const ok=id===current().scenes[variant].answer;
+ $('feedback').textContent=ok?'Correct. Try the other scene.':'That answer differs from the key. Check the opposite view.';
+ $('feedback').classList.toggle('error',!ok);
+};
+$('explain').onclick=()=>{
+ const hidden=$('proof').hidden=!$('proof').hidden;
+ $('explain').setAttribute('aria-expanded',!hidden);
+ $('explain').textContent=hidden?'Reveal reasoning':'Hide reasoning';
+};
+for(const id of ['blind','audit'])$(id).onclick=()=>{
+ try{
+  const data=zipStore(files(batch,id==='blind'?'public':'private'));
+  const url=URL.createObjectURL(new Blob([data],{type:'application/zip'}));
+  const link=document.createElement('a');
+  link.href=url;
+  const r=batch.recipe;
+  link.download=(id==='blind'?'Blind':'PRIVATE')+'-Tabletop-'+[r.family,r.seed,r.density,r.count].join('-')+'.zip';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('result').textContent='Prepared '+link.download;
+ }catch(error){$('result').textContent=error.message}
+};
+generateOrder();
+</script>
+</body>
+</html>

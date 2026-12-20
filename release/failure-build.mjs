@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+const file = name=>new URL(name,import.meta.url)
+const read = name=>readFileSync(file(name),'utf8').replaceAll('\r\n','\n')
+const js=read('failure-ui.mjs')
+new Function(js)
+const css=read('studio.css').split('#studio {')[0]+read('failure.css')
+const html=read('failure-template.txt').replace('/* STYLE */',()=>css)
+  .replace('/* RECORDS */',()=>read('failure-study.json').replaceAll('<','\\u003c'))
+  .replace('/* SCRIPT */',()=>js.replace(/<\/script/gi,'<\\/script'))
+writeFileSync(file('Failure.html'),html)
+console.log('Failure.html',Buffer.byteLength(html),'bytes')

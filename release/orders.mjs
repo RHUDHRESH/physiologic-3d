@@ -1,0 +1,20 @@
+// Offline automation. Read a JSON order from stdin. Never overwrite previous deliveries.
+import fs from 'node:fs';
+import {generate,preset} from './engine.mjs';
+import {packageFiles,audit} from './delivery.mjs';
+import {zipStore} from './zip.mjs';
+import {simulate} from './motion.mjs';
+const order=JSON.parse(fs.readFileSync(0,'utf8').replace(/^\uFEFF/,''));
+const {world=preset(order.preset),recipe={},motion}=order;
+const dir=process.argv[2];
+if(!dir||fs.existsSync(dir))throw Error('Provide a new output directory name');
+const t=performance.now();
+const run={world,recipe,...generate(world,recipe)};
+run.elapsedMs=performance.now()-t;
+if(motion)run.motion={world,...motion,result:await simulate(world,motion)};
+const check=audit(run);
+const files=['public','private'].map(kind=>zipStore(packageFiles(kind,run)));
+fs.mkdirSync(dir);
+fs.writeFileSync(dir+'/Customer-Evaluation.zip',files[0]);
+fs.writeFileSync(dir+'/PRIVATE-Audit.zip',files[1]);
+console.log(JSON.stringify({requested:run.requested,accepted:run.accepted,worlds:run.rows.length,questions:check.answers.length,distribution:check.distribution,attempts:run.attempts,rejected:run.rejected,elapsedMs:run.elapsedMs,trajectory:run.motion?.result.status,replay:run.motion?.result.replayAgrees},null,2));

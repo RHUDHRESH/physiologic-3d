@@ -2,6 +2,12 @@
 
 # PhysioLogic-3D
 
+[Create a test](https://physiologic-3d.vercel.app/) · [Explore a pick-and-place arm](https://physiologic-3d.vercel.app/#arm) · [Build locally](release/BUILD.md) · [Connect an MCP client](mcp/README.md)
+
+Choose equipment, choose a question, then set the dimensions and limits. The factory builds test images, separate answers and labeled training data. The arm example checks geometry at sampled poses. It does not operate hardware.
+
+![Arm setup and test controls](screenshots/factory/arm-studio.png)
+
 ### Counterfactual Physical AI Visual Task Factory, Independent 3D Geometry Verifier & Anti-Shortcut VLM/VLA Evaluation Harness
 
 **Innodata AI Hackathon 2026 | Track 2: Visual Task Factory | *Beyond the Caption* for Physical AI**

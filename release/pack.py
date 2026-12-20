@@ -1,0 +1,363 @@
+"""Build the private presenter archive offline using an explicit file list."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
+from hashlib import sha256
+import json,re
+D=Path(__file__).resolve().parent
+include="""pack.py
+FIELD-GUIDE.md
+check-3d.py
+examples-3d/Evaluation-endpoints.zip
+examples-3d/PRIVATE-endpoints.zip
+examples-3d/PRIVATE-sweep.zip
+examples-3d/PRIVATE-views.zip
+examples-3d/views.project.json
+extension-qt.py
+brief.mjs
+brief.test.mjs
+BRIEF.md
+Dynamics.html
+dynamics-build.mjs
+dynamics.mjs
+dynamics-template.txt
+dynamics.css
+rigid-view.mjs
+rigid.mjs
+rigid.test.mjs
+visual-orders.mjs
+RIGID.md
+Push.html
+PUSH.md
+push.json
+push.csv
+push-build.mjs
+push-study.mjs
+push.test.mjs
+Failure.html
+FAILURE.md
+failure-build.mjs
+failure-study.json
+failure-study.mjs
+failure-test.mjs
+failure-ui.mjs
+failure-template.txt
+failure.css
+Learn.html
+LEARN.md
+learn-build.mjs
+learn-test.mjs
+learn-seeds.mjs
+learn-seeds.csv
+learn.mjs
+learn-ui.mjs
+learn-template.txt
+learn-qt.py
+learn.css
+Trials.html
+trials-build.py
+trials-template.txt
+TRIALS.md
+Annotate.html
+ANNOTATE.md
+annotate-qt.py
+annotate-test.mjs
+compare-slurm.sh
+comparisons.mjs
+verify_comparisons.py
+reintegrate.py
+REINTEGRATE.md
+Robot-Audit.pyz
+portable-audit.py
+build-audit.py
+RESEARCH-START.md
+workbench.html
+workbench.css
+scene.mjs
+rules.mjs
+rules.test.mjs
+rules-ui.js
+rules-template.txt
+Rules.html
+browser-qt.py
+atlas.py
+atlas-pptx.py
+atlas-template.html
+atlas-test.py
+atlas-metrics.json
+Atlas.html
+Atlas.pdf
+Atlas.pptx
+evidence/held-out-risk.jsonl
+Data.html
+data-test.mjs
+DATA.md
+Compute.html
+CDAC-100x.zip
+Colab-Motion.ipynb
+CollisionRisk.html
+risk-qt.py
+risk-template.txt
+risk-report.py
+colab-motion.py
+colab-build.py
+colab-motion-test.py
+colab-data.py
+Scale100.html
+Contact.html
+SCALE-100X.md
+scale-qt.py
+evidence/scale100.json
+compute-template.txt
+build-compute.py
+Cluster-Factory.zip
+cluster-mini.json
+cluster-submit.sh
+cluster.md
+cluster.mjs
+cluster.py
+Colab-Factory.ipynb
+colab_factory.py
+colab_test.py
+Motion.html
+MOTION-LAB.md
+rollout-build.mjs
+rollout-template.txt
+rollout.css
+rollout.mjs
+rollout-qt.py
+trajectory-cli.mjs
+trajectory-order.json
+trajectory.md
+trajectory.mjs
+trajectory.test.mjs
+Factory.html
+Classic.html
+workspace-template.html
+creator.js
+creator.css
+template-assets.webp
+generation-strip.js
+generation-strip.css
+insights.js
+insights.css
+validation.mjs
+validation.test.mjs
+validation-pane.js
+validation-pane.css
+model-lab.js
+model-lab.css
+model-lab.test.mjs
+robotics.mjs
+robotics.test.mjs
+product-audit.mjs
+PRODUCT-TODO.md
+product-evidence/study.json
+product-evidence/PRIVATE-validation.pdf
+product-evidence/PRIVATE-validation.json
+product-evidence/Evaluation.zip
+product-evidence/PRIVATE-audit.zip
+product-evidence/PRIVATE-robotics.zip
+workspace.css
+workspace.js
+build-camera-data.mjs
+instrument.css
+instrument.js
+proof-generate.css
+proof-generate.js
+proof-score.mjs
+proof-score.test.mjs
+proof-kit.mjs
+proof-kit.test.mjs
+sensor-dataset.mjs
+sensor-dataset.test.mjs
+recorded-sensors.json
+sweep.js
+sweep.css
+sweep-data.json
+custom-recipe.js
+custom-recipe.css
+vision-maker.mjs
+vision-maker.test.mjs
+vision-kit.mjs
+vision-kit.test.mjs
+vision-studio.js
+vision-studio.css
+arm-ui.css
+arm-ui.js
+arm-3d.js
+arm-3d.css
+arm-results.css
+arm-results.js
+guide.js
+guide.css
+arm-qt.py
+sensors-qt.py
+vision-qt.py
+Wrist-Sweep.zip
+Sensor-Training.zip
+Camera-Challenge.zip
+Camera-Scorecard.json
+workspace-db.js
+workspace-db.test.mjs
+workspace-qt.py
+explorer.css
+explorer.js
+audit-pane.css
+audit-pane.js
+Production.html
+Lab.html
+FACTORY.md
+COMPETITORS.md
+RESEARCH.md
+BULK.md
+STRESS.md
+LAB.md
+build-console.py
+build-desk.mjs
+console-template.txt
+desk-template.html
+desk.css
+desk.js
+desk-core.mjs
+desk-test.cjs
+desk-qt.py
+START-LIVE.cmd
+demo-check.mjs
+demo-check.test.mjs
+line.mjs
+order-service.mjs
+service.test.mjs
+bulk.mjs
+bulk-worker.mjs
+bulk.test.mjs
+lab.test.mjs
+lab.browser.mjs
+stress.mjs
+quality.mjs
+quality.test.mjs
+fulfill.mjs
+fulfill.test.mjs
+collect.py
+verify_orders.py
+score_orders.py
+evidence/million.json
+evidence/matched.json
+evidence/production-line.png
+Benchmarks.pdf
+browser-check.mjs
+build-benchmarks.py
+build-evidence.mjs
+build-guide.py
+build-replay.py
+build-slides.py
+build-stage.mjs
+CHECK-BROWSER.cmd
+check_delivery.py
+Cue-Card.pdf
+Delhi-Pitch.pptx
+delivery.mjs
+Drill.html
+ENGINE.md
+engine.mjs
+engine.test.mjs
+evaluation.html
+evaluation.mjs
+evidence.html
+evidence.mjs
+example-order.json
+index.html
+LICENSE
+motion-benchmark.mjs
+MOTION.md
+motion.mjs
+motion.test.mjs
+Offline-Replay.mp4
+orders.mjs
+perception.html
+perception.mjs
+perception.test.mjs
+Pitch-and-Defense.pdf
+portable.mjs
+production.mjs
+QA.md
+release.test.mjs
+review.css
+SCALE.md
+scale.mjs
+scoring.mjs
+serve.mjs
+stage-template.txt
+Stage.html
+START-FACTORY.cmd
+START-HERE.md
+STATISTICS.md
+stats.mjs
+studio.css
+Studio.html
+studio.mjs
+ui-test.cjs
+zip.mjs
+evidence/audit.json
+evidence/base.png
+evidence/critical_flip.png
+evidence/inspection-plan.png
+evidence/motion.json
+evidence/nuisance_keep.png
+evidence/perception.json
+evidence/production.json
+evidence/qwen-stack.json
+evidence/qwen.jsonl
+evidence/scale.json
+evidence/sonnet-key.json
+evidence/sonnet.jsonl
+evidence/statistics.json
+evidence/warehouse-iso.png
+evidence/warehouse-plan.png
+vendor/mujoco-LICENSE.txt
+vendor/mujoco.mjs
+vendor/mujoco.wasm""".split()
+def sha(data):return sha256(data).hexdigest()
+def build():
+    files={name:(D/name).read_bytes() for name in include}
+    files['mcp/arm.mjs']=((D/'mcp/arm.mjs') if (D/'mcp/arm.mjs').exists() else D.parent/'mcp/arm.mjs').read_bytes()
+    sources=D/'reproduction' if (D/'reproduction').exists() else D.parent/'orders-local'
+    artifacts=['million/manifest.json','million/independent.json','stress/summary.json']
+    artifacts.extend('comparisons/'+name+'.json.gz' for name in ['warehouse','assembly','inspection','sorting'])
+    artifacts.extend(['comparisons/comparisons.json','comparisons/comparisons.csv','reintegration/reintegration.csv','reintegration/reintegration.json','portable-run/report.json','portable-run/results.csv'])
+    for order in ['motion','motion/varied']:
+        for item in ['Motion-Training.zip','Motion-Evaluation.zip','PRIVATE-Motion-Audit.zip','PRIVATE-report.json']:
+            artifacts.append(order+'/'+item)
+    for group in ['motion-study','Warehouse','Assembly','Inspection','Sorting']:
+        for name in ['map.pt','settings.pt','metrics.json','predictions.csv']:
+            artifacts.append('notebook-test/'+group+'/'+name)
+    artifacts.append('notebook-test/motion-study/risk.png')
+    for name in artifacts:
+        files['reproduction/'+name]=(sources/name).read_bytes()
+    images=D/'previews' if (D/'previews').exists() else D.parent/'screenshots'/'factory'
+    for image in 'order-desk mobile quality-hold quality-repaired delivery production world isometric collision evaluation evidence stage rules motion data held-out compute tabletop atlas atlas-2 atlas-3 atlas-4 atlas-5 atlas-6 atlas-7 atlas-8 atlas-9 atlas-10 atlas-11 atlas-12 atlas-13 dynamics sweep drop stack learn annotate review-3d trials push failure directory brief audit scale100 contact risk edit-layout edit-small desk-768 desk-settings-1366 desk-generate-1366 desk-data-1366'.split():
+        files['previews/'+image+'.png']=(images/(image+'.png')).read_bytes()
+    for image in '1440 390 generate hold quality questions evaluate export library analytics'.split():
+        name='workspace-'+image+'.png'
+        files['previews/'+name]=(images/name).read_bytes()
+    for name in ('create-equipment.png','create-tests.png','create-design.png','create-review.png','arm-studio.png','arm-comparison.png','vision-data.png'):
+        files['previews/'+name]=(images/name).read_bytes()
+    samples=D/'samples' if (D/'samples').is_dir() else D.parent
+    hashes=json.loads(files['evidence/production.json'])['hashes']
+    for name in ('Visual-Orders.zip','PRIVATE-Answers.zip'):
+        data=(samples/name).read_bytes()
+        if sha(data)!=hashes[name]:raise ValueError('Sample hash mismatch for '+name)
+        files['samples/'+name]=data
+    for name,data in files.items():
+        if re.search(rb'(?<![a-zA-Z0-9+/])(?:sk-ant-[a-zA-Z0-9_-]{16,}|AIza[a-zA-Z0-9_-]{35}|AQ\.[a-zA-Z0-9_-]{40,}|-----BEGIN (?:RSA )?PRIVATE KEY)',data):
+            raise ValueError('Review potentially sensitive data in '+name)
+    files['SHA256SUMS.txt']=''.join(sha(data)+'  '+name+'\n' for name,data in sorted(files.items())).encode()
+    dest=D.parent/'PhysioLogic-3D-Arm-Factory.zip'
+    with ZipFile(dest,'w') as z:
+        for name,data in files.items():
+            info=ZipInfo(name,(2026,12,19,0,0,0))
+            z.writestr(info,data,compress_type=ZIP_DEFLATED,compresslevel=6)
+    with ZipFile(dest) as z:
+        if z.testzip() or set(z.namelist())!=set(files) or any(z.read(k)!=v for k,v in files.items()):
+            raise ValueError('Archive verification failed')
+    print(len(files),'entries verified.',dest.name,dest.stat().st_size,sha(dest.read_bytes()))
+if __name__=='__main__':build()

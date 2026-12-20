@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-type="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="software"><title>Learning lab · PhysioLogic-3D</title>
+<style>/* STYLE */</style>
+</head><body>
+<header><b>PhysioLogic-3D</b><nav><a href="Factory.html">Factory</a><a href="Data.html">Data lab</a><strong>Learning lab</strong><a href="Atlas.html">Atlas</a></nav></header>
+<main>
+<div class="row title"><div><h1>Learning lab</h1>
+<p>Can a square robot reach the goal? Train a classifier and test which layouts to label next.</p></div>
+<form id="controls">
+<label>Seed<input type="number" id="seed" value="42" required min="0" max="4294967295"></label>
+<label>Extra layouts per model<select id="budget"><option>12</option><option selected>24</option><option>48</option><option>96</option></select></label>
+<button class="primary" id="run">Run experiment</button>
+</form></div>
+<p id="message" role="status">Generating local grids…</p>
+<div id="results" hidden>
+<div class="panes">
+<section>
+<div class="row"><h2>Unseen layouts</h2><select id="metric" aria-label="Metric">
+<option value="auc">ROC AUC</option><option value="accuracy">Accuracy</option><option value="pairAccuracy">Both sizes correct</option></select></div>
+<p id="context"></p>
+<div id="chart"></div>
+<div id="delta"></div>
+<p id="explain"></p>
+</section>
+<section>
+<div class="row"><h2>Inspect a prediction</h2>
+<select id="filter" aria-label="Filter cases"><option value="miss">Targeted misses</option><option value="fixed">Fixed since training</option><option value="lost">New errors</option><option value="split">Models disagree</option><option value="all">All cases</option></select></div>
+<p id="legend"><i></i> Start <i></i> Goal <i></i> Wall · Four directions</p>
+<div id="example"></div>
+<div class="row pager"><button id="prev" aria-label="Previous case">←</button><span id="position"></span><button id="next" aria-label="Next case">→</button></div>
+</section>
+</div>
+<div class="panes">
+<section>
+<h2>Where did training fail?</h2>
+<p>Each initial layout took a turn outside training in four-fold validation. Errors by wall count help choose uncertain cases from 240 fresh layouts.</p>
+<table><thead><tr><th>Walls</th><th>Errors / tasks</th><th>Targeted</th><th>Random</th></tr></thead><tbody id="diagnostics"></tbody></table>
+<p id="counts"></p>
+</section>
+<section>
+<h2>Reproduce this run</h2>
+<p>Open the labeled JSONL in <a href="Data.html">Data lab</a>. Choose <b>yes</b> as positive and <b>score</b> for the targeted model. The recipe records splits, settings and fitted weights.</p>
+<div class="row exports"><button id="download">Predictions · JSONL</button><button id="recipe">Recipe · JSON</button></div>
+<details><summary>Model, selection and limits</summary>
+<p>Each 14 × 10 map has two tasks with identical anchors and walls, one per robot size. All tasks for a map stay together. The engine checks route labels with two searches.</p>
+<p>Logistic regression uses robot size, wall density, anchor separation, free edges around the endpoints, peak column occupancy, density between endpoint rows and size times density. The two single-feature models use the targeted training set.</p>
+<p>Priority equals (errors + 1) / (tasks + 2) in the wall count group plus half the larger uncertainty across robot sizes. Uncertainty peaks at a score of 0.5 and falls linearly to zero at 0 and 1. Both arms refit from scratch with equal label budgets. Their selections can overlap.</p>
+<p>Only one synthetic split is measured. Results may reverse with the seed. Repeated tuning on this holdout compromises its independence. These scores cannot certify routes or predict physical safety.</p></details>
+</section></div></div></main>
+<script>/* SCRIPT */</script>
+</body></html>

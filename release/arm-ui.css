@@ -1,0 +1,48 @@
+.armCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px}dialog.wide:has(.armCompare){width:min(1230px,96vw)}.armCompare .stack>svg{width:100%;border-radius:9px}@media(max-width:630px){.armCompare{grid-template-columns:1fr}}
+.armDesign .armFields,.armDesign .pair{gap:10px;align-items:end}
+.armDesign .armFields{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.armDesign .armFixed{display:grid;gap:6px;align-content:start;min-width:0}
+.armDesign .vConfig{gap:11px;padding:16px 18px}
+.armDesign .vConfig .field{font-size:12px;gap:3px}
+.armDesign .vConfig input[type=number]{font-size:14px;padding:6px 8px;min-height:34px;font-variant-numeric:tabular-nums}
+.armGroup{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.armBench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.armBench .vCheck{font-size:12px;gap:6px}
+#arm_varies{line-height:1.4;color:#465e5b}
+.armLink{display:grid;gap:2px;min-width:0}
+.armLink .dial input[type=range]{width:100%;min-height:20px}
+.armDesign .vConfig details{padding-top:9px}
+.armDesign .vConfig summary{font-size:13px}
+.armDesign .vTop{flex-wrap:wrap;gap:6px}
+.armDesign .vTop .seg button{min-height:32px}
+.armDesign .vTop .seg .ic{width:15px;height:15px}
+.armDesign #vScene{overflow:auto;background:#091a22}
+.armDesign #vScene.armZoom svg{width:max(1140px,135%);max-width:none}
+.armViewInfo{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:10px 18px;background:var(--wash);border-bottom:1px solid var(--line)}
+.armViewInfo .dial{flex:1 1 235px;grid-template-columns:auto minmax(74px,1fr) auto;gap:10px}
+.armViewInfo .dial input[type=range]{grid-column:2;grid-row:1;min-height:30px}
+.armViewInfo .dial output{grid-column:3;grid-row:1;min-width:47px}
+.armViewInfo small{flex:1 1 210px;font-size:12px}
+.armDesign .vCaption summary{font-size:13px;color:var(--green)}
+.armDesign .vCaption details[open] summary{margin-bottom:6px}
+#arm_question{font-size:13px;color:var(--dim)}
+.armDesign .vCaption .row{flex-wrap:wrap}
+.armScope{font-size:12px;line-height:1.55;color:var(--dim);margin-top:13px}
+.armMargins{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-block:10px}
+.armMargins b{display:block;font-variant-numeric:tabular-nums;color:var(--ink)}
+#arm_issue{color:#9a430e}
+#arm_issue:empty{display:none}
+#armGenerate{min-height:44px;justify-content:space-between;font-size:14px}
+@media(min-width:861px) and (min-height:740px){.armDesign .vLeft{position:sticky;top:12px}}
+@media(max-width:860px){.armScope{order:3;margin-top:0}.armDesign .vTop{flex-wrap:wrap}}
+@media(max-width:490px){
+  .armDesign .vConfig{padding:13px}
+  .armBench{grid-template-columns:minmax(88px,1fr) minmax(0,2fr)}
+  .armDesign .vTop>.line{margin-left:auto}
+  .armViewInfo{padding:8px 12px;gap:6px}
+  .armDesign .vTop .line{gap:4px}
+  .armDesign .vTop b{font-size:13px}
+  .armDesign .vTop .line button{padding:0 4px}
+  .armDesign .vConfig .armFields{gap:6px}
+  .armDesign .vConfig input[type=number]{padding-inline:5px}
+}

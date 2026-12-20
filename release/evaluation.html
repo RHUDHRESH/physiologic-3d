@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#F6F7F2">
+  <meta name="description" content="Edit a robot floor plan, simulate motion and generate independently checked spatial reasoning tasks on this device.">
+  <title>Evaluation · PhysioLogic-3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23087563' d='M16 1 30 9 16 17 2 9Z'/%3E%3Cpath fill='%23102934' d='M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body class="review">
+  <a class="skip" href="#top">Skip to workspace</a>
+  <header class="mast">
+    <a class="brand" href="./index.html#studio">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/>
+        <path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/>
+        <path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/>
+      </svg>PhysioLogic-3D
+    </a>
+    <nav aria-label="Workspace">
+      <a href="./Factory.html">Order desk</a>
+      <a href="./index.html#studio">Studio</a>
+      <a href="./index.html#factory">Factory</a>
+      <a href="./index.html#datasets">Datasets</a>
+      <a href="./evaluation.html" aria-current="page">Evaluation</a>
+      <a href="./evidence.html">Evidence</a>
+      <a href="./Lab.html">Tabletop</a>
+      <a href="./Production.html">Production</a>
+    </nav>
+    <span class="local">Local session</span>
+  </header>
+<main id="top"><div class="spread"><div><div class="kicker">Offline evaluation / model diagnostics</div><h1>Where does the model fail?</h1></div><div class="actions"><a href="./perception.html">Request a camera</a><a href="./evidence.html">Archived benchmarks</a></div></div>
+<div class="columns"><section class="pane"><div id="source" class="kicker">Loading the latest order</div>
+<div class="actions"><button id="local">Current order</button><button id="lot">Load Visual-Orders.zip sample</button></div>
+<div class="spread"><h2>Inspect a task</h2><div class="actions"><button id="prev" aria-label="Previous task">←</button><span id="position"></span><button id="next" aria-label="Next task">→</button></div></div><div class="plan" id="plan"></div><p class="question" id="question"></p>
+<form id="solve" class="actions"><input id="predict" required placeholder="Your answer" aria-label="Your answer" maxlength="80"><button class="go">Check answer</button><button type="button" id="skip">Show answer</button></form><output id="verdict" aria-live="polite"></output></section>
+<section><div class="kicker">Failure discovery</div><h2 id="scoretitle">Majority-answer baseline</h2><p id="method"></p><div id="scores"></div><p id="weak" class="callout"></p><div class="actions"><button id="first">Inspect a failure</button><button class="go" id="refine">Generate targeted set</button></div><output id="targetresult" aria-live="polite"></output><div class="actions" id="more" hidden><button id="blind">Download new evaluation</button><button id="answer">Download private audit</button><button id="switch">Score targeted order</button></div>
+<div class="rule"><h2>Score a model file</h2><p>Import JSONL records with <code>id</code> and <code>prediction</code>. Missing predictions count as errors. Compare against the strongest constant answer per family on this order.</p><div class="actions"><button id="load">Import predictions</button><input type="file" accept=".jsonl,.txt" hidden id="input"><button id="template">Download template</button><button id="reset">Use baseline</button><button id="report">Download private scores</button></div><output id="info" aria-live="polite"></output></div></section></div></main><script type="module" src="./evaluation.mjs"></script></body></html>

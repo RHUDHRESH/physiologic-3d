@@ -1,0 +1,2087 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom tasks · PhysioLogic-3D</title><style>*{box-sizing:border-box}
+:root{--ink:#102934;--muted:#536970;--green:#087563;--line:#d6dfdc;--paper:#f5f7f4;--mono:"Cascadia Mono",Consolas,monospace;font:14px/1.5 Inter,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p{margin:0}
+a{font-weight:600;color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;line-height:1.35;color:inherit;background:#fff;border:1px solid #cad6d3;border-radius:6px;min-width:0;padding:9px 11px}
+select,input,textarea{width:100%;display:block;font-size:14px}
+input[type=number],#seed,#position,#batchStatus,#estimate,#formatLabel,#answer,#delta{font-family:var(--mono)}
+button{cursor:pointer;font-weight:600}
+button:hover:not(:disabled){background:#edf6f1;color:#006553;border-color:#89b8ae}
+button:disabled{cursor:default;opacity:.48}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover:not(:disabled){background:#00574a;color:white}
+button.plain{border:none;padding:4px 0;font-size:12px;background:none;color:var(--green)}
+:focus-visible{outline:3px solid #df8d50;outline-offset:2px}
+[hidden]{display:none!important}
+header,nav,.brand,.local,.row,.tabs,.actions,.switch,.presets,.legend,.extras{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between}
+header{height:66px;background:white;border-bottom:1px solid var(--line);padding:0 2%;gap:3vw}
+.brand{font-size:19px;line-height:1;font-weight:700;letter-spacing:-.7px;gap:9px;color:var(--ink)}
+.brand span{color:var(--green);margin-left:-6px}
+nav{min-width:0;gap:clamp(16px,2vw,34px);overflow:auto;scrollbar-width:thin}
+nav a{font-size:14px;font-weight:550;display:flex;align-items:center;white-space:nowrap;color:#425961;height:66px;border-bottom:3px solid transparent;padding-top:3px}
+nav .here,nav a:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+.local{margin-left:auto;color:var(--muted);font-size:12px;gap:8px;white-space:nowrap}
+.local i{width:7px;height:7px;background:#119d82;border-radius:50%}
+main{display:grid;grid-template-columns:clamp(300px,23.7vw,370px) minmax(0,1fr);max-width:1900px;margin:auto}
+aside{background:white;border-right:1px solid var(--line);padding:23px clamp(17px,1.55vw,28px) 0}
+h1{font-size:20px;font-weight:650;letter-spacing:-.6px}
+.section-title{margin-bottom:16px}
+.presets,.switch{background:#ebf0ee;border-radius:8px;padding:4px;gap:3px}
+.preset-picker{display:grid;gap:6px;color:#435665;font-size:13px;font-weight:550}
+.presets button,.switch button{border:none;flex:1;padding:7px 4px;background:none;font-size:12px;white-space:nowrap;color:#476065}
+.presets .selected,.switch .selected{background:white;box-shadow:0 1px 3px #12322c26;color:#086958}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+details{border-top:1px solid #e0e6e3}
+summary{display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:650;justify-content:space-between;padding:12px 0;list-style:none}
+summary:after{content:'+';font:17px var(--mono);color:var(--muted)}
+details[open] summary:after{content:'−'}
+.group,label{display:grid;gap:6px;min-width:0}
+label{flex:1;font-size:12px;font-weight:550;color:var(--muted)}
+label input,label textarea,label select{color:var(--ink);font-weight:450}
+.group{gap:12px;padding-bottom:15px}
+.group .row:not(.equal) label:first-child{flex:1.52}
+textarea{resize:vertical;min-height:96px}
+small,.group a{color:var(--muted);font-size:12px;line-height:1.45}
+.group a{color:var(--green)}
+.deliveryformat{padding:12px 0 16px;border-top:1px solid var(--line)}
+.bar{background:white;position:sticky;bottom:0;border-top:1px solid var(--line);padding:13px 0 9px;box-shadow:0 -5px 8px #fff}
+#estimate{font-weight:600;font-size:13px}
+#start,#stop{width:100%;padding:12px;margin:10px 0 4px}
+article{padding:clamp(20px,1.9vw,34px) clamp(18px,2.3vw,42px);min-width:0}
+.eyebrow{color:var(--green);font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.09em}
+h2{font-size:clamp(24px,2.1vw,36px);letter-spacing:-.045em;font-weight:630;line-height:1.23;margin-top:6px}
+#badge{font-weight:600;font-size:13px;color:var(--muted);background:#e5ebe8;border-radius:6px;padding:6px 11px;white-space:nowrap}
+#badge.ok{color:#006451;background:#d7f4e7}
+#badge.hold{color:#913d10;background:#ffe5d1}
+#versions{width:auto;max-width:190px;font-size:13px}
+#notice{margin-top:12px;padding:11px 15px;background:#fff2e4;color:#864119;border-left:3px solid #d36e30}
+.strip,#panel,#stats,.more{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.strip{margin-top:18px}
+#phases{display:grid;grid-template-columns:repeat(4,1fr);padding:0 18px;gap:16px}
+#phases button{position:relative;padding:14px 0;display:flex;align-items:center;gap:9px;font-size:14px;color:#597076;text-align:left;border:none}
+#phases button:not(:last-child)::after{content:'';height:1px;background:#d2deda;flex:1;margin-left:6px}
+#phases i{display:grid;place-items:center;font:12px var(--mono);border-radius:50%;height:26px;width:26px;border:1px solid #c4d3d0}
+#phases button.active{color:#006450}
+#phases .active i,#phases .done i{background:#087563;border-color:#087563;color:white}
+.meter{height:3px;background:#ecf0ef}
+.meter div{background:#18a388;height:100%;width:0;transition:width .16s}
+.stripnote{background:#fcfdfb;padding:8px 18px;font-size:13px;color:#4d6369;min-height:39px}
+#jump{white-space:nowrap;font-size:12px;color:var(--green);padding:6px 10px}
+.tabs{gap:clamp(13px,1.9vw,34px);overflow-x:auto;white-space:nowrap;margin-top:8px;scroll-margin-top:12px}
+.tabs button{padding:15px 0 11px;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:14px;color:var(--muted);background:none}
+.tabs .selected{color:var(--green);border-color:var(--green)}
+.tabs small{margin-left:auto}
+#panel{border-top-left-radius:0}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>*{min-width:0}
+.legend{gap:14px;flex-wrap:wrap;font-size:12px;color:#485f66}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:#e17c34}
+.legend span:nth-child(2):before{background:#0c967d}
+.legend span:nth-child(3):before{background:#344f5b}
+.content,.foot{padding:clamp(16px,1.65vw,30px);overflow-wrap:anywhere}
+h3{font-size:19px;letter-spacing:-.4px;font-weight:625;line-height:1.4;margin:7px 0 12px}
+#answer{font-size:13px;margin-top:10px;background:#e7f6ee;padding:11px;color:var(--green)}
+.downloads{margin-top:10px;flex-wrap:wrap}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;padding:17px 0}
+#stats>div{padding:0 clamp(12px,1.55vw,25px);border-right:1px solid var(--line)}
+#stats>div:last-child{border:0}
+#stats small{display:block}
+#stats b{display:block;font:500 clamp(18px,1.65vw,27px)/1.25 var(--mono);margin:5px 0;color:var(--ink);letter-spacing:-.04em}
+.check,.event{display:grid;padding:9px 0;border-top:1px solid #e1e7e4;gap:3px}
+.pass,#caught,#delta{color:var(--green)}
+.fail{color:#a14a1e}
+#hist .row{margin:15px 0 7px}
+#hist b{font:13px var(--mono)}
+#hist .meter{height:8px;border-radius:6px}
+#hist .meter div.fail{background:#c9642b}
+.foot{border-top:1px solid var(--line);padding-top:10px}
+.actions{flex-wrap:wrap}
+#files{gap:16px}
+#files>div{padding:17px;border:1px solid var(--line);border-radius:6px}
+#delta{margin-top:14px}
+.more{margin-top:15px;padding:0 20px}
+.extras{flex-wrap:wrap;align-items:stretch;padding:0 0 17px}
+.extras a{flex:1;font-weight:600;font-size:14px;min-width:120px}
+.extras span{display:block;font-size:12px;color:var(--muted);font-weight:400}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#toggle,#quickRun{display:none}
+.directory{position:relative;border:0}.directory>summary{padding:8px 12px;gap:14px;border:1px solid #c6d6d1;color:#087563;border-radius:6px}.catalog{position:absolute;z-index:20;top:calc(100% + 10px);right:0;width:min(740px,94vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px;background:white;box-shadow:0 14px 40px #10293421;border:1px solid #ccd8d6;border-radius:9px;white-space:normal;max-height:76vh;overflow:auto}.catalog strong{color:#536970;font-size:12px}.catalog a{display:block;padding:9px 0;font-size:14px;color:#102934}.catalog a:hover{color:#087563}.directory:not([open]) .catalog{display:none}#parsed{font-size:13px;color:#087563;overflow-wrap:anywhere}#parsed p{margin:5px 0;color:#99431b}#briefPanel summary{color:#087563}#briefPanel textarea{resize:vertical}
+@media(max-width:720px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:14px}.catalog a{font-size:13px;padding:10px 0}.directory .catalog{position:fixed;right:3vw;top:66px}.directory>summary{font-size:13px;gap:8px}}
+.icon{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+button:has(.icon),summary:has(.icon){display:inline-flex;align-items:center;justify-content:center;gap:8px}
+summary:has(.icon){display:flex;justify-content:flex-start}
+summary:has(.icon)::after{margin-left:auto}
+.directory>summary::after{display:none}
+.skip{position:fixed;top:8px;left:8px;z-index:100;background:white;padding:12px;transform:translateY(-150%)}
+.skip:focus{transform:none}
+:root{--ink:#122b39;--line:#d9e2e1;--green:#047565;--muted:#526772;--paper:#f4f7f6}
+header{padding:0 25px;height:64px;gap:clamp(25px,4vw,76px)}
+.brand{font-size:20px}
+nav a{height:64px;font-weight:580}
+.local{display:flex}
+button,summary,nav a{transition:background-color .14s,color .14s,border-color .14s,transform .14s}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{box-shadow:0 2px 4px #14473a1c}
+button.primary:hover:not(:disabled){transform:translateY(-1px)}
+.desk main{grid-template-columns:clamp(300px,24vw,356px) minmax(0,1fr)}
+.desk aside{padding:22px clamp(18px,1.65vw,30px) 0;display:flex;flex-direction:column}
+#order{flex:1;display:flex;flex-direction:column}
+.section-title{margin-bottom:16px}
+#reset .icon{width:14px}
+#reset{color:#516773}
+.setup-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:2px 0 5px}
+.setup-tabs button{flex-direction:column;gap:6px;padding:10px 0;color:#415967;font-size:13px;border-radius:8px;border-color:var(--line)}
+.setup-tabs .icon{width:20px;height:20px}
+.setup-tabs [aria-selected=true]{background:#eaf7f2;color:#036d5d;box-shadow:inset 0 0 0 .35px var(--green);border-color:var(--green)}
+.presets button{font-size:13px;min-height:32px}
+.desk summary{font-size:13.5px;font-weight:600;min-height:45px;padding:10px 0}
+.desk summary:hover{color:var(--green)}
+.desk summary::after{font-size:18px}
+.desk .directory>summary{padding:8px 13px;min-height:37px;color:var(--ink);border-color:var(--line)}
+#fields .icon{width:16px;height:16px}
+#fields .setup{border-top:1px solid var(--line);padding:16px 0 19px;gap:15px}
+#fields .setup:first-child{border:0}
+#fields .row:not(.equal) label:first-child{flex:1.55}
+#fields label{font-size:13px;color:#435665;gap:6px}
+#fields input,#fields select,#fields textarea,#versions{border:1px solid #cdd9da;border-radius:7px;box-shadow:0 1px 2px #0e343405;min-height:39px;font-weight:450;padding:9px 10px;background-color:white}
+#fields select,#versions{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23405761' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;cursor:pointer;padding-right:27px;text-overflow:ellipsis}
+#fields :is(input,select,textarea):hover{border-color:#86a4a2}
+#fields :is(input,select,textarea):focus{border-color:var(--green);outline:3px solid #0875631a}
+#fields .deliveryformat{border:0;padding:0}
+#limits{margin-bottom:14px}
+.bar{margin-top:auto;padding:14px 0 12px;z-index:2}
+#start{min-height:46px;letter-spacing:.01em;margin-bottom:6px}
+#estimate{font:600 14px "Segoe UI",sans-serif}
+.bar .plain{font-size:13px}
+.desk article{padding:24px clamp(20px,2.25vw,40px);min-width:0}
+.desk .heading{margin-bottom:21px;gap:12px;flex-wrap:wrap}
+.desk h2{font-size:clamp(22px,2vw,30px);font-weight:650;letter-spacing:-.038em;margin:0}
+.titleLine{justify-content:flex-start;flex-wrap:wrap;gap:14px}
+.eyebrow{font:600 11.5px/1.45 "Segoe UI",sans-serif;letter-spacing:.105em;color:var(--green)}
+#category{margin-bottom:5px}
+#badge{font-size:12px;border-radius:5px;padding:4px 9px}
+#editGrid{font-size:13px;white-space:nowrap;padding:10px 14px}
+#notice{margin:0 0 12px}
+.desk:not(.results) :is(.tabs,#stats),.desk:not(.busy) .strip,.desk.results .strip{display:none}
+.desk.busy:not(.results) #stats{display:grid}
+.strip{margin:0 0 12px}
+.desk .tabs{margin:0 0 14px;gap:24px;border-bottom:1px solid #d7e2e0}
+.desk .tabs button{padding:8px 0 12px}
+#panel{border-radius:13px;overflow:visible;box-shadow:0 2px 4px #153d4a06;background:#fff}
+#sample{display:flex;flex-direction:column}
+.scene{position:relative;isolation:isolate;display:flex;flex-direction:column;background-color:#f9fbfb;background-image:radial-gradient(#cbdadba8 .86px,transparent .95px);background-position:9px 9px;background-size:19px 19px;border-radius:13px 13px 0 0;border-bottom:1px solid var(--line);border-right:0;min-height:365px;height:clamp(405px,calc(100dvh - 356px),790px);padding:18px 21px}
+.controls,.toolbar{position:relative;z-index:1;gap:9px}
+.scene button{font-size:13px;min-height:36px;line-height:1.2;padding:9px 13px;border-color:#d3dede;box-shadow:0 1px 3px #10333f08}
+.switch{background:#e8eeed;padding:4px;gap:3px}
+.switch button{flex:0 0 auto;background:none;border:none;box-shadow:none;padding:8px 14px;white-space:nowrap;font-size:13px;min-height:32px}
+.switch .selected{background:white;box-shadow:0 1px 4px #1f404126;color:#056b5a}
+.tools{gap:7px}
+.tools button[aria-pressed=true]{background:#e4f5ef;border-color:#b8dbd3;color:#006c5a}
+#rotate,#enlarge{padding:9px}
+#rotate path{transform:scaleX(-1);transform-origin:center}
+#machine,#plan{position:absolute;inset:32px 5% 29px;min-height:0;margin:0}
+#plan{inset:66px 3% 47px}
+#machine svg,#plan svg{height:100%;width:100%;display:block}
+.toolbar{margin-top:auto;flex-wrap:wrap;pointer-events:none}
+.legend{gap:17px}
+.legend span{font-size:12px;font-weight:550;color:#3c5560}
+#dimensions{font:12px var(--mono)}
+.flat .legend{visibility:hidden}
+.problem{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:clamp(17px,3vw,60px);padding:22px 26px}
+.question{flex:1}
+.problem h3{margin:7px 0 5px;font-size:clamp(17px,1.38vw,22px);font-weight:620;line-height:1.35;letter-spacing:-.025em}
+#instruction{font-size:14px;color:#536774;line-height:1.55;margin:0;max-width:80ch}
+#assetinfo:not(:empty){display:block;margin-top:7px}
+.reviewButtons{display:grid;width:151px;gap:4px;align-content:center}
+#reveal{background:#edfaf5;color:#006756;border:1px solid #b8dcd2;padding:10px 13px;font-size:14px}
+#reveal:hover{background:#dcf4ec}
+.downloads{position:relative;border:none;margin:0}
+.desk .downloads summary{justify-content:center;font-size:13px;font-weight:550;color:#49616a;min-height:36px}
+.downloads summary:after{display:none}
+.downloads>div{position:absolute;z-index:4;right:0;bottom:100%;border:1px solid var(--line);background:white;padding:5px;border-radius:8px;box-shadow:0 8px 22px #0e273220;width:max-content;min-width:163px}
+.downloads button{display:block;border:0;width:100%;text-align:left;font-size:13px}
+#answer{border-radius:6px}
+.step{gap:8px}
+.step button{padding:4px 9px}
+.desk.results .scene{height:clamp(328px,45dvh,560px)}
+#quality,#delivery,#logs,#scoring{padding:4px}
+#quality .split>div+div{border-left:1px solid var(--line)}
+#checks .check{gap:2px}
+#files>div{display:flex;flex-direction:column}
+#files button{align-self:start;margin-top:auto}
+#files div:first-child{background:#f4fbf8}
+#stats{border-radius:12px}
+.desk.expanded{overflow:hidden}
+.expanded .scene{position:fixed;inset:0;z-index:30;height:100dvh!important;border:0;border-radius:0}
+.expanded #machine,.expanded #plan{inset:68px 3% 52px}
+dialog{width:min(680px,96vw);max-height:95dvh;max-width:96vw;padding:24px;border-radius:14px;border:1px solid var(--line);color:var(--ink);box-shadow:0 14px 60px #092e4226}
+dialog::backdrop{background:#0c233979}
+#cancelEdit{padding:9px;border:0}
+.editTools{margin-top:12px;flex-wrap:wrap}
+#editMessage{font-size:14px;color:var(--muted);margin:12px 0}
+.gridScroll{max-height:52dvh;overflow:auto}
+#editBoard{display:grid;margin:auto;background:#d0dede;padding:1px;gap:1px}
+#editBoard button{padding:0;aspect-ratio:1;border:0;border-radius:0;font-size:clamp(11px,2.6vw,15px)}
+#editBoard .wall{background:#395363}
+#editBoard .start{background:#d86923;color:white}
+#editBoard .goal{background:#087563;color:white}
+#editBoard button:hover,#editBoard button:focus-visible{outline:2px solid #f7af60;outline-offset:-2px;z-index:1}
+.editActions{margin-top:18px}
+@media(min-width:901px){
+ .desk aside{height:calc(100dvh - 64px);position:sticky;top:0;overflow:auto;scrollbar-width:thin}
+}
+@media(min-width:901px) and (max-height:850px){
+ .desk aside,.desk article{padding-top:15px}
+ .section-title,.desk .heading{margin-bottom:11px}
+ .setup-tabs button{min-height:52px;padding:6px;gap:3px}
+ #fields .setup{gap:10px;padding:10px 0 14px}
+ #fields label{gap:4px}
+ .desk summary{min-height:40px;padding:7px 0}
+ .bar{padding:9px 0}
+ #start{min-height:42px;margin:6px 0 4px}
+ .scene{height:clamp(330px,calc(100dvh - 305px),545px);padding:13px 17px}
+ .problem{padding:17px 20px}
+ .desk .problem h3{font-size:18px}
+ #limits{margin-bottom:5px}
+}
+@media(max-width:1100px){
+ header{gap:22px;padding-inline:17px}
+ .desk article{padding-inline:18px}
+ .desk .heading{gap:8px}
+ .titleLine{gap:8px}
+ .problem{padding:18px;gap:16px}
+ .scene{height:clamp(345px,calc(100dvh - 400px),540px)}
+ .catalog{width:min(740px,94vw)}
+ .switch button,.scene button{padding-inline:9px}
+ #batchStatus{display:none}
+}
+@media(max-width:960px){
+ nav a:last-child:not(.here){display:none}
+ nav{gap:13px}
+ .scene #machine{inset:55px 1.5% 43px}
+}
+@media(max-width:900px){
+ header{height:60px;flex-wrap:nowrap;gap:8px}
+ nav{display:none}
+ .desk main{display:flex;flex-direction:column}
+ .desk aside{padding:10px 3%;border:0;border-bottom:1px solid var(--line)}
+ #toggle,#quickRun{display:inline-flex;align-items:center;justify-content:center;min-height:43px}
+ #quickRun{flex:1}
+ .desk .section-title{margin:0;gap:10px}
+ aside:not(.editing) :is(#order,#reset,h1),aside.editing #quickRun{display:none}
+ .presets button{min-height:44px}
+ aside.editing .section-title{margin-bottom:14px}
+ aside.editing #reset{margin-left:auto}
+ .desk article{padding:19px 3%}
+ .desk .heading{margin-bottom:15px}
+ .bar{position:static}
+ .scene{height:clamp(360px,55vw,520px)}
+ .problem h3{font-size:18px}
+ .desk #stats{grid-template-columns:1fr 1fr;gap:12px}
+ .desk #quality .split,.desk #files{grid-template-columns:1fr}
+ #quality .split>div+div{border-left:none}
+ .desk .tabs button{min-height:44px}
+}
+@media(max-width:650px){
+ .desk .brand{font-size:18px}
+ .scene{padding:10px;height:clamp(285px,77vw,445px);min-height:0}
+ .scene #machine{inset:50px 0 36px}
+ #plan{inset:54px 0 30px}
+ .scene .icon{width:15px;height:15px}
+ .scene .switch .icon{display:none}
+ .tools,.controls{gap:5px}
+ .scene .switch{padding:2px;gap:0}
+ .scene button,.scene .switch button,.tools button,#rotate,#enlarge{font-size:12px;min-height:40px;padding:6px 8px}
+ .scene #routeView .icon{display:none}
+ #dimensions{font-size:11px}
+ .legend{gap:9px}
+ .legend span{font-size:11px;gap:4px}
+ .legend span:before{width:8px;height:8px}
+ .problem{flex-direction:column;align-items:stretch;gap:13px;padding:16px}
+ .reviewButtons{width:auto;display:flex;align-items:center;justify-content:space-between}
+ .reviewButtons>*{flex:1}
+ .desk h2{font-size:20px}
+ .desk .heading{align-items:center}
+ .titleLine{flex-wrap:nowrap}
+ .desk:not(.results) #badge{display:none}
+ #editGrid{padding:8px 9px;font-size:12px;min-height:40px}
+ .desk .heading>.review{gap:8px}
+ .desk .tabs{gap:15px}
+ .eyebrow{font-size:10px}
+ dialog{padding:14px}
+ .editTools,.editActions{gap:7px}
+ .editTools button,.editTools .switch button{padding:9px 6px;font-size:12px}
+ .step button{min-height:36px}
+}
+@media(max-width:410px){
+ .desk header{padding-inline:12px}
+ .desk .directory>summary{padding:7px 10px;font-size:13px}
+ .scene .switch button,.tools button,#rotate,#enlarge{padding-inline:6px}
+ .desk .titleLine h2{font-size:18px}
+ .scene .controls{gap:2px}
+ .scene .tools{gap:4px}
+ .scene #routeView{max-width:64px;white-space:nowrap;line-height:1.1}
+ .toolbar{gap:4px}
+ .legend{gap:7px}
+ .desk .heading .icon{display:none}
+ #dimensions{font-size:10px}
+}
+@media(max-width:365px){.toolbar .legend{display:none}.scene .switch button{font-size:11px}.desk .titleLine h2{font-size:16px}.desk #editGrid{font-size:11px;padding-inline:6px}}
+#fields #settingsPanel .row label:first-child{flex:1.37}
+#settingsPanel .row label:nth-child(2){white-space:nowrap}
+#panel p:not(#instruction):not(:empty){line-height:1.58;color:#435b67;margin:10px 0 17px}
+#panel p:empty{display:none}
+#panel #caught:not(:empty),#panel #fileStatus:not(:empty){color:var(--green);background:#f0f7f4;padding:10px 12px;border-radius:6px}
+#hist:not(:empty){margin:20px 0}
+#delta:not(:empty){border-radius:7px;background:#eef8f4;padding:12px;font-size:13px}
+#notice{border-radius:6px}
+#contract{font-family:var(--mono);font-size:13px}
+#files strong{font-size:16px}
+#files>div{padding:20px;border-radius:9px}
+#files>div:first-child{border-color:#c8e1d7}
+#quality .foot{padding-top:13px}
+#quality .actions{margin-top:12px}
+#quality .content h3,#delivery .content h3{margin-top:0}
+#replaceWorld{font-size:13px}
+#quickStop{display:none}
+@media(max-width:900px){
+ #quickStop{display:block;white-space:nowrap}
+ .step button,.desk .bar button,.desk .directory>summary,.catalog a,#fields :is(input,select),.scene .switch button,.desk .tools button,#editGrid,.desk #toggle,.desk #quickRun,.desk summary{min-height:44px}
+ .desk .heading{gap:7px}
+ .desk .tabs{flex-wrap:wrap;gap:4px 16px}
+ #quality .actions button{flex:1}
+ .desk #stats>div{padding-inline:12px}
+}
+@media(max-width:480px){
+ .desk .tabs{justify-content:space-between;gap:5px}
+ .desk .tabs button{font-size:12px}
+ #versions{max-width:143px}
+ .desk .heading:has(#versions:not([hidden])) .review{justify-content:space-between;width:100%}
+ #panel .content:not(.problem),#quality .foot{padding:14px}
+}
+@media(prefers-reduced-motion:no-preference){#machine svg{animation:appear .24s ease-out}@keyframes appear{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+
+main{grid-template-columns:clamp(350px,28vw,420px) minmax(0,1fr)}aside{padding-bottom:24px}#clauses>div{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) 64px 76px 22px;gap:5px}#clauses select,#clauses input{padding:8px 4px;font-size:13px}
+#clauses button{background:none;padding:0;border:0;font-size:19px}#clauses .boolean{grid-column:2/4}#error{color:#9d4014}
+#viewer{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);border:1px solid var(--line);border-radius:10px;background:white;margin:18px 0;overflow:hidden}
+#grid{display:grid;place-items:center;background:#e8efed;padding:14px}#grid svg{width:100%;height:clamp(260px,41vh,510px)}
+#findings{padding:22px}#values>div{margin:15px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}#values b{font:600 14px var(--mono)}
+#verdict{font-size:35px;text-transform:capitalize}#mix{display:flex;background:#d36e30;border-radius:4px;height:9px;margin:8px 0}#mix i{background:#087563}#mixLabel,#pos,#counts{font:13px/1.5 var(--mono)}#prompt{max-width:94ch;margin:8px 0 20px}h3{margin-top:10px;font-size:16px}#caption{font-size:12px;color:var(--muted);margin-bottom:6px}#name{margin-bottom:14px}#spec{margin-top:12px}article{min-width:0}aside{min-width:0}
+@media(max-width:1100px){#viewer{grid-template-columns:1fr}#values{display:flex;flex-wrap:wrap;gap:16px}#values>div{flex:1;min-width:125px}#grid svg{height:285px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#clauses>div{grid-template-columns:minmax(0,1fr) 56px 64px 17px}#clauses select{font-size:12px}.row{flex-wrap:wrap}}
+</style></head><body><header><a class="brand" href="Factory.html"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#0b8572" d="M16 1 30 9 16 17 2 9Z"/><path fill="#102934" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#f18b45" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic<span>3D</span></a>
+<nav aria-label="Workspaces"><a href="Factory.html">Factory</a><a href="Studio.html">World editor</a><a href="Dynamics.html">3D physics</a><a href="Data.html">Data lab</a><a href="Atlas.html">Benchmarks</a><a href="Rules.html" class="here">Custom tasks</a></nav>
+<div class="local"><details class="directory"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All tools</summary><div class="catalog">
+<section><strong>Build</strong><a href="Studio.html">World editor</a><a href="Rules.html">Custom tasks</a><a href="Lab.html">Tabletop views</a><a href="Dynamics.html">3D experiments</a><a href="Motion.html">Cart simulation</a></section>
+<section><strong>Produce</strong><a href="Factory.html">Order desk</a><a href="Production.html">Bulk runs</a><a href="Compute.html">Compute &amp; audit</a><a href="Data.html">Data lab</a><a href="Annotate.html">Image annotations</a></section>
+<section><strong>Evaluate</strong><a href="Trials.html">Controller trials</a><a href="Scale100.html">Motion benchmarks</a><a href="CollisionRisk.html">Collision risk</a><a href="Failure.html">Failure replay</a><a href="Push.html">Force sweep</a><a href="Learn.html">Active learning</a><a href="Studio.html?view=perception">Camera requests</a></section>
+<section><strong>Present</strong><a href="Atlas.html">Benchmark atlas</a><a href="Atlas.pdf">PDF charts</a><a href="Atlas.pptx">PowerPoint</a><a href="Stage.html">Stage demo</a><a href="Drill.html">Jury rehearsal</a></section></div></details></div></header><main>
+<aside class="editing"><div class="row"><h1>Custom task</h1><a href="Studio.html">Edit a world ↗</a></div>
+<form id="spec" class="group"><label>Base layout<select id="layout"><option value="warehouse">Warehouse</option><option value="assembly">Assembly</option><option value="inspection">Inspection</option><option value="sorting">Sorting</option><option value="blank">Open floor</option><option value="custom" disabled>Imported grid</option></select></label>
+<details><summary>Import from World editor</summary><label>Saved grid · JSON<input type="file" accept=".json" id="source"></label><small id="fileStatus" role="status"></small></details>
+<div><div class="row"><h3>Decision conditions</h3><button type="button" class="plain" id="add">+ Add condition</button></div><div id="clauses"></div></div>
+<label>Number of conditions required<select id="minimum"></select></label>
+<label>Vary across the order<select id="variation"><option value="all">Obstacles, anchors, scale and dimensions</option><option value="walls">Obstacle cells only</option></select></label>
+<div class="row equal"><label>Layouts<input id="qty" type="number" required min="1" max="1000" value="100"></label><label>Seed<input id="key" required value="42" maxlength="128"></label></div>
+<button id="run" class="primary">Generate &amp; verify</button><p id="error" role="alert"></p><small>Layout 1 uses your original world. All other layouts are seeded variations. Distance checks fail when no path exists.</small></form></aside>
+<article><div id="caption">CUSTOM DECISION &nbsp; / &nbsp; GRID GEOMETRY</div><div class="row"><h2 id="name">Inspect the reference answer</h2><div class="actions"><button id="prev" aria-label="Previous example">←</button><span id="pos"></span><button id="next" aria-label="Next example">→</button></div></div>
+<p id="counts" role="status"></p>
+<div id="viewer"><div id="grid"></div><div id="findings"><div class="row"><b>Verified answer</b><strong id="verdict"></strong></div><div id="values"></div><div id="mixLabel"></div><div id="mix"><i></i></div><small id="warn"></small></div></div>
+<div class="row"><h3>Question sent to the evaluator</h3><button id="view">Show 3D preview</button></div><p id="prompt"></p>
+<div class="actions" id="exports"><button class="primary" id="public">Evaluation ZIP</button><button id="private">Private audit ZIP</button><button id="annotation">Private annotation JSONL</button><a href="Data.html">Data lab ↗</a></div>
+<p style="margin-top:10px"><small>Only the evaluation ZIP goes to the model. It includes the dimensioned plan and question. Keep the other files private. Open the annotation file in Data lab to review the labels.</small></p></article>
+</main><script>(()=>{"use strict";const modules={};
+modules['engine']=(()=>{
+// All public data is JSON-compatible. No clock, network or global random state.
+const families = Object.freeze({
+  route: 'Reachability', distance: 'Shortest distance', sizing: 'Robot clearance',
+  visibility: 'Line of sight', capacity: 'Pallet capacity', groups: 'Obstacle groups',
+  placement: 'Pallet fit'
+})
+const names = Object.keys(families)
+
+function preset(name = 'warehouse') {
+  const barrier = (x, n, ...gap) => Array.from({length: n}, (_, y) => [x, y])
+    .filter(([, y]) => !gap.includes(y))
+  const world = {width: 14, height: 10, cell: 0.5, robot: 1,
+    start: [1, 4], goal: [12, 4], pallet: [2, 2], walls: []}
+  switch (name) {
+    case 'blank': return world
+    case 'warehouse': return {...world, walls: [
+      ...barrier(7, 10, 4), [2, 1], [3, 1], [4, 1], [2, 7], [3, 7], [4, 7],
+      [10, 1], [10, 2], [10, 6], [10, 7], [10, 8]
+    ]}
+    case 'assembly': return {...world, width: 12, start: [1, 1], goal: [10, 8],
+      walls: [...barrier(4, 10, 8), ...barrier(8, 10, 1)]}
+    case 'inspection': return {...world, robot: 2, cell: 0.25, start: [1, 1], goal: [11, 6],
+      pallet: [3, 2], walls: [...barrier(6, 10, 4, 5), [3, 6], [3, 7], [9, 3], [9, 4]]}
+    case 'sorting': return {...world, width: 16, height: 12, start: [1, 9], goal: [12, 1],
+      pallet: [3, 2], walls: [3, 7, 11].flatMap(x => [2, 5, 8].flatMap(y => [[x, y], [x + 1, y]]))}
+    default: throw new RangeError('Unknown preset')
+  }
+}
+
+const integer = (x, min, max) => Number.isInteger(x) && x >= min && x <= max
+const pair = p => Array.isArray(p) && p.length === 2
+const inside = ([x, y], [a, b], w, h) => x >= a && y >= b && x < a + w && y < b + h
+const reserved = (w, p) => [w.start, w.goal].some(a => inside(p, a, w.robot, w.robot))
+
+function validate(w) {
+  if (!w || typeof w !== 'object') return ['Expected a grid description.']
+  const errors = []
+  const {width, height, cell, robot, start, goal, pallet, walls} = w
+  if (!integer(width, 2, 40) || !integer(height, 2, 40))
+    errors.push('Grid dimensions must be integers from 2 to 40.')
+  if (!(Number.isFinite(cell) && cell >= 0.001 && cell <= 100 && +cell.toFixed(3) === cell))
+    errors.push('Cell size must be 0.001 to 100 meters with up to three decimal places.')
+  if (!pair(pallet) || !integer(pallet[0], 1, 40) || !integer(pallet[1], 1, 40))
+    errors.push('Pallet sides must be integers from 1 to 40.')
+  if (!Array.isArray(walls)) errors.push('Walls must be an array of [x,y] cells.')
+  if (errors.length) return errors
+  if (!integer(robot, 1, Math.min(width, height))) return ['Robot side must be a positive whole number of cells that fits the room.']
+  const fits = (p, s) => pair(p) && integer(p[0], 0, width - s) && integer(p[1], 0, height - s)
+  if (!fits(start, robot)) errors.push('Start footprint extends outside the grid or has invalid coordinates.')
+  if (!fits(goal, robot)) errors.push('Goal footprint extends outside the grid or has invalid coordinates.')
+  if (errors.length) return errors
+  if (Math.abs(start[0] - goal[0]) < robot && Math.abs(start[1] - goal[1]) < robot)
+    errors.push('Start and goal footprints overlap.')
+  const seen = new Set()
+  for (const p of walls) {
+    if (!fits(p, 1)) return errors.concat('Every obstacle must be an integer [x,y] cell inside the grid.')
+    if (reserved(w, p)) return errors.concat('Obstacle at ' + p + ' overlaps the start or goal.')
+    if (seen.has(String(p))) return errors.concat('Duplicate obstacle at ' + p + '.')
+    seen.add(String(p))
+  }
+  return errors
+}
+
+function check(w, family = 'route') {
+  const errors = validate(w)
+  if (errors.length) throw new RangeError(errors.join(' '))
+  if (!names.includes(family)) throw new RangeError('Unknown task family')
+}
+
+// Generator: summed-area table for constant-time rectangular occupancy tests.
+function clearance({width, height, walls}) {
+  const stride = width + 1
+  const sums = new Uint16Array(stride * (height + 1))
+  for (const [x, y] of walls) sums[(y + 1) * stride + x + 1] = 1
+  for (let i = stride + 1; i < sums.length; i++) {
+    if (i % stride) sums[i] += sums[i - stride] + sums[i - 1] - sums[i - stride - 1]
+  }
+  return (x, y, a, b) => {
+    if (x < 0 || y < 0 || x + a > width || y + b > height) return false
+    const top = y * stride + x, bottom = top + b * stride
+    return sums[bottom + a] - sums[bottom] === sums[top + a] - sums[top]
+  }
+}
+
+const directions = [[1,0], [0,1], [-1,0], [0,-1]]
+function bfs({width, height, start, goal}, clear, side) {
+  if (!clear(...start, side, side) || !clear(...goal, side, side)) return []
+  const id = ([x, y]) => y * width + x
+  const parent = new Int16Array(width * height).fill(-1)
+  const queue = [id(start)]
+  parent[queue[0]] = -2
+  const target = id(goal)
+  for (let i = 0; i < queue.length; i++) {
+    const k = queue[i]
+    if (k === target) {
+      const result = []
+      for (let j = k; j >= 0; j = parent[j]) result.push([j % width, Math.floor(j / width)])
+      return result.reverse()
+    }
+    for (const [dx, dy] of directions) {
+      const x = k % width + dx, y = Math.floor(k / width) + dy, next = y * width + x
+      if (parent[next] === -1 && clear(x, y, side, side)) {
+        parent[next] = k
+        queue.push(next)
+      }
+    }
+  }
+  return []
+}
+
+function path(w) {
+  check(w)
+  return bfs(w, clearance(w), w.robot)
+}
+
+function largest(w, clear) {
+  let low = 0, high = Math.min(w.width, w.height)
+  while (low < high) {
+    const side = Math.ceil((low + high) / 2)
+    if (bfs(w, clear, side).length) low = side
+    else high = side - 1
+  }
+  return low
+}
+
+function touchesRay({start, goal, robot}, cell) {
+  // Parametric clipping against both closed intervals. Tangencies block sight.
+  let enter = 0, leave = 1
+  for (let axis = 0; axis < 2; axis++) {
+    const v = goal[axis] - start[axis], d = cell[axis] - start[axis] - robot / 2
+    if (!v) {
+      if (d > 0 || d < -1) return false
+    } else {
+      const a = d / v, b = (d + 1) / v
+      enter = Math.max(enter, Math.min(a, b))
+      leave = Math.min(leave, Math.max(a, b))
+    }
+  }
+  return enter <= leave
+}
+
+function components({walls}) {
+  const remaining = new Set(walls.map(String))
+  let count = 0
+  for (const p of walls) {
+    if (!remaining.delete(String(p))) continue
+    count++
+    const stack = [p]
+    while (stack.length) {
+      const [x, y] = stack.pop()
+      for (const [dx, dy] of directions) {
+        const q = [x + dx, y + dy]
+        if (remaining.delete(String(q))) stack.push(q)
+      }
+    }
+  }
+  return count
+}
+
+function slots({width, height, pallet: [a, b]}, clear) {
+  let count = 0
+  for (let y = 0; y + b <= height; y += b)
+    for (let x = 0; x + a <= width; x += a) count += Number(clear(x, y, a, b))
+  return count
+}
+
+// Independent verifier: square-size DP over raw wall pixels. A* from goal to start
+// checks move count, while a descending union sweep checks the widest path.
+function verify(w) {
+  const {width: n, height: h, start, goal, robot, pallet: [a, b], walls} = w
+  const size = n * h
+  const side = new Int16Array(size)
+  for (const [x, y] of walls) side[y*n + x] = -1
+  for (let k = size - 1; k >= 0; k--) {
+    side[k] = side[k] === -1 ? 0 : (k % n === n-1 || k >= size-n) ? 1 :
+      1 + Math.min(side[k+1], side[k+n], side[k+n+1])
+  }
+  const from = goal[1]*n + goal[0], to = start[1]*n + start[0]
+  function moves() {
+    const cost = new Int16Array(size).fill(32767)
+    const buckets = []
+    function visit(k, g) {
+      if (side[k] >= robot && g < cost[k]) {
+        cost[k] = g
+        const f = g + Math.abs(k % n - start[0]) + Math.abs(Math.floor(k/n) - start[1])
+        ;(buckets[f] ??= []).push(k)
+      }
+    }
+    visit(from, 0)
+    for (let f = 0; f < buckets.length; f++) {
+      while (buckets[f]?.length) {
+        const k = buckets[f].pop()
+        if (k === to) return cost[k]
+        if (k % n) visit(k-1, cost[k]+1)
+        if (k % n < n-1) visit(k+1, cost[k]+1)
+        visit(k-n, cost[k]+1)
+        visit(k+n, cost[k]+1)
+      }
+    }
+    return -1
+  }
+  const parent = Int16Array.from(side, (_, i) => i)
+  function find(k) {
+    while (k !== parent[k]) k = parent[k] = parent[parent[k]]
+    return k
+  }
+  function join(x, y) { parent[find(x)] = find(y) }
+  const levels = Array.from({length: Math.min(n, h) + 1}, () => [])
+  side.forEach((r, k) => levels[r].push(k))
+  for (const k of levels[0]) {
+    if (k % n && side[k-1] === 0) join(k, k-1)
+    if (side[k-n] === 0) join(k, k-n)
+  }
+  const groups = new Set(levels[0].map(find)).size
+  let sizing = levels.length - 1
+  for (; sizing > 0; sizing--) {
+    for (const k of levels[sizing]) {
+      if (k % n && side[k-1] >= sizing) join(k, k-1)
+      if (k % n < n-1 && side[k+1] >= sizing) join(k, k+1)
+      if (side[k-n] >= sizing) join(k, k-n)
+      if (side[k+n] >= sizing) join(k, k+n)
+    }
+    if (find(from) === find(to)) break
+  }
+  const [gx, gy] = goal
+  const occupied = new Set()
+  let placement = gx+a <= n && gy+b <= h, visibility = true
+  for (const [x, y] of walls) {
+    const col = Math.floor(x/a), row = Math.floor(y/b)
+    if ((col+1)*a <= n && (row+1)*b <= h) occupied.add(row*n + col)
+    if (x >= gx && x-gx < a && y >= gy && y-gy < b) placement = false
+    // Separating axes of segment and unit square: x, y, and segment normal.
+    const dx = gx - start[0], dy = gy - start[1]
+    const u = 2*x + 1 - robot - start[0] - gx, v = 2*y + 1 - robot - start[1] - gy
+    if (Math.abs(u) <= Math.abs(dx)+1 && Math.abs(v) <= Math.abs(dy)+1 &&
+        Math.abs(u*dy-v*dx) <= Math.abs(dx)+Math.abs(dy)) visibility = false
+  }
+  const steps = moves()
+  return {route: steps >= 0, distance: steps, sizing, visibility,
+    capacity: Math.floor(n/a)*Math.floor(h/b) - occupied.size, groups, placement}
+}
+
+function prompts(w) {
+  const move = 'Move one cell up, down, left or right per step. Keep the whole square in bounds and off obstacle cells. Start and goal mark its top-left cell.'
+  const robot = w.robot + ' by ' + w.robot
+  const pallet = w.pallet[0] + ' wide by ' + w.pallet[1] + ' high'
+  return {
+    route: 'Can the ' + robot + ' cell robot reach the goal from start? ' + move + ' Answer yes or no.',
+    distance: 'How far must the ' + robot + ' cell robot travel on a shortest route from start to goal? ' + move + ' Each step is ' + w.cell + ' m. Answer in meters as a number or impossible.',
+    sizing: 'What is the largest square robot side in whole cells that can travel from start to goal? ' + move + ' Ignore the drawn robot size. Answer 0 if none.',
+    visibility: 'Is the straight line between the centers of the ' + robot + ' cell start and goal footprints clear? Touching any obstacle edge or corner blocks sight. Answer yes or no.',
+    capacity: 'Starting at the top left, tile the grid in fixed slots of ' + pallet + ' cells. How many whole slots can each hold one pallet without covering obstacles? Ignore start, goal and robot. Answer with an integer.',
+    groups: 'How many distinct groups of obstacle cells are on the grid? Connect cells sharing an edge only. Ignore the room boundary and all markers. Answer with an integer.',
+    placement: 'Can one pallet ' + pallet + ' cells fit with its top-left cell on the goal anchor, extending right and down? Stay in bounds and off obstacles. Ignore the robot and markers. Answer yes or no.'
+  }
+}
+
+function measure(w, family, clear = clearance(w), route) {
+  switch (family) {
+    case 'route': return (route ?? bfs(w, clear, w.robot)).length > 0
+    case 'distance': return (route ?? bfs(w, clear, w.robot)).length - 1
+    case 'sizing': return largest(w, clear)
+    case 'visibility': return !w.walls.some(p => touchesRay(w, p))
+    case 'capacity': return slots(w, clear)
+    case 'groups': return components(w)
+    case 'placement': return clear(...w.goal, ...w.pallet)
+  }
+}
+
+function answer(w, family, value) {
+  if (family === 'distance') return value < 0 ? 'impossible' : String(value * Math.round(w.cell * 1000) / 1000)
+  if (typeof value === 'boolean') return value ? 'yes' : 'no'
+  return String(value)
+}
+
+function tasks(w) {
+  check(w)
+  const clear = clearance(w), route = bfs(w, clear, w.robot)
+  const questions = prompts(w), reference = verify(w)
+  return names.map(family => {
+    const raw = measure(w, family, clear, route)
+    return {family, question: questions[family], answer: answer(w, family, raw), verified: raw === reference[family]}
+  })
+}
+
+function copy(w, walls = w.walls) {
+  return {width: w.width, height: w.height, cell: w.cell, robot: w.robot, start: [...w.start],
+    goal: [...w.goal], pallet: [...w.pallet], walls: walls.map(p => [...p])}
+}
+
+function editable(w) {
+  const cells = []
+  for (let y = 0; y < w.height; y++) for (let x = 0; x < w.width; x++)
+    if (!reserved(w, [x, y])) cells.push([x, y])
+  const center = ([x, y]) => Math.abs(x - w.width/2) + Math.abs(y - w.height/2)
+  return cells.sort((a, b) => center(a) - center(b))
+}
+
+function toggle(w, p) {
+  const walls = w.walls.filter(q => q[0] !== p[0] || q[1] !== p[1])
+  if (walls.length === w.walls.length) walls.push(p)
+  return {...w, walls}
+}
+
+function flip(w, family, candidates) {
+  const before = measure(w, family)
+  const occupied = new Set(w.walls.map(String))
+  let witness
+  if (['route', 'distance', 'sizing'].includes(family)) {
+    const side = family === 'sizing' ? before : w.robot
+    witness = new Set()
+    if (side) for (const [x, y] of bfs(w, clearance(w), side))
+      for (let a = x; a < x+side; a++) for (let b = y; b < y+side; b++) witness.add(a + ',' + b)
+  }
+  for (const p of candidates) {
+    // An added obstacle outside a witness cannot break it. Removing a wall can
+    // shorten a distance or improve clearance even if a route already exists.
+    if (witness && !occupied.has(String(p)) && !witness.has(String(p))) continue
+    if (family === 'route' && before && occupied.has(String(p))) continue
+    if (family === 'visibility' && !touchesRay(w, p)) continue
+    if (family === 'placement' && !inside(p, w.goal, ...w.pallet)) continue
+    const trial = toggle(w, p)
+    const after = measure(trial, family)
+    if (after !== before && verify(w)[family] === before && verify(trial)[family] === after)
+      return {world: copy(trial), cell: [...p], before: answer(w, family, before), after: answer(w, family, after)}
+  }
+  return null
+}
+
+function counterfactual(w, family = 'route') {
+  check(w, family)
+  return flip(w, family, editable(w))
+}
+
+function stream(key) {
+  // FNV-1a initializes Mulberry32. Public handles use a separate stream.
+  let state = 2166136261
+  for (let i = 0; i < key.length; i++) state = Math.imul(state ^ key.charCodeAt(i), 16777619)
+  return () => {
+    state = (state + 0x6D2B79F5) | 0
+    let z = Math.imul(state ^ state >>> 15, 1 | state)
+    z ^= z + Math.imul(z ^ z >>> 7, 61 | z)
+    return (z ^ z >>> 14) >>> 0
+  }
+}
+
+function changes(w, pool, count, random) {
+  const candidates = pool.slice()
+  const cells = new Set(w.walls.map(String))
+  for (let i = 0; i < count; i++) {
+    const j = i + random() % (pool.length - i)
+    const key = String(candidates[j])
+    if (!cells.delete(key)) cells.add(key)
+    candidates[j] = candidates[i]
+  }
+  return copy(w, Array.from(cells, s => s.split(',').map(Number)))
+}
+
+const layout = w => w.walls.map(([x,y]) => y*w.width+x).sort((a,b) => a-b).join(',')
+
+function vary(w, random) {
+  const {width, height} = w
+  const robot = 1 + random() % Math.min(3, width, height, Math.floor(Math.max(width, height) / 2))
+  const cell = Math.max(0.001, Math.min(100, Math.round(w.cell * (500 + random() % 1001)) / 1000))
+  const pallet = [1 + random() % Math.min(4, width), 1 + random() % Math.min(4, height)]
+  const anchors = []
+  for (let y = 0; y + robot <= height; y++) for (let x = 0; x + robot <= width; x++) anchors.push([x,y])
+  const start = anchors[random() % anchors.length]
+  const goals = anchors.filter(([x,y]) => Math.abs(x - start[0]) >= robot || Math.abs(y - start[1]) >= robot)
+  if (!goals.length) return {...w, cell, pallet}
+  const world = {...w, robot, cell, pallet, start, goal: goals[random() % goals.length]}
+  return {...world, walls: w.walls.filter(p => !reserved(world, p))}
+}
+
+// For monotone answers, find two consecutive prefixes of a shuffled sequence
+// of additions or removals on opposite sides of a change. Only for batches.
+function boundary(w, family, pool, random) {
+  if (family === 'groups') return null
+  const initial = measure(w, family)
+  const present = new Set(w.walls.map(String))
+  for (const adding of [true, false]) {
+    const edits = pool.filter(p => present.has(String(p)) !== adding)
+    for (let i = edits.length - 1; i > 0; i--) {
+      const j = random() % (i + 1)
+      const tmp = edits[i]
+      edits[i] = edits[j]
+      edits[j] = tmp
+    }
+    const prefix = n => adding ? {...w, walls: w.walls.concat(edits.slice(0,n))}
+      : {...w, walls: edits.slice(n)}
+    if (!edits.length || measure(prefix(edits.length), family) === initial) continue
+    let low = 0, high = edits.length
+    while (low + 1 < high) {
+      const mid = (low + high) >> 1
+      if (measure(prefix(mid), family) === initial) low = mid
+      else high = mid
+    }
+    const base = copy(prefix(low))
+    const change = flip(base, family, [edits[low]])
+    if (change) return {base, change}
+  }
+  return null
+}
+
+function generate(w, {mode = 'standard', family = 'route', seed = 42, count = 1, editBudget} = {}) {
+  check(w, family)
+  if (!['standard','multi','counterfactual','targeted','variation'].includes(mode)) throw new RangeError('Unknown generation mode')
+  if (!integer(count, 1, 1000)) throw new RangeError('Count must be an integer from 1 to 1000')
+  if (typeof seed !== 'string' && !Number.isFinite(seed)) throw new RangeError('Seed must be a number or string')
+  const paired = mode === 'counterfactual', focus = mode === 'targeted'
+  const pool = editable(w), seen = new Set(), rows = [], rejected = []
+  const random = stream(String(seed))
+  const handles = stream(JSON.stringify([String(seed), mode, family, copy(w, []), layout(w)]))
+  const id = () => handles().toString(16).padStart(8,'0') + handles().toString(16).padStart(8,'0')
+  let attempts = 0, accepted = 0, pivot = null, firstAnswer
+  const reject = reason => rejected.push({attempt: attempts, reason})
+  if (editBudget !== undefined && !integer(editBudget,1,100)) throw Error('Use an edit budget of 1 to 100 cells.')
+  const maxEdits = editBudget ?? Math.max(3, Math.ceil(pool.length / 12))
+  const limit = Math.min(20 * count + 12, count + 400)
+  while (accepted < count && attempts < limit) {
+    attempts++
+    const edits = Math.min(pool.length, 1 + random() % maxEdits)
+    let base = attempts === 1 ? copy(w) : changes(w, pool, edits, random)
+    if (attempts > 1 && mode === 'variation') base = vary(base, random)
+    let worlds = [base], cell
+    if (paired || focus) {
+      let change = flip(base, family, attempts === 1 ? pool : pivot ? [pivot] : [])
+      if (!change && attempts > 1) {
+        const found = family === 'groups' ? {base, change: flip(base, family, pool)}
+          : boundary(base, family, pool, random)
+        if (found) ({base, change} = found)
+      }
+      if (!change) {
+        reject('No verified answer change among the tested single-cell edits.')
+        if (attempts > 1 && family !== 'groups') break
+        continue
+      }
+      cell = pivot = change.cell
+      firstAnswer ??= change.before
+      if (paired) worlds = [base, change.world]
+      else {
+        const binary = ['route','visibility','placement'].includes(family)
+        const useOther = binary ? (change.before === firstAnswer) === Boolean(accepted % 2) : Boolean(accepted % 2)
+        worlds = [useOther ? change.world : base]
+      }
+    }
+    if (worlds.some(world => seen.has(layout(world)))) {
+      reject('Duplicate obstacle layout.')
+      continue
+    }
+    const pairId = paired ? id() : undefined
+    const batch = worlds.map(world => {
+      const all = tasks(world)
+      const selected = mode === 'multi' || mode === 'variation' ? all : all.filter(t => t.family === family)
+      return {id: id(), world, tasks: selected.map(t => ({id: id(), ...t})),
+        ...(paired ? {pairId} : {}), ...(cell ? {cell: [...cell]} : {})}
+    })
+    if (batch.some(row => row.tasks.some(t => !t.verified))) {
+      reject('Independent check disagreed.')
+      continue
+    }
+    for (const row of batch) {
+      seen.add(layout(row.world))
+      rows.push(row)
+    }
+    accepted++
+  }
+  return {rows, rejected, attempts, accepted, requested: count, mode, family, seed}
+}
+
+return {families,preset,validate,path,tasks,counterfactual,generate};})();
+modules['zip']=(()=>{
+// Adapted from PhysioLogic-3D site/modules/exports.js (MIT).
+const enc = new TextEncoder();
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+const toBytes = (data) => (typeof data === "string" ? enc.encode(data) : data);
+
+// Minimal store-only (no compression) zip writer. Entries keep Unix modes so test.sh and solve.sh stay executable.
+// Timestamps are fixed at 1980-01-01 so the same batch always gives the same bytes.
+function zipStore(files) {
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = toBytes(f.data);
+    const crc = crc32(data);
+    const mode = f.mode || 0o644;
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true); // version needed
+    local.setUint16(6, 0x0800, true); // UTF-8 names
+    local.setUint16(8, 0, true); // stored
+    local.setUint16(10, 0, true); // time
+    local.setUint16(12, 0x0021, true); // date 1980-01-01
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true);
+    local.setUint32(22, data.length, true);
+    local.setUint16(26, name.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(local.buffer), name, data);
+
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, (3 << 8) | 20, true); // made by Unix, spec 2.0
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, 0, true);
+    cen.setUint16(14, 0x0021, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, name.length, true);
+    cen.setUint16(30, 0, true);
+    cen.setUint16(32, 0, true);
+    cen.setUint16(34, 0, true);
+    cen.setUint16(36, 0, true);
+    cen.setUint32(38, ((0o100000 | mode) << 16) >>> 0, true); // regular file + permissions
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const centralSize = central.reduce((n, c) => n + c.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  const parts = [...chunks, ...central, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+}
+
+
+return {zipStore};})();
+modules['delivery']=(()=>{
+const { zipStore } = modules['zip'];
+const { tasks, validate, families } = modules['engine'];
+
+const jsonl = rows => rows.map(x => JSON.stringify(x)).join('\n')+'\n';
+const file = (name,data) => ({name,data});
+const json = (name,data) => file(name,JSON.stringify(data,null,2)+'\n');
+const idPattern = /^[a-f0-9]{16}$/;
+const fmt = n => Number(n.toFixed(4));
+
+/** Public visual. No route, verdict, difficulty, recipe, private labels or pair names. */
+function plan(w) {
+  const {width:cols,height:rows,cell,pallet,robot,start:[sx,sy],goal:[gx,gy]} = w;
+  const errors=validate(w);
+  if (errors.length) throw Error(errors.join(' '));
+  const s=Math.max(25,Math.min(68,Math.floor(880/Math.max(cols,rows))));
+  const width=Math.max(670,cols*s+96), height=rows*s+174;
+  const label=(x,y,t,f=14,c='#102934')=>`<text x="${x}" y="${y}" font-size="${f}" fill="${c}">${t}</text>`;
+  const x0=(width-cols*s)/2, y0=83;
+  const pieces=[`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Arial,sans-serif" text-anchor="middle"><rect width="100%" height="100%" fill="#fff"/>`,
+    label(width/2,30,`${cols} × ${rows} cells     /     ${fmt(cell)} m per cell     /     Robot ${robot} × ${robot}     /     Pallet ${pallet.join(' × ')}`,17),
+    `<g transform="translate(${x0} ${y0})"><rect width="${cols*s}" height="${rows*s}" fill="#f5f7f5"/>`];
+  const line=(a,b,c,d)=>`M${a} ${b}L${c} ${d}`;
+  let grid='';
+  for(let x=0;x<=cols;x++){
+    grid+=line(x*s,0,x*s,rows*s);
+    if(x<cols)pieces.push(label((x+.5)*s,-13,x));
+  }
+  for(let y=0;y<=rows;y++){
+    grid+=line(0,y*s,cols*s,y*s);
+    if(y<rows)pieces.push(label(-20,(y+.5)*s+5,y));
+  }
+  pieces.push(`<path d="${grid}" stroke="#bac8c8" fill="none"/>`);
+  for(const [x,y] of [...w.walls].sort((a,b)=>a[1]-b[1]||a[0]-b[0]))pieces.push(`<rect x="${x*s+1}" y="${y*s+1}" width="${s-2}" height="${s-2}" fill="#293e48"/>`);
+  for(const [x,y,t,color] of [[sx,sy,'S','#087563'],[gx,gy,'G','#b45019']]){
+    pieces.push(`<rect x="${x*s+2}" y="${y*s+2}" width="${s*robot-4}" height="${s*robot-4}" fill="${color}" fill-opacity=".09" stroke="${color}" stroke-width="2"/><circle cx="${(x+.5)*s}" cy="${(y+.5)*s}" r="${s*.36}" fill="${color}"/>`, label((x+.5)*s,(y+.5)*s+s*.13,t,Math.round(s*.4),'white'));
+  }
+  pieces.push('</g>',label(width/2,height-48,'S = start     /     G = goal     /     Dark cells = obstacles     /     All other cells = floor',16),
+    label(width/2,height-21,'Coordinates (column, row) start at 0. Footprints extend right and down from the anchor.',14),'</svg>');
+  return pieces.join('');
+}
+
+function audit(run) {
+  const ids=new Set(), scenes=new Set(), distribution={}, answers=[], questions=[];
+  for(const {id,world,tasks:items} of run.rows){
+    if(typeof id!=='string'||!idPattern.test(id)||scenes.has(id)) throw Error('Invalid or repeated world ID');
+    scenes.add(id);
+    if(validate(world).length) throw Error('Invalid world '+id);
+    const gold=new Map(tasks(world).map(t=>[t.family,t]));
+    for(const t of items){
+      const expected=gold.get(t.family);
+      if(typeof t.id!=='string'||!idPattern.test(t.id)||ids.has(t.id)) throw Error('Invalid or repeated question ID');
+      ids.add(t.id);
+      if(!expected?.verified||!t.verified||t.answer!==expected.answer||t.question!==expected.question) throw Error('Verification failed for '+t.id);
+      const freq=distribution[t.family]??={};
+      freq[t.answer]=(freq[t.answer]||0)+1;
+      questions.push({id:t.id,image:'images/'+id+'.svg',question:t.question});
+      answers.push({id:t.id,world:id,family:t.family,answer:t.answer,verified:true});
+    }
+  }
+  if(!ids.size) throw Error('No verified tasks to export.');
+  questions.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  return {questions,answers,distribution};
+}
+function packageFiles(kind,run) {
+  const {questions,answers,distribution}=audit(run);
+  if(kind==='public')return [
+    file('README.txt','PhysioLogic-3D / Visual evaluation\nRead questions.jsonl one record at a time. Resolve each SVG image relative to this folder. A square robot moves in cardinal steps without crossing a wall. S and G mark top-left anchor cells. Treat dimensions as cells unless specified. Return predictions.jsonl with one {"id":"…","prediction":"…"} per question. Do not use external metadata.\n'),
+    file('questions.jsonl',jsonl(questions)), ...run.rows.map(r=>file('images/'+r.id+'.svg',plan(r.world))).sort((a,b)=>a.name<b.name?-1:1)];
+  if(kind!=='private')throw Error('Unexpected package type');
+  const files=[
+    file('README.txt','PRIVATE / Keep separate from evaluation inputs. Join answers to questions on id. Reproduce using the matching release engine and generate(world,recipe) from recipe.json. The optional motion record describes the Studio scene only. It is never inferred for the rest of a batch.\n'),
+    json('recipe.json',{version:1,world:run.world,recipe:run.recipe}),
+    file('answers.jsonl',jsonl(answers)),
+    file('worlds.jsonl',jsonl(run.rows.map(({tasks,...r})=>r))),
+    json('verification.json',{verified:answers.length,acceptedWorlds:run.rows.length,rejected:run.rejected,distribution,elapsedMs:run.elapsedMs,motion:run.motion?'Separate studio replay':'No trajectory requested'}),
+  ];
+  if(run.motion) files.push(json('studio-motion.json',run.motion));
+  return files;
+}
+function saveBlob(name,data,type='application/octet-stream'){
+  const url=URL.createObjectURL(new Blob([data],{type})), a=document.createElement('a');
+  a.href=url; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function downloadPackage(kind,run){
+  saveBlob(kind==='public'?'Customer-Evaluation.zip':'PRIVATE-Audit.zip',zipStore(packageFiles(kind,run)),'application/zip');
+}
+function persist(write,run){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('physiologic-workstation-v1',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('orders');
+    req.onerror=()=>reject(req.error);
+    req.onsuccess=()=>{
+      const db=req.result,tx=db.transaction('orders',write?'readwrite':'readonly'),s=tx.objectStore('orders');
+      const op=write?s.put(run,'latest'):s.get('latest');
+      tx.oncomplete=()=>{db.close();resolve(op.result)};
+      tx.onabort=()=>{db.close();reject(tx.error)};
+    };
+  });
+}
+const rememberRun=run=>persist(true,run).then(()=>true).catch(()=>false);
+const latestRun=()=>persist(false).catch(()=>null);
+
+return {plan,audit,packageFiles,saveBlob,downloadPackage,rememberRun,latestRun};})();
+modules['scoring']=(()=>{
+const labels={A:'Orange',B:'Teal',SAME_WITHIN_25_MM:'Within 25 mm',CANNOT_DETERMINE:'Insufficient evidence'};
+function rotated(order){
+ const xs=Object.keys(labels);
+ return xs.map((_,i)=>xs[(i+order)%xs.length]);
+}
+function checkScene(scene,order,index,corrupt=false){
+ const observed=scene.optical.map(d=>d>25?'A':d< -25?'B':'SAME_WITHIN_25_MM');
+ const key=corrupt?(scene.truth==='B'?'A':'B'):scene.truth;
+ const valid=observed.length===2&&observed.every(x=>x===key);
+ return {key,valid,correct:valid&&rotated(order)[index]===key};
+}
+function same(a,b){
+ const norm=x=>String(x).trim().toLowerCase(), numeric=/^\d+(?:\.\d+)?$/;
+ const x=norm(a),y=norm(b);
+ return x===y||numeric.test(x)&&numeric.test(y)&&Number(x)===Number(y);
+}
+function parsePredictions(text,keys){
+ const out=new Map(),ids=new Set(keys.map(t=>t.id));
+ for(const line of text.split(/\r?\n/)){
+   if(!line.trim())continue;
+   const row=JSON.parse(line);
+   if(!ids.has(row?.id)||out.has(row.id)||!['number','string'].includes(typeof row.prediction)||!String(row.prediction).trim())throw Error('Every row needs a unique ID from this order and a prediction.');
+   out.set(row.id,String(row.prediction));
+ }
+ if(!out.size)throw Error('No predictions found.');
+ return out;
+}
+function assess(keys,predictions){
+ const groups=Object.groupBy(keys,t=>t.family);
+ return Object.entries(groups).map(([family,items])=>{
+  const hist=new Map();
+  for(const t of items)hist.set(t.answer,(hist.get(t.answer)||0)+1);
+  const [guess,majority]=[...hist].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+  const wrong=items.filter(t=>!same(t.answer,predictions?predictions.get(t.id):guess));
+  return {family,guess,majority,correct:items.length-wrong.length,total:items.length,wrong};
+ }).sort((a,b)=>a.correct/a.total-b.correct/b.total);
+}
+
+return {labels,rotated,checkScene,same,parsePredictions,assess};})();
+modules['quality']=(()=>{
+const { families, generate, tasks, validate } = modules['engine'];
+
+const percent = (n, total) => total ? 100 * n / total : 0
+const display = value => Number(value.toFixed(2)) + '%'
+const inRange = n => Number.isFinite(n) && n >= 0 && n <= 100
+
+// The order unit is a pair in counterfactual mode and a world otherwise.
+// Retries cost time but do not reduce the fraction of the order delivered.
+function inspectQuality(run, {maxMajority = 70, minYield = 95} = {}) {
+  const {rows, recipe} = run
+  const paired = recipe.mode === 'counterfactual'
+  const requested = recipe.count
+  const expected = ['multi', 'variation'].includes(recipe.mode)
+    ? Object.keys(families) : [recipe.family ?? 'route']
+  const counts = new Map(expected.map(f => [f, new Map()]))
+  const layouts = new Set(), ids = new Set(), pairs = new Map()
+  let validIds = true, complete = true, verified = 0, total = 0
+  function record(id) {
+    if (typeof id !== 'string' || !/^[a-f0-9]{16}$/.test(id) || ids.has(id)) validIds = false
+    ids.add(id)
+  }
+  for (const row of rows) {
+    record(row.id)
+    if (paired) {
+      if (!pairs.has(row.pairId)) {
+        record(row.pairId)
+        pairs.set(row.pairId, [])
+      }
+      pairs.get(row.pairId).push(row)
+    }
+    const valid = !validate(row.world).length
+    const gold = valid ? tasks(row.world) : []
+    if (valid) {
+      const {width, height, walls} = row.world
+      const cells = walls.map(([x, y]) => y * width + x).sort((a, b) => a - b)
+      layouts.add([width, height, ...cells].join(','))
+    }
+    const items = Array.isArray(row.tasks) ? row.tasks : []
+    if (items.length !== expected.length || !expected.every(f => items.some(t => t.family === f))) complete = false
+    for (const t of items) {
+      record(t.id)
+      total++
+      const reference = gold.find(g => g.family === t.family)
+      if (reference?.verified && t.verified === true &&
+          reference.question === t.question && reference.answer === t.answer) verified++
+      const histogram = counts.get(t.family)
+      if (histogram) histogram.set(t.answer, (histogram.get(t.answer) ?? 0) + 1)
+    }
+  }
+  const accepted = paired ? [...pairs.values()].filter(group =>
+    group.length === 2 && group[0].tasks?.[0]?.answer !== group[1].tasks?.[0]?.answer
+  ).length : rows.length
+  const yieldPercent = percent(accepted, requested)
+  const distribution = [...counts].map(([family, histogram]) => {
+    const total = [...histogram.values()].reduce((a, b) => a + b, 0)
+    const [guess, majority] = [...histogram].sort((a, b) => b[1] - a[1])[0] ?? ['', 0]
+    return {family, total, majority, guess, percent: percent(majority, total)}
+  })
+  const checks = []
+  const check = (name, pass, detail) => checks.push({name, pass, detail})
+  check('Order yield', Number.isInteger(requested) && requested > 0 && accepted > 0 &&
+    accepted <= requested && inRange(minYield) && yieldPercent >= minYield,
+    `${accepted}/${requested} ${paired ? 'pairs' : 'worlds'} delivered (${display(yieldPercent)}). Minimum ${minYield}%.`)
+  check('Question coverage', complete && total > 0 && (!paired || accepted * 2 === rows.length),
+    `${total} questions. Expected ${expected.length} per world${paired ? ' in complete answer-changing pairs' : ''}.`)
+  check('Unique IDs', validIds && total > 0, validIds && total ? `${ids.size} distinct identifiers.` : 'Missing, invalid or repeated identifiers.')
+  check('Unique layouts', layouts.size > 0 && layouts.size === rows.length,
+    `${layouts.size} distinct obstacle layouts across ${rows.length} worlds.`)
+  check('Independent verification', verified === total && total > 0,
+    `${verified}/${total} prompts and answers match the recomputed checks.`)
+  const over = distribution.filter(x => !x.total || x.percent > maxMajority)
+  check('Answer concentration', inRange(maxMajority) && !over.length,
+    `Maximum ${maxMajority}% per family. ` + (over.length
+      ? over.map(x => families[x.family] + ' ' + (x.total ? display(x.percent) : 'missing')).join(', ')
+      : 'All families within limit.'))
+  return {eligible: checks.every(c => c.pass), checks, families: distribution, requested,
+    accepted, yieldPercent, uniqueLayouts: layouts.size, verified, total}
+}
+
+function patchOrder(run, spec = {}) {
+  const before = inspectQuality(run, spec)
+  const unchanged = reason => ({run, reason})
+  if (before.eligible) return unchanged('The order already passes every check. No change made.')
+  const weakest = before.families.reduce((a, b) => a.percent >= b.percent ? a : b)
+  const limit = spec.maxMajority ?? 70
+  if (!inRange(limit) || !inRange(spec.minYield ?? 95))
+    return unchanged('Keep both thresholds between 0 and 100. No change made.')
+  if (!weakest.total || weakest.percent <= limit)
+    return unchanged('Targeting answer balance cannot fix the failed checks. Review the order and regenerate it.')
+  const family = weakest.family
+  // The new candidate has its own generator call. Never replay the old batch list.
+  const recipe = {family, mode:'targeted', seed:run.recipe.seed ?? 42, count:run.recipe.count}
+  if(run.recipe.editBudget!==undefined)recipe.editBudget=run.recipe.editBudget
+  const scope = `Targeted ${families[family]} only, ${recipe.count} worlds instead of the original ${run.recipe.mode} order.`
+  const start = performance.now()
+  const result = generate(run.world, recipe)
+  const ms=performance.now()-start
+  const batch={index:1,accepted:result.accepted,requested:recipe.count,rejected:result.rejected.length,ms,
+    sources:[{recipe,keep:result.rows.map((_,i)=>i)}]}
+  const candidate = {...result, world:run.world, sourceName:run.sourceName,
+    recipe:{...recipe,batch:recipe.count,batches:[batch]},elapsedMs:ms}
+  const after = inspectQuality(candidate, spec)
+  candidate.elapsedMs=performance.now()-start
+  const next = after.families[0]
+  if (!after.eligible || next.percent >= weakest.percent) {
+    const failed = after.checks.filter(c => !c.pass).map(c => c.detail)
+    return unchanged(`Original kept. ${scope} ${failed.join(' ') || 'No reduction in concentration.'}`)
+  }
+  return {run: candidate, reason: `${scope} Most common answer share fell from ${display(weakest.percent)} to ${display(next.percent)}. Score fresh predictions on this new set.`}
+}
+
+return {inspectQuality,patchOrder};})();
+modules['fulfill']=(()=>{
+const { audit, plan, packageFiles } = modules['delivery'];
+const { zipStore } = modules['zip'];
+
+const jsonLines=rows=>rows.map(row=>JSON.stringify(row)).join('\n')+'\n';
+const jsonFile=(name,value)=>({name,data:JSON.stringify(value,null,2)+'\n'});
+const csvField=value=>'"'+value.replaceAll('"','""')+'"';
+const byName=(a,b)=>a.name<b.name?-1:a.name>b.name?1:0;
+
+function instructions(name,format) {
+  const read={
+    json:'Read the JSON array in order.',
+    jsonl:'Read one JSON object per line.',
+    png:'Read one JSON object per line. Multiple questions may refer to the same PNG.',
+    csv:'Read UTF-8 CSV with a header. Import id as text to preserve leading zeros.',
+    hf:'Use the extracted folder as an ImageFolder dataset. Each metadata line references one PNG via file_name. Each image contains a single grid. Multiple questions about one grid have separate copies.'
+  };
+  return [
+    'PhysioLogic-3D visual evaluation', '',
+    '1. Extract the ZIP. Open '+name+'. '+read[format],
+    '2. Resolve '+(format==='hf'?'file_name':'image')+' relative to this folder. Present only that image and its question, one item at a time.',
+    '3. S and G identify the top-left cells of start and goal. Dark cells are obstacles. Each robot step moves one cell horizontally or vertically. Follow the question for units and allowed responses.',
+    '4. Copy predictions-template.jsonl to predictions.jsonl. Replace each empty prediction with a short response in the requested form. Preserve the string id exactly and include every id once. Use plain numbers without units for numeric responses.',
+    '5. Return predictions.jsonl for scoring. Keep one JSON object per line, even when the questions use another format.', ''
+  ].join('\n');
+}
+
+// ImageFolder needs decodable rasters. Draw indexed pixels synchronously,
+// including in workers and standalone pages without a canvas or fetch.
+function gridPng(w) {
+  const size=Math.min(36,Math.max(16,Math.floor(500/Math.max(w.width,w.height))));
+  const width=w.width*size+17,height=w.height*size+17,stride=width+1;
+  const pixels=new Uint8Array(stride*height); // scanlines start with PNG filter 0
+  function rect(x,y,dx,dy,c) {
+    for(let i=0;i<dy;i++){
+      const pos=(y+i)*stride+x+1;
+      pixels.fill(c,pos,pos+dx);
+    }
+  }
+  rect(8,8,width-16,height-16,1);
+  const walls=new Set(w.walls.map(String));
+  for(let y=0;y<w.height;y++)for(let x=0;x<w.width;x++){
+    rect(9+x*size,9+y*size,size-1,size-1,walls.has(x+','+y)?2:0);
+  }
+  for(const [[x,y],color,letter] of [
+    [w.start,3,[31,16,16,31,1,1,31]],
+    [w.goal,4,[31,16,16,23,17,17,31]]
+  ]){
+    const left=9+x*size,top=9+y*size,scale=Math.floor((size-2)/7);
+    for(let row=0;row<w.robot;row++)for(let col=0;col<w.robot;col++){
+      rect(left+col*size,top+row*size,size-1,size-1,color+2);
+    }
+    rect(left,top,size-1,size-1,color);
+    for(let i=0;i<letter.length;i++)for(let j=0;j<5;j++)if(letter[i]&(16>>j)){
+      rect(left+Math.floor((size-1-5*scale)/2)+j*scale,top+Math.floor((size-1-7*scale)/2)+i*scale,scale,scale,0);
+    }
+  }
+  const data=[137,80,78,71,13,10,26,10];
+  const u32=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255];
+  function chunk(tag,bytes) {
+    data.push(...u32(bytes.length));
+    let crc=0xffffffff;
+    for(const b of [...new TextEncoder().encode(tag),...bytes]){
+      data.push(b);
+      crc^=b;
+      for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    data.push(...u32(~crc));
+  }
+  chunk('IHDR',[...u32(width),...u32(height),8,3,0,0,0]);
+  chunk('PLTE',[255,255,255,179,196,192,41,62,72,8,117,99,180,80,25,222,244,235,255,232,212]);
+  chunk('IDAT',compress(pixels,stride));
+  chunk('IEND',[]);
+  return Uint8Array.from(data);
+}
+
+// One fixed-code DEFLATE block. Grid pixels repeat horizontally and in
+// the preceding scanline, so only two match distances are necessary.
+function compress(bytes,stride) {
+  const out=[0x78,0x01];
+  let bits=0,buffer=0;
+  function put(value,n) {
+    buffer|=value<<bits;
+    bits+=n;
+    while(bits>=8){out.push(buffer&255);buffer>>>=8;bits-=8}
+  }
+  function code(value,n) {
+    for(let k=n-1;k>=0;k--)put((value>>k)&1,1);
+  }
+  const lengths=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  const extra=Math.floor(Math.log2(stride-1))-1;
+  const distCode=((stride-1)>>extra)+2*extra;
+  put(3,3);
+  for(let i=0;i<bytes.length;){
+    const d=i>=stride&&bytes[i]===bytes[i-stride]?stride:1;
+    let n=0;
+    while(n<258 && i+n<bytes.length && bytes[i+n]===bytes[i+n-d])n++;
+    if(n<3){code(48+bytes[i++],8);continue}
+    let k=lengths.length-1;
+    while(lengths[k]>n)k--;
+    const symbol=257+k;
+    if(symbol<280)code(symbol-256,7);
+    else code(192+symbol-280,8);
+    if(k>=8&&k<28)put(n-lengths[k],(k>>2)-1);
+    if(d===1)code(0,5);
+    else {code(distCode,5);put((stride-1)&((1<<extra)-1),extra)}
+    i+=n;
+  }
+  code(0,7);
+  if(bits)put(0,8-bits);
+  let a=1,b=0;
+  for(const byte of bytes){a=(a+byte)%65521;b=(b+a)%65521}
+  out.push(b>>8,b&255,a>>8,a&255);
+  return Uint8Array.from(out);
+}
+
+function fulfillment(run,spec,report,kind) {
+  const format=spec?.format;
+  if(!['jsonl','csv','json','hf','png'].includes(format))throw Error('Unknown delivery format');
+  if(run.rows.some(row=>!row.tasks.length))throw Error('World has no questions');
+  if(kind==='private'){
+    if(!report||typeof report!=='object')throw Error('Missing acceptance report');
+    return zipStore([...packageFiles('private',run),jsonFile('order.json',spec),jsonFile('acceptance.json',report)]);
+  }
+  if(kind!=='public')throw Error('Unknown delivery package');
+  const {questions}=audit(run);
+  const hf=format==='hf',png=format==='png',name=hf?'metadata.jsonl':'questions.'+(png?'jsonl':format);
+  const images=[],rasters=new Map();
+  for(const {id,world,tasks} of run.rows){
+    const path='images/'+id+'.svg';
+    if(hf)rasters.set(path,gridPng(world));
+    else if(png)images.push({name:'images/'+id+'.png',data:gridPng(world)});
+    else images.push({name:path,data:plan(world)});
+  }
+  let data;
+  if(hf){
+    data=jsonLines(questions.map(({id,image,question})=>{
+      const file_name='images/'+id+'.png';
+      images.push({name:file_name,data:rasters.get(image)});
+      return {id,file_name,question};
+    }));
+  }else if(png)data=jsonLines(questions.map(q=>({...q,image:q.image.replace('.svg','.png')})));
+  else if(format==='csv'){
+    data='id,image,question\r\n'+questions.map(({id,image,question})=>[id,image,question].map(csvField).join(',')).join('\r\n')+'\r\n';
+  }else if(format==='json')data=JSON.stringify(questions,null,2)+'\n';
+  else data=jsonLines(questions);
+  // Construct public rows from an allowlist. Neither report nor order
+  // details belong in filenames, SVG metadata or submission templates.
+  return zipStore([
+    {name:'README.txt',data:instructions(name,format)},
+    {name,data},
+    {name:'predictions-template.jsonl',data:jsonLines(questions.map(({id})=>({id,prediction:''})))},
+    ...images.sort(byName)
+  ]);
+}
+
+return {gridPng,fulfillment};})();
+modules['desk-core']=(()=>{
+const { families, generate, validate } = modules['engine'];
+const { inspectQuality } = modules['quality'];
+
+function validateOrder(spec){
+ const valid=['standard','multi','targeted','counterfactual','variation'].includes(spec?.mode)&&Object.hasOwn(families,spec.family)
+ &&['evaluate','train','review','stress'].includes(spec.purpose)&&['jsonl','png','json','csv','hf'].includes(spec.format)
+ &&['warehouse','assembly','sorting','inspection','blank','custom'].includes(spec.preset)
+ &&typeof spec.brief==='string'&&spec.brief.length<=600&&typeof spec.seed==='string'&&spec.seed.trim().length&&spec.seed.length<=60
+ &&[spec.batch,spec.count].every(x=>Number.isInteger(x)&&x>=1&&x<=1000)
+ &&[spec.maxMajority,spec.minYield,spec.target].every(x=>Number.isInteger(x)&&x>=0&&x<=100)&&spec.minYield>=1&&spec.maxMajority>=1
+ &&(spec.cost===null||Number.isFinite(spec.cost)&&spec.cost>=0);
+ if(!valid)throw Error('Check the order fields, format and limits. Enter 1 to 1,000 units.');
+ if(spec.editBudget!==undefined&&(!Number.isInteger(spec.editBudget)||spec.editBudget<1||spec.editBudget>100))throw Error('Use an edit budget of 1 to 100 cells.');
+ const issues=validate(spec.world);
+ if(issues.length)throw Error(issues.join(' '));
+}
+const signature=w=>[w.width,w.height,...w.walls.map(([x,y])=>x+y*w.width).sort((a,b)=>a-b)].join(',');
+async function manufacture(spec,progress=()=>{},stopped=()=>false){
+ validateOrder(spec);
+ const start=performance.now(),rows=[],rejected=[],batches=[],seen=new Set();
+ const {count,mode,family,seed,batch,world}=spec;
+ const paired=mode==='counterfactual',step=paired?2:1;
+ const n=Math.ceil(count/batch);
+ for(let i=0;i<n;i++){
+  if(stopped())throw Error('Stopped at the batch boundary. No partial delivery was released.');
+  const target=Math.min(batch,count-i*batch),before=rows.length,rev=rejected.length,t=performance.now();
+  let attempt=0;
+  const sources=[];
+  while((rows.length-before)/step<target && attempt<4){
+   const remaining=target-(rows.length-before)/step;
+   const recipe={mode,family,count:Math.min(1000,remaining+(i||attempt?Math.min(40,Math.ceil(remaining*.12)+1):0)),seed:i||attempt?seed+'-b'+(i+1)+'-'+attempt:seed};
+   if(spec.editBudget!==undefined)recipe.editBudget=spec.editBudget;
+   const made=generate(world,recipe),keep=[];
+   rejected.push(...made.rejected.map(r=>({...r,batch:i+1,seed:recipe.seed})));
+   for(let j=0;j<made.rows.length&&(rows.length-before)/step<target;j+=step){
+    const unit=made.rows.slice(j,j+step),marks=unit.map(r=>signature(r.world));
+    if(marks.some(k=>seen.has(k))){rejected.push({batch:i+1,seed:recipe.seed,reason:'Repeated layout across batches'});continue}
+    marks.forEach(k=>seen.add(k));rows.push(...unit);
+    for(let k=0;k<unit.length;k++)keep.push(j+k);
+   }
+   sources.push({recipe,keep});
+   if(!made.rows.length)break;
+   attempt++;
+  }
+  const b={index:i+1,accepted:(rows.length-before)/step,requested:target,rejected:rejected.length-rev,ms:performance.now()-t,sources};
+  batches.push(b);
+  const last=rows.at(-1);
+  progress({index:i+1,batches:n,elapsed:performance.now()-start,rows:rows.length,rejected:rejected.length,last});
+  await new Promise(r=>setTimeout(r,0));
+  if(!b.accepted)break;
+ }
+ if(stopped())throw Error('Stopped. No partial delivery was released.');
+ const run={rows,rejected,world,sourceName:spec.preset,recipe:{mode,family,count,seed,batch,batches},mode,family,seed,requested:count,accepted:rows.length/step};
+ if(spec.editBudget!==undefined)run.recipe.editBudget=spec.editBudget;
+ const quality=inspectQuality(run,spec);
+ run.elapsedMs=performance.now()-start;
+ return {run,quality}
+}
+
+return {validateOrder,signature,manufacture};})();
+modules['scene']=(()=>{
+// Isometric engineering view for the order desk. The flat plan remains the model input.
+function scene(w,turn=0,trail=[]){
+ const {width,height,robot}=w;
+ const W=turn%2?height:width,H=turn%2?width:height;
+ const transform=(x,y,a=1,b=1)=>[[x,y],[height-y-b,x],[width-x-a,height-y-b],[y,width-x-a]][turn];
+ const P=(x,y,z=0)=>[(x-y+H)*25+17,(x+y)*13-z*27+56];
+ const points=pts=>pts.map(p=>P(...p).map(n=>+n.toFixed(2)).join(',')).join(' ');
+ const [gx,gy]=transform(...w.goal,robot,robot),[sx,sy]=transform(...w.start,robot,robot);
+ const objects=w.walls.map(([x,y])=>[...transform(x,y),'wall']);
+ objects.push([sx,sy,'robot']);
+ objects.sort(([a,b],[x,y])=>a+b-x-y);
+ const span=(W+H)*25+34,scale=Math.max(.8,span/640);
+ const pins=[[sx,sy,'Start','#be4b08'],[gx,gy,'Goal','#007560']].map(([x,y,name,color],i)=>{
+  const [u,v]=P(x+robot/2,y+robot/2,i?.1:.94);
+  return {u,v,name,color,x:Math.max(28*scale,Math.min(span-28*scale,u)),y:v-26*scale};
+ });
+ // Separate close labels while keeping both leaders anchored at the footprint centers.
+ const [a,b]=pins;
+ if(Math.abs(a.x-b.x)<56*scale && Math.abs(a.y-b.y)<27*scale){
+  const mid=Math.max(56*scale,Math.min(span-56*scale,(a.x+b.x)/2));
+  a.x=mid+(a.u<=b.u?-28:28)*scale;b.x=2*mid-a.x;
+ }
+ const top=Math.floor(Math.min(53,(objects[0][0]+objects[0][1])*13+28,a.y-16*scale,b.y-16*scale));
+ const gradient=(id,light,dark)=>`<linearGradient id="${id}" x2=".55" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient>`;
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric floor, teal goal and orange square cart" stroke-linejoin="round" viewBox="0 ${top} ${span} ${(W+H)*13+86-top}">
+ <defs>
+ <filter id="isoShade" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="isoContact" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>
+ ${gradient('isoDeck','#ffffff','#e4eef0')}${gradient('isoRim','#d4e2e6','#95aebe')}
+ ${gradient('isoLid','#aec6d9','#7593ab')}${gradient('isoLight','#607f99','#39546e')}${gradient('isoDark','#405e78','#23394e')}
+ ${gradient('isoOrange','#ffbd55','#ff7815')}${gradient('isoTeal','#21c2a1','#008774')}`;
+ const poly=(pts,c,s='none',sw=.6,extra='')=>svg+='<polygon fill="'+c+'" stroke="'+s+'" stroke-width="'+sw+'" points="'+points(pts)+'" '+extra+'/>';
+ const line=(pts,c,sw=1,extra='')=>svg+='<polyline stroke="'+c+'" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+sw+'" points="'+points(pts)+'" '+extra+'/>';
+ const plane=(x,y,z,a,b)=>[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z]];
+ function box(x,y,z,a,b,h,colors,s='none'){
+  const [top,left,right]=colors;
+  poly([[x,y+b,z],[x+a,y+b,z],[x+a,y+b,z+h],[x,y+b,z+h]],left,s);
+  poly([[x+a,y,z],[x+a,y+b,z],[x+a,y+b,z+h],[x+a,y,z+h]],right,s);
+  poly(plane(x,y,z+h,a,b),top,s)
+ }
+ // One shared crate keeps large, densely occupied worlds compact.
+ svg+='<g id="isoCrate">';
+ box(.05,.05,0,.9,.9,.84,['url(#isoLid)','url(#isoLight)','url(#isoDark)'],'#2f475b');
+ poly(plane(.14,.14,.84,.72,.72),'#6b8ca54d','#d6e5ef',.7);
+ line([[.14,.86,.84],[.14,.14,.84],[.86,.14,.84]],'#66859c',.8);
+ line([[.05,.95,.84],[.95,.95,.84],[.95,.05,.84]],'#e0effa',.95);
+ for(const z of [.09,.7])line([[.05,.95,z],[.95,.95,z],[.95,.05,z]],'#253b50',1.1);
+ line([[.05,.95,.66],[.95,.95,.66],[.95,.05,.66]],'#829eb4',.75);
+ line([[.95,.95,.13],[.95,.95,.82]],'#a1baca',.85);
+ poly([[.19,.95,.29],[.79,.95,.29],[.79,.95,.53],[.19,.95,.53]],'#385269','#7895ac',.7);
+ line([[.26,.95,.44],[.48,.95,.44]],'#ccdeea',1.4);
+ for(const t of [.25,.48,.71])line([[.95,t,.23],[.95,t,.55]],'#203549',1.7);
+ svg+='</g><clipPath id="isoFloor">';
+ poly(plane(0,0,0,W,H),'white');
+ svg+='</clipPath></defs>';
+ poly(plane(.03,.03,-.48,W-.06,H-.06),'#19374b52','none',0,'filter="url(#isoShade)"');
+ box(0,0,-.35,W,H,.35,['url(#isoDeck)','url(#isoRim)','#89a4b3'],'#7894a4');
+ line([[0,H,-.28],[W,H,-.28],[W,0,-.28]],'#607f92',1);
+ for(let x=1;x<W;x++)line([[x,0],[x,H]],'#b6cbd3',.85);
+ for(let y=1;y<H;y++)line([[0,y],[W,y]],'#b6cbd3',.85);
+ for(let x=1;x<W;x++)line([[x,H,-.05],[x,H,-.26]],'#87a1b0',.8);
+ for(let y=1;y<H;y++)line([[W,y,-.05],[W,y,-.26]],'#637f94',.8);
+ line([[0,H],[W,H],[W,0]],'white',1.25);
+ svg+='<g clip-path="url(#isoFloor)"><g filter="url(#isoContact)">';
+ for(const [x,y,k] of objects){
+  const s=k==='wall'?1:robot;
+  poly(plane(x+.14,y-.04,0,s+.05,s+.09),'#18354c66');
+ }
+ svg+='</g></g>';
+ poly(plane(gx,gy,0,robot,robot),'#8ce7d2','#007661',1.6);
+ poly(plane(gx+.1,gy+.1,0,robot-.2,robot-.2),'url(#isoTeal)','#fff',1.2);
+ if(trail.length){
+  const r=trail.map(([x,y])=>transform(x,y,robot,robot).map(n=>n+robot/2));
+  line(r,'#fff',6.2);
+  line(r,'#00835a',3.2,'stroke-dasharray="7 7"');
+ }
+ const [cx,cy]=P(gx+robot/2,gy+robot/2);
+ svg+=`<ellipse cx="${cx}" cy="${cy}" rx="9" ry="4.7" fill="#047864" stroke="white" stroke-width="2"/>`;
+ for(const [x,y,k] of objects){
+  if(k==='wall'){
+   svg+=`<use href="#isoCrate" x="${(x-y)*25}" y="${(x+y)*13}"/>`;
+  }else{
+   const s=robot;
+   box(x+.06,y+.06,.07,s-.12,s-.12,.23,['#354451','#263847','#192b38']);
+   box(x+.025,y+.025,.3,s-.05,s-.05,.36,['url(#isoOrange)','#ee6312','#c64407'],'#aa4108');
+   line([[x+.03,y+s-.03,.66],[x+s-.03,y+s-.03,.66],[x+s-.03,y+.03,.66]],'#ffe2a5',1.3);
+   for(const t of [.22,s-.22]){
+    const [u,v]=P(x+t,y+s,.16);
+    svg+=`<g transform="translate(${u} ${v}) skewY(27)"><circle r="4.2" fill="#142633"/><circle r="2.2" fill="#8b9eaa"/><circle r="1" fill="#243948"/></g>`;
+    line([[x+s-.025,y+t-.055,.46],[x+s-.025,y+t+.055,.46]],'#fff3bc',2);
+   }
+   box(x+s*.23,y+s*.23,.66,s*.54,s*.54,.08,['#fff4d5','#ffcb85','#f3902f']);
+   box(x+s*.36,y+s*.36,.74,s*.28,s*.28,.15,['#516776','#213b4b','#122735']);
+   line([[x+s*.64,y+s*.44,.81],[x+s*.64,y+s*.56,.81]],'#6df4e3',1.8);
+  }
+ }
+ for(const {u,v,x,y,name,color} of pins){
+  svg+=`<path d="M${x} ${y}L${u} ${v}" stroke="white" stroke-width="3.5"/>
+  <path d="M${x} ${y}L${u} ${v}" stroke="${color}" stroke-width="1.7"/>
+  <g transform="translate(${x} ${y}) scale(${scale})">
+   <rect x="-25" y="-10" width="50" height="23" rx="7" fill="#152f4633"/>
+   <rect x="-25" y="-12" width="50" height="23" rx="7" fill="${color}" stroke="white" stroke-width="1.8"/>
+   <text y="4" text-anchor="middle" fill="white" font-size="13" font-weight="700" font-family="Segoe UI,Arial,sans-serif">${name}</text>
+  </g>`;
+ }
+ return svg+'</svg>'
+}
+
+return {scene};})();
+modules['validation']=(()=>{
+const { families, validate } = modules['engine'];
+const { inspectQuality } = modules['quality'];
+const { plan } = modules['delivery'];
+
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b)
+const params = w => [w.width,w.height,w.robot,w.cell,w.start,w.goal,w.pallet]
+const layout = w => w.walls.map(([x,y])=>y*w.width+x).sort((a,b)=>a-b)
+const yesNo = b => b ? 'yes' : 'no'
+
+// Independent of engine.tasks, its occupancy tables and the stored verification flags.
+// Scan each rectangle directly. Search successive distance layers and try square
+// sizes in increasing order until the first impossible size.
+function solve(w, wanted) {
+  const {width:n,height:h,start:[sx,sy],goal:[gx,gy],robot,pallet:[a,b]} = w
+  const walls = new Uint8Array(n*h)
+  for (const [x,y] of w.walls) walls[y*n+x]=1
+  function fits(x,y,width,height) {
+    if(x<0 || y<0 || x+width>n || y+height>h) return false
+    for(let j=y;j<y+height;j++) for(let i=x;i<x+width;i++) if(walls[j*n+i]) return false
+    return true
+  }
+  function distance(side) {
+    if(!fits(sx,sy,side,side) || !fits(gx,gy,side,side)) return -1
+    const seen = walls.slice()
+    let frontier=[sy*n+sx]
+    seen[frontier[0]]=1
+    for(let d=0;frontier.length;d++) {
+      const next=[]
+      function step(x,y) {
+        const k=y*n+x
+        if(seen[k] || !fits(x,y,side,side)) return
+        seen[k]=1
+        next.push(k)
+      }
+      for(const k of frontier) {
+        if(k===gy*n+gx) return d
+        const x=k%n, y=Math.floor(k/n)
+        step(x+1,y); step(x-1,y); step(x,y+1); step(x,y-1)
+      }
+      frontier=next
+    }
+    return -1
+  }
+  const answers={}
+  if(wanted.has('route') || wanted.has('distance')) {
+    const d=distance(robot)
+    answers.route=yesNo(d>=0)
+    answers.distance=d<0?'impossible':String(d*Math.round(w.cell*1000)/1000)
+  }
+  if(wanted.has('sizing')) {
+    let size=0
+    while(distance(size+1)>=0) size++
+    answers.sizing=String(size)
+  }
+  if(wanted.has('visibility')) {
+    // Coordinates doubled for exact integer intersections, including tangencies.
+    const x0=2*sx+robot, y0=2*sy+robot, x1=2*gx+robot, y1=2*gy+robot
+    const cross=(x,y)=>(x-x0)*(y1-y0)-(y-y0)*(x1-x0)
+    answers.visibility=yesNo(!w.walls.some(([i,j])=>{
+      const x=i*2,y=j*2
+      if(x>Math.max(x0,x1)||x+2<Math.min(x0,x1)||y>Math.max(y0,y1)||y+2<Math.min(y0,y1)) return false
+      const corners=[cross(x,y),cross(x+2,y),cross(x,y+2),cross(x+2,y+2)]
+      return Math.min(...corners)<=0 && Math.max(...corners)>=0
+    }))
+  }
+  if(wanted.has('placement')) answers.placement=yesNo(fits(gx,gy,a,b))
+  if(wanted.has('capacity')) {
+    let count=0
+    for(let x=0;x<n;x+=a) for(let y=0;y<h;y+=b) if(fits(x,y,a,b)) count++
+    answers.capacity=String(count)
+  }
+  if(wanted.has('groups')) {
+    // Count horizontal wall runs, merging runs that touch in consecutive rows.
+    const labels=new Uint16Array(n*h)
+    let groups=0
+    for(let k=0;k<walls.length;k++) if(walls[k]) {
+      const left=k%n?labels[k-1]:0, up=labels[k-n]||0
+      if(!left&&!up) groups++
+      if(left&&up&&left!==up) {
+        groups--
+        for(let j=k-n;j<k;j++) if(labels[j]===up) labels[j]=left
+      }
+      labels[k]=left||up||k+1
+    }
+    answers.groups=String(groups)
+  }
+  return answers
+}
+
+// Check the vector plan the delivery renderer actually emits. Recover scale
+// from the floor instead of relying on a fixed pixel size or grid preset.
+function planMatches(w,svg) {
+  const rects=[...svg.matchAll(/<rect [^>]+>/g)].map(m=>Object.fromEntries(
+    [...m[0].matchAll(/([\w-]+)="([^"]+)"/g)].map(([,key,value])=>[key,value])))
+  const s=Number(rects[1]?.width)/w.width
+  if(!Number.isInteger(s)||s<1 || Number(rects[1]?.height)!==w.height*s || rects.length!==w.walls.length+4) return false
+  const cells=new Set(w.walls.map(String))
+  for(const r of rects.slice(2,-2)) {
+    if(r.fill!=='#293e48'||+r.width!==s-2||+r.height!==s-2 || !cells.delete([(r.x-1)/s,(r.y-1)/s].join(','))) return false
+  }
+  const text=[...svg.matchAll(/<text [^>]+>([^<]+)<\/text>/g)].map(m=>m[1])
+  const header=[w.width+' × '+w.height+' cells',w.cell+' m per cell','Robot '+w.robot+' × '+w.robot,'Pallet '+w.pallet.join(' × ')]
+  const grid=[...svg.matchAll(/<path d="([^"]+)"/g)]
+  if(grid.length!==1) return false
+  const lines=new Set(grid[0][1].split('M').slice(1))
+  for(let x=0;x<=w.width;x++) if(!lines.delete(x*s+' 0L'+x*s+' '+w.height*s)||x<w.width&&text[1+x]!==String(x)) return false
+  for(let y=0;y<=w.height;y++) if(!lines.delete('0 '+y*s+'L'+w.width*s+' '+y*s)||y<w.height&&text[1+w.width+y]!==String(y)) return false
+  return !lines.size && same(text[0]?.split(/\s+\/\s+/),header) && !cells.size && [w.start,w.goal].every(([x,y],i)=>{
+    const r=rects.at(i-2)
+    const cx=(x+.5)*s,cy=(y+.5)*s
+    return +r.x===s*x+2 && +r.y===s*y+2 && +r.width===s*w.robot-4 && +r.height===s*w.robot-4 &&
+      text.at(i-4)==='SG'[i] && svg.includes('<circle cx="'+cx+'" cy="'+cy+'"') &&
+      svg.includes('<text x="'+cx+'" y="'+(cy+s*.13)+'"')
+  })
+}
+
+function manifestMatches(run,spec,step) {
+  const {recipe:r,rows}=run
+  if(!Number.isInteger(r.count)||r.count<1||r.count>1000||!Object.hasOwn(families,r.family)||
+    !['standard','targeted','counterfactual','multi','variation'].includes(r.mode)||
+    !(typeof r.seed==='string'||Number.isFinite(r.seed))||validate(run.world).length) return false
+  if(spec.world && (validate(spec.world).length||!same(params(spec.world),params(run.world))||!same(layout(spec.world),layout(run.world)))) return false
+  if(r.editBudget!==undefined&&(!Number.isInteger(r.editBudget)||r.editBudget<1||r.editBudget>100)) return false
+  for(const k of ['mode','family','seed','count','batch','editBudget']) if(spec[k]!==undefined&&spec[k]!==r[k]) return false
+  if(spec.world && spec.editBudget!==r.editBudget) return false
+  if(run.mode!==r.mode||run.family!==r.family||run.seed!==r.seed||run.requested!==r.count||
+    !Number.isInteger(run.accepted)||run.accepted*step!==rows.length||rows.length>r.count*step||!Array.isArray(run.rejected)) return false
+  if(['standard','multi','variation'].includes(r.mode) &&
+    (!same(params(run.world),params(rows[0].world))||!same(layout(run.world),layout(rows[0].world)))) return false
+  if(r.batches===undefined) return r.batch===undefined
+  if(!Array.isArray(r.batches)||!Number.isInteger(r.batch)||r.batch<1||r.batch>1000||r.batches.length!==Math.ceil(r.count/r.batch)) return false
+  let retained=0,rejected=0
+  for(const [i,b] of r.batches.entries()) {
+    if(b.index!==i+1 || b.requested!==Math.min(r.batch,r.count-i*r.batch) || !Number.isInteger(b.accepted) ||
+      b.accepted<0||b.accepted>b.requested||!Number.isInteger(b.rejected)||b.rejected<0||
+      !Array.isArray(b.sources)||!b.sources.length||b.sources.length>4) return false
+    rejected+=b.rejected
+    let size=0
+    for(const [j,{recipe,keep}] of b.sources.entries()) {
+      const seed=i||j?r.seed+'-b'+(i+1)+'-'+j:r.seed
+      const remaining=b.requested-size/step
+      const count=Math.min(1000,remaining+(i||j?Math.min(40,Math.ceil(remaining*.12)+1):0))
+      if(recipe.seed!==seed||recipe.mode!==r.mode||recipe.family!==r.family||recipe.editBudget!==r.editBudget||
+        recipe.count!==count||count<1||!Array.isArray(keep)||keep.length%step) return false
+      for(const [k,index] of keep.entries()) {
+        if(!Number.isInteger(index)||index<0||index>=recipe.count*step||(k&&index<=keep[k-1])||
+          (step===2&&(index%2!==k%2||(k%2&&index!==keep[k-1]+1)))) return false
+      }
+      size+=keep.length
+    }
+    if(size!==b.accepted*step) return false
+    retained+=size
+  }
+  return retained===rows.length && rejected===run.rejected.length
+}
+
+function toggled(row) {
+  const {world,cell}=row
+  if(!Array.isArray(cell)||cell.length!==2||!cell.every(Number.isInteger)) return null
+  const walls=world.walls.filter(p=>!same(p,cell))
+  if(walls.length===world.walls.length) walls.push(cell)
+  const other={...world,walls}
+  return validate(other).length?null:other
+}
+
+const remedies={
+  'Order yield':'Regenerate with more editable floor cells or change the seed.',
+  'Answer concentration':'Try targeted sampling for the dominant family and recheck the new run.',
+  'Unique layouts':'Increase the grid size or reduce the requested count.',
+  'Unique IDs':'Regenerate the run together so worlds, pairs and questions have separate IDs.',
+  'Question coverage':'Restore the complete set of questions for each world.',
+  'Independent verification':'Restore the original prompts, answers and verification flags from the recipe.'
+}
+
+function validateRun(run, spec={}) {
+  const checks=[], byFamily={}
+  const add=(name,pass,detail,fix)=>checks.push({name,pass:!!pass,detail,fix:pass?'':fix})
+  const report={version:1,ok:false,checks,byFamily,worlds:0,questions:0,matched:0,plans:0,
+    method:'The separate solver scans raw cells. It uses distance layers for routes, increasing square sizes for clearance, exact corner tests for sight, row labels for groups and rectangle scans for pallets.',
+    limits:'These checks cover discrete grid answers and the SVG preview. They do not decode PNGs, inspect final ZIP bytes, replay every seed, test model accuracy or establish real-world robot safety.'}
+  try {
+    const {recipe:r,rows}=run
+    const paired=r.mode==='counterfactual', targeted=r.mode==='targeted'
+    if(!Array.isArray(rows)||!rows.length||rows.length>2000) throw Error('Expected a nonempty set of up to 2,000 worlds.')
+    report.worlds=rows.length
+    const manifest=manifestMatches(run,spec,paired?2:1)
+    add('Order and batch records',manifest,manifest?
+      rows.length+' worlds match the order counts across '+(r.batches?.length??1)+' batches.':
+      'The recipe, edit budget, source layout, retained rows or batch totals disagree.','Regenerate the complete order from its saved settings.')
+    // Variation can clear new anchors. Targeted and paired searches can
+    // move beyond the initial perturbation when seeking an answer change.
+    const direct=['standard','multi'].includes(r.mode)
+    const original=new Set(run.world.walls.map(String))
+    let maxChanges=0
+    let valid=0,changed=0
+    const cases=[], errors=[]
+    for(const [i,row] of rows.entries()) {
+      const w=row.world
+      const issue=validate(w)[0]
+      if(issue||!Array.isArray(row.tasks)||!row.tasks.length||row.tasks.length>7) throw Error('World '+(i+1)+'. '+(issue||'Invalid question list.'))
+      if(w.width===run.world.width && w.height===run.world.height && (r.mode==='variation'||same(params(w),params(run.world)))) valid++
+      if(direct) {
+        const shared=w.walls.reduce((n,p)=>n+Number(original.has(String(p))),0)
+        maxChanges=Math.max(maxChanges,w.walls.length+original.size-2*shared)
+      }
+      if(planMatches(w,plan(w))) report.plans++
+      const wanted=new Set(row.tasks.map(t=>t.family))
+      const answers=solve(w,wanted)
+      for(const t of row.tasks) {
+        if(!Object.hasOwn(families,t.family)||typeof t.family!=='string') throw Error('Unknown family in world '+(i+1)+'.')
+        const stats=byFamily[t.family]??={total:0,matched:0}
+        stats.total++
+        report.questions++
+        if(answers[t.family]===t.answer) { report.matched++; stats.matched++ }
+        else if(errors.length<3) errors.push('World '+(i+1)+' needs '+answers[t.family]+' for '+families[t.family].toLowerCase()+'.')
+      }
+      if(paired||targeted) {
+        const before=changed
+        const next=toggled(row)
+        if(paired) {
+          const mate=rows[i^1]
+          if(next && mate && row.pairId===mate.pairId && same(row.cell,mate.cell) &&
+            same(params(w),params(mate.world)) && same(layout(next),layout(mate.world)) &&
+            row.tasks[0].answer!==mate.tasks[0].answer) changed++
+        } else if(next && row.pairId===undefined && solve(next,wanted)[r.family]!==answers[r.family]) changed++
+        if(changed===before&&cases.length<3) cases.push(i+1)
+      } else if(row.pairId===undefined && row.cell===undefined) changed++
+    }
+    if(direct&&r.editBudget!==undefined) add('Wall edit budget',maxChanges<=r.editBudget,
+      'Maximum wall changes from the source grid were '+maxChanges+' of '+r.editBudget+' allowed.',
+      'Restore the original grid or regenerate this run with the intended wall edit budget.')
+    add('Grid constraints',valid===rows.length,valid+'/'+rows.length+' worlds respect the order dimensions and allowed parameter changes.',
+      'Restore the order’s anchors, scale, robot and pallet. Only variation mode can resample these settings.')
+    add('Geometry recheck',report.matched===report.questions,report.matched+'/'+report.questions+' stored answers agree with a separate grid solver.'+
+      (errors.length?' '+errors.join(' '):''),'Inspect the listed worlds and regenerate their answers from the original layout.')
+    add('SVG plan integrity',report.plans===rows.length,report.plans+'/'+rows.length+' vector plans match the grid dimensions, legend, walls and footprints.',
+      'Check the SVG renderer against the source worlds before exporting.')
+    add(paired?'Counterfactual pairs':targeted?'Targeted edits':'Edit metadata',changed===rows.length,
+      changed+'/'+rows.length+' worlds '+(paired?'belong to adjacent pairs with one declared wall change, fixed parameters and different answers.':
+        targeted?'change answer when the marked cell is toggled.':'have no unexpected edit markers.')+(cases.length?' Check worlds '+cases.join(', ')+'.':''),
+      'Regenerate complete units and retain each declared edit cell with its original world.')
+    const quality=inspectQuality(run,spec)
+    for(const check of quality.checks) add(check.name,check.pass,check.detail,remedies[check.name]||'Regenerate and recheck this run.')
+    report.ok=checks.every(c=>c.pass)
+  } catch(error) {
+    add('Readable run',false,'Validation stopped. '+error.message,'Restore a complete run with its original recipe and regenerate missing data.')
+  }
+  return report
+}
+
+return {planMatches,validateRun};})();
+modules['robotics']=(()=>{
+const { audit } = modules['delivery'];
+const { path, tasks } = modules['engine'];
+const { gridPng } = modules['fulfill'];
+
+const readme = `PRIVATE robotics data
+
+These synthetic layouts include solutions. Keep the entire archive separate from blind evaluation inputs.
+
+scenes.jsonl contains one record per layout. Join question_ids with the original questions. Each scene is a separate local map frame. Open map_yaml in ROS map_server or Nav2 and keep the adjacent PGM in place. The PGM has one pixel per cell, 0 for occupied and 254 for free. It contains only static obstacles. Apply the robot footprint separately.
+
+Grid anchors are zero-based [column, row] from the upper left. Rows increase downward. The map origin is the lower left corner with zero yaw. Map x increases rightward and y upward. For an anchor [c, r] and a square of side s cells, its center in meters is [(c + s/2) * resolution, (height - r - s/2) * resolution]. The robot starts at start_m and finishes at goal_m.
+
+path_m lists robot centers including both endpoints of one shortest path for an axis-aligned square taking four-directional steps. Each step is one cell. An unreachable goal has an empty path and null distance. The exporter checks footprint clearance, endpoints and step count against the verified distance. These are kinematic grid paths. No time, dynamics, localization uncertainty or safety margins are modeled. Do not use them as robot commands.
+
+instances.json is a COCO detection file. Resolve file_name relative to the archive root. The annotated PNGs are rendered plans, distinct from the PGM maps. Each obstacle cell has one box. Robot and goal boxes cover the full square footprints at start and finish, including their internal grid lines. Boxes are [left, top, width, height] in pixels from the upper left. Area is rectangular box area. No segmentation masks are supplied.
+`;
+
+function occupancy({width, height, walls}) {
+  const header = new TextEncoder().encode('P5\n' + width + ' ' + height + '\n255\n');
+  const pgm = new Uint8Array(header.length + width * height).fill(254);
+  pgm.set(header);
+  for (const [x, y] of walls) pgm[header.length + y * width + x] = 0;
+  return pgm;
+}
+
+function trace(world) {
+  const {start, goal, width, height, robot, cell, walls} = world;
+  const meters = n => n * Math.round(cell * 1000) / 1000;
+  const center = ([x, y]) => [meters(x + robot / 2), meters(height - y - robot / 2)];
+  const route = path(world);
+  const length = route.length ? meters(route.length - 1) : null;
+  // tasks() independently verifies the BFS distance, even on runs about other families.
+  const distance = tasks(world).find(t => t.family === 'distance');
+  if (!distance.verified || distance.answer !== String(length ?? 'impossible')) throw Error('Unverified route length.');
+  if (route.length) {
+    const occupied = new Set(walls.map(String));
+    if (String(route[0]) !== String(start) || String(route[route.length - 1]) !== String(goal)) {
+      throw Error('Path endpoints differ from the layout.');
+    }
+    for (const [i, [x, y]] of route.entries()) {
+      if (i && Math.abs(route[i - 1][0] - x) + Math.abs(route[i - 1][1] - y) !== 1) throw Error('Invalid step.');
+      if (x < 0 || y < 0 || x + robot > width || y + robot > height) throw Error('Path leaves bounds.');
+      for (let dx = 0; dx < robot; dx++) for (let dy = 0; dy < robot; dy++) {
+        if (occupied.has([x + dx, y + dy].join(','))) throw Error('Path intersects an obstacle.');
+      }
+    }
+  }
+  return {
+    frame_id:'map', width_cells:width, height_cells:height, resolution_m:cell,
+    robot_side_cells:robot, robot_side_m:meters(robot),
+    start_anchor:start, goal_anchor:goal, start_m:center(start), goal_m:center(goal),
+    reachable:!!route.length, distance_m:length, path_m:route.map(center)
+  };
+}
+
+function roboticsFiles(run) {
+  // Limit peak memory while encoding annotations and the store-only ZIP in a browser.
+  if (run.rows.length > 2000 || run.rows.reduce((n, r) => n + r.world.walls.length + 2, 0) > 200000) {
+    throw Error('Export a smaller batch of up to 2,000 layouts and 200,000 detection boxes.');
+  }
+  if (run.rows.some(row => !row.tasks.length)) throw Error('Each map needs a verified question.');
+  audit(run);
+  const files = [{name:'README.txt', data:readme}], scenes = [], images = [], annotations = [];
+  const categories = ['obstacle','robot','goal'].map((name, i) => ({id:i + 1, name, supercategory:'grid'}));
+  for (const {id, world, tasks:questions} of run.rows) {
+    const map_yaml = 'maps/' + id + '.yaml', image_id = images.length + 1;
+    const yaml = ['image: ' + id + '.pgm', 'mode: trinary', 'resolution: ' + world.cell,
+      'origin: [0.0, 0.0, 0.0]', 'negate: 0', 'occupied_thresh: 0.65', 'free_thresh: 0.196', ''].join('\n');
+    files.push({name:map_yaml, data:yaml}, {name:'maps/' + id + '.pgm', data:occupancy(world)});
+    const file_name = 'plans/' + id + '.png', data = gridPng(world);
+    const header = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    const width = header.getUint32(16), height = header.getUint32(20);
+    // gridPng surrounds its grid with 8 px of white and one leading grid line.
+    const pitch = (width - 17) / world.width;
+    if (!Number.isInteger(pitch) || pitch < 2 || height !== world.height * pitch + 17) throw Error('Unexpected plan size.');
+    files.push({name:file_name, data});
+    images.push({id:image_id, file_name, width, height});
+    function box(category_id, [x, y], cells) {
+      const side = cells * pitch - 1;
+      const bbox = [9 + x * pitch, 9 + y * pitch, side, side];
+      annotations.push({id:annotations.length + 1, image_id, category_id, bbox, area:side * side, iscrowd:0});
+    }
+    for (const wall of world.walls) box(1, wall, 1);
+    box(2, world.start, world.robot);
+    box(3, world.goal, world.robot);
+    scenes.push(JSON.stringify({id, map_yaml, image_id, question_ids:questions.map(t => t.id), ...trace(world)}));
+  }
+  files.push({name:'instances.json', data:JSON.stringify({info:{description:'Grid detection'}, images, categories, annotations})},
+    {name:'scenes.jsonl', data:scenes.join('\n') + '\n'});
+  return files;
+}
+
+return {roboticsFiles};})();
+modules['rules']=(()=>{
+const { generate, tasks, validate } = modules['engine'];
+const { audit, plan } = modules['delivery'];
+const { zipStore } = modules['zip'];
+const predicates={
+ route:['Route exists','Can the marked square robot reach G from S?',true],
+ visibility:['Line of sight','Is the line between the centers of the start and goal footprints clear? Touching an obstacle blocks visibility.',true],
+ placement:['Pallet fits','Can the stated pallet extend right and down from G without leaving the grid or covering obstacles?',true],
+ distance:['Shortest path (m)','Shortest legal travel distance in metres',false],
+ sizing:['Largest robot (cells)','Largest square robot side in whole cells that can travel between the two fixed anchors, or 0 if none',false],
+ capacity:['Pallet capacity','Count of unobstructed whole pallet slots when tiling at the stated size from the upper left',false],
+ groups:['Obstacle groups','Count of edge-connected obstacle groups',false]
+};
+function conditionText(r){
+ const def=predicates[r.family];
+ return def[2]?def[1]+' Required answer '+r.op+'.':def[1]+' '+r.op+' '+r.value+'.';
+}
+function validateRule(rules,minimum){
+ if(!Array.isArray(rules)||rules.length<1||rules.length>12||!Number.isInteger(minimum)||minimum<1||minimum>rules.length)throw Error('Choose one to twelve conditions and a valid minimum.');
+ const keys=new Set();
+ for(const r of rules){
+  if(!Object.hasOwn(predicates,r.family))throw Error('Unknown measurement.');
+  const yes=predicates[r.family][2];
+  if(yes?!['yes','no'].includes(r.op):!['>=','<=','='].includes(r.op)||!Number.isFinite(r.value)||r.value<0||r.value>1e6)throw Error('Check the comparison and threshold.');
+  const key=JSON.stringify([r.family,r.op,yes?null:r.value]);
+  if(keys.has(key))throw Error('A condition is repeated. Remove or change it.');
+  keys.add(key)
+ }
+}
+function compose(rules,minimum){
+ validateRule(rules,minimum);
+ return 'Do at least '+minimum+' of these '+rules.length+' conditions hold? Answer yes or no. '+rules.map((r,i)=>(i+1)+') '+conditionText(r)).join(' ')+' Move in cardinal steps. S and G mark top-left anchors. Keep the entire footprint in bounds and off walls. An impossible route fails every distance comparison. Treat the pallet dimensions as width by height in cells. Ignore markers when counting free space.'
+}
+function evaluateRule(measures,rules,minimum){
+ const results=rules.map(r=>{
+  const a=measures[r.family];
+  if(predicates[r.family][2])return a===r.op;
+  if(a==='impossible')return false;
+  const x=Number(a);return r.op==='>='?x>=r.value:r.op==='<='?x<=r.value:x===r.value;
+ });
+ return {answer:results.filter(Boolean).length>=minimum?'yes':'no',results}
+}
+// Vary question IDs with the decision while keeping the same seeded worlds for paired comparisons.
+function questionId(worldId,question){
+ let h=14695981039346656037n;
+ for(const c of worldId+question)h=BigInt.asUintN(64,(h^BigInt(c.codePointAt(0)))*1099511628211n);
+ return h.toString(16).padStart(16,'0')
+}
+function ruleOrder(spec){
+ spec=structuredClone(spec);
+ const {world,rules,minimum,seed,count,variation}=spec;
+ if(validate(world).length)throw Error('Invalid grid.');
+ const question=compose(rules,minimum);
+ const recipe={mode:variation?'variation':'multi',family:'route',seed,count};
+ const batch=generate(world,recipe);
+ audit(batch);
+ const rows=batch.rows.map(row=>{
+  const measures=Object.fromEntries(row.tasks.map(t=>[t.family,t.answer]));
+  const {answer,results}=evaluateRule(measures,rules,minimum);
+  return {id:questionId(row.id,question),worldId:row.id,world:row.world,question,answer,measures,results}
+ });
+ return {spec,rows,rejected:batch.rejected}
+}
+function checkRules(order){
+ const {rules,minimum}=order.spec;
+ const question=compose(rules,minimum),ids=new Set();
+ if(!order.rows.length)throw Error('There are no examples to deliver.');
+ for(const row of order.rows){
+  if(ids.has(row.id)||ids.has(row.worldId)||row.id===row.worldId||![row.id,row.worldId].every(id=>/^[a-f0-9]{16}$/.test(id)))throw Error('Invalid ID.');
+  ids.add(row.id);ids.add(row.worldId);
+  if(question!==row.question)throw Error('Prompt mismatch.');
+  if(row.id!==questionId(row.worldId,question)||row.results.length!==rules.length)throw Error('Invalid question or condition count.');
+  const computed=tasks(row.world);
+  if(!computed.every(t=>t.verified&&t.answer===row.measures[t.family]))throw Error('Measurement mismatch.');
+  let missed=0;
+  for(let i=0;i<rules.length;i++){
+   const {family,op,value}=rules[i],a=computed.find(t=>t.family===family).answer;
+   const failed=op==='yes'?a!=='yes':op==='no'?a!=='no':a==='impossible'||(op==='='?+a!==value:op==='>='?+a<value:+a>value);
+   if(row.results[i]!==!failed)throw Error('Clause mismatch.');
+   missed+=Number(failed)
+  }
+  if((missed>rules.length-minimum?'no':'yes')!==row.answer)throw Error('Reference answer rejected.')
+ }
+ return true
+}
+function ruleFiles(order,kind){
+ checkRules(order);
+ const sorted=[...order.rows].sort((a,b)=>a.id.localeCompare(b.id));
+ const lines=xs=>xs.map(x=>JSON.stringify(x)).join('\n')+'\n';
+ const images=sorted.map(r=>({name:'images/'+r.worldId+'.svg',data:plan(r.world)}));
+ if(kind==='public')return zipStore([{name:'questions.jsonl',data:lines(sorted.map(r=>({id:r.id,image:'images/'+r.worldId+'.svg',question:r.question})))},
+ {name:'README.txt',data:'Render the SVG image for each item, ask the supplied question and return predictions.jsonl with id and prediction (yes or no).\n'},...images]);
+ if(kind!=='private')throw Error('Unknown delivery type.');
+ return zipStore([{name:'answers.jsonl',data:lines(sorted.map(r=>({id:r.id,world:r.worldId,family:'custom',answer:r.answer,verified:true})))},{name:'order.json',data:JSON.stringify(order.spec,null,2)},{name:'evidence.jsonl',data:lines(sorted)},{name:'rejections.json',data:JSON.stringify(order.rejected)}])
+}
+
+return {predicates,conditionText,validateRule,compose,evaluateRule,ruleOrder,checkRules,ruleFiles};})();
+const $=id=>document.getElementById(id);
+const {preset,validate}=modules.engine;
+const {plan,saveBlob}=modules.delivery;
+const {predicates,checkRules,ruleOrder,ruleFiles}=modules.rules;
+let imported,order,index=0,iso=false;
+const clauses=[{family:'distance',op:'<=',value:8},{family:'visibility',op:'yes'}];
+const option=(text,value)=>new Option(text,value);
+function stale(){
+ $('counts').textContent='Settings changed. Generate again to update this preview.';
+ document.querySelectorAll('#exports button').forEach(b=>b.disabled=true);
+}
+function controls(k){
+ $('clauses').replaceChildren();
+ clauses.forEach((r,i)=>{
+  const item=document.createElement('div');
+  const field=document.createElement('select'),op=document.createElement('select');
+  field.setAttribute('aria-label','Measurement '+(i+1));op.setAttribute('aria-label','Comparison '+(i+1));
+  for(const [key,[name]] of Object.entries(predicates))field.add(option(name,key));
+  field.value=r.family;
+  field.onchange=()=>{
+   clauses[i]=predicates[field.value][2]?{family:field.value,op:'yes'}:{family:field.value,op:'>=',value:1};
+   controls(+$('minimum').value);stale();
+  };
+  item.append(field,op);
+  if(predicates[r.family][2]){
+   op.add(option('Yes','yes'));op.add(option('No','no'));op.className='boolean';
+  }else{
+   for(const sign of ['>=','<=','='])op.add(option(sign,sign));
+   const n=document.createElement('input');
+   Object.assign(n,{type:'number',step:'any',min:0,max:1000000,required:true,value:r.value});
+   n.setAttribute('aria-label','Threshold '+(i+1));n.oninput=()=>r.value=n.valueAsNumber;
+   item.append(n);
+  }
+  op.value=r.op;op.onchange=()=>r.op=op.value;
+  const remove=document.createElement('button');
+  remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove condition '+(i+1));
+  remove.disabled=clauses.length===1;
+  remove.onclick=()=>{clauses.splice(i,1);controls(Math.min(clauses.length,+$('minimum').value));stale()};
+  item.append(remove);$('clauses').append(item);
+ });
+ $('minimum').replaceChildren();
+ for(let i=1;i<=clauses.length;i++)$('minimum').add(option((i===clauses.length?'All ':'At least ')+i+' of '+clauses.length,i));
+ $('minimum').value=String(k);
+ $('add').disabled=clauses.length===12;
+}
+$('spec').oninput=stale;
+$('add').onclick=()=>{
+ const k=+$('minimum').value;
+ const family=Object.keys(predicates).find(f=>!clauses.some(c=>c.family===f))||'distance';
+ clauses.push(predicates[family][2]?{family,op:'yes'}:{family,op:'>=',value:clauses.length});
+ controls(k===clauses.length-1?k+1:k);stale();
+};
+$('source').onchange=async()=>{
+ const file=$('source').files[0];if(!file)return;
+ try{
+  if(file.size>1000000)throw Error('Choose a grid under 1 MB.');
+  const {width,height,walls,start,goal,cell,robot,pallet}=JSON.parse(await file.text());
+  const world={width,height,walls,start,goal,cell,robot,pallet};
+  const errors=validate(world);if(errors.length)throw Error(errors.join(' '));
+  imported=world;$('layout').lastElementChild.disabled=false;$('layout').value='custom';
+  $('fileStatus').textContent=file.name;stale();
+ }catch(e){$('fileStatus').textContent='Import failed. '+e.message}
+ $('source').value='';
+};
+function show(){
+ const r=order.rows[index];
+ $('pos').textContent=(index+1)+' / '+order.rows.length;
+ $('prev').disabled=index===0;$('next').disabled=index===order.rows.length-1;
+ $('grid').innerHTML=iso?modules.scene.scene(r.world):plan(r.world);
+ $('view').textContent=iso?'Show evaluation plan':'Show 3D preview';
+ $('prompt').textContent=r.question;
+ $('verdict').textContent=r.answer;$('verdict').style.color=r.answer==='yes'?'#087563':'#a24917';
+ $('values').replaceChildren();
+ order.spec.rules.forEach(({family,op,value},i)=>{
+  const row=document.createElement('div'),caption=document.createElement('small'),line=document.createElement('b');
+  caption.textContent=predicates[family][0]+' '+op+' '+(value??'');
+  line.textContent=r.measures[family]+'  /  '+(r.results[i]?'Pass':'Fail');
+  line.style.color=r.results[i]?'#087563':'#a24917';
+  row.append(caption,document.createElement('br'),line);$('values').append(row);
+ });
+}
+$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{index++;show()};$('view').onclick=()=>{iso=!iso;show()};
+function generate(){
+ const t=performance.now();
+ $('error').textContent='';stale();
+ try{
+  const world=$('layout').value==='custom'?imported:preset($('layout').value);
+  const draft=ruleOrder({world,rules:structuredClone(clauses),minimum:+$('minimum').value,seed:$('key').value,count:+$('qty').value,variation:$('variation').value==='all'});
+  checkRules(draft);order=draft;index=0;
+  const n=order.rows.length,yes=order.rows.filter(r=>r.answer==='yes').length;
+  $('counts').textContent=n+' / '+order.spec.count+' verified   ·   '+order.rejected.length+' rejected attempts   ·   '+Math.round(performance.now()-t)+' ms';
+  $('mixLabel').textContent=yes+' yes  /  '+(n-yes)+' no';
+  $('mix').firstElementChild.style.width=(yes/n*100)+'%';
+  const baseline=Math.max(yes,n-yes)/n;
+  $('warn').textContent='Majority baseline '+(100*baseline).toFixed(1)+'%.'+(baseline>.8?' Skewed labels. Try another threshold or layout.':'');
+  show();document.querySelectorAll('#exports button').forEach(b=>b.disabled=false);
+ }catch(e){$('error').textContent=e.message}
+}
+$('spec').onsubmit=e=>{e.preventDefault();generate()};
+for(const kind of ['public','private'])$(kind).onclick=()=>saveBlob(kind+'-conditions.zip',ruleFiles(order,kind),'application/zip');
+$('annotation').onclick=()=>{
+ checkRules(order);
+ const rows=order.rows.map(r=>JSON.stringify({id:r.id,world:r.world,question:r.question,answer:r.answer,...r.measures,passed:r.results.filter(Boolean).length}));
+ saveBlob('PRIVATE-conditions.jsonl',rows.join('\n')+'\n','application/x-ndjson');
+};
+controls(2);generate();
+
+})();</script></body></html>

@@ -1,0 +1,437 @@
+{
+  "model": "claude-sonnet-4-6",
+  "inputs": [
+    "sonnet.jsonl",
+    "sonnet-key.json"
+  ],
+  "verifiedResponses": 480,
+  "statistic": "Pooled response accuracy difference, left minus right in percentage points",
+  "bootstrap": "Paired cluster percentile interval. Sample n of n clusters with replacement. Preserve all rotations and both sides. Recompute the pooled denominator each time.",
+  "exact": "Enumerate ordered resamples by integer multiplicity. Use the smallest value reaching each cumulative probability, 0.025 and 0.975.",
+  "simulationCheck": {
+    "generator": "Mulberry32, cluster index by rejection sampling",
+    "seed": 20261219,
+    "repetitions": 100000
+  },
+  "limitations": "One recorded batch. Clusters share a generator, model and task designs. Intervals assume exchangeable independent clusters. Results are exploratory with no multiplicity adjustment.",
+  "comparisons": {
+    "originalMinusPhysical": {
+      "clusters": 12,
+      "correctLeft": 40,
+      "correctRight": 25,
+      "responsesPerSide": 48,
+      "differencePp": 31.25,
+      "orderedDraws": "8916100448256",
+      "interval95pp": [
+        -2.0833333333333335,
+        64.58333333333333
+      ],
+      "monteCarlo95pp": [
+        -2.0833333333333335,
+        64.58333333333333
+      ]
+    },
+    "originalMinusLighting": {
+      "clusters": 12,
+      "correctLeft": 40,
+      "correctRight": 43,
+      "responsesPerSide": 48,
+      "differencePp": -6.25,
+      "orderedDraws": "8916100448256",
+      "interval95pp": [
+        -18.75,
+        6.25
+      ],
+      "monteCarlo95pp": [
+        -18.75,
+        6.25
+      ]
+    },
+    "cameraMinusBlind": {
+      "clusters": 16,
+      "correctLeft": 124,
+      "correctRight": 72,
+      "responsesPerSide": 160,
+      "differencePp": 32.5,
+      "orderedDraws": "18446744073709551616",
+      "interval95pp": [
+        21.59090909090909,
+        45.833333333333336
+      ],
+      "monteCarlo95pp": [
+        21.59090909090909,
+        46.05263157894737
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "id": "triplet-000",
+      "seed": 200042,
+      "hidden": false,
+      "cases": [
+        "triplet-000-base",
+        "triplet-000-critical_flip",
+        "triplet-000-nuisance_keep"
+      ],
+      "visual": [
+        2,
+        4,
+        3
+      ],
+      "blueprint": [
+        0,
+        4,
+        0
+      ],
+      "blind": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "triplet-001",
+      "seed": 200043,
+      "hidden": false,
+      "cases": [
+        "triplet-001-base",
+        "triplet-001-critical_flip",
+        "triplet-001-nuisance_keep"
+      ],
+      "visual": [
+        3,
+        4,
+        4
+      ],
+      "blueprint": [
+        4,
+        4,
+        4
+      ],
+      "blind": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "triplet-002",
+      "seed": 200044,
+      "hidden": false,
+      "cases": [
+        "triplet-002-base",
+        "triplet-002-critical_flip",
+        "triplet-002-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        2,
+        4
+      ],
+      "blueprint": [
+        0,
+        4,
+        0
+      ],
+      "blind": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "triplet-003",
+      "seed": 200045,
+      "hidden": false,
+      "cases": [
+        "triplet-003-base",
+        "triplet-003-critical_flip",
+        "triplet-003-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        0,
+        4
+      ],
+      "blueprint": [
+        4,
+        4,
+        4
+      ],
+      "blind": [
+        4,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "triplet-004",
+      "seed": 200046,
+      "hidden": false,
+      "cases": [
+        "triplet-004-base",
+        "triplet-004-critical_flip",
+        "triplet-004-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        3,
+        4
+      ],
+      "blueprint": [
+        4,
+        0,
+        4
+      ],
+      "blind": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "triplet-005",
+      "seed": 200047,
+      "hidden": false,
+      "cases": [
+        "triplet-005-base",
+        "triplet-005-critical_flip",
+        "triplet-005-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        0,
+        4
+      ],
+      "blueprint": [
+        4,
+        4,
+        4
+      ],
+      "blind": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "triplet-006",
+      "seed": 200048,
+      "hidden": false,
+      "cases": [
+        "triplet-006-base",
+        "triplet-006-critical_flip",
+        "triplet-006-nuisance_keep"
+      ],
+      "visual": [
+        3,
+        4,
+        1
+      ],
+      "blueprint": [
+        4,
+        0,
+        4
+      ],
+      "blind": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "triplet-007",
+      "seed": 200049,
+      "hidden": false,
+      "cases": [
+        "triplet-007-base",
+        "triplet-007-critical_flip",
+        "triplet-007-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        0,
+        4
+      ],
+      "blueprint": [
+        4,
+        4,
+        4
+      ],
+      "blind": [
+        4,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "triplet-008",
+      "seed": 200050,
+      "hidden": false,
+      "cases": [
+        "triplet-008-base",
+        "triplet-008-critical_flip",
+        "triplet-008-nuisance_keep"
+      ],
+      "visual": [
+        2,
+        4,
+        3
+      ],
+      "blueprint": [
+        0,
+        4,
+        0
+      ],
+      "blind": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "triplet-009",
+      "seed": 200051,
+      "hidden": false,
+      "cases": [
+        "triplet-009-base",
+        "triplet-009-critical_flip",
+        "triplet-009-nuisance_keep"
+      ],
+      "visual": [
+        2,
+        0,
+        4
+      ],
+      "blueprint": [
+        2,
+        4,
+        2
+      ],
+      "blind": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "triplet-010",
+      "seed": 200052,
+      "hidden": false,
+      "cases": [
+        "triplet-010-base",
+        "triplet-010-critical_flip",
+        "triplet-010-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        0,
+        4
+      ],
+      "blueprint": [
+        0,
+        4,
+        0
+      ],
+      "blind": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "triplet-011",
+      "seed": 200053,
+      "hidden": false,
+      "cases": [
+        "triplet-011-base",
+        "triplet-011-critical_flip",
+        "triplet-011-nuisance_keep"
+      ],
+      "visual": [
+        4,
+        4,
+        4
+      ],
+      "blueprint": [
+        4,
+        4,
+        4
+      ],
+      "blind": [
+        4,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "occluded-000",
+      "seed": 400042,
+      "hidden": true,
+      "cases": [
+        "occluded-000"
+      ],
+      "visual": [
+        4
+      ],
+      "blueprint": [
+        4
+      ],
+      "blind": [
+        0
+      ]
+    },
+    {
+      "id": "occluded-001",
+      "seed": 400043,
+      "hidden": true,
+      "cases": [
+        "occluded-001"
+      ],
+      "visual": [
+        4
+      ],
+      "blueprint": [
+        4
+      ],
+      "blind": [
+        0
+      ]
+    },
+    {
+      "id": "occluded-002",
+      "seed": 400044,
+      "hidden": true,
+      "cases": [
+        "occluded-002"
+      ],
+      "visual": [
+        4
+      ],
+      "blueprint": [
+        4
+      ],
+      "blind": [
+        0
+      ]
+    },
+    {
+      "id": "occluded-003",
+      "seed": 400045,
+      "hidden": true,
+      "cases": [
+        "occluded-003"
+      ],
+      "visual": [
+        4
+      ],
+      "blueprint": [
+        4
+      ],
+      "blind": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+body.review{background:#f6f7f2;color:#102934;display:block;margin:0;overflow:auto;height:auto;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+.review main{width:min(1250px,94%);margin:0 auto;padding:32px 0 58px;display:block}
+.review h1,.review h2,.review h3{font-weight:620;letter-spacing:-.035em;line-height:1.14;margin:0 0 16px}
+.review h1{font-size:clamp(28px,3vw,48px)}.review h2{font-size:24px}.review p{max-width:78ch;color:#465e65;margin:10px 0}
+.review .kicker,.review .counts{font:600 12px/1.45 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#087563;margin:0 0 14px}
+.review .spread{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.review .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.review main :is(a,button,select,input){box-sizing:border-box;display:inline-flex;min-height:40px;height:auto;align-items:center;justify-content:center;font:600 14px "Segoe UI",sans-serif;padding:9px 13px;border:1px solid #b7c7c4;border-radius:6px;background:white;color:#102934;text-decoration:none;cursor:pointer;max-width:100%;white-space:normal}
+.review main .go,.review main [aria-pressed=true]{background:#087563;color:white;border-color:#087563}
+.review main :is(a,button):hover{box-shadow:0 2px 4px #10293414;border-color:#087563;transform:translateY(-1px)}.review :focus-visible{outline:3px solid #d36e30;outline-offset:2px}
+.review .columns{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:28px;align-items:start;margin:24px 0}
+.review .pane{background:white;border:1px solid #d7ded9;border-radius:10px;padding:clamp(16px,2vw,28px);min-width:0}
+.review .scene{width:100%;display:block;border-radius:6px;margin:15px 0;background:#263343}
+.review .bar{display:grid;grid-template-columns:minmax(110px,1fr) minmax(50px,2fr) 83px;gap:10px;align-items:center;font-size:14px;padding:8px 0}
+.review .bar b,.review .score,.review output{font:600 14px/1.55 Consolas,monospace;text-align:right}
+.review .railbar{display:block;height:12px;background:#e7eeea;border-radius:2px;overflow:hidden}
+.review .railbar i{display:block;background:#087563;height:100%}
+.review .warn i{background:#d36e30}.review .callout{border-left:3px solid #d36e30;padding:7px 0 7px 13px;margin:18px 0;color:#102934}
+.review .rule{margin-top:24px;padding-top:22px;border-top:1px solid #cad5ce}
+.review #choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.review output{display:block;text-align:left;min-height:38px;margin-top:12px;color:#087563;overflow-wrap:anywhere}
+.review .question{font-size:18px;color:#102934}
+.review #source + .actions{margin-bottom:18px}
+.review .plan svg{display:block;width:100%;max-height:52vh}
+.review .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e8edec;padding:10px 0}
+.review .muted{color:#51656b;font-size:13px}
+.review .big{font-size:clamp(24px,3vw,42px);font-weight:630;letter-spacing:-.045em}
+.review [hidden]{display:none!important}
+@media(max-width:880px){.review .columns{grid-template-columns:100%;gap:14px}.review main{padding-top:18px}.review .bar{grid-template-columns:104px 1fr 72px}.review .bar b{font-size:12px}.review #choices{grid-template-columns:1fr}.review main :is(a,button,select){min-height:44px}}

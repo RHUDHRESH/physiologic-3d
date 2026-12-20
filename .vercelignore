@@ -3,6 +3,16 @@
 .env.*
 .git
 .github
+.recovery-local/
+release/
+mcp/
+.mcp.json
+orders-local/
+research/
+*.zip
+tmp/
+.venv/
+.pytest_cache/
 data
 demo
 demo-review

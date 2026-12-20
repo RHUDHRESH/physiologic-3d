@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-type="software"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Motion controller benchmark · Scale 100×</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102934;--teal:#087563;--line:#d6dcd6;--muted:#52656b;--copper:#d36e30}
+body{margin:0;background:#faf9f4;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:92%;max-width:1240px;margin:auto;padding:26px 0}
+header,.heading,.rate,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:15px;border-bottom:1px solid var(--ink);font-size:14px}
+.brand{font-weight:700;display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.4px}
+.brand strong{color:var(--teal)}
+.meta,.tag{font-weight:650;color:var(--muted);font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.meta:before{content:"";width:8px;height:8px;background:var(--teal);border-radius:50%}
+h1,h2,p{margin:0}
+h1{font:normal clamp(36px,4.1vw,62px)/1.06 Georgia,serif;letter-spacing:-.045em}
+.intro{padding:26px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.intro p{margin-top:10px;color:var(--muted)}
+.metrics{display:flex;gap:24px}
+.metrics div{border-left:1px solid var(--line);padding-left:20px;white-space:nowrap;color:var(--muted);font-size:13px}
+.metrics b{display:block;color:var(--ink);font-size:clamp(25px,2.4vw,36px);letter-spacing:-1.2px;line-height:1.15;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(305px,1fr);gap:3%}
+article{padding-top:20px;border-top:1px solid var(--line)}
+h2{font-size:23px;letter-spacing:-.7px;line-height:1.2;font-weight:650}
+.buttons{display:flex;gap:3px;background:#eceee8;padding:3px;border-radius:7px}
+button{font-family:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:5px;padding:10px 14px;cursor:pointer;transition:background .15s,transform .15s}
+button:hover{background:#dddeda;transform:translateY(-1px)}button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible{outline:3px solid var(--copper)}
+.note,footer{color:var(--muted);font-size:14px}
+.note{margin:10px 0}
+table{width:100%;border-spacing:3px;font-size:15px}
+thead th{font-size:13px;color:var(--muted);height:36px}
+th{font-weight:600}
+th:first-child{text-align:left}
+th[scope=row]{text-align:center;font-size:14px;font-weight:500}
+td{text-align:center;width:17%;height:35px;border-radius:3px;font-weight:600;transition:background-color .2s}
+tbody+tbody tr:first-child>*{border-top:5px solid #faf9f4}
+.legend{display:flex;align-items:center;gap:8px;margin:9px 0;color:var(--muted);font-size:13px}
+#ramp{width:100px;height:9px;background:linear-gradient(to right,#edf1ed,var(--teal))}
+output{margin-left:auto;font-weight:600;color:var(--ink)}
+aside{background:var(--ink);color:#fff;border-radius:8px;padding:28px;align-self:start}
+aside .tag{color:#8cd9c7;display:block;margin-bottom:10px}
+aside p{font-size:14px;color:#d6e2e4;margin:12px 0}
+.rate{margin:20px 0;font-size:14px}
+.rate b{text-align:right;width:54px}
+.track{flex:1;background:#304852;height:11px}
+.track div{height:100%;background:#ec9055}
+.audit{border-top:1px solid #49606a;margin-top:25px;padding-top:21px}
+.audit h2{font-size:21px}
+.audit strong{color:#ffad79}
+.audit a{display:inline-block;color:#8cd9c7;text-underline-offset:4px;font-weight:600;font-size:14px}
+.audit a:hover{color:#fff}
+.audit p:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+footer b{color:var(--ink)}
+@media(max-width:1080px){.intro{display:block}.metrics{margin-top:20px}.metrics div:first-child{padding:0;border:0}.heading{align-items:start;flex-direction:column}table{font-size:14px}aside{padding:22px}}
+@media(max-width:960px){.grid{display:block}aside{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.audit{margin:0;padding:0;border:0}.heading{flex-direction:row;align-items:center}}
+@media(max-width:630px){.meta,.tag{font-size:10px}.brand{font-size:15px}.heading{align-items:start;flex-direction:column}
+.metrics{gap:12px;justify-content:space-between}.metrics div{font-size:12px;padding:0;border:0}.metrics b{font-size:clamp(19px,5vw,26px)}
+aside,footer{display:block}.audit,footer p+p{margin-top:18px}.buttons{width:100%}button{flex:1;padding:14px 6px}
+table{font-size:clamp(10px,2.9vw,14px);border-spacing:2px}thead th{font-size:clamp(9px,2.4vw,13px)}
+th[scope=row]{font-size:12px}td{height:38px}.legend{flex-wrap:wrap}output{margin:0 0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%}aside,table{break-inside:avoid}}
+</style></head><body>
+<main><header><div class="brand">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+<path d="M3 25V12H14V4H25" stroke="#087563" stroke-width="4" fill="none"/>
+<path d="M10 18H24V25H10Z" fill="#102934"/><circle cx="24" cy="4" r="4" fill="#d36e30"/></svg>
+Scale <strong>100×</strong></div><span class="meta">Local execution</span></header>
+<div class="intro"><div><h1>Motion controller benchmark</h1>
+<p>Each layout tested three controllers at three speed limits in simulation.</p></div>
+<div class="metrics"><div><b>40,000</b>Layouts</div><div><b>360,000</b>Trials</div><div><b>1,080,000</b>Integrations</div></div></div>
+<div class="grid"><article>
+<div class="heading"><h2>Trial outcomes</h2><div class="buttons" role="group" aria-label="Outcome">
+<button aria-pressed="true">Success</button><button>Collisions</button><button>Timeouts</button></div></div>
+<p class="note">Each cell includes all 10,000 MuJoCo trials in that group, including trials held for review.</p>
+<table aria-label="Outcome rates by controller, speed limit in cells per second and layout family">
+<thead><tr><th>Controller</th><th>Cells/s</th><th>Warehouse</th><th>Assembly</th><th>Inspection</th><th>Sorting</th></tr></thead>
+<tbody><tr><th scope="rowgroup" rowspan="3">Direct</th><th scope="row">2</th><td data-counts="2377,7623,0">23.77%</td><td data-counts="2324,7676,0">23.24%</td><td data-counts="2733,7267,0">27.33%</td><td data-counts="1816,8184,0">18.16%</td></tr><tr><th scope="row">6</th><td data-counts="1090,8910,0">10.90%</td><td data-counts="1124,8876,0">11.24%</td><td data-counts="2210,7790,0">22.10%</td><td data-counts="929,9071,0">9.29%</td></tr><tr><th scope="row">12</th><td data-counts="942,9058,0">9.42%</td><td data-counts="1028,8972,0">10.28%</td><td data-counts="1622,8378,0">16.22%</td><td data-counts="735,9265,0">7.35%</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">Planned</th><th scope="row">2</th><td data-counts="9937,63,0">99.37%</td><td data-counts="9925,75,0">99.25%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="9932,68,0">99.32%</td></tr><tr><th scope="row">6</th><td data-counts="2115,7885,0">21.15%</td><td data-counts="2207,7793,0">22.07%</td><td data-counts="6971,3029,0">69.71%</td><td data-counts="2126,7874,0">21.26%</td></tr><tr><th scope="row">12</th><td data-counts="1751,8249,0">17.51%</td><td data-counts="1919,8081,0">19.19%</td><td data-counts="4299,5701,0">42.99%</td><td data-counts="1477,8523,0">14.77%</td></tr></tbody><tbody><tr><th scope="rowgroup" rowspan="3">Turn-aware</th><th scope="row">2</th><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td></tr><tr><th scope="row">6</th><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td></tr><tr><th scope="row">12</th><td data-counts="9988,12,0">99.88%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="10000,0,0">100.00%</td><td data-counts="9863,137,0">98.63%</td></tr></tbody></table>
+<div class="legend">0% <span id="ramp"></span> 100% <output aria-live="polite"></output></div>
+</article>
+<aside><div><span class="tag">Independent integration</span><h2>Rate sensitivity</h2>
+<p>How often did the outcome differ from the original 100 Hz simulation?</p>
+<div class="rate"><span>100 Hz</span><div class="track"><div style="width:0.0000%"></div></div><b>0</b></div><div class="rate"><span>200 Hz</span><div class="track"><div style="width:61.5873%"></div></div><b>582</b></div><div class="rate"><span>400 Hz</span><div class="track"><div style="width:100.0000%"></div></div><b>945</b></div>
+<p>Comparing 200 Hz directly with 400 Hz, <b>367</b> trials changed outcome.</p></div>
+<div class="audit"><span class="tag">Strict screening</span><h2>358,953 accepted<br><strong>1,047 held for review</strong></h2>
+<p>Any discrepancy in the baseline, contact, swept collision or faster rate checks put a trial on hold. Of those trials, 596 had multiple flags.</p>
+<a href="Contact.html">Explore a contact case →</a></div>
+</aside></div>
+<footer><p><b>The strict 100 Hz check failed.</b> Stop times differed in 16 trials by up to 10 ms. The largest peak speed difference was 0.1389 cells/s.</p>
+<p><b>Swept checks flagged 74 trials.</b> Checking between positions changed 24 outcomes and shifted collision timing in 50 other trials. Contact checks raised 28 flags.</p>
+<p><b>Scope.</b> The 97,012,194 recorded positions come from repeated trials across four generated layout families. These results cannot establish how a physical robot will perform.</p></footer>
+</main><script>
+const buttons = document.querySelectorAll('button')
+const totals = [201440,158560,0]
+function select(i) {
+  const hue = [[8,117,99],[146,58,15],[47,86,116]][i]
+  const end = 'rgb('+hue.join(',')+')'
+  document.querySelector('#ramp').style.background = 'linear-gradient(to right,#edf1ed,'+end+')'
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+  document.querySelectorAll('td').forEach(cell=>{
+    const n = Number(cell.dataset.counts.split(',')[i])
+    const rgb = [237,241,237].map((c,j)=>Math.round(c+(hue[j]-c)*n/10000))
+    cell.style.backgroundColor = 'rgb('+rgb.join(',')+')'
+    const linear = rgb.map(v=>Math.pow((v/255+0.055)/1.055,2.4))
+    const luminance = .2126*linear[0]+.7152*linear[1]+.0722*linear[2]
+    cell.style.color = luminance<.18 ? 'white' : luminance<.27 ? 'black' : '#102934'
+    cell.textContent = (n/100).toFixed(2)+'%'
+    cell.title = n.toLocaleString('en-US')+' of 10,000'
+  })
+  document.querySelector('output').textContent = buttons[i].textContent+' · '+totals[i].toLocaleString('en-US')+' of 360,000'
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)))
+select(0)
+</script></body></html>

@@ -1106,12 +1106,12 @@ function renderGalleryHeader(batch) {
 
   if ($("gallery-kicker")) {
     $("gallery-kicker").textContent = batch.kind === "live"
-      ? `LIVE CHURNED BATCH · SEED ${batch.recipe.seed} · ${batch.wall ? batch.wall.toFixed(1) + " s" : "VERIFIED"}`
-      : "VERIFIED FACTORY OUTPUT · SEED 42 REFERENCE";
+      ? `NEW BATCH · SEED ${batch.recipe.seed} · ${batch.wall ? batch.wall.toFixed(1) + " s" : "VERIFIED"}`
+      : "EXAMPLE BATCH · SEED 42";
   }
-  if ($("puzzles-title")) $("puzzles-title").textContent = `${batch.title} — ${n} Churned-Out Visual Products`;
+  if ($("puzzles-title")) $("puzzles-title").textContent = `${n} visual tasks`;
   if ($("gallery-summary-line")) {
-    $("gallery-summary-line").textContent = "Every card below is a verified visual task artifact produced by MuJoCo physics and independent optical depth verification. Flip any card between RGB, Blueprint, Depth, Segmentation, and 3D Fit — or churn a fresh seed in the bar above.";
+    $("gallery-summary-line").textContent = "Open a task to inspect its images, question and verified answer.";
   }
   if ($("gallery-facts")) {
     const facts = [
@@ -1119,7 +1119,7 @@ function renderGalleryHeader(batch) {
       ["Primary images", `${fmt(primaryCount)} (RGB + Blueprint)`],
     ];
     if (sensorCount) facts.push(["Sensor & check maps", `${fmt(sensorCount)} (Depth/Seg/Fit)`]);
-    facts.push(["Checks passed", `${fmt(g.pass)} (0 failed)`, g.fail ? "bad" : "ok"]);
+    facts.push(["Checks passed", `${fmt(g.pass)} (${fmt(g.fail)} failed)`, g.fail ? "bad" : "ok"]);
     if (batch.mutation) facts.push(["Planted mistakes", `${batch.mutation.killed}/${batch.mutation.total} caught`, batch.mutation.killed === batch.mutation.total ? "ok" : "bad"]);
     if (batch.wall) facts.push(["Build time", `${batch.wall.toFixed(1)} s`]);
     $("gallery-facts").replaceChildren(...facts.map(([k, val, cls]) => el("div", {}, [el("dt", { text: k }), el("dd", { class: cls || null, text: val })])));
@@ -1993,7 +1993,7 @@ function init() {
     const btn = $("toggle-all-specs");
     btn.classList.toggle("is-on", state.expandAllSpecs);
     btn.setAttribute("aria-pressed", String(state.expandAllSpecs));
-    btn.textContent = state.expandAllSpecs ? "Collapse All Data Points" : "Expand All 22+ Data Points";
+    btn.textContent = state.expandAllSpecs ? "Hide parameters Points" : "Show parameters";
     document.querySelectorAll(".card-datapoints").forEach((d) => { d.open = state.expandAllSpecs; });
   });
   document.querySelectorAll(".media-tabs button").forEach((b) => b.addEventListener("click", () => setMedia(b.dataset.media)));

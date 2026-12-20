@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order desk · PhysioLogic-3D</title><style>/*CSS*/</style></head>
+<body>
+<header><nav><a class="brand" href="Factory.html"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#42cbb2" d="M16 1 30 9 16 17 2 9Z"/><path fill="#f6f7f2" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#e99758" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic-3D</a>
+<div id="links"><a aria-current="page" href="Factory.html">Order desk</a><a href="Studio.html">World editor</a><a href="Lab.html">Tabletop</a><a href="Production.html">Bulk production</a><a href="Studio.html?view=evaluation">Evaluation</a><a href="Studio.html?view=evidence">Evidence</a></div><span class="local">Local workspace</span></nav></header>
+<main>
+<aside><div class="row top"><h1>Customer order</h1><button id="reset" title="Restore example settings">Reset</button></div>
+<div class="presets"><button data-quick="0" class="selected">Routing</button><button data-quick="1">Inspection</button><button data-quick="2">Mixed set</button></div>
+<form id="order"><fieldset id="fields">
+<details open><summary><i>01</i> Customer brief</summary>
+<div class="group"><label>What should the model do?<select id="family"></select></label>
+<label>Why do you need these assets?<select id="purpose"><option value="evaluate">Evaluate a model</option><option value="stress">Find failure cases</option><option value="train">Build training data</option><option value="review">Prepare a human review</option></select></label>
+<label>Decision or constraint<textarea id="brief" maxlength="600" rows="2" placeholder="What would a wrong answer cost?"></textarea></label>
+<small>These notes stay private. Set enforceable requirements below.</small></div></details>
+<details open><summary><i>02</i> Production settings</summary>
+<div class="group">
+<div class="row"><label>Environment<select id="preset"><option value="warehouse">Warehouse</option><option value="assembly">Assembly</option><option value="inspection">Inspection</option><option value="sorting">Sorting</option><option value="blank">Blank grid</option><option value="custom">Saved world…</option></select></label>
+<label>Robot side · cells<input id="robot" type="number" min="1" max="40" required value="1"></label></div>
+<input type="file" id="worldFile" accept=".json" hidden aria-label="Upload Studio grid">
+<div class="row"><small id="dimensions"></small><a href="Studio.html" target="_blank">Draw a world ↗</a></div>
+<label>Generation strategy<select id="mode"><option value="standard">Standard · one family</option><option value="multi">Multi-task · all seven</option><option value="counterfactual">Counterfactual · flip the answer</option><option value="targeted">Targeted · decision boundary</option><option value="variation">Vary dimensions · all seven</option></select></label>
+<div class="row"><label><span id="unit">Plans</span><input id="count" type="number" min="1" max="1000" value="100" required></label><label>Batch size<input id="batch" type="number" min="1" max="1000" value="100" required></label><label>Seed<input id="seed" maxlength="60" value="42" required></label></div>
+<small id="scope"></small>
+</div></details>
+<details id="limits"><summary><i>03</i> Acceptance &amp; delivery</summary><div class="group">
+<div class="row"><label>Min. yield %<input id="minYield" type="number" min="1" max="100" value="100" required></label><label>Max. top answer %<input id="maxMajority" type="number" min="1" max="100" value="70" required></label></div>
+<small>High concentration lets a model guess a common answer. A failed check holds public delivery until a revision passes.</small>
+<label>Asset format<select id="format"><option value="jsonl">JSONL + SVG</option><option value="csv">CSV + SVG</option><option value="json">JSON + SVG</option><option value="hf">ImageFolder + PNG</option></select></label>
+<label>Minimum model score %<input type="number" id="target" min="0" max="100" required value="85"></label>
+<small>Applies only when predictions are supplied. Missing predictions count as errors.</small>
+<label>Machine cost per hour · optional<input id="cost" type="number" min="0" step="any" placeholder="In your currency"></label></div></details>
+</fieldset>
+<div class="bar"><div class="row"><b id="estimate"></b><small id="formatLabel"></small></div><button type="submit" id="start" class="primary">Start production →</button>
+<button type="button" id="stop" hidden>Stop after this batch</button>
+<div class="row"><button type="button" class="plain" id="save">Save recipe ↓</button><button type="button" class="plain" id="load">Import recipe ↑</button><input type="file" hidden id="specFile" accept=".json" aria-label="Import recipe"></div></div>
+</form></aside>
+<article>
+<div class="row heading"><div><div class="eyebrow" id="category">Factory / Visual reasoning</div><h2 id="title">Warehouse reachability</h2></div><div class="row"><select id="versions" aria-label="Review production version" hidden></select><span id="badge">Ready</span></div></div>
+<div class="notice" id="notice" role="status" hidden></div>
+<section class="line">
+<div class="row linehead"><strong>Production line</strong><span id="batchStatus"></span></div>
+<div id="machine"></div>
+<div id="phases"><button data-phase="0"><i>1</i>Compile</button><button data-phase="1"><i>2</i>Generate</button><button data-phase="2"><i>3</i>Verify</button><button data-phase="3"><i>4</i>Package</button></div>
+<div class="meter"><div id="fill"></div></div>
+<div class="hintbar"><div id="lineInfo"></div><button id="jump" hidden>Review ↓</button></div>
+</section>
+<div id="stats"></div>
+<div class="tabs"><button data-tab="sample" class="selected">Assets</button><button data-tab="quality">Quality &amp; repair</button><button data-tab="delivery">Delivery</button><button data-tab="scoring">Model test</button><button data-tab="logs">Run log</button></div>
+<section id="panel">
+<div id="sample" class="split">
+<div class="canvas"><div id="plan"></div><div class="row"><button id="back" aria-label="Previous asset">←</button><small id="position"></small><button id="next" aria-label="Next asset">→</button></div></div>
+<div class="content"><div class="eyebrow" id="kind"></div><h3 id="prompt"></h3><p id="assetinfo"></p><button id="reveal">Reveal verified answer</button><div id="answer" hidden></div><div class="row"><button id="download" class="plain">Save plan SVG ↓</button><button id="saveWorld" class="plain">Save world JSON ↓</button></div></div>
+</div>
+<div id="quality" hidden><div class="split"><div class="content"><h3>Acceptance checks</h3><div id="checks"></div></div><div class="content"><h3>Most common answer</h3><div id="hist"></div><p id="mechanism"></p><button id="defect">Test the verifier</button><p id="caught" role="status"></p></div></div><div class="foot"><p id="diagnosis"></p><div class="actions"><button id="repair" class="primary">Rebalance dataset</button><button id="openExport" class="primary" hidden>Export dataset →</button><button id="compare">Compare revisions</button></div><div id="delta"></div></div></div>
+<div id="delivery" hidden><div class="content"><h3>Export dataset</h3><p id="how"></p><p id="contract"></p><div id="files" class="split"><div><strong>Customer evaluation</strong><p id="publicInfo"></p><button class="primary" id="public">Download customer ZIP ↓</button></div><div><strong>Private answer key &amp; audit</strong><p>Answers, world definitions, recipe, quality checks and customer notes. Restrict access to your team.</p><button id="private">Download audit ZIP ↓</button></div></div><p id="fileStatus" role="status"></p></div></div>
+<div id="scoring" hidden><div class="content"><h3>Evaluate predictions</h3><p>Download the template. Fill one prediction per ID and import the JSONL. Missing rows count as errors. Use the same public order for every model you compare.</p><div class="actions"><button id="template">Prediction template ↓</button><button id="import" class="primary">Import predictions ↑</button><input type="file" id="preds" accept=".jsonl,.txt" hidden aria-label="Predictions"><button id="baseline">Try constant guesses</button></div><div id="result"></div><button id="failures" hidden>Generate around a failure →</button></div></div>
+<div id="logs" hidden><div class="content"><h3>Batch history</h3><p id="timeInfo"></p><div id="events"></div></div></div>
+</section>
+<div class="extras"><a href="Production.html"><b>Million-question order ↗</b><span>Explore verified files, throughput and holdout tests</span></a><a href="Lab.html"><b>Multi-view tabletop ↗</b><span>Inspect height, supports and adjacency</span></a><a href="Studio.html?view=perception"><b>Camera selection ↗</b><span>Request a better view before deciding</span></a></div>
+</article></main>
+<script>/*APP*/</script></body></html>

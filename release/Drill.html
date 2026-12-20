@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="description" content="Practice a PhysioLogic-3D defense offline with 72 questions and a timed rehearsal.">
+<title>Defense rehearsal · PhysioLogic-3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f2;color:#102934;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#102934;color:white}
+.shell{max-width:1150px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+header .shell, .row, .actions, .timer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header .shell,.row{justify-content:space-between}
+header .shell{min-height:76px;padding-block:14px}
+strong{font-size:20px;letter-spacing:-.5px}
+small{font-size:14px;color:#51656b}
+header small{color:#cfe6de}
+main{margin-block:clamp(22px,5vh,64px)}
+button,select{font-family:inherit;font-size:15px;font-weight:600;line-height:1.25;min-height:44px;background:white;border:1px solid #bbc9c5;border-radius:7px;color:inherit;padding:8px 15px;cursor:pointer;transition:transform .15s,background .15s;max-width:100%}
+button:hover:not(:disabled),select:hover{background:#e4f3ed;transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #cf682b;outline-offset:3px}
+.timer button,.timer select{color:white;background:#1e404a;border-color:#45636a;padding-inline:11px}
+.timer button:hover:not(:disabled),.timer select:hover{background:#345761}
+.time{font:600 24px/1.2 Consolas,monospace;letter-spacing:1px;min-width:86px;text-align:center}
+#clock.ended{color:#ffba87}
+#sheet{border:1px solid #d7ded9;background:white;border-radius:12px;padding:clamp(20px,4vw,52px);margin-block:20px;box-shadow:0 6px 24px #10293408}
+.tag,#position{font:600 13px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.2px;color:#087563}
+#position{color:#51656b}
+progress{display:block;width:100%;height:5px;border:0;accent-color:#087563;margin-top:16px;background:#e4eeea}
+progress::-webkit-progress-bar{background:#e4eeea}
+progress::-webkit-progress-value{background:#087563}
+h1{font-size:clamp(28px,4vw,52px);font-weight:600;line-height:1.14;letter-spacing:-.035em;max-width:30ch;margin:clamp(26px,6vh,70px) 0 32px;text-wrap:balance}
+p{margin:0 0 18px;font-size:18px;max-width:74ch}
+#direct{font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.35}
+#more{color:#36545b}
+#responses{border-left:3px solid #087563;padding-left:20px;margin-bottom:30px}
+#responses .tag{display:block;margin-bottom:5px}
+#controls{border-top:1px solid #d7ded9;padding-top:24px;margin-top:clamp(30px,6vh,64px)}
+#sheet:has(#responses:not([hidden])) #controls{margin-top:26px}
+#reveal{background:#087563;color:white;border-color:#087563;min-width:160px}
+#reveal:hover{background:#075c50}
+[aria-pressed=true]{color:#914112;background:#fff1e4;border-color:#e4a074}
+#status{margin-top:16px;display:block}
+#status:empty,#paper,[hidden]{display:none!important}
+kbd{font:600 13px Consolas,monospace}
+footer{margin-top:20px;line-height:1.5}
+code{color:#345761}
+@media (max-width:690px){
+  header .shell{gap:15px}
+  .timer{gap:7px}
+  .timer button,.timer select{padding:7px}
+  .timer .time{font-size:20px;min-width:68px}
+  #filters .actions, #controls .actions{width:100%}
+  #filters select{width:100%}
+  button{padding-inline:10px}
+  .actions button{flex:1}
+  #shortcuts{display:none}
+  #controls{gap:14px}
+  #reveal{min-width:0}
+  #position,.tag{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){#sheet{animation:enter .3s ease-out}@keyframes enter{from{opacity:0;transform:translateY(5px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+@media print{
+  header,main{display:none}
+  #paper{display:block!important}
+  body{background:white;font-size:10pt}
+  article{break-inside:avoid}
+  h2{break-before:page;margin:0}
+  h2:first-child{break-before:auto}
+  h3{margin:12pt 0 4pt}
+  p{font-size:10pt;margin-bottom:4pt}
+}
+</style>
+</head>
+<body>
+<header><div class="shell">
+<div><strong>PhysioLogic-3D</strong> &nbsp; <small>Defense rehearsal</small></div>
+<div class="timer">
+<select aria-label="Rehearsal time" id="length"><option value="420">7 min</option><option value="180">3 min</option></select>
+<span class="time" id="clock" role="timer">07:00</span>
+<button id="start">Start timer</button><button id="reset">Reset</button>
+</div></div></header>
+<div class="shell"><main>
+<div class="row" id="filters">
+<select id="area" aria-label="Question area"><option value="">All 12 areas</option></select>
+<div class="actions"><button id="flagged" aria-pressed="false">Weak only (0)</button><button id="shuffle">Shuffle</button><button id="print">Print all</button></div>
+</div>
+<small role="status" id="status"></small>
+<section id="sheet">
+<div class="row"><span class="tag" id="topic"></span><span id="position"></span></div>
+<progress id="progress" aria-label="Position in question set"></progress>
+<h1 id="question" aria-live="polite"></h1>
+<div id="responses" hidden>
+<span class="tag">Short answer</span><p id="direct"></p>
+<span class="tag">If asked for detail</span><p id="more"></p>
+</div>
+<div class="row" id="controls">
+<div class="actions"><button id="reveal" aria-expanded="false" aria-controls="responses">Reveal answer</button><button id="weak" aria-pressed="false">Mark weak</button></div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next</button></div>
+</div>
+</section>
+<small id="shortcuts"><kbd>Space</kbd> reveal or hide &nbsp; · &nbsp; <kbd>← →</kbd> change question &nbsp; · &nbsp; <kbd>W</kbd> mark weak &nbsp; · &nbsp; <kbd>S</kbd> shuffle &nbsp; · &nbsp; <kbd>T</kbd> start or pause</small>
+<footer><small>Recorded results come from <code>evidence/audit.json</code>. Use your own examples for personal contributions. <span id="storage"></span></small></footer>
+</main>
+<section id="paper"></section></div>
+<script id="questions" type="application/json">[
+ [
+  "Product value",
+  "What does PhysioLogic-3D deliver?",
+  "A way to generate illustrated physical reasoning questions and check their answers.",
+  "Show a warehouse plan, a question and the private key. The same recipe can test a later model on the same examples."
+ ],
+ [
+  "Product value",
+  "Who would use it first?",
+  "A team evaluating robot perception or warehouse planning models.",
+  "Ask which mistakes drive review work. Use a representative floor plan to test whether the model recognizes blocked routes or insufficient clearance."
+ ],
+ [
+  "Product value",
+  "What makes a synthetic case useful?",
+  "We can change one known variable and measure whether the answer changes correctly.",
+  "Close a gate and ask about the route again. Then change something irrelevant and check whether the answer stays stable."
+ ],
+ [
+  "Product value",
+  "Why keep multiple questions on one plan?",
+  "They test different decisions using identical visual evidence.",
+  "A route can exist around a wall even when direct sight is blocked. Comparing both answers helps isolate which relationship a model missed."
+ ],
+ [
+  "Product value",
+  "What does a customer receive?",
+  "A public evaluation set and a separate private audit package.",
+  "The public package contains numbered plans and prompts with opaque identifiers. The private package supplies the recipe, worlds, expected answers and verification records."
+ ],
+ [
+  "Product value",
+  "What would you measure in a pilot?",
+  "Whether the test catches important regressions at an acceptable review cost.",
+  "Choose a held-out customer sample, agree on failure categories and compare against a current review process. Report time and misses before claiming savings."
+ ],
+ [
+  "Opening experiment",
+  "How would you open the demonstration?",
+  "Ask which sphere center is higher and invite a prediction before revealing the answer.",
+  "Identify orange A and teal B. Ask about world height, since a camera image can make screen position misleading."
+ ],
+ [
+  "Opening experiment",
+  "What changed in the critical scene?",
+  "Orange A moved down 126 mm. Teal B stayed at the same height.",
+  "The signed difference A minus B went from +63 mm to −63 mm. Both positions clear the 25 mm tie band."
+ ],
+ [
+  "Opening experiment",
+  "Why include a light change?",
+  "It tests whether a model preserves a correct answer under an irrelevant change.",
+  "The original placement is restored and the light moves. The physical ordering stays A above B."
+ ],
+ [
+  "Opening experiment",
+  "What happened on the chosen example?",
+  "Sonnet got four of four base responses, zero of four after the height change and four of four after relighting.",
+  "These are archived responses for one selected triplet. Follow with all cases to avoid making an anecdote carry the argument."
+ ],
+ [
+  "Opening experiment",
+  "How do we know the answer really changed?",
+  "Simulation and optical measurements both reverse the sign of the height difference.",
+  "Check the stored center heights at both time steps and compare them with both optical estimates. Each reports the same ordering."
+ ],
+ [
+  "Opening experiment",
+  "What does this failure tell us?",
+  "The recorded model answers missed this particular physical reversal.",
+  "The outputs alone cannot tell us why. Varying viewpoint, texture and separation independently would help distinguish explanations."
+ ],
+ [
+  "MuJoCo",
+  "Where does MuJoCo enter the product?",
+  "It supports the archived tabletop evidence and integrates cart motion in the local studio.",
+  "Grid labels are solved geometrically. The studio can run a separate physical replay for the chosen world through the bundled WebAssembly runtime."
+ ],
+ [
+  "MuJoCo",
+  "What does the cart represent?",
+  "A rigid square body that translates along two horizontal axes.",
+  "The model omits wheel steering and rotation. Its limited acceleration makes braking and turning measurable without modeling a full vehicle."
+ ],
+ [
+  "MuJoCo",
+  "What is the difference between planning and execution?",
+  "A plan identifies free cells. Execution must get a moving body through them.",
+  "At speed, the cart can reach a turn with too much forward velocity. The static grid answer can remain correct while execution fails."
+ ],
+ [
+  "MuJoCo",
+  "How is a collision detected?",
+  "The simulation checks contacts and an independent replay sweeps the footprint between samples.",
+  "The replay can catch crossings between recorded positions. It checks the trace geometry without recomputing the applied forces."
+ ],
+ [
+  "MuJoCo",
+  "How do you handle an impossible route?",
+  "The path-following policies return no route before integration.",
+  "A separate traversal checks reachability. Distinguish an absent route from a timeout or collision during a real simulated attempt."
+ ],
+ [
+  "MuJoCo",
+  "What would improve simulator credibility?",
+  "Calibrate the motion parameters against recorded trajectories.",
+  "Compare braking distances and turn errors under held-out payloads. Repeat with smaller integration steps and record how often results change."
+ ],
+ [
+  "Geometry",
+  "What counts as a valid move?",
+  "One cardinal step with the full square footprint on free cells.",
+  "The start and goal are top-left anchors. Every occupied cell extends right and down. No diagonal shortcut or rotation is allowed."
+ ],
+ [
+  "Geometry",
+  "How do you verify the shortest route?",
+  "Breadth-first search finds it and reverse A* checks its length.",
+  "The generator checks rectangles with cumulative sums. The verifier derives free square sizes directly from obstacle cells and uses a Manhattan heuristic."
+ ],
+ [
+  "Geometry",
+  "How do you solve maximum robot size?",
+  "A smaller square can follow any route available to a larger one.",
+  "Binary search finds the biggest feasible side. A second algorithm connects anchors in descending order of available clearance."
+ ],
+ [
+  "Geometry",
+  "Can visibility and reachability disagree?",
+  "Yes. A robot can detour around an obstacle that blocks sight.",
+  "Visibility uses the segment between footprint centers. Even a corner touch blocks the ray. Both clipping and a separating-axis test check it."
+ ],
+ [
+  "Geometry",
+  "What does pallet capacity count?",
+  "Whole obstacle-free slots in a fixed tiling from the top-left corner.",
+  "A pallet keeps its orientation. Partial edge slots are discarded. A separate check subtracts occupied slots from the count in an empty grid."
+ ],
+ [
+  "Geometry",
+  "What does a verified flag mean?",
+  "Two algorithms agreed on the quantity specified by the question.",
+  "They still share a world description and conventions. A bad scale or a misleading renderer could fool the overall pipeline even if the algorithms agree."
+ ],
+ [
+  "Evaluation",
+  "How was the recorded model evaluated?",
+  "The same 40 cases were presented with rotated answer choices under three input conditions.",
+  "Each case has four option orders. Scores aggregate 160 responses per condition, including repeated views of the same underlying problem."
+ ],
+ [
+  "Evaluation",
+  "How did visual evidence affect the score?",
+  "Sonnet got 124 of 160 with camera images and 72 of 160 blind.",
+  "That is a 32.5 percentage point gap in these runs. The blind score also motivates checking priors and prompt cues."
+ ],
+ [
+  "Evaluation",
+  "How did the blueprint compare?",
+  "Blueprint responses scored 116 of 160 versus 124 of 160 for the camera condition.",
+  "The observed difference is eight responses. Inspect paired disagreements by case before concluding that one view is more useful."
+ ],
+ [
+  "Evaluation",
+  "Which scene change was hardest?",
+  "Physical flips scored 25 of 48, against 40 of 48 base responses.",
+  "Relighting scored 43 of 48. Comparing these conditions separates sensitivity to a relevant edit from stability under a nuisance change."
+ ],
+ [
+  "Evaluation",
+  "How are hidden cases treated?",
+  "The tabletop task permits CANNOT_DETERMINE when a needed marker is hidden.",
+  "All 16 archived visual responses on hidden cases were correct. That is a small, deliberately constructed subset."
+ ],
+ [
+  "Evaluation",
+  "What did the historical audit establish?",
+  "It recorded 1,242 checks with zero failures and detected all 20 planted errors.",
+  "Those counts describe the saved tabletop audit. Other scenes, unseen bug classes and the local grid generator require separate testing."
+ ],
+ [
+  "Statistics",
+  "Why not report 160 independent scenes?",
+  "Four answer rotations reuse each of 40 scenes.",
+  "Treat rotations as repeated measurements. Related base, flip and light variants also share a design, so cluster them when estimating uncertainty."
+ ],
+ [
+  "Statistics",
+  "How large was the observed drop on flips?",
+  "The difference between 40 and 25 correct out of 48 is 31.25 percentage points.",
+  "This is a difference in response accuracy. To count actual reversals from correct to wrong, join base and edited records by triplet and choice order."
+ ],
+ [
+  "Statistics",
+  "How would you estimate uncertainty?",
+  "Resample independent scene groups and recompute the paired score difference.",
+  "Keep rotations and related variants together. Report the sampling unit and the interval method, and avoid extrapolating outside the sampled layouts."
+ ],
+ [
+  "Statistics",
+  "Does zero observed error prove reliability?",
+  "No. A finite sample can miss rare failures.",
+  "Specify the sampled conditions, show the denominator and collect more independent cases near the expected failure boundary."
+ ],
+ [
+  "Statistics",
+  "Why include a constant-answer baseline?",
+  "It exposes high scores that can come from an imbalanced task mix.",
+  "Count labels before evaluating the model. Compare natural sampling with balanced stress cases, and report both distributions."
+ ],
+ [
+  "Statistics",
+  "How would you compare controllers fairly?",
+  "Run each one on the same rooms and report outcomes before average time.",
+  "Timing only successful runs can hide collisions. Report success, collision and timeout counts, then compare time on shared successful cases."
+ ],
+ [
+  "Fine-tuning",
+  "Which adaptation experiment is included?",
+  "An archived Qwen2.5-VL-3B comparison on marked images.",
+  "The comparison uses constrained answer letters. The offline drill reads recorded results and performs no training."
+ ],
+ [
+  "Fine-tuning",
+  "What changed overall?",
+  "Correct answers rose from 123 to 213 out of 500.",
+  "The observed change is 90 additional correct responses on net, or 18 percentage points."
+ ],
+ [
+  "Fine-tuning",
+  "Where did most of the improvement occur?",
+  "Stack questions rose from 14 to 101 correct out of 125.",
+  "That is 87 of the 90 net additional correct answers, about 96.7 percent of the gain."
+ ],
+ [
+  "Fine-tuning",
+  "What happened outside stacking?",
+  "The other tasks moved from 109 to 112 correct out of 375.",
+  "A gain of three on net is 0.8 percentage points. The aggregate improvement hides a very uneven pattern."
+ ],
+ [
+  "Fine-tuning",
+  "Does that show broad transfer?",
+  "The recorded benefit is concentrated in one family.",
+  "Test unseen layouts and new object appearances, then evaluate several training runs. Separate task-specific improvements from transfer to other skills."
+ ],
+ [
+  "Fine-tuning",
+  "How would you test for a shortcut after tuning?",
+  "Change the marker conventions while preserving geometry.",
+  "Randomize identifiers and answer order, remove overlays, and compare paired outcomes. A drop suggests a dependence worth investigating."
+ ],
+ [
+  "Leakage",
+  "How do you keep answers away from the model?",
+  "Give the model only the public prompts and plans.",
+  "Keep the answer key, seed, intervention cells and verification details private. Inspect actual exported files before distribution."
+ ],
+ [
+  "Leakage",
+  "Why use opaque identifiers?",
+  "Descriptive names can reveal scenario type or even the expected answer.",
+  "Public handles contain no explicit answer fields. Deterministic handles still require separation from private records and rebuild recipes."
+ ],
+ [
+  "Leakage",
+  "How should data be split?",
+  "Keep all related variants and rotations within one split.",
+  "For customer generalization, hold out entire sites or parent plans. Random row splitting can put nearly identical images on both sides."
+ ],
+ [
+  "Leakage",
+  "What can a blind baseline uncover?",
+  "It reveals performance available without seeing the image.",
+  "A good blind result might reflect label imbalance, predictable language or memorization. Investigate those separately."
+ ],
+ [
+  "Leakage",
+  "Why rotate the choices?",
+  "A model may prefer a letter regardless of the image.",
+  "Resolve each selected letter back to its meaning under that rotation. Then check consistency across all orders."
+ ],
+ [
+  "Leakage",
+  "Can the plan itself leak an answer?",
+  "Yes. A path overlay would give away much of a route question.",
+  "The public drawing omits solution paths. Also inspect color, scale, obstacle density and repeated templates for accidental correlations."
+ ],
+ [
+  "Active perception",
+  "What decision does active perception add?",
+  "The policy chooses a second camera when the first observation is ambiguous.",
+  "A tag can be at bay A, bay B or neither. The first camera can show a tag, an empty bay or a hidden bay."
+ ],
+ [
+  "Active perception",
+  "When is neither justified?",
+  "Both bays must have been observed empty.",
+  "An unseen bay could still contain the tag. If several states explain the observations, the answer should remain unresolved."
+ ],
+ [
+  "Active perception",
+  "What does the informed policy optimize?",
+  "It chooses the camera that reveals the most currently hidden bays.",
+  "The rule uses public geometry and the first observation. A tie follows camera order. More visible bays need not maximize every possible utility measure."
+ ],
+ [
+  "Active perception",
+  "How do you compare camera strategies?",
+  "Use the same scenes for a fixed second camera, a seeded random choice and the informed choice.",
+  "Allow the same extra-view budget. Compare correct decisions, wrong decisions, unresolved cases and number of requests."
+ ],
+ [
+  "Active perception",
+  "How do you check abstention?",
+  "Enumerate each possible tag location and compare predicted observations with the actual ones.",
+  "If multiple states give identical observations, a definitive label would exceed the available evidence. The check shares the visibility model."
+ ],
+ [
+  "Active perception",
+  "What would make the camera task more realistic?",
+  "Add sensing noise and a cost for another view.",
+  "Measure whether the improvement in decisions justifies the extra time. Validate each assumption against the intended camera setup."
+ ],
+ [
+  "Motion",
+  "What was held constant across the motion study?",
+  "The same 96 reachable layouts were used for all controller and speed combinations.",
+  "Three controllers at three speeds produced 864 runs. The layout selection conditions results on an available grid route."
+ ],
+ [
+  "Motion",
+  "What happened when the planned cart ran faster?",
+  "At 2 cells per second all 96 succeeded. At 12 all 96 collided.",
+  "These numbers are requested speed limits. Actual speed depends on acceleration, remaining distance and the path."
+ ],
+ [
+  "Motion",
+  "What does turn-aware control change?",
+  "It starts braking before the next waypoint using a stopping-distance bound.",
+  "It follows the same route but caps approach speed using remaining distance and a conservative acceleration budget."
+ ],
+ [
+  "Motion",
+  "Did braking help in the recorded benchmark?",
+  "At a 12-cell-per-second limit the turn-aware policy completed all 96 routes.",
+  "Mean successful time was about 7.25 simulated seconds against 11.04 for the slower planned baseline, about 34 percent lower."
+ ],
+ [
+  "Motion",
+  "How often did replay agree?",
+  "All 864 saved runs agreed on the outcome.",
+  "The sweep checks recorded geometry and arrival criteria. It cannot establish that the force model matches a physical cart."
+ ],
+ [
+  "Motion",
+  "What would challenge these results?",
+  "Try unseen room families, payloads and actuator delays.",
+  "Include near misses and impossible plans. Report minimum clearance, tracking error and failure categories alongside arrival time."
+ ],
+ [
+  "Commercial deployment",
+  "What would a first pilot look like?",
+  "Start with one approved floor plan and a decision the customer already reviews.",
+  "Agree on allowed inputs, expected output, evaluation metrics and a review owner. Hold back a separate layout for acceptance testing."
+ ],
+ [
+  "Commercial deployment",
+  "Can it operate without cloud access?",
+  "The local grid generator and bundled cart runtime can run offline.",
+  "Serve the application on the local machine for module and WebAssembly loading. The model response evidence is archived."
+ ],
+ [
+  "Commercial deployment",
+  "How would you integrate an existing model?",
+  "Export evaluation inputs and join predictions to the private key using the question identifier.",
+  "Check missing, duplicate and unknown identifiers. Report malformed responses and coverage separately from task accuracy."
+ ],
+ [
+  "Commercial deployment",
+  "How would you handle sensitive plans?",
+  "Keep the pilot inside a customer-approved environment.",
+  "Use only the minimum geometry needed. Agree on retention, access and deletion before moving any exported files."
+ ],
+ [
+  "Commercial deployment",
+  "What would you charge for?",
+  "I would test a paid pilot built around a reviewed evaluation set and a repeatable report.",
+  "Define the number of layouts, review effort and acceptance criteria first. Pricing and savings remain hypotheses until measured."
+ ],
+ [
+  "Commercial deployment",
+  "What prevents immediate production use?",
+  "The simplified worlds and recorded tests cover a limited operating range.",
+  "A deployment needs customer validation, monitoring and clear ownership of exceptions. Keep physical control decisions under the appropriate operational review."
+ ],
+ [
+  "Personal contribution",
+  "Which part did you personally build?",
+  "Name the component you actually owned and the decision you made.",
+  "Open the relevant source file or commit and demonstrate one change. Distinguish your work from existing code, collaborators and tools."
+ ],
+ [
+  "Personal contribution",
+  "What was your most consequential design choice?",
+  "Explain one choice you can support with a test.",
+  "If you owned the verifier, show two ways to compute one quantity and the failure each could miss. Otherwise use your own component."
+ ],
+ [
+  "Personal contribution",
+  "How did you use AI assistance?",
+  "Describe the assistance you received and the checks you performed yourself.",
+  "Identify generated material, reviewed changes and any unresolved risks. Be specific about which results came from archived runs."
+ ],
+ [
+  "Personal contribution",
+  "What is one result that changed your mind?",
+  "Choose a result you personally investigated and state your original expectation.",
+  "Show the underlying rows and describe the next decision. The concentration of tuning gains is one possible example if you examined it."
+ ],
+ [
+  "Personal contribution",
+  "What would you improve with another week?",
+  "Pick a concrete experiment and specify the evidence needed to judge it.",
+  "One option is an unseen customer layout with independent human review. Define success criteria before looking at the results."
+ ],
+ [
+  "Personal contribution",
+  "How would you close the defense?",
+  "Return to one visible failure and the test that exposed it.",
+  "Show a changed world, the private check and a measured model response. State which parts ran live and which were replayed from evidence."
+ ]
+]</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const data = JSON.parse(el('questions').textContent)
+const key = 'physiologic-drill-weak-v1'
+const all = data.map((_,i)=>i)
+const weak = new Set()
+try { for (const i of JSON.parse(localStorage.getItem(key)||'[]')) if (all.includes(i)) weak.add(i) } catch {}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify([...weak]))
+    el('storage').textContent = 'Weak marks are stored in this browser.'
+  } catch { el('storage').textContent = 'Weak marks last until the page closes.' }
+}
+let deck = all.slice(), index = 0, filtered = false
+let area
+for (const [topic,q,a,b] of data) {
+  if (topic !== area) {
+    area = topic
+    el('area').add(new Option(topic,topic))
+    const heading = document.createElement('h2')
+    heading.textContent = topic
+    el('paper').append(heading)
+  }
+  const article = document.createElement('article')
+  for (const [tag,value] of [['h3',q],['p',a],['p',b]]) {
+    const part = document.createElement(tag)
+    part.textContent = value
+    article.append(part)
+  }
+  el('paper').append(article)
+}
+function display(show) {
+  el('responses').hidden = !show
+  el('reveal').textContent = show ? 'Hide answer' : 'Reveal answer'
+  el('reveal').setAttribute('aria-expanded',String(show))
+}
+function marks() {
+  const active = weak.has(deck[index])
+  el('weak').setAttribute('aria-pressed',String(active))
+  el('weak').textContent = active ? 'Unmark weak' : 'Mark weak'
+  el('flagged').setAttribute('aria-pressed',String(filtered))
+  el('flagged').textContent = filtered ? 'Show all' : 'Weak only ('+weak.size+')'
+  el('flagged').disabled = !weak.size && !filtered
+}
+function render() {
+  const [topic,q,a,b] = data[deck[index]]
+  el('topic').textContent = topic
+  el('question').textContent = q
+  el('direct').textContent = a
+  el('more').textContent = b
+  el('position').textContent = (index+1)+' / '+deck.length
+  el('progress').max = deck.length
+  el('progress').value = index+1
+  el('prev').disabled = !index
+  el('next').textContent = index === deck.length-1 ? 'Restart' : 'Next'
+  el('shuffle').disabled = deck.length < 2
+  marks()
+  display(false)
+}
+el('area').onchange = () => {
+  filtered = false
+  deck = all.filter(i => !el('area').value || data[i][0] === el('area').value)
+  index = 0
+  render()
+}
+el('flagged').onclick = () => {
+  filtered = !filtered
+  el('area').value = ''
+  deck = filtered ? [...weak] : all.slice()
+  index = 0
+  render()
+}
+el('weak').onclick = () => {
+  const id = deck[index]
+  if (!weak.delete(id)) weak.add(id)
+  save()
+  if (!filtered) return marks()
+  if (!weak.size) return el('flagged').click()
+  deck.splice(index,1)
+  index %= deck.length
+  render()
+}
+el('shuffle').onclick = () => {
+  const last = deck[index]
+  for (let i = deck.length-1; i > 0; i--) {
+    const n = Math.floor(Math.random()*(i+1))
+    const tmp = deck[n]
+    deck[n] = deck[i]
+    deck[i] = tmp
+  }
+  if (deck[0] === last) deck.push(deck.shift())
+  index = 0
+  render()
+}
+el('reveal').onclick = () => display(el('responses').hidden)
+el('prev').onclick = () => { index--; render() }
+el('next').onclick = () => { index = (index+1)%deck.length; render() }
+el('print').onclick = () => window.print()
+let remaining, deadline = 0
+function update() {
+  if (deadline) remaining = Math.max(0, deadline - Date.now())
+  const seconds = Math.ceil(remaining / 1000)
+  el('clock').textContent = [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+  el('clock').classList.toggle('ended', !seconds)
+  if (!seconds) {
+    deadline = 0
+    el('status').textContent = 'Time is up. Start another rehearsal or review weak answers.'
+  }
+  el('start').textContent = deadline ? 'Pause' : remaining && remaining < el('length').value*1000 ? 'Resume' : 'Start timer'
+}
+el('reset').onclick = el('length').onchange = () => {
+  deadline = 0
+  remaining = el('length').value*1000
+  el('status').textContent = ''
+  update()
+}
+el('start').onclick = () => {
+  update()
+  if (!remaining) el('reset').click()
+  deadline = deadline ? 0 : Date.now()+remaining
+  update()
+}
+setInterval(()=>{if(deadline) update()},200)
+document.addEventListener('keydown',e=>{
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName==='SELECT') return
+  if (e.key === ' ' && e.target.tagName === 'BUTTON') return
+  const action = {' ':'reveal',arrowright:'next',arrowleft:'prev',w:'weak',s:'shuffle',t:'start'}[e.key.toLowerCase()]
+  if (action) {e.preventDefault(); if (!e.repeat) el(action).click()}
+})
+save()
+render()
+el('reset').click()
+</script>
+</body>
+</html>

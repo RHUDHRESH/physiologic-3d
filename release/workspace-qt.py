@@ -1,0 +1,93 @@
+"""Exercise the single-file app in an isolated, offline Chromium profile."""
+from pathlib import Path
+D=Path(__file__).resolve().parent
+exec((D/'browser-qt.py').read_text('utf8').split("print('Chromium'")[0])
+def by_text(text):
+    target='Array.from(document.querySelectorAll("button")).find(x=>x.innerText.trim()==='+json.dumps(text)+')'
+    until(target)
+    js(target+'.click()')
+def fit():
+    wait(150)
+    assert js('document.documentElement.scrollWidth<=innerWidth+1'),js('JSON.stringify([innerWidth,document.documentElement.scrollWidth])')
+def choose(id,value):
+    js('(()=>{const el=document.getElementById('+json.dumps(id)+');el.value='+json.dumps(value)+';el.dispatchEvent(new Event("input"));el.dispatchEvent(new Event("change"))})()')
+print('Chromium',qWebEngineChromiumVersion(),flush=True)
+page('Factory.html','document.querySelector("#armGenerate")')
+click('modeGrid');until('document.querySelector("#preview svg")')
+assert js('document.querySelectorAll("nav button").length===3')
+for width,height in [(1440,900),(1366,768),(1024,768),(768,1024),(390,844),(320,780)]:
+    view.resize(width,height)
+    fit()
+    if width in (1440,1366,390):snap('workspace-'+str(width))
+view.resize(1440,900)
+click('rotate');click('flat');click('iso');click('answer')
+click('edit');js('document.querySelector("#map button").click()');click('undo');click('done')
+click('brief');click('example');click('apply')
+assert js('document.getElementById("preset").value==="inspection"')
+click('ex0');click('continue')
+wait(1200)
+snap('workspace-generate')
+choose('mode','standard');click('run')
+until('document.querySelector(".audit-pane")')
+snap('workspace-hold')
+by_text('Test verifier')
+until('document.body.innerText.includes("Changed answer rejected")')
+click('export');assert not js('!!document.getElementById("public")')
+click('checks');by_text('Rebalance')
+until('document.getElementById("parent")')
+snap('workspace-quality')
+click('analytics');snap('workspace-analytics');click('questions');snap('workspace-questions')
+js('document.querySelector(".ex-open").click()')
+until('document.querySelector("#picture svg")')
+click('visual');click('next');click('close')
+js('(()=>{const s=document.querySelector(".explorer tbody select");s.value="Approved";s.dispatchEvent(new Event("change"))})()')
+click('evaluate');by_text('Run baseline');wait(200);snap('workspace-evaluate')
+click('export');snap('workspace-export')
+click('public');check_zip(0,100)
+click('private');check_zip(1,100,True)
+with zipfile.ZipFile(scratch/downloads[0].downloadFileName()) as z:
+    assert all(set(json.loads(line))=={'id','image','question'} for line in z.read('questions.jsonl').splitlines())
+with zipfile.ZipFile(scratch/downloads[1].downloadFileName()) as z:
+    assert len(json.loads(z.read('acceptance.json'))['modelScores'])==1
+view.reload()
+until('document.querySelector("#preview svg") && document.getElementById("count").textContent==="2"')
+click('data');snap('workspace-library')
+click('item0');until('document.querySelector(".explorer")')
+assert js('document.querySelector(".explorer tbody select").value==="Approved"')
+for width in (768,390,320):
+    view.resize(width,850)
+    for tab in ('questions','checks','analytics','evaluate','export'):
+        click(tab);fit()
+        if width==390:snap('workspace-'+tab+'-mobile')
+click('parent');until('document.querySelector(".audit-pane") && !document.getElementById("parent")')
+click('revise');click('continue');fit();click('settings')
+view.resize(1440,900)
+click('ex0');click('continue');click('run')
+until('document.querySelector(".explorer")')
+click('export');click('pdf')
+until('document.getElementById("robotics")')
+click('robotics')
+start=time.monotonic()
+while len(downloads)<4 or any(not d.isFinished() for d in downloads):
+    wait(100)
+    if time.monotonic()-start>15:raise AssertionError('Report export timeout')
+pdf=next(scratch.glob('*.pdf'))
+assert pdf.read_bytes().startswith(b'%PDF')
+with zipfile.ZipFile(next(scratch.glob('*robotics*.zip'))) as z:
+    assert z.testzip() is None and 'instances.json' in z.namelist()
+    assert len(z.read('scenes.jsonl').splitlines())==100
+print('Workspace and robotics downloads passed',flush=True)
+click('new');click('choosefloor');click('task_route');click('new');click('choosefloor');click('task_sizing');click('rename');choose('name','Fixture 24');click('confirmName');snap('create-design')
+choose('widthDial','4');assert js('document.getElementById("widthDial").value==="4"')
+choose('widthDial','2');snap('create-review');until('document.querySelector("h1").innerText==="Fixture 24"')
+choose('purpose','review');click('continue');assert js('document.getElementById("format").value==="csv"')
+choose('units','10');choose('batch','5');choose('maxMajority','100');click('run')
+until('document.querySelector(".explorer")')
+assert js('document.querySelector(".metrics b").innerText==="70"')
+click('checks');assert js('document.querySelector("#pane details.mini").innerText.includes("2 batches")')
+click('menu');assert js('document.querySelectorAll("#dialog a").length===5')
+if (D.parent/'site/Tabletop.html').exists():
+    page(D.parent/'site/index.html','document.querySelector("#armGenerate")')
+    click('menu');assert js('document.querySelectorAll("#dialog a").length===1')
+print('Custom order and navigation passed',flush=True)
+view.close()

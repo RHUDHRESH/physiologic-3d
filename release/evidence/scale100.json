@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "accepted": 358953,
+    "multiple_flags": 596,
+    "changed_200": 582,
+    "changed_400": 945,
+    "quarantine": 1047,
+    "swept_time": 50,
+    "contact": 28,
+    "swept_verdict": 24,
+    "baseline": 16
+  },
+  "trials": 360000,
+  "layouts": 40000,
+  "engine": "dc1d734b4d7a6012836dd5a507c83143a926958e19790bb35deddc1c57994054",
+  "replay": "22c72294385e29d7450dd60982fd453c99044ab076d699033c4d34dcac9beda9",
+  "inputs": {
+    "plan.json": "8646a41c185793c39243d465b120b330f34c0187fbe5f3d2ec1bfa9f353434b7",
+    "summary.json": "74df1a1343c31ac5b549e8c7eaf07e2b8fa516f1396f5a0225ce7f6121d2324d",
+    "replay/summary.json": "f467836e5ab7613d2a22e6e607b50e1a216e974bc2ad9149b14ad512f2cb3a77",
+    "comparisons.csv": "c0a0738d4c19f21517f0f512828d7c609b968a5f12d69b9b1f6e57dda99438be"
+  },
+  "outputs": {
+    "accepted.csv": "b00a5f15444396677b0d949889517dc8614543f061038006184ef77f4968b688",
+    "quarantine.csv": "40fab96d1fc0378ce0cb929924469f0562fb3a3d89e052803322a1ee28491c07"
+  }
+}

@@ -1,0 +1,85 @@
+#lab{display:grid;grid-template-columns:clamp(244px,21vw,304px) minmax(0,1fr) clamp(320px,25vw,380px);min-height:calc(100dvh - var(--bar))}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+button:disabled,input:disabled,select:disabled{opacity:.49;cursor:default}
+aside,.workspace{min-width:0}
+aside{background:#fdfefb}
+.workspace{display:flex;flex-direction:column;border-inline:1px solid var(--line)}
+.block,.player,.scene,.runstatus{padding:var(--space) var(--pad);display:grid;align-content:start;gap:14px}
+.block+.block,.player{border-top:1px solid var(--line)}
+.runstatus{padding-top:0}
+.between,.group,.legend,.metrics,.transport{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between;flex-wrap:wrap}
+.group{gap:5px}
+.topbar{padding:12px var(--pad);border-bottom:1px solid var(--line);background:white}
+.plain{padding:0;background:none;border:0;color:var(--teal);box-shadow:none;min-height:24px}
+[aria-pressed=true]{background:var(--tint);color:var(--teal);border-color:var(--teal)}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.twin label{font-size:12px}
+input,progress{accent-color:var(--teal)}
+progress{width:100%;height:8px}
+.scene{background:radial-gradient(#afc3b970 .8px,transparent .9px) center / 17px 17px,var(--paper);flex:1;grid-template-rows:auto 1fr auto auto;min-height:360px;gap:13px}
+#board{display:flex;align-items:center;justify-content:center;min-height:0}
+#board svg{width:100%;display:block;max-height:clamp(272px,43vh,520px);height:auto}
+#board.editable svg{cursor:crosshair}
+#focusTile{display:none}
+#board:focus-visible #focusTile{display:block}
+.legend{color:var(--muted);font-size:12px;justify-content:center;gap:18px}
+.legend span{display:flex;align-items:center;gap:6px}
+.swatch{display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:2px}
+.goal{background:var(--copper)}
+.line{width:19px;border-top:2px dashed #73888f}
+.path{border-top:3px solid var(--teal)}
+#tip{text-align:center}
+.player{background:white;gap:9px}
+.transport{gap:14px}
+.transport button{min-width:68px}
+.transport input{padding:0;flex:1}
+.transport select{width:78px;padding-inline:6px}
+.transport output{font-size:12px}
+#plot svg{width:100%;display:block;height:96px;cursor:crosshair}
+.eyebrow,#verdict{text-transform:uppercase;font:600 12px var(--mono);letter-spacing:.06em;color:var(--teal)}
+.metrics{justify-content:space-between}
+.metrics span{display:flex;flex-direction:column;color:var(--muted);font-size:12px}
+.metrics b{font-size:22px;color:var(--ink);font-weight:620;letter-spacing:-.03em}
+table{width:100%;border-spacing:3px;font-size:12px}
+td,th{padding:0}
+th{text-align:left;font-weight:600}
+thead th{text-align:center;font-size:11px;color:var(--muted);padding:0 0 5px}
+thead th:first-child{text-align:left}
+td button{border:1px solid transparent;min-width:0;width:100%;padding:6px 5px;box-shadow:none;font:600 12px var(--mono);min-height:34px}
+td button.selected{outline:1.5px solid var(--ink);outline-offset:0}
+.success{color:#08614d;background:#d6f1e5}
+.collision{color:#96421e;background:#ffe4d7}
+.timeout{color:#6c5923;background:#faefcc}
+#verdict:not(.ok),.error{color:#ac431e}
+#out{display:grid;gap:9px}
+#episode{font-size:13px}
+details{color:var(--muted);font-size:13px}
+details p{padding-top:10px}
+summary{color:var(--teal);font-weight:600}
+@media(max-width:1080px){
+ #lab{grid-template-columns:235px minmax(0,1fr)}
+ .review{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+ .review .block{border:0}
+}
+@media(max-width:880px){
+ .mast{height:auto;padding-top:12px;grid-template-columns:1fr auto;gap:6px}
+ .mast nav{height:44px;grid-column:1/-1;grid-row:2;justify-content:center;gap:20px}
+}
+@media(max-width:720px){
+ #lab,.review{display:flex;flex-direction:column}
+ .workspace{order:-1;border-inline:0;border-bottom:1px solid var(--line)}
+ .review .block+.block{border-top:1px solid var(--line)}
+ .scene{min-height:0}
+ .mast nav{gap:12px;justify-content:space-between;font-size:13px}
+ .brand{font-size:16px}
+ .transport{gap:7px;flex-wrap:wrap}
+ .transport input{min-width:75px}
+ .transport select{width:68px}
+ .topbar{gap:9px}
+ button,input,select,.plain,td button{min-height:44px}
+ #plot svg{height:72px}
+ #tip{font-size:12px}
+ .legend{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
