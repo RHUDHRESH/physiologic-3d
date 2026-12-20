@@ -1,4 +1,65 @@
 .armCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px}dialog.wide:has(.armCompare){width:min(1230px,96vw)}.armCompare .stack>svg{width:100%;border-radius:9px}@media(max-width:630px){.armCompare{grid-template-columns:1fr}}
+.armDesign .vConfig .armGroup .pair{align-items:start}
+#arm_status{font-size:15px;line-height:1.5;padding:10px 12px;border-radius:8px;font-weight:600}
+#arm_status.ok{background:#e2f5ee;color:#006550}
+#arm_status.fail{background:#fdf0e7;color:#9b4316}
+#arm_findings{display:grid;gap:7px;font-size:13px}
+#arm_findings>div{display:flex;align-items:center;gap:8px}
+#arm_findings .ic{color:#00806b;stroke-width:2.3}
+#arm_findings .fail .ic{color:#c6531a}
+#arm_seek{font-size:12px;margin-left:auto;min-height:24px;flex:none;padding-inline:0}
+#armReview{width:100%;min-height:43px;justify-content:space-between}
+.armDesign .armFixed .vCheck{font-size:12px}
+.armGroup .armFixed:has(#arm_fix_partWidth:not(:checked))::before{content:'Part width varies';display:block;font-size:13px;margin-top:12px;color:var(--dim)}
+.armExample{grid-column:2;justify-self:center;margin-top:-14px}
+@media(min-width:861px){.armDesign .vLeft{grid-row:span 2}}
+.armOrder{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;margin-block:8px}
+.armChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.armChoices label{font-size:14px}
+.armSummary{background:#f3f7f6;border-radius:12px;padding:18px;display:grid;gap:13px;min-width:0}
+#orderSample{display:flex;gap:4px;align-items:center}
+#orderSample svg{min-width:0;flex:1;border-radius:5px;max-height:160px}
+.armQty{display:flex;gap:6px}
+.armQty button{flex:1;padding:0 7px}
+.armQty button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#e2f5ee}
+#armOrderQty{width:80px}
+.armConfirm{padding-top:15px;border-top:1px solid var(--line);gap:5px}
+.armConfirm button{min-height:43px}
+#useTests button{justify-content:start;text-align:left}
+#buildingImage,#buildProgress{width:min(100%,520px)}
+#buildingImage svg{width:100%;display:block;border-radius:10px}
+.armReplay{border-radius:10px;overflow:hidden}
+.replayTools{padding:0 15px 10px}
+.replayTools button{width:100%}
+@media(max-width:860px){
+ body:has(.armDesign) header{display:none}
+ body:has(.armDesign) .title{gap:5px;margin-bottom:10px}
+ .armDesign .vTop{padding:6px 10px}
+ .armDesign .armViewInfo{padding:6px 12px}
+ .armDesign .vPlate{overflow:visible}
+ .armDesign .vCaption #arm_purpose,.armDesign .vCaption #arm_topic{display:none}
+ .armDesign .vCaption .row{float:right}
+ .armDesign .vCaption:has(#arm_answer:not([hidden])) .row{float:none}
+ .armDesign .vCaption{display:flow-root}
+ .armDesign .vCaption summary{max-width:48%}
+}
+@media(max-width:370px){
+ .labSwitch button{font-size:10px;padding:0 3px}
+ header #new{font-size:11px;padding:0 5px}
+}
+@media(max-width:860px){
+ .armExample{grid-column:auto;order:4;margin:0}
+ .armDesign .vCaption{padding:9px 14px}
+ .armDesign .vCaption p,.armDesign .vCaption summary{font-size:12px}
+}
+@media(max-width:725px){
+ .armOrder{grid-template-columns:1fr;gap:14px}
+ .armSummary{padding:12px;gap:8px}
+ .armConfirm{position:sticky;bottom:0;background:white;padding-block:8px}
+ .armConfirm button{padding-inline:8px;font-size:12px}
+ .armChoices label{font-size:13px}
+}
+@media print{#toExports,.armMotion,#useTests,#useTests+section{display:none!important}}
 .armDesign .armFields,.armDesign .pair{gap:10px;align-items:end}
 .armDesign .armFields{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .armDesign .armFixed{display:grid;gap:6px;align-content:start;min-width:0}

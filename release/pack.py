@@ -339,7 +339,7 @@ def build():
     for image in '1440 390 generate hold quality questions evaluate export library analytics'.split():
         name='workspace-'+image+'.png'
         files['previews/'+name]=(images/name).read_bytes()
-    for name in ('create-equipment.png','create-tests.png','create-design.png','create-review.png','arm-studio.png','arm-comparison.png','vision-data.png'):
+    for name in ('create-equipment.png','create-tests.png','arm-studio.png','arm-comparison.png','arm-data.png','arm-improve.png','arm-order.png','arm-replay.png','arm-phone.png','vision-data.png'):
         files['previews/'+name]=(images/name).read_bytes()
     samples=D/'samples' if (D/'samples').is_dir() else D.parent
     hashes=json.loads(files['evidence/production.json'])['hashes']

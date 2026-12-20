@@ -944,6 +944,67 @@ button[aria-pressed=true].tile,.paintBar button[aria-pressed=true]{background:#e
 @media print{body:has(.vAudit) :is(aside,header,button,.vDesign>.stack,details,.vCheck){display:none!important}.shell:has(.vAudit){margin:0}.vDesign{display:block}#vScene svg{max-height:35vh}.vAudit,.vPlate{break-inside:avoid;print-color-adjust:exact}}
 
 .armCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px}dialog.wide:has(.armCompare){width:min(1230px,96vw)}.armCompare .stack>svg{width:100%;border-radius:9px}@media(max-width:630px){.armCompare{grid-template-columns:1fr}}
+.armDesign .vConfig .armGroup .pair{align-items:start}
+#arm_status{font-size:15px;line-height:1.5;padding:10px 12px;border-radius:8px;font-weight:600}
+#arm_status.ok{background:#e2f5ee;color:#006550}
+#arm_status.fail{background:#fdf0e7;color:#9b4316}
+#arm_findings{display:grid;gap:7px;font-size:13px}
+#arm_findings>div{display:flex;align-items:center;gap:8px}
+#arm_findings .ic{color:#00806b;stroke-width:2.3}
+#arm_findings .fail .ic{color:#c6531a}
+#arm_seek{font-size:12px;margin-left:auto;min-height:24px;flex:none;padding-inline:0}
+#armReview{width:100%;min-height:43px;justify-content:space-between}
+.armDesign .armFixed .vCheck{font-size:12px}
+.armGroup .armFixed:has(#arm_fix_partWidth:not(:checked))::before{content:'Part width varies';display:block;font-size:13px;margin-top:12px;color:var(--dim)}
+.armExample{grid-column:2;justify-self:center;margin-top:-14px}
+@media(min-width:861px){.armDesign .vLeft{grid-row:span 2}}
+.armOrder{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;margin-block:8px}
+.armChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.armChoices label{font-size:14px}
+.armSummary{background:#f3f7f6;border-radius:12px;padding:18px;display:grid;gap:13px;min-width:0}
+#orderSample{display:flex;gap:4px;align-items:center}
+#orderSample svg{min-width:0;flex:1;border-radius:5px;max-height:160px}
+.armQty{display:flex;gap:6px}
+.armQty button{flex:1;padding:0 7px}
+.armQty button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#e2f5ee}
+#armOrderQty{width:80px}
+.armConfirm{padding-top:15px;border-top:1px solid var(--line);gap:5px}
+.armConfirm button{min-height:43px}
+#useTests button{justify-content:start;text-align:left}
+#buildingImage,#buildProgress{width:min(100%,520px)}
+#buildingImage svg{width:100%;display:block;border-radius:10px}
+.armReplay{border-radius:10px;overflow:hidden}
+.replayTools{padding:0 15px 10px}
+.replayTools button{width:100%}
+@media(max-width:860px){
+ body:has(.armDesign) header{display:none}
+ body:has(.armDesign) .title{gap:5px;margin-bottom:10px}
+ .armDesign .vTop{padding:6px 10px}
+ .armDesign .armViewInfo{padding:6px 12px}
+ .armDesign .vPlate{overflow:visible}
+ .armDesign .vCaption #arm_purpose,.armDesign .vCaption #arm_topic{display:none}
+ .armDesign .vCaption .row{float:right}
+ .armDesign .vCaption:has(#arm_answer:not([hidden])) .row{float:none}
+ .armDesign .vCaption{display:flow-root}
+ .armDesign .vCaption summary{max-width:48%}
+}
+@media(max-width:370px){
+ .labSwitch button{font-size:10px;padding:0 3px}
+ header #new{font-size:11px;padding:0 5px}
+}
+@media(max-width:860px){
+ .armExample{grid-column:auto;order:4;margin:0}
+ .armDesign .vCaption{padding:9px 14px}
+ .armDesign .vCaption p,.armDesign .vCaption summary{font-size:12px}
+}
+@media(max-width:725px){
+ .armOrder{grid-template-columns:1fr;gap:14px}
+ .armSummary{padding:12px;gap:8px}
+ .armConfirm{position:sticky;bottom:0;background:white;padding-block:8px}
+ .armConfirm button{padding-inline:8px;font-size:12px}
+ .armChoices label{font-size:13px}
+}
+@media print{#toExports,.armMotion,#useTests,#useTests+section{display:none!important}}
 .armDesign .armFields,.armDesign .pair{gap:10px;align-items:end}
 .armDesign .armFields{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .armDesign .armFixed{display:grid;gap:6px;align-content:start;min-width:0}
@@ -994,8 +1055,52 @@ button[aria-pressed=true].tile,.paintBar button[aria-pressed=true]{background:#e
 
 .armSpatial{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#091c26;isolation:isolate}
 .armSpatial text{font-family:Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+.armDesign .armSpatial [data-move],.armDesign .armSpatial [data-move] *{touch-action:none;cursor:grab}
+.armDesign .armDragging,.armDesign .armDragging .armSpatial *{cursor:grabbing}
+.armDesign .armHandle:focus{outline:none}
+.armDesign .armHandle:is(:hover,:focus-visible) rect:not(.armTouchArea){fill:#274b57;stroke-width:3}
+.armDesign .armHandle:is(:hover,:focus-visible) circle:last-of-type{stroke:white;stroke-width:3}
+.armMotion:not([hidden]){display:flex;align-items:center;gap:14px;background:#102934;color:#ecf5f4;padding:10px 16px;border-top:1px solid #274451;flex-wrap:wrap}
+.armMotion button{min-height:33px;background:#183842;border-color:#3b5660;font-size:12px;color:inherit;padding:0 10px}
+.armMotion button:hover{background:#2c515c}
+.armMotion #arm_play{background:#e5f6f2;color:#113f36;min-width:83px;border-color:transparent}
+.armMotion #arm_play:hover{background:white}
+.armMotion output{font-size:12px;min-width:54px;text-align:center;color:#e2efee;font-variant-numeric:tabular-nums}
+.armMotion input[type=range]{accent-color:#5cdebe;flex:1 0 60px;height:32px;cursor:pointer;margin:0}
+@media(max-width:600px){
+  .armMotion:not([hidden]){padding:6px 10px;gap:3px 8px}
+  .armMotion input[type=range]{order:-1;flex-basis:100%}
+  .armMotion #arm_near{margin-left:auto}
+  .armSpatial>text{font-size:24px}
+  .armHandle text{font-size:29px}
+  .armHandle rect:not(.armTouchArea){x:-66px;y:-28px;width:132px;height:56px}
+  .armSpatial>text[y="580"]{display:none}
+}
 
-.arReport{font-variant-numeric:tabular-nums;display:grid;gap:9px;min-width:0;container-type:inline-size}
+.arReport{font-variant-numeric:tabular-nums;display:grid;gap:16px;min-width:0;container-type:inline-size}
+.arColumns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(295px,1fr);gap:24px;align-items:start}
+.arReview{display:grid;gap:12px;min-width:0}
+.arReview #arImprove{justify-self:start}
+.arBalance,.arBalance i{display:block;height:9px;border-radius:3px;background:#b85b2c;overflow:hidden}
+.arBalance i{background:var(--green);border-radius:0}
+.arMap{background:#102731;color:#e9f6f6;border-radius:10px;overflow:hidden;min-width:0}
+.arMap svg{width:100%;height:auto;max-height:280px;display:block;background:radial-gradient(circle,#30505a 1px,transparent 1px) center / 16px 16px}
+.arMap text{fill:#dbeced;font-size:12px}
+.arMap [data-marker]{cursor:pointer;stroke:#102731;stroke-width:.7;outline:0}
+.arMap .arFocus{stroke:none}
+.arMap :is([aria-current],g:focus,g:hover) .arFocus{stroke:white;stroke-width:1.5}
+.arLegend{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;padding:9px 13px;border-top:1px solid #35535d;font-size:12px}
+.arLegend span:nth-child(1){color:#60e3bf}
+.arLegend span:nth-child(2){color:#ff9c65}
+.arLegend span:nth-child(3){color:#fbc857}
+.arReport .arLegend small{margin-left:auto;color:#d1e4e6}
+#arChanges:not([hidden]){display:grid;gap:9px;border-top:1px solid var(--line);padding-top:16px}
+.arOptions{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,234px),1fr))}
+.arOption{display:grid;grid-template-rows:1fr auto auto auto;gap:9px;border-radius:8px;border:1px solid var(--line);padding:14px}
+.arOption .arCompareBar{display:grid;grid-template-columns:42px 1fr 60px;gap:8px;align-items:center;text-align:right;font-size:12px}
+.arCompareBar span{text-align:left}
+.arCompareBar .arTrack i{background:#869b9c;min-width:0}
+.arCompareBar+.arCompareBar .arTrack i{background:var(--green)}
 .arReport p,.arReport small,.arHead{color:var(--dim);font-size:12px;line-height:1.45}
 .arSummary{display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap;font-size:13px}
 .arSummary h2{margin:0 auto 0 0;font-size:16px}
@@ -1009,15 +1114,116 @@ button[aria-pressed=true].tile,.paintBar button[aria-pressed=true]{background:#e
 .arHead{padding-bottom:4px;border-bottom:1px solid var(--line)}
 .arTrack,.arTrack i{display:block;height:7px;border-radius:2px;background:#edf0ef}
 .arTrack i{min-width:2px;background:#ae592d}
+@container(max-width:720px){
+  .arColumns{grid-template-columns:minmax(0,1fr);gap:14px}
+  .arMap svg{max-height:250px}
+}
 @container(max-width:380px){
   .arSummary h2{width:100%}
-  .arReport .arCase,.arHead{grid-template-columns:101px 1fr 30px 68px 13px;gap:4px;padding-inline:0;font-size:12px}
+  .arReport .arCase,.arHead{grid-template-columns:96px 1fr 30px 65px 12px;gap:4px;padding-inline:0;font-size:12px}
+  .arReport .arCase{min-height:40px}
+  .arReport .arLegend small{margin:0}
 }
-@media print{.arReport{break-inside:avoid;print-color-adjust:exact}body:has(.vAudit) .arReport button.arCase{display:grid!important}}
+@media print{.arReport{print-color-adjust:exact}.arColumns,.arOption{break-inside:avoid}.arLegend small,.arReview .arList+p{display:none}body:has(.vAudit) .arReport button.arCase{display:grid!important}}
 
-.guide{max-width:1110px;margin:auto}.guideSteps,.guideSteps span,.guideTrail,.guideDescription{display:flex;align-items:center;gap:10px}.guideSteps{gap:18px}.guideSteps span{color:var(--dim);font-size:13px}.guideSteps b{border:1px solid #dde5e5;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-size:12px}.guideSteps [aria-current]{color:var(--green);font-weight:600}.guideSteps [aria-current] b{color:#fff;background:var(--green);border-color:var(--green)}.guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guideGrid button{display:block;text-align:left;padding:0;overflow:hidden;line-height:1.45;border-radius:14px}.guideGrid button:hover,.guideOptions button:hover{border-color:var(--green);box-shadow:0 2px 8px #193f3714}.guidePicture{display:grid;place-items:center;overflow:hidden;background:#091c26;height:clamp(175px,25vh,280px);width:100%}.guidePicture svg,.guidePicture img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}.guidePicture.floor{background:#f0f4f4}.guidePicture.floor svg{width:88%;height:90%}.guidePicture.camera img{object-position:center 55%}.guidePicture.parts{background:#091a22}.guideGrid .arm svg,.guideGrid .parts svg{transform:scale(1.13)}.guideDescription{padding:17px 20px;justify-content:space-between}.guide b{letter-spacing:-.15px}.guideDescription b{font-size:17px}.guide small{display:block;font-size:13px;margin-top:4px;font-weight:400}.guideSplit{display:grid;grid-template-columns:1fr 1.04fr;gap:26px}.guideSplit section{min-width:0}.guideSplit .guidePicture{border-radius:14px;height:auto;aspect-ratio:1.45}.guideBack{padding:10px 0}.guideOptions{display:grid;gap:10px;align-content:start}.guideOptions button{justify-content:space-between;text-align:left;padding:13px 16px;line-height:1.45;min-height:68px}.guideOptions b{font-size:14px}.guideOptions button:hover{background:#f5fbf9}.guideTrail{margin:-12px 0 16px;color:var(--dim);font-size:13px;flex-wrap:wrap}.guideTrail b{margin-left:auto;font-weight:600;color:var(--green)}.guideTrail button{padding-left:0}
-@media(max-width:780px){.guideSplit{grid-template-columns:1fr;gap:8px}.guideSplit .guidePicture{max-height:230px;aspect-ratio:auto}.guideGrid{gap:10px}.guideDescription{padding:12px}.guideDescription .ic{display:none}.guideDescription b{font-size:14px}.guideDescription small{font-size:12px}.guideGrid button{display:flex;flex-direction:column;justify-content:start;align-items:stretch;gap:0}.guidePicture{height:clamp(110px,27vw,190px)}.guideTrail{gap:6px;margin-top:0}.guideSteps{gap:11px}.guideSteps span{gap:6px}.guideTrail b{display:none}}
-@media(max-width:500px){.guideGrid{grid-template-columns:1fr}.guideGrid button{display:grid;grid-template-columns:38% 62%;align-items:center}.guideGrid .guidePicture{height:125px}.guideGrid .guidePicture svg{transform:none}.guideDescription{padding:10px}.guideSplit .guidePicture{height:170px}.guideSteps span{font-size:12px}}
+.guide{max-width:1090px;margin:auto}
+.guideSteps,.guideSteps span,.guideTrail,.guideDescription,.guideExample{display:flex;align-items:center;gap:10px}
+.guideSteps{gap:12px;padding:2px 0}
+.guideSteps span{gap:6px;color:var(--dim);font-size:13px}
+.guideSteps span+span:before{content:"";width:18px;border-top:1px solid #ccd9d8;margin-right:6px}
+.guideSteps b{border:1px solid #d5dede;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-size:12px}
+.guideSteps b svg{width:14px;height:14px;stroke-width:2.5}
+.guideSteps [aria-current],.guideSteps .complete{color:var(--green)}
+.guideSteps [aria-current]{font-weight:600}
+.guideSteps [aria-current] b{color:#fff;background:var(--green);border-color:var(--green)}
+.guideSteps .complete b{background:#dcf3ed;border-color:#dcf3ed}
+.guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.guideGrid.guideTasks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guideGrid button{display:flex;position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;padding:0;overflow:hidden;line-height:1.45;border-radius:14px;background:white;border-color:#dae2e4;transition:box-shadow .18s,border-color .18s}
+.guideGrid button:is(:hover,:focus-visible),.guideOptions button:hover{border-color:var(--green);box-shadow:0 3px 12px #193f3717}
+.guideGrid button:is(:hover,:focus-visible) .guideDescription .ic{transform:translateX(3px);color:var(--green)}
+.guidePicture{display:grid;position:relative;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#1a3944,#091c26 76%);height:clamp(145px,calc((100vh - 425px)/2),244px);width:100%;isolation:isolate}
+.guidePicture:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(27deg,#8bcfd511 0 1px,transparent 1px 28px),repeating-linear-gradient(-27deg,#8bcfd511 0 1px,transparent 1px 28px);z-index:-1}
+.guidePicture svg,.guidePicture img{width:100%;height:100%;object-fit:cover;display:block;min-height:0;min-width:0}
+.guidePicture .armSpatial{background:transparent;aspect-ratio:auto}
+.guidePicture .armSpatial text,.guidePicture .armSpatial>rect{display:none}
+.guidePicture.floor svg{width:94%;height:95%}
+.guidePicture.camera img{object-position:center 38%}
+.guideViewfinder{position:absolute;inset:12% 19%;background:linear-gradient(white,white) left top / 18px 2px,linear-gradient(white,white) left top / 2px 18px,linear-gradient(white,white) right top / 18px 2px,linear-gradient(white,white) right top / 2px 18px,linear-gradient(white,white) left bottom / 18px 2px,linear-gradient(white,white) left bottom / 2px 18px,linear-gradient(white,white) right bottom / 18px 2px,linear-gradient(white,white) right bottom / 2px 18px;background-repeat:no-repeat;opacity:.85}
+.guideViewfinder i{position:absolute;height:1px;background:#6ffde7;box-shadow:0 0 5px #6ffde7;top:10%;left:0;right:0;opacity:0}
+.guideDescription{padding:15px 20px;justify-content:space-between;flex-grow:1}
+.guideDescription .ic{transition:transform .16s;color:#486265;width:19px;height:19px}
+.guide b{letter-spacing:-.2px}
+.guideDescription b{font-size:17px}
+.guide small{display:block;font-size:13px;margin-top:3px;font-weight:400;line-height:1.46}
+.guideTasks .guideDescription{align-items:flex-start;padding:14px 16px}
+.guideTasks .guideDescription b{font-size:16px}
+.guideTasks .guideDescription .ic{margin-top:3px}
+.guideTasks .guidePicture{height:clamp(120px,calc((100vh - 452px)/2),185px)}
+.guideTasks .guidePicture>svg:not(.armSpatial){height:85%}
+.guideRecommended{position:absolute;left:12px;top:10px;color:#063e37;background:#a7f1da;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:600}
+.guideExample{justify-content:center;margin-top:15px;gap:3px 7px;color:var(--dim);flex-wrap:wrap;font-size:13px}
+.guideExample button{font-weight:600}
+.guideSplit{display:grid;grid-template-columns:1fr 1.04fr;gap:24px}
+.guideSplit .guidePicture{border-radius:14px;height:auto;aspect-ratio:1.5;max-height:360px}
+.guideBack{margin:-10px 0 15px;justify-content:flex-start;gap:12px}
+.guideBack button{padding-left:0}
+.guideBack span{padding-left:14px;border-left:1px solid var(--line);font-weight:600;font-size:13px}
+.guideOptions{display:grid;gap:10px;align-content:start}
+.guideOptions button{justify-content:space-between;text-align:left;padding:13px 16px;line-height:1.45;min-height:68px}
+.guideOptions b{font-size:14px}
+.guideOptions button:hover{background:#f5fbf9}
+.guideTrail{margin:-12px 0 16px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+.guideTrail b{margin-left:auto;font-weight:600;color:var(--green)}
+.guideTrail button{padding-left:0}
+@media(prefers-reduced-motion:no-preference){
+ .guideGrid button:is(:hover,:focus-visible) :is(.guideSwing,.guideBump){transform-origin:51px 105px;animation:guideSwing 1.35s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) .guideBump{animation-name:guideBump}
+ .guideGrid button:is(:hover,:focus-visible) .guideAlert{animation:guidePulse 1.35s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) .guideTurn{animation:guideTurn 1.4s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) :is(.guideJaw0,.guideJaw1,.guideSheet0,.guideSheet2){animation:guideClose 1.2s ease-in-out;--shift:5px}
+ .guideGrid button:is(:hover,:focus-visible) .guideJaw1{--shift:-5px}
+ .guideGrid button:is(:hover,:focus-visible) .guideSheet0{--shift:-26px}
+ .guideGrid button:is(:hover,:focus-visible) .guideSheet2{--shift:26px}
+ .guideGrid button:is(:hover,:focus-visible) .guideViewfinder i{animation:guideScan 1.2s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) .guidePicture.floor [stroke-dasharray]{animation:guidePath 1s linear 2}
+ .guideGrid button:is(:hover,:focus-visible) .guideMeasure{animation:guideMeasure 1.4s ease-in-out}
+ @keyframes guideSwing{50%{transform:rotate(-15deg)}}
+ @keyframes guideBump{0%,100%{transform:rotate(-16deg)}45%,55%{transform:rotate(0)}}
+ @keyframes guidePulse{0%,100%{opacity:0}45%,55%{opacity:.85}}
+ @keyframes guideTurn{35%{transform:rotate(42deg)}70%{transform:rotate(-42deg)}}
+ @keyframes guideClose{38%,65%{transform:translateX(var(--shift))}}
+ @keyframes guideScan{20%,75%{opacity:1}100%{top:90%;opacity:0}}
+ @keyframes guidePath{to{stroke-dashoffset:-56}}
+ @keyframes guideMeasure{40%{opacity:.3}65%{filter:drop-shadow(0 0 3px #50ffbe)}}
+}
+@media(max-width:850px){
+ .guideGrid.guideTasks{grid-template-columns:1fr 1fr}
+ .guideSplit{grid-template-columns:1fr;gap:12px}
+ .guideSplit .guidePicture{max-height:230px;aspect-ratio:auto;height:190px}
+ .guideGrid{gap:12px}
+ .guideDescription,.guideTasks .guideDescription{padding:12px}
+ .guideDescription .ic{display:none}
+ .guideDescription b,.guideTasks .guideDescription b{font-size:15px}
+ .guideDescription small{font-size:12px}
+ .guidePicture,.guideTasks .guidePicture{height:clamp(115px,25vw,188px)}
+ .guideTrail{gap:6px;margin-top:0}
+ .guideTrail b{display:none}
+}
+@media(max-width:600px){
+ .guideGrid,.guideGrid.guideTasks{grid-template-columns:1fr;gap:10px}
+ .guideGrid button{display:grid;grid-template-columns:38% 62%;align-items:center}
+ .guideGrid .guidePicture{height:100%;min-height:112px}
+ .guideGrid .guidePicture svg,.guideGrid .guidePicture img{position:absolute;inset:0;margin:auto}
+ .guideGrid .guidePicture.camera img{object-position:42% 38%}
+ .guideDescription,.guideTasks .guideDescription{padding:11px 12px}
+ .guideRecommended{font-size:10px;top:4px;left:5px;padding:1px 4px}
+ .guidePicture.pick svg{transform:translateY(7px)}
+ .guideSteps span:not([aria-current]),.guideSteps span:before{display:none}
+ .guide .title{margin-bottom:14px}
+ .guide .title .actions{order:-1}
+ .guideBack{margin-top:0}
+}
 
 .sweep{display:grid;grid-template-columns:minmax(0,336px) minmax(0,1fr);gap:26px;font-variant-numeric:tabular-nums}
 .sweepView img{display:block;width:100%;height:auto;border-radius:9px}
@@ -1037,10 +1243,10 @@ button[aria-pressed=true].tile,.paintBar button[aria-pressed=true]{background:#e
 <aside>
 <div class="brand"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="#007761" d="M16 1 31 9 16 17 1 9Z"/><path fill="#15312e" d="M1 13 16 21 31 13V18L16 26 1 18Z"/><path fill="#64baa5" d="m1 21 15 8 15-8v3l-15 8-15-8Z"/></svg>PhysioLogic<span>3D</span></div>
 <div class="navlabel">Visual task factory</div>
-<nav aria-label="Dataset factory"><button id="settings" data-icon="sliders">Settings</button><button id="generate" data-icon="layers">Generate</button><button id="data" data-icon="db">Data <span id="count"></span></button></nav>
+<nav aria-label="Dataset factory"><button id="settings" data-icon="sliders">Create</button><button id="generate" data-icon="layers">Tests</button><button id="data" data-icon="db">Results <span id="count"></span></button></nav>
 <div class="device"><span data-icon="device"></span><div id="storage">Local workspace<small>Saved in this browser</small></div></div>
 </aside>
-<section class="shell"><header><div class="crumb" id="crumb"></div><div class="line"><button id="new" data-icon="plus">Create</button><button id="menu" aria-label="Workspace tools" title="Workspace tools" data-icon="more"></button></div></header>
+<section class="shell"><header><div class="crumb" id="crumb"></div><div class="line"><button id="new" data-icon="plus">New test</button><button id="menu" aria-label="Workspace tools" title="Workspace tools" data-icon="more"></button></div></header>
 <main id="main"></main></section>
 <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -6016,16 +6222,28 @@ function customRecipe(root, onBack = () => go('settings')) {
 
 // Orthographic preview. XY and the slide travel use the task's millimetres.
 // The verification model supplies no housing, pedestal or fixture heights.
-function armSpatial(meta, azimuth=35) {
-  const {machine:s,goal:q,fixture:f,target:t,partWidth,yaw}=meta
+function armSpatial(meta, azimuth=35, playback={}) {
+  const {machine:s,start,goal,fixture:f,target:t,partWidth}=meta
   const rad=Math.PI/180, az=azimuth*rad, elevation=32*rad
   const sin=Math.sin, cos=Math.cos, n=x=>+x.toFixed(2)
   const w=s.thickness, unit=Math.max(22,Math.min(58,w))
   const polar=(p,d,a)=>[p[0]+d*cos(a*rad),p[1]+d*sin(a*rad)]
-  const base=[0,0], elbow=polar(base,s.link1,q.shoulder), tip=polar(elbow,s.link2,q.shoulder+q.elbow)
+  const base=[0,0], last=s.samples-1, index=playback.index??last
   const post=[f.x,f.y], part=[t.x,t.y], partR=partWidth/2
   const jaw=Math.max(6,unit*.24), depth=unit*.55
-  const zero=s.stroke+unit, travel=Math.max(0,Math.min(s.stroke,t.z))
+  // Follow the same unwrapped joint interpolation and sample indices as makeArm.
+  // The slide is illustrated moving linearly to its achievable target height.
+  const zero=s.stroke+unit
+  function pose(i) {
+    const progress=i/last, joint=k=>start[k]+progress*(goal[k]-start[k])
+    const q={shoulder:joint('shoulder'),elbow:joint('elbow'),wrist:joint('wrist')}
+    const elbow=polar(base,s.link1,q.shoulder), tip=polar(elbow,s.link2,q.shoulder+q.elbow)
+    const travel=progress*Math.max(0,Math.min(s.stroke,t.z))
+    return {q,elbow,tip,travel}
+  }
+  const path=playback.index==null?[pose(last)]:Array.from({length:s.samples},(_,i)=>pose(i))
+  const {q,elbow,tip,travel}=path[index]??path[0]
+  const yaw=((q.shoulder+q.elbow+q.wrist+900)%360)-180
   const grasp=zero-travel, target=zero-t.z
   const h1=zero+unit*1.7, h2=h1+unit*1.45
   const floor=Math.min(0,target-depth), postTop=h2+unit*.65
@@ -6037,14 +6255,16 @@ function armSpatial(meta, azimuth=35) {
     bounds.push([x-r,y+r*sin(elevation)],[x+r,up-r*sin(elevation)])
   }
   include(base,unit*1.8,floor,h1+unit*1.1)
-  include(elbow,unit*1.12,h1-unit*.52,h2+unit*1.28)
-  include(tip,Math.max(unit,s.grip*.5+2*jaw),grasp-depth,h2+unit*1.42+s.stroke-travel)
+  for(const step of path) {
+    include(step.elbow,unit*1.12,h1-unit*.52,h2+unit*1.55)
+    include(step.tip,Math.max(unit,s.grip*.5+2*jaw),zero-step.travel-depth,h2+unit*1.5+s.stroke-step.travel)
+  }
   include(post,s.fixtureRadius+6,floor,postTop)
   include(part,partR+8,target-depth,target+depth*.64)
   const xs=bounds.map(p=>p[0]), ys=bounds.map(p=>p[1])
   const left=Math.min(...xs), right=Math.max(...xs), top=Math.min(...ys), bottom=Math.max(...ys)
-  const scale=Math.min(816/(right-left),462/(bottom-top))
-  const ox=480-(left+right)*scale/2, oy=298-(top+bottom)*scale/2
+  const scale=playback.camera?.scale??Math.min(792/(right-left),462/(bottom-top))
+  const ox=playback.camera?.ox??480-(left+right)*scale/2, oy=playback.camera?.oy??298-(top+bottom)*scale/2
   const P=(p,z)=>{const [x,y]=project(p,z); return [n(ox+x*scale),n(oy+y*scale)]}
   const id='scara'+Math.round(((azimuth%360+360)%360)*100)+'x'+Math.round(ox*100)+'y'+Math.round(oy*100)+'k'+Math.round(scale*100000)
   const paint=name=>'url(#'+id+name+')'
@@ -6053,7 +6273,7 @@ function armSpatial(meta, azimuth=35) {
   const pitch=n(scale*grid)
   const [gx,gy]=P(base,floor)
   const matrix=[sin(az),cos(az)*sin(elevation),cos(az),-sin(az)*sin(elevation),gx,gy].map(v=>+v.toFixed(6))
-  let html=`<svg xmlns="http://www.w3.org/2000/svg" class="armSpatial" viewBox="0 0 960 600" role="img" aria-label="Orthographic goal pose. Silver arm, orange workpiece and yellow round fixture. Housing and fixture heights are illustrative." font-family="Arial, sans-serif">
+  let html=`<svg xmlns="http://www.w3.org/2000/svg" class="armSpatial" viewBox="0 0 960 600" data-scale="${scale}" data-ox="${ox}" data-oy="${oy}" role="group" aria-label="Robot arm with orange part and yellow post. Drag each object or use arrow keys on its label. Heights are illustrative." font-family="Arial, sans-serif">
     <defs>
       <radialGradient id="${id}bg"><stop stop-color="#1b3944"/><stop offset="1" stop-color="#091c26"/></radialGradient>
       ${gradient('metal',['#486071','#a5b7bd','#eff7fa','#c6d4dd','#859aa7','#667d8a','#334755'])}
@@ -6125,6 +6345,9 @@ function armSpatial(meta, azimuth=35) {
   html+='<g opacity=".44" filter="'+paint('soft')+'">'+cap(base,floor,unit*2.2,'#000')+cap(post,floor,s.fixtureRadius*1.2,'#000')+cap(part,floor,partR*1.3,'#000')+'</g>'
   html+=line(P(base,floor),P(elbow,floor),'#66ccb3',1.6,'stroke-dasharray="6 6" opacity=".52"')+line(P(elbow,floor),P(tip,floor),'#66ccb3',1.6,'stroke-dasharray="6 6" opacity=".52"')
   html+=line(P(part,floor),P(part,target),'#ffab60',1.4,'stroke-dasharray="4 4"')
+  if(path.length>1){
+    html+=`<polyline points="${path.map(p=>P(p.tip,zero-p.travel).join(',')).join(' ')}" fill="none" stroke="#5adbc2" stroke-width="2" stroke-dasharray="5 5" opacity=".82"/>`
+  }
   const lower=barrel(base,floor,floor+unit*.28,unit*1.7,'steel','#859da7')+
     bolts(base,floor+unit*.28,unit*1.42,10,unit*.096)+
     barrel(base,floor+unit*.28,floor+unit*.72,unit*1.2,'metal','#839ba4')+
@@ -6141,15 +6364,15 @@ function armSpatial(meta, azimuth=35) {
   layer(polar(base,s.link1/2,q.shoulder),h1,beam(base,q.shoulder,s.link1,h1))
   layer(polar(elbow,s.link2/2,q.shoulder+q.elbow),h2,beam(elbow,q.shoulder+q.elbow,s.link2,h2))
   const postR=s.fixtureRadius, band=Math.min((postTop-floor)*.1,postR*.42)
-  layer(post,(floor+postTop)/2,
+  layer(post,(floor+postTop)/2,'<g data-move="fixture">'+
     barrel(post,floor,postTop-3*band,postR,'yellow','#f3ad22')+
     barrel(post,postTop-3*band,postTop-2*band,postR,'steel','#253744')+
     barrel(post,postTop-2*band,postTop-band,postR,'yellow','#f4b321')+
     barrel(post,postTop-band,postTop,postR,'steel','#ffda63')+
-    cap(post,postTop,postR*.7,'#f8bc30','#c58213')+bolts(post,postTop,postR*.8,6,postR*.077))
-  layer(part,target,barrel(part,target-depth,target+depth*.65,partR,'orange','#ffae64')+
+    cap(post,postTop,postR*.7,'#f8bc30','#c58213')+bolts(post,postTop,postR*.8,6,postR*.077)+'</g>')
+  layer(part,target,'<g data-move="target">'+barrel(part,target-depth,target+depth*.65,partR,'orange','#ffae64')+
     cap(part,target+depth*.65,partR*.65,'#fa893c','#ffe1bf')+
-    line(P(polar(part,-partR*.44,yaw),target+depth*.65),P(polar(part,partR*.44,yaw),target+depth*.65),'#76390f',1.6))
+    line(P(polar(part,-partR*.44,meta.yaw),target+depth*.65),P(polar(part,partR*.44,meta.yaw),target+depth*.65),'#76390f',1.6)+'</g>')
   const shaftTop=h2+unit*1.38+s.stroke-travel
   layer(tip,h2,barrel(tip,grasp+depth+unit*.6,h2-unit*.55,unit*.24,'metal','#788f9a')+
     barrel(tip,h2-unit*.55,h2+unit*.43,unit*.73,'metal','#d4e5e8')+
@@ -6166,16 +6389,189 @@ function armSpatial(meta, azimuth=35) {
     barrel(tip,grasp+depth+unit*.53,grasp+depth+unit*.72,unit*.38,'steel','#3c5463'))
   layers.sort((a,b)=>a.d-b.d)
   html+=layers.map(item=>item.body).join('')
+  if(playback.thumbnail)return html+'</svg>'
   const label=(x,y,str,color='#c1d7db',align='start')=>`<text x="${x}" y="${y}" text-anchor="${align}" font-size="17" font-weight="500" fill="${color}">${str}</text>`
-  html+=label(25,33,'SCARA   /   Goal pose','#f3fafb')+label(935,33,'Grid '+grid+' mm    ·    View '+n(azimuth)+'°','#bfd3d9','end')
-  html+=label(25,580,'Housing and post heights are illustrative.')+label(935,580,'Z travel '+n(travel)+' / '+n(s.stroke)+' mm    ·    Yaw '+n(yaw)+'°','#f3fafb','end')
+  const title=index===last?'End position':index===0?'Start position':'Moving to part'
+  html+=label(25,33,title,'#f3fafb')+label(935,33,'Grid '+grid+' mm    ·    View '+n(azimuth)+'°','#bfd3d9','end')
+  html+=label(25,580,'Housing and post heights are illustrative.')+label(935,580,'Drop '+n(travel)+' / '+n(s.stroke)+' mm    ·    Wrist '+n(q.wrist)+'°','#f3fafb','end')
+  // Keep the move handles above any occluding links and away from each other.
+  const handles=[]
+  function handle(key,name,point,color) {
+    const [x,y]=point
+    const px=x>480?884:76
+    let py=Math.min(515,Math.max(84,y))
+    if(handles.some(h=>h.px===px && Math.abs(h.py-py)<72)) py=py>300?py-76:py+76
+    handles.push({px,py})
+    const at=meta[key]
+    return `<g class="armHandle" data-move="${key}" tabindex="0" role="group" aria-label="Move ${name.toLowerCase()} with arrow keys. X ${n(at.x)}, Y ${n(at.y)} millimeters.">
+      <title>Drag the ${name.toLowerCase()} or use the arrow keys. Hold Shift for smaller steps.</title>
+      ${line(point,[px,py],color,1.7)}
+      <circle cx="${x}" cy="${y}" r="34" fill="transparent"/>
+      <circle cx="${x}" cy="${y}" r="5.5" fill="${color}" stroke="#152a33" stroke-width="2"/>
+      <g transform="translate(${px} ${py})">
+        <rect class="armTouchArea" x="-72" y="-36" width="144" height="72" fill="transparent"/>
+        <rect x="-60" y="-23" width="120" height="46" rx="12" fill="#102831" stroke="${color}" stroke-width="1.7"/>
+        <path d="M-45 0h22m-11 -11v22m-4 -18 4 -4 4 4m-8 14 4 4 4 -4m-11 -11 -4 4 4 4m14 -8 4 4 -4 4" stroke="${color}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="-11" y="8" font-size="23" font-weight="600" fill="#f9fbfd">${name}</text>
+      </g>
+    </g>`
+  }
+  if(!playback.readonly){
+    html+=handle('target','Part',P(part,target),'#ffaa68')
+    html+=handle('fixture','Post',P(post,postTop),'#ffd363')
+  }
+  if(path.length>1) {
+    // Test the two planar capsules against the post at this exact sample.
+    const clearance=(a,b)=>{
+      const dx=b[0]-a[0], dy=b[1]-a[1]
+      const u=Math.min(1,Math.max(0,((post[0]-a[0])*dx+(post[1]-a[1])*dy)/(dx*dx+dy*dy)))
+      return +(Math.hypot(post[0]-a[0]-u*dx,post[1]-a[1]-u*dy)-postR-w/2).toFixed(8)
+    }
+    const gaps=[clearance(base,elbow),clearance(elbow,tip)]
+    const min=Math.min(...gaps), link=gaps.indexOf(min)
+    if(min<=0) {
+      const z=link?h2:h1
+      html+='<g pointer-events="none">'+line(P(link?elbow:base,z),P(link?tip:elbow,z),'#ff6a52',8,'stroke-linecap="round" opacity=".88"')+
+        cap(post,z,postR,'#fc674932','#ff6a52',4)+'</g>'
+    }
+    const gap=min>0?(min<.1?'<0.1':min.toFixed(1))+' mm gap':'Post contact'
+    html+=label(480,33,gap.replace('<','&lt;'),min>0?'#81e9cd':'#ff9987','middle')
+  }
   return html+'</svg>'
+}
+
+// The flat test image stays untouched. The designer calls this after each draw,
+// so keep listeners on the persistent viewport, never on individual SVG nodes.
+function armMotion(scene,meta,angle,preview) {
+  if(!scene.armControls && !meta)return
+  if(!scene.armControls)scene.armControls=armMotionControls(scene,preview)
+  scene.armControls(meta,angle)
+}
+
+function armMotionControls(scene,preview) {
+  const bar=document.createElement('div')
+  bar.className='armMotion'
+  bar.innerHTML=`<button id="arm_play" type="button">Play</button>
+    <input id="arm_frame" type="range" min="1" step="1" aria-label="Movement position">
+    <output for="arm_frame"></output>
+    <button id="arm_near" type="button">Closest to post</button>`
+  scene.after(bar)
+  const play=bar.querySelector('#arm_play'), scrub=bar.querySelector('#arm_frame')
+  const near=bar.querySelector('#arm_near'), step=bar.querySelector('output')
+  const field=id=>document.getElementById('arm_'+id)
+  let current, angle, timer, drag
+  function stop() {
+    clearInterval(timer)
+    timer=null
+    play.innerHTML='<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg> Play'
+  }
+  function position(i) {
+    scrub.value=i
+    step.textContent=i+' / '+scrub.max
+    scrub.setAttribute('aria-valuetext','Position '+i+' of '+scrub.max)
+  }
+  function frame(i) {
+    position(i)
+    scene.innerHTML=armSpatial(current,angle,{index:i-1,readonly:!preview})
+  }
+  scene.armSeek=i=>{
+    stop()
+    if(current)frame(Math.min(+scrub.max,Math.max(1,Math.round(i))))
+  }
+  near.onclick=()=>scene.armSeek(current.check.closest.sample)
+  scrub.oninput=()=>scene.armSeek(+scrub.value)
+  play.onclick=()=>{
+    if(timer)return stop()
+    if(+scrub.value>=+scrub.max)frame(1)
+    play.innerHTML='<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1h4v14H2zm8 0h4v14h-4z"/></svg> Pause'
+    timer=setInterval(()=>{
+      if(!scene.isConnected||!current||scene.closest('dialog:not([open])'))return stop()
+      frame(+scrub.value+1)
+      if(+scrub.value>=+scrub.max)stop()
+    },Math.min(550,Math.max(40,2500/(+scrub.max-1))))
+  }
+
+  // Invert the XY projection on the drag plane. Keep the same scale, origin
+  // and height throughout a gesture, even as the arm bends to follow the part.
+  function movement(key) {
+    const svg=scene.querySelector('.armSpatial')
+    const {ox,oy,scale}=svg.dataset
+    return {key,start:current[key],camera:{ox:+ox,oy:+oy,scale:+scale},matrix:svg.getScreenCTM().inverse()}
+  }
+  function move(action,dx,dy) {
+    const {key,start,camera}=action
+    const a=angle*Math.PI/180
+    const u=dx/camera.scale, v=dy/(camera.scale*Math.sin(32*Math.PI/180))
+    const bounded=x=>Math.min(2000,Math.max(-2000,Math.round(x)))
+    const x=bounded(start.x+u*Math.sin(a)+v*Math.cos(a))
+    const y=bounded(start.y+u*Math.cos(a)-v*Math.sin(a))
+    if(current[key].x===x && current[key].y===y)return
+    if(!action.changed){
+      scene.dispatchEvent(new Event('beforemove'))
+      action.changed=true
+      field('fix_'+key).checked=true
+      if(key==='target')field('target_z').value=start.z
+      if(['fixture','target','partWidth','start','yaw'].every(k=>field('fix_'+k).checked)){
+        field('count').value=Math.min(+field('count').value,field('family').value==='mixed'?5:1)
+      }
+    }
+    field(key+'_x').value=x
+    field(key+'_y').value=y
+    preview()
+  }
+  scene.addEventListener('pointerdown',e=>{
+    const key=e.target.closest('[data-move]')?.dataset.move
+    if(!preview||!key||!current||drag||e.button!==0)return
+    e.preventDefault()
+    stop()
+    drag={...movement(key),id:e.pointerId,x:e.clientX,y:e.clientY}
+    scene.setPointerCapture(e.pointerId)
+    scene.classList.add('armDragging')
+  })
+  scene.addEventListener('pointermove',e=>{
+    if(!drag || e.pointerId!==drag.id)return
+    const {matrix:m}=drag, dx=e.clientX-drag.x,dy=e.clientY-drag.y
+    if(!drag.changed&&Math.hypot(dx,dy)<3)return
+    move(drag,m.a*dx+m.c*dy,m.b*dx+m.d*dy)
+  })
+  function finish(e) {
+    if(!drag||e.pointerId!==drag.id)return
+    const changed=drag.changed
+    drag=null
+    scene.classList.remove('armDragging')
+    if(changed&&current)scene.innerHTML=armSpatial(current,angle)
+  }
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,finish)
+  scene.addEventListener('keydown',e=>{
+    const key=e.target.closest('[data-move]')?.dataset.move
+    const axis={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+    if(!current||!key||!axis||drag)return
+    e.preventDefault()
+    stop()
+    const action=movement(key)
+    const distance=(e.shiftKey?1:10)*action.camera.scale
+    move(action,axis[0]*distance,axis[1]*distance)
+    scene.querySelector('.armHandle[data-move="'+key+'"]')?.focus({preventScroll:true})
+  })
+  return (meta,azimuth)=>{
+    stop()
+    bar.hidden=!meta
+    angle=azimuth
+    const same=meta===current
+    current=meta
+    if(!meta)return
+    scrub.max=meta.machine.samples
+    if(drag)scene.innerHTML=armSpatial(meta,angle,{camera:drag.camera})
+    if(same && +scrub.value<+scrub.max)frame(+scrub.value)
+    else position(+scrub.max)
+    near.textContent=meta.check.margins.fixture<=0?'Show contact':'Closest to post'
+  }
 }
 
 
 const armChecks = {
-  radial: 'Horizontal reach', vertical: 'Vertical travel', shoulder: 'Shoulder',
-  elbow: 'Elbow', wrist: 'Wrist', grip: 'Jaw opening', fixture: 'Fixture contact'
+  radial: 'Out of reach', vertical: 'Too high or low', shoulder: 'Shoulder limit',
+  elbow: 'Elbow limit', wrist: 'Wrist limit', grip: 'Part too wide', fixture: 'Hit the post'
 };
 
 function armFailed(key, value) {
@@ -6206,18 +6602,19 @@ function armReason(row) {
     } else if (key === 'grip') {
       reasons.push(`The part is ${by} wider than the open jaws.`);
     } else if (key === 'fixture') {
-      const contact = margins.fixture === 0 ? 'touches the fixture' : `overlaps the fixture by ${by}`;
-      reasons.push(`Link ${closest.link} ${contact} at pose ${closest.sample} of ${machine.samples}.`);
+      const contact = margins.fixture === 0 ? 'touches the post' : `overlaps the post by ${by}`;
+      reasons.push(`The ${closest.link === 1 ? 'upper arm' : 'forearm'} ${contact} at step ${closest.sample} of ${machine.samples}.`);
     } else {
       const when = Math.abs(start[key]) > Math.abs(goal[key]) ? 'the start' : 'the goal';
       reasons.push(`The ${key} exceeds its ±${machine[key]}° limit by ${by} at ${when}.`);
     }
   }
   if (reasons.length) return 'Pick failed. ' + reasons.join(' ');
-  return `Pick feasible. The jaws have ${armMeasure('grip', margins.grip)} to spare. The smallest sampled gap to the fixture is ${armMeasure('fixture', margins.fixture)} at pose ${closest.sample} of ${machine.samples}.`;
+  const fit = margins.grip===0 ? 'The part fits the open gripper exactly.' : `The gripper opens ${armMeasure('grip', margins.grip)} wider than the part.`;
+  return `Pick passed. ${fit} The arm comes closest to the post at step ${closest.sample} of ${machine.samples}, with ${armMeasure('fixture', margins.fixture)} to spare.`;
 }
 
-function armResults(root, run, chooseRow) {
+function armResults(root, run, chooseRow, editSetup) {
   const total = run.rows.length;
   const groups = Object.entries(armChecks).map(([key, label]) => ({key, label, count: 0}));
   let failed = 0;
@@ -6245,18 +6642,196 @@ function armResults(root, run, chooseRow) {
     </button>`;
   }).join('');
   const overlap = groups.reduce((sum,g) => sum + g.count, 0) > failed;
-  root.innerHTML = `<section class="arReport" aria-label="Modeled pick feasibility">
-    <div class="arSummary"><h2>Pick feasibility</h2>
-      <span><b>${total - failed}</b> feasible</span><span><b>${failed}</b> failed</span>
+  const passed = total - failed;
+  root.innerHTML = `<section class="arReport" aria-label="Pick results">
+    <div class="arColumns">
+      <div class="arReview">
+        <div class="arSummary">
+          <h2>Will the pick work?</h2>
+          <span><b>${passed}</b> passed</span><span><b>${failed}</b> failed</span>
+        </div>
+        <div class="arBalance" aria-hidden="true"><i style="width:${passed/total*100}%"></i></div>
+        ${failed ? `<div class="arList"><div class="arHead"><span>What went wrong</span><span></span><span>Picks</span><span>Worst miss</span></div>${bars}</div>
+          <p>Choose a cause to see the biggest miss.${overlap ? ' Some picks failed more than one check.' : ''}</p>
+          <button type="button" class="primary" id="arImprove" aria-expanded="false" aria-controls="arChanges">Try improvements →</button>`
+          : '<p>Every pick stays within reach, fits the gripper and clears the post at each step we checked.</p>'}
+        <small>We checked ${run.spec.samples} steps per move. Contact between steps can go undetected. These tests measure geometry only.</small>
+      </div>
+      <div class="arMap"></div>
     </div>
-    ${failed ? `<p>Choose a cause to open the pick with the largest shortfall.${overlap ? ' Some picks fail more than one check.' : ''}</p>
-      <div class="arList"><div class="arHead"><span>Cause</span><span></span><span>Picks</span><span>Worst gap</span></div>${bars}</div>`
-      : '<p>All picks meet the reach, joint and jaw limits and clear the fixture at each sampled pose.</p>'}
-    <small>Planar model · ${run.spec.samples} poses per path. Contact between poses can go undetected.</small>
+    <div id="arChanges" hidden></div>
   </section>`;
   for (const button of root.querySelectorAll('[data-pick]')) {
     button.onclick = () => chooseRow(Number(button.dataset.pick));
   }
+  armPositionMap(root, run, chooseRow);
+  if (failed) armImprove(root, run, passed, editSetup);
+}
+
+// Use one marker per test. When positions coincide, a grid keeps all tests selectable.
+function armPositionMap(root, {rows, spec}, chooseRow) {
+  const map = root.querySelector('.arMap');
+  const targets = rows.map(r => r.meta.target);
+  const xy = p => Math.hypot(p.x, p.y);
+  const spatial = rows.length === 1 || new Set(targets.map(p => [p.x,p.y].join(','))).size === rows.length;
+  const post = spec.fixture;
+  const reach = spec.link1 + spec.link2;
+  const extent = Math.max(reach, ...targets.map(xy), post ? xy(post)+spec.fixtureRadius : 0);
+  const k = 113/extent;
+  const cols = Math.ceil(Math.sqrt(rows.length*1.5));
+  const pitch = Math.min(36, 318/cols, 218/Math.ceil(rows.length/cols));
+  const r = spatial ? (rows.length > 200 ? 3 : 4.4) : Math.min(pitch*.36,8);
+  const backdrop = spatial ? `
+    <circle cx="180" cy="134" r="${reach*k}" fill="#1d5557" fill-opacity=".3" stroke="#5e9699" stroke-dasharray="4 3"/>
+    <circle cx="180" cy="134" r="${Math.abs(spec.link1-spec.link2)*k}" fill="#102731" stroke="#487077"/>
+    <path d="M12 134H348M180 10V254" stroke="#528087" stroke-opacity=".55"/>
+    <circle cx="180" cy="134" r="6" fill="#99b1bd" stroke="white"/>
+    <text x="11" y="20">Top view</text><text x="348" y="20" text-anchor="end">${+reach.toFixed(2)} mm reach</text>
+    ${post ? `<circle cx="${180+post.x*k}" cy="${134-post.y*k}" r="${spec.fixtureRadius*k}" fill="#fbc857" stroke="#eed98a"/>` : ''}`
+    : '<text x="11" y="20">Test order · positions overlap</text>';
+  const points = rows.map(({answer,meta},i) => {
+    const x = spatial ? 180+meta.target.x*k : 180+(i%cols-(cols-1)/2)*pitch;
+    const y = spatial ? 134-meta.target.y*k : 139+(Math.floor(i/cols)-(Math.ceil(rows.length/cols)-1)/2)*pitch;
+    const verdict = answer==='YES'?'passed':'failed';
+    const label = `Pick ${i+1} ${verdict} · X ${+meta.target.x.toFixed(1)}, Y ${+meta.target.y.toFixed(1)}, Z down ${+meta.target.z.toFixed(1)} mm`;
+    return `<g transform="translate(${x} ${y})" role="button" tabindex="${i?-1:0}" data-marker="${i}" aria-label="${label}">
+      <title>${label}</title><circle class="arFocus" r="${r+3}" fill="transparent"/>
+      ${answer==='YES' ? `<circle r="${r}" fill="#60e3bf"/>` : `<rect x="-${r}" y="-${r}" width="${r*2}" height="${r*2}" rx=".7" transform="rotate(45)" fill="#ff9c65"/>`}
+    </g>`;
+  }).join('');
+  map.innerHTML = `<svg viewBox="0 0 360 264" role="group" aria-label="Select a pick. Use arrow keys to move between picks and Enter to open a drawing.">
+    ${backdrop}${points}</svg>
+    <div class="arLegend"><span>● Pass</span><span>◆ Fail</span>${spatial&&post?'<span>● Post</span>':''}<small>Tap a marker to inspect</small></div>`;
+  const markers = Array.from(map.querySelectorAll('[data-marker]'));
+  let selected = 0;
+  root.selectCase = id => {
+    const index = rows.findIndex(r => r.id===id);
+    if (index<0) return;
+    markers[selected].setAttribute('tabindex','-1');
+    markers[selected].removeAttribute('aria-current');
+    selected=index;
+    markers[index].setAttribute('tabindex','0');
+    markers[index].setAttribute('aria-current','true');
+  };
+  markers.forEach((marker,i) => {
+    marker.onclick = () => {root.selectCase(rows[i].id);chooseRow(i)};
+    marker.onkeydown = e => {
+      if (e.key==='Enter'||e.key===' ') {e.preventDefault();marker.onclick();return}
+      const delta = {ArrowUp:-1,ArrowDown:1,ArrowLeft:-1,ArrowRight:1}[e.key];
+      if (!delta) return;
+      e.preventDefault();
+      const next = (i+delta+markers.length)%markers.length;
+      root.selectCase(rows[next].id);
+      markers[next].focus();
+    };
+  });
+}
+
+// One intervention at a time. Skip post locations that would occupy any part.
+function armAlternatives({spec:s,rows}) {
+  const choices = [];
+  if (s.fixture && rows.some(r => r.meta.check.margins.fixture<=0)) {
+    const f = s.fixture, radius = Math.hypot(f.x,f.y);
+    const steps = [200,150,100,50];
+    for (const d of steps) {
+      const x = Math.round(f.x+(radius?f.x/radius:1)*d);
+      const y = Math.round(f.y+(radius?f.y/radius:0)*d);
+      if (Math.max(Math.abs(x),Math.abs(y))>2000) continue;
+      if (rows.some(({meta:m}) => Math.hypot(m.target.x-x,m.target.y-y)<=s.fixtureRadius+m.partWidth/2)) continue;
+      choices.push({label:'Move the post farther from the base',detail:`Post center at X ${x} mm, Y ${y} mm.`,patch:{fixture:{x,y}}});
+      break;
+    }
+  }
+  const width = Math.min(150,Math.ceil(Math.max(...rows.map(r=>r.meta.partWidth))));
+  const depth = Math.min(400,Math.ceil(Math.max(...rows.map(r=>r.meta.target.z))));
+  if (width > s.grip) choices.push({label:'Use a wider gripper',detail:`Jaw opening from ${s.grip} to ${width} mm.`,patch:{grip:width}});
+  if (depth > s.stroke) choices.push({label:'Use a longer vertical slide',detail:`Downward travel from ${s.stroke} to ${depth} mm.`,patch:{stroke:depth}});
+  if (s.link1<600 && rows.some(r=>r.meta.check.radius>r.meta.check.outer)) {
+    const length = Math.min(600,Math.ceil(Math.max(...rows.map(r=>r.meta.check.radius))-s.link2));
+    choices.push({label:'Use a longer upper arm',detail:`Upper arm from ${s.link1} to ${length} mm.`,patch:{link1:length}});
+  }
+  const branch = s.branch==='positive'?'negative':'positive';
+  choices.push({label:'Bend the elbow the other way',detail:`Use the ${branch} elbow angle at the target.`,patch:{branch}});
+  return choices;
+}
+
+// A seed alone does not guarantee identical targets after a hardware change.
+// Freeze every sampled input and re-check the original before comparing answers.
+async function armMatched(run, choices, progress) {
+  const {makeArm,verifyArm} = modules.arm;
+  const baseline = {patch:{}};
+  const cases = run.rows.map(({meta:m}) => ({
+    ...run.spec,count:1,start:m.start,target:m.target,fixture:m.fixture,partWidth:m.partWidth,yaw:m.yaw
+  }));
+  const total = cases.length*(choices.length+1);
+  let n=0;
+  for (const option of [baseline,...choices]) {
+    option.gained = option.lost = 0;
+    for (const [i,scene] of cases.entries()) {
+      if (n%25===0) {
+        if (!progress(n,total)) return false;
+        await new Promise(resolve=>setTimeout(resolve,0));
+      }
+      const next = makeArm({...scene,...option.patch}).rows[0];
+      if (!verifyArm(next)) throw Error('The comparison failed its independent check.');
+      const changed = run.rows[i].answer!==next.answer;
+      if (changed && option===baseline) throw Error('The original answers could not be reproduced with fixed inputs.');
+      if (changed && next.answer==='YES') option.gained++;
+      else if (changed) option.lost++;
+      n++;
+    }
+    option.delta = option.gained-option.lost;
+  }
+  choices.sort((a,b)=>b.delta-a.delta);
+  return true;
+}
+
+function armImprove(root, run, passed, editSetup) {
+  const trigger = root.querySelector('#arImprove');
+  const panel = root.querySelector('#arChanges');
+  const total = run.rows.length;
+  let ready = false;
+  trigger.onclick = async () => {
+    panel.hidden = !panel.hidden;
+    trigger.setAttribute('aria-expanded', String(!panel.hidden));
+    trigger.textContent = panel.hidden ? 'Show comparisons' : 'Hide comparisons';
+    if (panel.hidden) return;
+    if (ready) return panel.scrollIntoView({block:'nearest'});
+    trigger.disabled = true;
+    trigger.textContent = 'Comparing setups…';
+    panel.innerHTML = '<p role="status"></p>';
+    const choices = armAlternatives(run);
+    try {
+      const finished = await armMatched(run,choices,(n,all)=>{
+        panel.firstChild.textContent = `Rechecking the same positions… ${n} of ${all}`;
+        return panel.isConnected;
+      });
+      if (!finished) return;
+      const best = choices[0].delta;
+      const message = best>0 ? `${best} more ${best===1?'pick passes':'picks pass'} with one change` : 'None of these changes increased the pass count';
+      const bar = (name,count) => `<div class="arCompareBar"><span>${name}</span><div class="arTrack"><i style="width:${count/total*100}%"></i></div><b>${count} / ${total}</b></div>`;
+      panel.innerHTML = `<h2>${message}</h2>
+        <p>We repeated the same ${total===1?'pick':total+' picks'} for each option, changing one setting at a time. Every answer passed a second geometry check.</p>
+        <div class="arOptions">${choices.map(({label,detail,gained,lost,delta},i)=>`
+          <div class="arOption">
+            <div><h3>${label}</h3><small>${detail}</small></div>
+            <div>${bar('Before',passed)}${bar('After',passed+delta)}</div>
+            <p>${gained} now pass · ${lost} now fail</p>
+            ${editSetup?`<button data-apply="${i}" type="button">Try this setup →</button>`:''}
+          </div>`).join('')}</div>
+        <small>The original downloads are unchanged. Trying a setup opens the editor. A new batch may use different positions.</small>`;
+      for (const el of panel.querySelectorAll('[data-apply]')) {
+        el.onclick = () => editSetup({...run.spec,...choices[Number(el.dataset.apply)].patch});
+      }
+      ready = true;
+      if (trigger.getBoundingClientRect().bottom > 0) panel.scrollIntoView({block:'nearest'});
+    } catch (error) {
+      panel.firstChild.textContent = 'Comparison stopped. '+error.message;
+    } finally {
+      trigger.disabled = false;
+      trigger.textContent = 'Hide comparisons';
+    }
+  };
 }
 
 function armDesigner(root, submit, initial = {}, options = {}) {
@@ -6268,6 +6843,7 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     seed:695, link1:300, link2:240, grip:65, partWidth:48, fixture:{x:265,y:250},
     start:{shoulder:-40,elbow:60,wrist:-20}, yaw:15
   } : initial)};
+  if(fresh && values.family==='grip')delete values.partWidth;
   const families = {mixed:'Mix all five tests', reach:'Can the arm reach the target?', limits:'Do the joints stay within limits?',
     grip:'Will the gripper fit?', collision:'Will a link hit the post?', pick:'Can the arm complete the pick?'};
   const topics = {reach:'Target reach', limits:'Joint limits', grip:'Gripper fit', collision:'Post contact', pick:'Full pick'};
@@ -6298,38 +6874,43 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     return '<div class="armLink">' + numeric(key, label) +
       '<label class="dial"><input type="range" id="arm_slide_' + key + '" aria-label="'+label+'" min="'+minimum+'" max="'+maximum+'"></label></div>';
   }
-  root.innerHTML = heading('Test a pick','Set up your SCARA arm and workbench. See which picks clear the post and fit the gripper.',btn('arm_parts','Other tests','back')+btn('compareBends','Compare elbow bends','rotate')) +
+  root.innerHTML = heading(families[values.family], 'Move the part or change a measurement to see what happens.',guideSteps(3)) +
     '<div class="vDesign armDesign"><div class="vLeft"><section class="box vPlate">' +
     '<div class="row vTop"><div class="seg" role="group" aria-label="Preview mode">'+btn('arm_spatial','3D setup','cube')+btn('arm_plan','Test image','grid')+'</div>' +
-    '<div class="line">'+btn('arm_zoom','Enlarge','','ghost')+btn('arm_shuffle','New scene','rotate','ghost green')+'</div></div>' +
+    '<div class="line">'+btn('arm_undo','Undo','back','ghost')+btn('arm_zoom','Enlarge','','ghost')+btn('arm_shuffle','New scene','rotate','ghost green')+'</div></div>' +
     '<div id="vScene" tabindex="0" aria-label="Arm drawing and measurements"></div>' +
     '<div class="armViewInfo"><label class="dial" id="arm_rotation"><span>Rotate view</span><output for="arm_angle" id="arm_degrees"></output>' +
     '<input id="arm_angle" type="range" min="0" max="360" step="1" value="35" aria-label="Rotate view in degrees"></label>' +
     '<small id="arm_mode"></small></div>' +
-    '<div class="vCaption"><div class="row"><b id="arm_topic"></b>'+btn('arm_reveal','Show answer','','ghost green')+'</div>' +
+    '<div class="vCaption"><div class="row"><b id="arm_topic"></b>'+btn('arm_reveal','See measurements','','ghost green')+'</div>' +
     '<p id="arm_purpose"></p><div class="note" id="arm_answer" hidden></div>' +
-    '<details><summary>Full question sent to the model</summary><p id="arm_question"></p></details></div></section>' +
+    '<details><summary>Question included in your download</summary><p id="arm_question"></p></details></div></section>' +
     '<p class="armScope">The test checks individual positions. It can miss contact between them and excludes the tool and payload from collision checks.</p></div>' +
-    '<form id="arm_form" class="box vConfig">'+select('arm_family','What should the model check?',families,defaults('family')) +
-    '<section class="armGroup"><div class="row"><h3>My arm</h3><small>Millimeters</small></div>' +
-    pair(link('link1','Upper arm length'),link('link2','Forearm length')) +
-    pair(numeric('stroke','Vertical stroke'),numeric('grip','Jaw opening')) + '</section>' +
-    '<section class="armGroup"><div class="row"><h3>Part and post</h3><small>Millimeters from base</small></div>' +
-    '<div class="armBench">'+fixed('partWidth','Fix width',numeric('partWidth','Part width')) +
-    fixed('fixture','Fix post position',numeric('x','Post X','fixture')+numeric('y','Post Y','fixture'))+'</div>' +
-    fixed('target','Use one target position',numeric('x','Target X','target')+numeric('y','Target Y','target')+numeric('z','Z down','target')) +
-    '<small id="arm_varies"></small></section>' +
-    '<details class="rule"><summary>Joint limits, start pose and tool angle</summary><div class="stack">' +
+    '<form id="arm_form" class="box vConfig"><div class="row"><h3>Live check</h3>'+btn('arm_parts','Change test','back','ghost green')+'</div>'+
+    '<div id="arm_status" aria-live="polite"></div><div id="arm_findings"></div>'+
+    '<section class="armGroup"><div class="row"><h3>Your setup</h3><small>Millimeters</small></div>' +
+    pair(link('link1','Upper arm'),link('link2','Forearm')) +
+    pair(link('grip','Gripper opening'),fixed('partWidth','Part width',link('partWidth','Part width'))) + '</section>' +
+    '<details class="rule" id="arm_advanced"><summary>Engineering settings</summary><div class="stack">'+
+    select('arm_family','Question',families,defaults('family')) +
+    numeric('stroke','How far the tool can lower (mm)')+
+    fixed('fixture','Keep the post here',numeric('x','Post X','fixture')+numeric('y','Post Y','fixture')) +
+    fixed('target','Keep the part here',numeric('x','Part X','target')+numeric('y','Part Y','target')+numeric('z','Depth','target')) +
+    '<small>Positions are measured from the base in millimeters. Depth increases downwards.</small>'+
     '<small>Each limit applies in both directions, in degrees.</small><div class="armFields">'+joints()+'</div>' +
     pair(select('arm_branch','Elbow bend',{positive:'Positive',negative:'Negative'},defaults('branch')),numeric('samples','Positions to check')) +
     fixed('start','Fix start angles in degrees',joints('start')) +
-    fixed('yaw','Fix tool orientation',numeric('yaw','Yaw from +X (°)')) + '</div></details>' +
-    '<details class="rule"><summary>Link width and post radius</summary>' +
-    pair(numeric('thickness','Link width (mm)'),numeric('fixtureRadius','Post radius (mm)')) + '</details>' +
-    pair(numeric('count','Tests · up to '+schema.count.maximum),numeric('seed','Scene seed')) +
-    '<button type="button" id="arm_adjust" hidden></button><button class="primary" type="submit" id="armGenerate"></button><small id="arm_issue" role="status"></small></form></div>';
+    fixed('yaw','Fix tool orientation',numeric('yaw','Yaw from +X (°)')) +
+    pair(numeric('thickness','Link width (mm)'),numeric('fixtureRadius','Post radius (mm)')) +
+    pair(numeric('count','Tests · up to '+schema.count.maximum),numeric('seed','Scene seed')) +'</div></details>'+
+    '<section class="armGroup"><small id="arm_varies"></small><button type="button" id="arm_adjust" hidden></button><small id="arm_issue" role="status"></small><button class="primary" type="submit" id="armReview"></button></section></form>'+
+    '<div class="armExample">'+btn('compareBends','Try an example with two elbow bends','rotate','ghost green')+'</div></div>';
 
-  const form = $arm('form'), scene = root.querySelector('#vScene'), generate = root.querySelector('#armGenerate');
+  const form = $arm('form'), scene = root.querySelector('#vScene'), generate = root.querySelector('#armReview');
+  $arm('parts').type='button';
+  const widthBox=$arm('fix_partWidth').closest('label');
+  widthBox.lastChild.textContent=' Fixed width';
+  widthBox.parentNode.append(widthBox);
   const links = ['link1','link2'];
   const controls = ['count','seed',...links,...angles,'stroke','grip','thickness','fixtureRadius','samples'];
   let current, row;
@@ -6340,16 +6921,16 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     const limit = spec.family === 'mixed' ? Object.keys(topics).length : 1;
     const tooMany = !varying.length && spec.count > limit;
     $arm('varies').textContent = onlyTarget
-      ? 'Only the target moves. Compare pick locations with the same arm, part and post.'
-      : varying.length ? 'Checked settings stay fixed. Each scene varies the '+varying.map(k => variableLabels[k]).join(', ')+'.'
-      : !tooMany ? 'Every test uses this exact setup.' : 'This fixed setup allows '+(limit===1?'one test':'up to '+limit+' tests')+'. Uncheck a setting to vary the scene.';
+      ? 'Try different part positions with this arm and post.'
+      : varying.length ? 'Each test varies the '+varying.map(k => variableLabels[k]).join(', ')+'.'
+      : !tooMany ? 'Test this setup or choose what to vary next.' : 'This setup is fixed. Choose what to vary in the next step.';
     $arm('shuffle').disabled = !varying.length && spec.family !== 'mixed';
     $arm('adjust').hidden = !tooMany;
     if (tooMany) {
       $arm('adjust').textContent = 'Use '+limit+(limit===1?' test':' tests')+' for this fixed setup';
       $arm('adjust').onclick = () => { $arm('count').value = limit; preview(); };
     }
-    generate.disabled = tooMany;
+    generate.disabled = false;
   }
   let spatial = typeof armSpatial === 'function';
   const angle = $arm('angle');
@@ -6368,18 +6949,19 @@ function armDesigner(root, submit, initial = {}, options = {}) {
       }
     }
     scene.innerHTML = svg;
+    armMotion(scene,spatial ? row.meta : null,angle.valueAsNumber,preview);
     scene.setAttribute('aria-label', spatial ? '3D setup of the robot arm' : 'Exported arm drawing and measurements');
     $arm('spatial').setAttribute('aria-pressed', String(spatial));
     $arm('plan').setAttribute('aria-pressed', String(!spatial));
     $arm('rotation').hidden = !spatial;
     $arm('degrees').textContent = angle.value+'°';
     angle.style.setProperty('--fill', angle.value/3.6+'%');
-    $arm('mode').textContent = spatial ? 'Setup preview only. The model gets the flat drawing under Test image.' : 'This is the image included with the exported question.';
+    $arm('mode').textContent = spatial ? 'Drag the orange part or yellow post to move it.' : 'This is the drawing included with the exported question.';
   }
   function reveal(open) {
     const answer = $arm('answer');
     answer.hidden = !open;
-    $arm('reveal').textContent = open ? 'Hide answer' : 'Show answer';
+    $arm('reveal').textContent = open ? 'Hide measurements' : 'See measurements';
     $arm('reveal').setAttribute('aria-expanded', String(open));
     if (!open) { answer.replaceChildren(); return; }
     const {margins, closest} = row.meta.check;
@@ -6392,13 +6974,58 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     }).join('') + '</div>Negative margins exceed a limit.' +
       (keys.includes('fixture') ? ' Zero post clearance counts as contact. The closest approach occurs at pose '+closest.sample+' on link '+closest.link+'.' : '');
   }
+  function findings(){
+    const {family,check:{margins:m,closest},machine,partWidth}=row.meta;
+    const joint=Math.min(...angles.map(k=>m[k]));
+    const jointName=angles.find(k=>m[k]===joint);
+    const mm=v=>Math.abs(v)>0&&Math.abs(v)<.05?'under 0.05 mm':+Math.abs(v).toFixed(1)+' mm';
+    const checks={
+      reach:[m.radial>=0&&m.vertical>=0,m.radial<0?'Part outside reach by '+mm(m.radial):m.vertical<0?'Height outside range by '+mm(m.vertical):'Part within reach'],
+      limits:[joint>=0,joint<0?'The '+jointName+' exceeds its limit by '+(+Math.abs(joint).toFixed(2))+'°':'All joints within limits'],
+      grip:[m.grip>=0,m.grip<0?'Gripper too narrow by '+mm(m.grip):'Gripper fits '+mm(partWidth)+' part'],
+      collision:[m.fixture>0,m.fixture>0?mm(m.fixture)+' from the post':m.fixture===0?'Arm touches the post':'Arm overlaps post by '+mm(m.fixture)]
+    };
+    const good=family==='collision'?row.answer==='NO':row.answer==='YES';
+    const status=$arm('status');
+    status.className=good?'ok':'fail';
+    status.textContent=family==='pick'?(good?'This pick passes all four checks':'This pick fails'):(good?'This setup passes':'This setup fails');
+    const keys=family==='pick'?Object.keys(checks):[family];
+    $arm('findings').innerHTML=keys.map(k=>{
+      const [ok,msg]=checks[k];
+      return '<div class="'+(ok?'ok':'fail')+'">'+icon(ok?'check':'close')+'<span>'+msg+'</span>'+
+        (k==='collision'?'<button type="button" class="ghost green" id="arm_seek" title="Show the closest checked position">Show why</button>':'')+'</div>'
+    }).join('');
+    if($arm('seek'))$arm('seek').onclick=()=>{
+      if(!spatial){spatial=true;draw()}
+      scene.armSeek?.(closest.sample);
+      scene.scrollIntoView({block:'nearest'});
+    };
+    root.querySelector('h1').textContent=families[current.family];
+  }
+  const undoStack=[];
+  const fields=[...form.querySelectorAll('input:not([type=range]),select')];
+  const snapshot=()=>fields.map(el=>el.type==='checkbox'?el.checked:el.value);
+  function saveBefore(state=snapshot()){
+    if(undoStack.length>=40)undoStack.shift();
+    undoStack.push(state);$arm('undo').disabled=false;
+  }
+  let previous;
+  scene.addEventListener('beforemove',()=>saveBefore());
+  $arm('undo').disabled=true;
+  $arm('undo').onclick=()=>{
+    const state=undoStack.pop();
+    if(!state)return;
+    fields.forEach((el,i)=>el[el.type==='checkbox'?'checked':'value']=state[i]);
+    $arm('undo').disabled=!undoStack.length;
+    preview();
+  };
   function preview() {
     current = null;
     $arm('issue').textContent = '';
     $arm('adjust').hidden = true;
     generate.disabled = true;
-    generate.innerHTML = 'Generate tests'+icon('next');
-    for (const k of links) {
+    generate.innerHTML = 'Choose tests'+icon('next');
+    for (const k of [...links,'grip','partWidth']) {
       const slider = $arm('slide_'+k);
       slider.value = $arm(k).value;
       slider.style.setProperty('--fill',100*(slider.value-slider.min)/(slider.max-slider.min)+'%');
@@ -6421,23 +7048,29 @@ function armDesigner(root, submit, initial = {}, options = {}) {
       if (!verifyArm(next)) throw Error('This diagram failed verification. Try another seed.');
       current = spec;
       row = next;
-      showVariation(spec);
       draw();
+      findings();
+      showVariation(spec);
       $arm('question').textContent = row.question;
       $arm('topic').textContent = (spec.family==='mixed' ? 'First test · ' : '') + topics[row.meta.family];
       $arm('purpose').textContent = purpose[row.meta.family];
-      generate.innerHTML = 'Generate '+spec.count+(spec.count===1?' test':' tests')+icon('next');
+      generate.innerHTML = 'Choose tests'+icon('next');
       $arm('reveal').disabled = false;
       reveal(!$arm('answer').hidden);
     } catch (error) {
+      current=null;
+      generate.disabled=true;
       $arm('issue').textContent = error.message;
+      $arm('status').className='fail';$arm('status').textContent='Check your settings';
+      $arm('findings').replaceChildren();
       $arm('reveal').disabled = true;
       $arm('topic').textContent = 'Last valid scene';
       reveal(false);
     }
+    previous=snapshot();
   }
   for (const el of form.querySelectorAll('input[type=number]')) el.required = true;
-  for (const k of links) $arm('slide_'+k).oninput = e => { $arm(k).value = e.target.value; };
+  for (const k of [...links,'grip','partWidth']) $arm('slide_'+k).oninput = e => { $arm(k).value = e.target.value; };
   for (const k of opt) $arm('fix_'+k).oninput = e => {
     if (!e.target.checked || !row) return;
     const value = row.meta[k];
@@ -6466,6 +7099,7 @@ function armDesigner(root, submit, initial = {}, options = {}) {
   angle.oninput = draw;
   $arm('reveal').onclick = () => reveal($arm('answer').hidden);
   $arm('shuffle').onclick = () => {
+    saveBefore();
     $arm('seed').value = (+$arm('seed').value+1) % (schema.seed.maximum+1);
     reveal(false);
     preview();
@@ -6475,23 +7109,92 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     e.currentTarget.textContent = enlarged ? 'Fit' : 'Enlarge';
     e.currentTarget.setAttribute('aria-pressed',String(enlarged));
   };
-  form.oninput = preview;
-  form.onsubmit = e => { e.preventDefault(); preview(); if (current && !generate.disabled) submit(current); };
+  function order(){
+    const spec=copy(current), sample=copy(row.meta);
+    const choices={target:'Part position',partWidth:'Part width',fixture:'Post position',start:'Starting angles',yaw:'Tool angle'};
+    const cap=spec.family==='mixed'?5:1;
+    const fixedCount=opt.every(k=>spec[k]!=null);
+    const startCount=fixedCount?Math.min(spec.count,cap):spec.count;
+    modal('Create your tests',
+      guideSteps(4)+'<div class="armOrder"><section class="stack"><h3>What should change between tests?</h3>'+
+      '<div class="armChoices">'+opt.map(k=>'<label class="vCheck"><input type="checkbox" id="vary_'+k+'" '+(spec[k]==null?'checked':'')+'>'+choices[k]+'</label>').join('')+'</div>'+
+      '<small>Unchecked items stay as shown in your setup.</small>'+
+      '<h3>How many tests?</h3><div class="armQty">'+[1,10,100,500].map(n=>btn('qty'+n,String(n))).join('')+
+      '<input id="armOrderQty" aria-label="Custom number of tests" min="1" max="500" type="number" required value="'+startCount+'"></div>'+
+      '<small id="armOrderTip"></small></section><section class="armSummary"><h3>'+families[spec.family]+'</h3>'+
+      '<div id="orderSample"></div><p id="armOrderText"></p><small>Includes drawings, questions and a separate answer key. Each answer is checked independently before download.</small>'+
+      '<small>Geometry only. These checks cannot confirm a physical grasp.</small></section></div>'+
+      '<div class="row armConfirm">'+btn('orderBack','Edit setup','back')+btn('armGenerate','Generate tests','','primary')+'</div>',true);
+    const qty=$('armOrderQty'), confirm=$('armGenerate');
+    let ready;
+    function refreshOrder(){
+      ready=null;
+      const next={...spec,count:qty.valueAsNumber};
+      const vary=opt.filter(k=>$('vary_'+k).checked);
+      for(const k of opt){
+        if(vary.includes(k))delete next[k];
+        else next[k]=spec[k]??sample[k];
+      }
+      const n=next.count;
+      for(const size of [1,10,100,500])$('qty'+size).setAttribute('aria-pressed',size===n);
+      $('armOrderTip').textContent=(!vary.length?'This exact setup supports '+cap+(cap===1?' test.':' different questions.')+' Select an item above to make more.':
+        spec.family==='grip'&&!vary.includes('partWidth')?'The gripper and part widths are fixed, so the answer will stay the same.':
+        spec.family==='reach'&&!vary.includes('target')?'Reach stays the same when the part position is fixed.':'Choose a preset or enter a number from 1 to 500.');
+      $('notice').textContent='';
+      confirm.disabled=true;
+      confirm.innerHTML='Generate tests'+icon('next');
+      $('orderSample').replaceChildren();$('armOrderText').textContent='';
+      try{
+        if(!qty.validity.valid)throw Error('Enter a whole number from 1 to 500.');
+        if(!vary.length&&n>cap)throw Error('Choose something to vary or reduce the number of tests.');
+        const examples=makeArm({...next,count:Math.min(n,3)}).rows;
+        if(!examples.every(r=>verifyArm(r)))throw Error('These examples could not be verified. Edit the setup and try again.');
+        $('orderSample').innerHTML=examples.map(r=>r.svg.replaceAll(r.id,'order_'+r.id)).join('');
+        $('armOrderText').textContent=n+(n===1?' test':' tests')+(vary.length?' varying '+vary.map(k=>choices[k].toLowerCase()).join(', '):' with this exact setup')+'.';
+        confirm.innerHTML='Generate '+n+(n===1?' test':' tests')+icon('next');
+        ready=next;confirm.disabled=false;
+      }catch(err){$('notice').textContent=err.message}
+    }
+    for(const n of [1,10,100,500])on('qty'+n,()=>{qty.value=n;refreshOrder()});
+    qty.oninput=refreshOrder;
+    for(const k of opt)$('vary_'+k).onchange=()=>{
+      if(opt.every(key=>!$('vary_'+key).checked))qty.value=Math.min(+qty.value||1,cap);
+      refreshOrder();
+    };
+    on('orderBack',()=>dialog.close());
+    confirm.onclick=()=>{if(ready){dialog.close();submit(ready)}};
+    refreshOrder();
+  }
+  let editing;
+  form.oninput = e=>{
+    if(editing!==e.target||e.target.type==='checkbox'||e.target.tagName==='SELECT')saveBefore(previous);
+    editing=e.target;
+    preview();
+  };
+  form.onchange=()=>{editing=null};
+  form.onfocusout=()=>{editing=null};
+  form.onsubmit = e => { e.preventDefault(); if (current && !generate.disabled) order(); };
   preview();
+}
+
+function guideSteps(current){
+ return '<div class="guideSteps" role="list" aria-label="Create tests">'+['Equipment','Question','Customize','Create'].map((label,i)=>
+  '<span role="listitem" '+(current===i+1?'aria-current="step"':current>i+1?'class="complete"':'')+'><b>'+(current>i+1?icon('check'):i+1)+'</b>'+label+'</span>'
+ ).join('')+'</div>'
 }
 
 // Every Create entry point asks the same two questions before opening the editor.
 function guideCreate(actions,initial){
  const sections={
-  arm:['Pick-and-place arm','Check a move before trying it on a machine.',[
-   ['pick','Can the arm pick up the part?','Check reach, joint angles, jaw width and obstacles together.'],
-   ['reach','Is the part within reach?','Set both link lengths, the target and how far the tool can lower.'],
-   ['limits','Can the wrist turn far enough?','Set the starting pose and limits for all three rotating joints.'],
-   ['grip','Does the gripper open wide enough?','Compare the jaw opening with your part width.'],
-   ['collision','Could the arm hit a post?','Place a post and choose how many positions to check along the move.'],
-   ['mixed','Test all five skills separately','Mix individual checks and complete pick decisions.']
+  arm:['Robotic arm','See where the arm can pick up a part and what gets in its way.',[
+   ['pick','Can it pick up the part?','Check reach, grip, joint limits and obstacles together.'],
+   ['reach','Can it reach the part?','See how far the arm can stretch and lower.'],
+   ['collision','Will the arm hit the post?','Check for contact at points along the move.'],
+   ['grip','Will the part fit?','Compare the opening between the fingers with the width of the part.'],
+   ['limits','Can it turn far enough?','Check how far the shoulder, elbow and wrist need to turn.'],
+   ['mixed','Ask a mix of questions','Rotate through all five questions across the set.']
   ]],
-  floor:['Mobile robot','Check routes and fit in a floor layout.',[
+  floor:['Mobile robot','Find a path around obstacles and see how much space it needs.',[
    ['route','Can it get to the destination?','Draw walls, move the start and goal, and set the robot width.'],
    ['sizing','How wide can the robot be?','Find the widest square robot that fits along a route.'],
    ['distance','How far does it need to travel?','Measure the shortest path in metres.'],
@@ -6501,8 +7204,8 @@ function guideCreate(actions,initial){
    ['groups','How many groups of obstacles are there?','Count connected obstacles.'],
    ['rules','Combine my own requirements','For example, require a path under 6 m and an open drop point.']
   ]],
-  parts:['Parts on a workbench','Make questions from measured part drawings.',[
-   ['right','Can the robot tell left from right?','Rotate the view and adjust how close two parts can be before they count as tied.'],
+  parts:['Parts on a workbench','Compare size, position and distance in measured drawings.',[
+   ['right','Which part is on the right?','Rotate the view and choose when to call it a tie.'],
    ['higher','Which part is taller?','Vary part heights and set the allowed difference.'],
    ['nearest','Which part is nearer the target?','Compare the distance from each center to a crosshair.'],
    ['count','Can it count the parts?','Place two to eight parts and count those on the right.'],
@@ -6510,36 +7213,130 @@ function guideCreate(actions,initial){
    ['occlusion','Is there a clear view between parts?','Test whether a post blocks the line between two centers.'],
    ['mixed','Mix all six skills','Create a set with different kinds of visual questions.']
   ]],
-  camera:['Robot camera','Try lighting, viewpoint and hidden objects.',[
+  camera:['Robot camera','See what changes when you move the camera or block its view.',[
    ['wrist_horizontal_order','Which object is on the right?','Turn the wrist camera while the two objects stay put.'],
    ['world_height_order','Which object is higher?','Move one object vertically, then change only the light.'],
    ['hidden','When should the AI say it cannot tell?','Include blocked views alongside visible cases.']
   ]]
  };
- const sample=modules.arm.makeArm({family:'pick',count:1,target:{x:400,y:120,z:75},partWidth:48,yaw:15,fixture:{x:265,y:250}}).rows[0];
+ // Keep the arm and route tied to the real presets. The machined parts and
+ // camera below are illustrations for choosing equipment, never test inputs.
+ const sample=modules.arm.makeArm({family:'pick',count:1,target:{x:380,y:100,z:82},partWidth:48,yaw:15,fixture:{x:275,y:310}}).rows[0];
+ function armPreview(angle){return armSpatial(sample.meta,angle,{thumbnail:true})}
  function art(key){
-  if(key==='arm')return armSpatial(sample.meta,35);
-  if(key==='parts')return modules['vision-maker'].makeVision({family:'right',count:1,objects:5}).rows[0].svg;
-  if(key==='floor')return scene(preset('warehouse'));
-  return '<img alt="Two markers seen from a wrist camera" src="'+sweepData[5].image+'">'
+  if(key==='arm')return armPreview(34);
+  if(key==='floor'){
+   const w=preset('warehouse');
+   return scene(w,0,path(w))
+  }
+  if(key==='camera'&&typeof sweepData!=='undefined'&&sweepData[5]?.image){
+   return '<img alt="" src="'+sweepData[5].image+'"><span class="guideViewfinder"><i></i></span>'
+  }
+  return illustratedParts(key)
  }
- function steps(selected){
-  return '<div class="guideSteps">'+['Equipment','Test','Tailor'].map((x,i)=>'<span '+(i===selected?'aria-current="step"':'')+'><b>'+(i+1)+'</b>'+x+'</span>').join('')+'</div>'
+ function illustratedParts(key){
+  const colors={
+   steel:['#455f72','#a0b1c0','#e4ecf2','#94aebb','#527185','#2f4554','#d7e2e8'],
+   teal:['#005d56','#00b796','#66eec7','#1eb79e','#008575','#004236','#53e3c1'],
+   orange:['#9b4108','#ff8729','#ffc077','#ff933f','#d55c0a','#9c3c04','#ffb959']
+  };
+  function barrel(r,h,color){
+   const ry=r*.48;
+   return '<path d="M-'+r+' 0v'+h+'a'+r+' '+ry+' 0 0 0 '+r*2+' 0V0" fill="url(#guide'+color+')"/>'+
+    '<ellipse rx="'+r+'" ry="'+ry+'" fill="'+colors[color][6]+'" stroke="#f6ffff" stroke-opacity=".55"/>'
+  }
+  function part(x,y,r,h,color){
+   const holes=Array.from({length:8},(_,i)=>'<ellipse cx="'+Math.cos(i*Math.PI/4)*r*.78+'" cy="'+Math.sin(i*Math.PI/4)*r*.37+'" rx="'+r*.069+'" ry="'+r*.037+'" fill="#233441" stroke="#fff" stroke-width=".7"/>').join('');
+   return '<g transform="translate('+x+' '+y+')"><ellipse rx="'+r*1.14+'" ry="'+r*.53+'" fill="#020e15" opacity=".56"/>'+
+    '<g transform="translate(0 -15)">'+barrel(r,15,'steel')+holes+
+    '<g transform="translate(0 -'+h+')">'+barrel(r*.58,h,color)+
+    '<ellipse rx="'+r*.34+'" ry="'+r*.16+'" fill="#233b48" stroke="#effcfb"/>'+
+    '<ellipse cy="2" rx="'+r*.27+'" ry="'+r*.11+'" fill="#0c2231"/>'+
+    '</g></g></g>'
+  }
+  const gradients=Object.entries(colors).map(([key,stops])=>'<linearGradient id="guide'+key+'">'+stops.slice(0,6).map((c,i)=>'<stop offset="'+i/5+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('');
+  return '<svg viewBox="0 0 440 220"><defs>'+gradients+'</defs>'+
+   part(212,88,50,25,'steel')+part(114,146,66,53,'orange')+part(315,141,71,83,'teal')+part(222,184,52,32,'steel')+
+   '<g class="guideMeasure" fill="none" stroke="#82ecd9" stroke-width="1.6"><path d="M270 44h-35m0 82h20m-14-82v82m-4-76 4-6 4 6m-8 70 4 6 4-6"/><path stroke-dasharray="4 4" d="M248 44h30M44 78h143"/></g></svg>'
+ }
+ // The diagrams isolate the one thing each question changes.
+ function armDiagram(id){
+  if(id==='pick')return armPreview(34);
+  const target='<circle r="15" fill="#ef7a26" stroke="#ffbc72" stroke-width="2"/><circle r="7" fill="#96460f"/>';
+  const pivot='<circle r="14" fill="#a1b6c3" stroke="#f3fcff" stroke-width="2"/><circle r="8" fill="#325464"/>';
+  const joint='<g transform="translate(51 105)">'+pivot+'</g>';
+  const link='<path d="M51 105 136 53 217 106" stroke="#cedde6" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>'+
+   '<path d="M72 92 117 64M155 66 197 93" stroke="#039981" stroke-width="5"/><g transform="translate(136 53)">'+pivot+'</g>';
+  const arrows='<path stroke="#75efd8" stroke-width="2" d="M112 128h76m-70-4-6 4 6 4m64-8 6 4-6 4"/>';
+  const jaws='<path d="M138 0h24v28h-24z" fill="#597584"/><rect x="86" y="26" width="128" height="25" rx="5" fill="#c8dbe3"/>'+
+   [0,1].map(i=>'<g transform="translate('+(i?182:103)+' 48)"><g class="guideJaw'+i+'"><rect width="15" height="60" rx="2" fill="#8ca6b5"/><path d="M0 44h15v16H0z" fill="#1ebfa1"/></g></g>').join('');
+  const frames={
+   reach:'<path d="M116 8A117 117 0 0 1 165 129L219 141A171 171 0 0 0 189 4" fill="#2cceac22"/><path stroke="#76efda" stroke-dasharray="5 5" d="M189 4A171 171 0 0 1 218 140"/><g transform="translate(248 105)">'+target+'</g><g class="guideSwing">'+link+'</g>'+joint,
+   collision:'<g transform="translate(201 96)"><circle r="32" class="guideAlert" fill="#fb7826" opacity=".26"/><circle r="22" stroke="#ffc35b" stroke-width="2" fill="#efa31b"/><circle r="15" stroke="#ffeabc"/></g><g class="guideBump">'+link+'</g>'+joint,
+   grip:'<rect x="123" y="62" width="54" height="52" rx="5" fill="#f48832" stroke="#ffd098" stroke-width="2"/>'+jaws+arrows,
+   limits:'<g transform="translate(150 81)"><path d="M-80 37A88 68 0 1 1 80 37" stroke="#57e0c4" stroke-width="2" stroke-dasharray="5 4"/><path d="m69 35 11 2 4-11" stroke="#57e0c4" stroke-width="2"/><g class="guideTurn"><rect x="-57" y="-11" width="114" height="22" rx="6" fill="#b5c9d4"/><path d="M-47 -11v22M47 -11v22" stroke="#0dac8e" stroke-width="7"/>'+pivot+'</g></g>',
+   mixed:['#f9a14b','#1cb599','#bfdeec'].map((c,i)=>'<g transform="translate('+(91+i*33)+' '+(51+i*12)+') rotate('+(i*12-12)+')"><g class="guideSheet'+i+'"><rect x="-27" y="-30" width="87" height="86" rx="7" fill="#142e3b" stroke="'+c+'" stroke-width="2"/><path d="M-15 42h57M-15 31h35M-10 13 15 -13 42 12" stroke="'+c+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="15" cy="-13" r="6" fill="'+c+'"/></g></g>').join('')
+  };
+  return '<svg viewBox="0 0 300 144" fill="none">'+frames[id]+'</svg>'
+ }
+ function card(id,key,title,sub,illustration,recommended=false){
+  return '<button type="button" id="'+id+'"><span aria-hidden="true" class="guidePicture '+key+'">'+illustration+'</span>'+
+   '<span class="guideDescription"><span><b>'+title+'</b><small>'+sub+'</small></span>'+icon('next')+'</span>'+
+   (recommended?'<span class="guideRecommended">Recommended</span>':'')+'</button>'
+ }
+ function bindPreview(id){
+  const card=$(id);
+  if(!card||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const preview=card.querySelector('.guidePicture');
+  let timer=0;
+  function animate(){
+   clearInterval(timer);
+   let frame=0;
+   timer=setInterval(()=>{
+    if(!card.isConnected||++frame>=24)clearInterval(timer);
+    if(card.isConnected)preview.innerHTML=armPreview(34-20*Math.sin(frame*Math.PI/24)**2)
+   },40)
+  }
+  card.onpointerenter=event=>{if(event.pointerType==='mouse')animate()};
+  card.onfocus=()=>{if(card.matches(':focus-visible'))animate()}
  }
  function display(key){
-  const group=sections[key],stage=group?1:0;
-  const top=heading(group?'What do you need to check?':'What do you have?',group?group[0]+' · Choose a test to set its measurements.':'Choose the equipment or scene you want the AI to reason about.',steps(stage));
-  main.innerHTML='<div class="guide">'+top+(group?'<div class="guideSplit"><section><div class="guidePicture '+key+'">'+art(key)+'</div><div class="row guideBack"><b>'+group[0]+'</b>'+btn('guideBack','Change equipment','back','green ghost')+'</div></section><div class="guideOptions">'+group[2].map(([id,title,sub],i)=>'<button id="task_'+id+'"><span><b>'+title+'</b><small>'+sub+'</small></span>'+icon('right')+'</button>').join('')+'</div></div>':
-   '<div class="guideGrid">'+Object.entries(sections).map(([id,[title,sub]])=>'<button id="choose'+id+'"><span class="guidePicture '+id+'">'+art(id)+'</span><span class="guideDescription"><span><b>'+title+'</b><small>'+sub+'</small></span>'+icon('right')+'</span></button>').join('')+'</div>')+'</div>';
-  window.scrollTo(0,0);
-  if(!group){for(const k of Object.keys(sections))on('choose'+k,()=>display(k));return}
-  on('guideBack',()=>display());
-  for(const [id,title] of group[2])on('task_'+id,()=>{
-   actions[key](id);
-   const el=document.createElement('div');el.className='guideTrail';el.innerHTML=btn('guideChange',group[0],'back','ghost green')+icon('right')+'<span>'+title+'</span><b>3 · Tailor</b>';
+  const group=sections[key];
+  const top=heading(group?'What do you want to check?':'What are you working with?',
+   group?'Pick one question. You can adjust the example to match your setup.':'Choose the closest example. We’ll help you turn it into visual tests.',guideSteps(group?2:1));
+  function edit(kind,id,title){
+   actions[kind](id);
+   if(kind==='arm')return;
+   const el=document.createElement('div');
+   el.className='guideTrail';
+   el.innerHTML=btn('guideChange',sections[kind][0],'back','ghost green')+icon('right')+'<span>'+title+'</span><b>3 · Customize</b>';
    main.prepend(el);
-   on('guideChange',()=>actions.back(key))
-  })
+   on('guideChange',()=>actions.back(kind))
+  }
+  let content;
+  if(!group){
+   content='<div class="guideGrid">'+Object.entries(sections).map(([id,[title,sub]])=>card('choose'+id,id,title,sub,art(id))).join('')+'</div>'+
+    '<div class="guideExample">Want to see how it works? '+btn('guideDemo','Try the robotic arm example','play','ghost green')+'</div>'
+  }else{
+   const back='<div class="row guideBack">'+btn('guideBack','Change equipment','back','ghost green')+'<span>'+group[0]+'</span></div>';
+   if(key==='arm'){
+    content=back+'<div class="guideGrid guideTasks">'+group[2].map(([id,title,sub])=>card('task_'+id,id,title,sub,armDiagram(id),id==='pick')).join('')+'</div>'
+   }else{
+    content=back+'<div class="guideSplit"><div class="guidePicture '+key+'" aria-hidden="true">'+art(key)+'</div><div class="guideOptions">'+
+     group[2].map(([id,title,sub])=>'<button id="task_'+id+'"><span><b>'+title+'</b><small>'+sub+'</small></span>'+icon('right')+'</button>').join('')+'</div></div>'
+   }
+  }
+  main.innerHTML='<div class="guide">'+top+content+'</div>';
+  window.scrollTo(0,0);
+  if(!group){
+   for(const k of Object.keys(sections))on('choose'+k,()=>display(k));
+   on('guideDemo',()=>edit('arm','pick'));
+   bindPreview('choosearm');
+   return
+  }
+  on('guideBack',()=>display());
+  if(key==='arm')bindPreview('task_pick');
+  for(const [id,title] of group[2])on('task_'+id,()=>edit(key,id,title))
  }
  display(initial)
 }
@@ -6559,12 +7356,13 @@ function visionStudio(){
   }
   return clean
  }
- let armRun=false,armInitial,armDeep=location.hash==='#arm'||!location.hash;
+ let armRun=false,armInitial,armDeep=location.hash==='#arm';
  let spec={...base},run,elapsed,grade,currentIndex=0,filter='all',show=false;
  try{spec=normalize(JSON.parse(localStorage.getItem('vision-draft-v1')))}catch{}
  function rememberDraft(){try{localStorage.setItem('vision-draft-v1',JSON.stringify(spec))}catch{}}
  function arm(family){
-  if(location.hash)history.replaceState(null,'','#arm');
+  history.replaceState(null,'','#arm');
+  window.scrollTo(0,0);
   armDesigner(main,input=>{armInitial=copy(input);generate(input)},armInitial,{family:typeof family==='string'?family:undefined,back:()=>create('arm')})
  }
  function custom(){main.innerHTML='<section id="myRules"></section>';customRecipe($('myRules'))}
@@ -6649,12 +7447,22 @@ function visionStudio(){
  function generate(input){
   const requested=copy(input||spec);
   const maker=input?modules.arm.makeArm:makeVision,check=input?modules.arm.verifyArm:verifyVision;
-  busy=true;main.innerHTML='<div class="box empty" role="status"><h2>Building '+requested.count+' tests</h2><p>Checking the drawings and answers…</p></div>';
-  setTimeout(()=>{
+  busy=true;window.scrollTo(0,0);
+  main.innerHTML='<div class="box empty" role="status"><h2>Creating '+requested.count+(requested.count===1?' test':' tests')+'</h2><div id="buildingImage"></div><progress id="buildProgress" max="'+requested.count+'"></progress><p id="buildingText">Drawing the scenes…</p></div>';
+  setTimeout(async()=>{
    try{
     const start=performance.now(),next=maker(requested);
-    if(next.rows.length!==requested.count||new Set(next.rows.map(r=>r.id)).size!==next.rows.length||!next.rows.every(r=>check(r)))throw Error('The batch did not pass verification. Change the seed and try again.');
+    if(next.rows.length!==requested.count||new Set(next.rows.map(r=>r.id)).size!==next.rows.length)throw Error('Unexpected test count or duplicate identifier. Try a different set.');
+    for(let i=0;i<next.rows.length;i+=25){
+     const batch=next.rows.slice(i,i+25);
+     if(!batch.every(r=>check(r)))throw Error('The batch did not pass verification. Change the seed and try again.');
+     $('buildingImage').innerHTML=batch.at(-1).svg;
+     $('buildProgress').value=i+batch.length;
+     $('buildingText').textContent=(i+batch.length)+' of '+requested.count+' answers checked';
+     await new Promise(done=>setTimeout(done,0));
+    }
     armRun=!!input;run=next;elapsed=performance.now()-start;grade=null;filter='all';show=armRun&&run.spec.family==='pick';currentIndex=0;
+    try{localStorage.setItem('last-visual-order-v1',JSON.stringify({arm:armRun,spec:run.spec}))}catch{}
     busy=false;go('data')
    }catch(e){busy=false;if(input)arm();else go('settings');report(e.message)}
   },40)
@@ -6666,7 +7474,16 @@ function visionStudio(){
   }catch(e){report(e.message)}
  }
  function results(){
-  if(!run){main.innerHTML=heading('Your tests','Start by choosing what the robot needs to work out.')+'<div class="box empty">'+btn('vStart','Create a test','plus','primary')+'</div>';on('vStart',()=>go('settings'));return}
+  if(!run)try{
+   const last=JSON.parse(localStorage.getItem('last-visual-order-v1'));
+   if(last){
+    const start=performance.now(),next=last.arm?modules.arm.makeArm(last.spec):makeVision(normalize(last.spec));
+    if(next.rows.length>0&&next.rows.every(r=>(last.arm?modules.arm.verifyArm:verifyVision)(r))){
+     armRun=!!last.arm;run=next;show=armRun&&run.spec.family==='pick';elapsed=performance.now()-start
+    }
+   }
+  }catch{}
+  if(!run){main.innerHTML=heading('Your results','Your most recent set of arm or part tests appears here.','')+'<div class="box empty"><h2>No tests yet</h2>'+btn('vStart','Choose your equipment','plus','primary')+'</div>';on('vStart',()=>create());return}
   const total=run.rows.length,answers=new Map(),counts=new Map();
   for(const r of run.rows){
    answers.set(r.answer,1+(answers.get(r.answer)||0));
@@ -6675,28 +7492,41 @@ function visionStudio(){
   const fullPick=armRun&&run.spec.family==='pick';
   const distinct=new Set(run.rows.map(r=>r.svg.replaceAll(r.id,'scene'))).size;
   const sorted=[...answers].sort((a,b)=>b[1]-a[1]),common=sorted[0];
-  main.innerHTML=heading(fullPick?total+' proposed picks':total+(armRun?' arm':' vision')+(total===1?' test':' tests'),short[run.spec.family]+' · Seed '+run.spec.seed+' · '+elapsed.toFixed(1)+' ms to generate and check',btn('vEdit','Change settings','sliders')+btn('vPrint','Print report','doc'))+
+  main.innerHTML=heading(fullPick?total+(total===1?' pick tested':' picks tested'):total+(armRun?' arm':' vision')+(total===1?' test':' tests'),total+' drawings and answers checked in '+elapsed.toFixed(1)+' ms · '+Math.round(total*1000/Math.max(.1,elapsed)).toLocaleString()+' tests/s · Seed '+run.spec.seed,btn('vEdit','Edit setup','sliders')+btn('vPrint','Print or save PDF','doc')+btn('toExports','Get files','download','primary'))+
   (fullPick?'<section class="box pad" id="pickReport" style="margin-bottom:18px"></section>':'')+
   '<div class="vDesign"><div class="vLeft"><section class="box vPlate"><div class="row vTop"><div class="line">'+tool('vPrev','Previous test','back')+'<b id="vIdx"></b>'+tool('vNext','Next test','next')+'</div><label class="vCheck" '+(grade?.missed.length?'':'hidden')+'><input id="vFails" type="checkbox" '+(filter==='fail'?'checked':'')+'> Mistakes only</label><span class="pill">'+icon('check')+' '+total+' checked</span></div><div id="vScene"></div><div class="vCaption"><div class="note" id="whyPick" hidden></div><p id="vQuestion"></p><div class="row"><strong id="vTruth"></strong>'+btn('vToggle','Show answer','','ghost green')+'</div><details><summary>Object measurements</summary><pre id="vMeta"></pre></details></div></section></div>'+
-  '<div class="stack"><section class="box pad stack"><h2>Download your set</h2><small>Test an AI with the questions only. Keep the key and training data separate.</small>'+btn('vblind','Test without answers','download','primary')+btn('vprivate','Private key and settings','lock')+pair(btn('vtrain','Train · JSONL','download'),btn('vcsv','Train · CSV','download'))+'<small>Each image is an SVG drawing. Render it before sending it to a vision model. Use a different set for training.</small></section>'+
+  '<div class="stack"><section class="box pad stack" id="useTests"><h2>How will you use the tests?</h2><small>Share only the first ZIP with the AI. The other files include answers.</small>'+btn('vblind','Test an AI · Questions and images','download','primary')+btn('vprivate','Verify answers · Private key and settings','lock')+btn('vtrain','Train a model · Labelled JSONL','download')+btn('vcsv','Analyze in a spreadsheet · CSV','download')+'<small>Each image is an SVG drawing. Use a separate set for training.</small></section>'+
   '<section class="box pad stack"><h2>Grade a model</h2><small>Fill in predictions.jsonl from the test ZIP. Missing answers count as wrong.</small>'+btn('vGrade','Import predictions','upload')+'<input id="vPredictions" type="file" accept=".jsonl,.ndjson" hidden>'+(grade?'<b>'+grade.correct+' / '+total+' correct</b>'+btn('vMarks','Download results','download'):'')+'</section></div></div>'+
   '<section class="box pad vAudit"><h2>Quality report</h2><p>'+distinct+' distinct drawings · '+(total-distinct)+' repeated · '+counts.size+' skills · '+total+' answers checked against geometry</p>'+
   '<p class="muted">Always answering “'+esc(common[0])+'” would score '+(100*common[1]/total).toFixed(1)+'% across this set. '+(common[1]/total>.7?'One answer dominates. Try changing the limits or varying the question.':'')+'</p>'+
   sorted.map(([name,n])=>'<div class="vBar"><strong>'+esc(name)+'</strong><span><i style="width:'+100*n/total+'%"></i></span><b>'+n+'</b></div>').join('')+
   '<p class="muted">These are generated drawings. Checks verify the diagram and its answer. A physical grasp still needs separate testing.</p></section>';
   const rows=filter==='fail'?run.rows.filter(r=>grade.missed.includes(r.id)):run.rows;
+  if(armRun){
+   $('vScene').insertAdjacentHTML('beforebegin','<div class="replayTools">'+btn('vReplay','Replay this move','play','green')+'</div>');
+   on('vReplay',()=>{
+    const item=rows[currentIndex],m=item.meta;
+    modal('Replay this move','<div class="armReplay"><div id="replayScene"></div></div><p>'+
+      (fullPick?esc(armReason(item)):'This replay shows the proposed motion. The answer only covers the chosen question.')+'</p><small>Playback follows the '+m.machine.samples+' sampled positions. It illustrates the vertical motion and does not model forces or timing.</small>',true);
+    const viewport=$('replayScene');
+    armMotion(viewport,m,35,null);
+    viewport.armSeek(1);
+    $('arm_play').click()
+   })
+  }
   function paint(){
    currentIndex=(currentIndex+rows.length)%rows.length;
    const item=rows[currentIndex];
    $('vScene').innerHTML=item.svg;$('vQuestion').textContent=item.question;
-   if(fullPick){$('whyPick').hidden=!show;$('whyPick').textContent=armReason(item);$('vQuestion').textContent='Can this arm pick up the part without exceeding its limits or hitting the post?'}
+   if(fullPick){$('pickReport').selectCase?.(item.id);$('whyPick').hidden=!show;$('whyPick').textContent=armReason(item);$('vQuestion').textContent='Can this arm pick up the part without exceeding its limits or hitting the post?'}
    $('vIdx').textContent=(currentIndex+1)+' of '+rows.length;
    $('vTruth').textContent=(show?'Answer · '+item.answer:short[item.meta.family])+(grade?(grade.missed.includes(item.id)?' · Missed':' · Correct'):'');
    $('vToggle').textContent=show?'Hide answer':'Show answer';
    $('vMeta').textContent=JSON.stringify({id:item.id,...item.meta},null,2);
    $('vPrev').disabled=$('vNext').disabled=rows.length<2
   }
-  if(fullPick)armResults($('pickReport'),run,i=>{currentIndex=i;show=true;if(filter==='fail'){filter='all';results()}else paint();$('vScene').scrollIntoView({block:'center'})});
+  if(fullPick)armResults($('pickReport'),run,i=>{currentIndex=i;show=true;if(filter==='fail'){filter='all';results()}else paint();$('vScene').scrollIntoView({block:'center'})},s=>{armInitial=copy(s);armDeep=true;go('settings')});
+  on('toExports',()=>{$('useTests').scrollIntoView({block:'center'});$('vblind').focus({preventScroll:true})});
   paint();
   on('vPrev',()=>{currentIndex--;paint()});on('vNext',()=>{currentIndex++;paint()});on('vToggle',()=>{show=!show;paint()});
   $('vFails').onchange=e=>{filter=e.target.checked?'fail':'all';currentIndex=0;results()};
@@ -6716,12 +7546,20 @@ function visionStudio(){
   }
  }
  return {create,render(dest){
-   if(dest==='generate'&&main.querySelector('.guide')){report('Choose what to test first.');$('generate').setAttribute('aria-current','false');$('settings').setAttribute('aria-current','page');return}
-   if(dest==='settings'&&(armDeep||!location.hash||location.hash==='#arm')){armDeep=false;return arm()}
-   if(dest==='settings'&&location.hash==='#create')return create();
-   if(dest==='generate'&&$('armGenerate'))return $('armGenerate').click();
+   if(dest==='generate'&&main.querySelector('.guide')){
+    results();if(run)$('vScene').scrollIntoView({block:'center'});return
+   }
+   if(dest==='settings'&&(armDeep||location.hash==='#arm')){armDeep=false;return arm()}
+   if(dest==='settings'&&location.hash!=='#parts')return create();
+   if(dest==='generate'&&$('armReview')){
+    $('settings').setAttribute('aria-current','page');$('generate').setAttribute('aria-current','false');
+    return $('armReview').click()
+   }
    if(dest==='generate'&&$('crRules')){report('Use the generation controls in your custom floor test.');return}
-   if(dest==='generate'&&armRun&&$('vblind'))return arm();
+   if(dest==='generate'&&!$('vConfig')){
+    if(!run)return create();
+    results();$('vScene').scrollIntoView({block:'center'});return
+   }
    if(dest==='generate'&&$('vConfig')&&!$('vConfig').reportValidity())return;
    return dest==='settings'?design():dest==='generate'?generate():results()
   }}
@@ -6813,7 +7651,10 @@ function go(dest){
  if(sensorMode)return labApp.render(dest);
  if(dest==='settings')settings();else if(dest==='generate')generation();else library()
 }
-for(const id of ['settings','generate','data'])on(id,()=>go(id));
+for(const id of ['settings','generate','data'])on(id,()=>{
+ if(id==='settings'&&authorMode)return vision.create();
+ go(id)
+});
 function start(next,dest='settings'){if(sensorMode||authorMode)setStudio(false);draft=next;remember();go(dest)}
 function nameDialog(){
  modal('Rename draft',input('name','Dataset name',draft.name,null,80)+btn('confirmName','Save name','','primary'));

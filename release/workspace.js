@@ -84,7 +84,10 @@ function go(dest){
  if(sensorMode)return labApp.render(dest);
  if(dest==='settings')settings();else if(dest==='generate')generation();else library()
 }
-for(const id of ['settings','generate','data'])on(id,()=>go(id));
+for(const id of ['settings','generate','data'])on(id,()=>{
+ if(id==='settings'&&authorMode)return vision.create();
+ go(id)
+});
 function start(next,dest='settings'){if(sensorMode||authorMode)setStudio(false);draft=next;remember();go(dest)}
 function nameDialog(){
  modal('Rename draft',input('name','Dataset name',draft.name,null,80)+btn('confirmName','Save name','','primary'));
