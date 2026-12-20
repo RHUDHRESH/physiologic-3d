@@ -87,7 +87,15 @@ export function validateRigid(spec) {
   if (!inRange(spec?.duration, 0.05, 10)) errors.push('Duration must be 0.05–10 seconds.')
   if (!vector(spec?.goal?.center, 2, 3) || !inRange(spec?.goal?.radius, 0.01, 3))
     errors.push('Goal coordinates must be within ±3 m and radius 0.01–3 m.')
-  if (!Array.isArray(spec?.bodies) || !inRange(spec.bodies.length, 1, 12))
+  // Camera scenes can append up to 12 fixed terrain boxes to at most nine
+  // marker, pillar and enclosure bodies. Preserve the 12-body editor limit.
+  const cameraTerrain = Array.isArray(spec?.bodies) && spec.bodies.length > 12 &&
+    spec.bodies.length <= 21 && spec.action?.type === 'release' &&
+    Number.isInteger(spec.terrainBlockCount) && inRange(spec.terrainBlockCount, 1, 12) &&
+    spec.bodies.length - spec.terrainBlockCount <= 9 &&
+    spec.bodies.slice(-spec.terrainBlockCount).every((b,i) =>
+      b?.fixed === true && b.shape === 'box' && b.id === 'terrainBlock'+i)
+  if (!Array.isArray(spec?.bodies) || (!cameraTerrain && !inRange(spec.bodies.length, 1, 12)))
     return [...errors, 'Provide 1–12 bodies.']
   const { bodies, action } = spec
   const ids = new Map(), solids = []

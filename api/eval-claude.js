@@ -4,7 +4,7 @@
  * Security invariants:
  * - ANTHROPIC_API_KEY and NVIDIA_API_KEY stay strictly server-side in Vercel Environment Variables
  *   and are never echoed in a reply or an error message.
- * - Allowlists ONLY the 40 verified Seed-42 PhysioLogic-3D cases (no arbitrary prompt proxy).
+ * - Allows only verified Seed-42 cases and fixed live camera templates.
  * - Allowlists ONLY verified Claude, Gemini and NVIDIA NIM model IDs and caps output tokens per call.
  * - Per-IP sliding window rate limit (EVAL_RATE_LIMIT_UNITS, default 60 per 10 min) protects API credit budget.
  */
@@ -14,7 +14,7 @@ const path = require("node:path");
 
 const PROCESS_KEY = "ego_quadrant_or_contact_check";
 const ABSTAIN = "CANNOT_DETERMINE";
-const LETTERS = ["A", "B", "C", "D"];
+const LETTERS = ["A", "B", "C", "D", "E"];
 const ALLOWED_CLAUDE_MODELS = new Set([
   "claude-sonnet-5-5",
   "claude-haiku-5-5",
@@ -71,17 +71,36 @@ const MAX_LIVE_IMAGE_B64 = 2_400_000;
 
 const LIVE_QUESTION_RE =
   /^The tabletop displays a calibrated 2 cm square grid\. Marker A is the (orange|teal|yellow|magenta|blue|red|green|white) sphere and marker B is the (orange|teal|yellow|magenta|blue|red|green|white) sphere\. (Which marker rests on a wider pillar\?|Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame\?|Which marker center is higher along world \+Z\?) Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden\.$/;
+const THREE_HEIGHT_RE =
+  /^The tabletop displays a calibrated 2 cm square grid\. Marker A is the (orange|teal|yellow|magenta|blue|red|green|white) sphere, marker B is the (orange|teal|yellow|magenta|blue|red|green|white) sphere and marker C is the (orange|teal|yellow|magenta|blue|red|green|white) sphere\. Which marker center is highest along world \+Z\? Answer SAME_WITHIN_25_MM if the two highest centers are within 25 mm\. Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden\.$/;
+const THREE_HEIGHT_CHOICES = ["A", "B", "C", "SAME_WITHIN_25_MM", ABSTAIN];
 
 function validateLiveTask(raw, condition) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return { error: "live_task must be an object." };
   }
   const question = typeof raw.question === "string" ? raw.question.trim() : "";
-  if (!LIVE_QUESTION_RE.test(question)) {
+  // All markers share a shape. Normalize only for template validation, never for the model.
+  const shape = question.match(/\b(cube|cylinder)\b/)?.[1];
+  const template = shape ? question.replaceAll(shape, "sphere") : question;
+  const triple = THREE_HEIGHT_RE.exec(template);
+  const pair = LIVE_QUESTION_RE.exec(template);
+  if (triple ? new Set(triple.slice(1)).size !== 3 : !pair) {
     return { error: "live_task.question must match the exact PhysioLogic-3D visual task question template." };
   }
+  if (shape && (question.includes("sphere") ||
+      (pair && (pair[1] === pair[2] || pair[3] !== "Which marker center is higher along world +Z?")))) {
+    return { error: "Use one marker shape and distinct colors for visible world-height comparisons." };
+  }
+  if ((triple || shape) && raw.route !== undefined && raw.route !== "world_height_order") {
+    return { error: "This comparison requires the world_height_order route." };
+  }
   const choices = Array.isArray(raw.choices) ? raw.choices : [];
-  if (choices.length < 2 || choices.length > 4 || !choices.every((c) => typeof c === "string" && ALLOWED_CHOICE_TEXT.has(c))) {
+  if (triple) {
+    if (choices.length !== THREE_HEIGHT_CHOICES.length || THREE_HEIGHT_CHOICES.some((c, i) => choices[i] !== c)) {
+      return { error: "live_task.choices must match the five three-marker height options in order." };
+    }
+  } else if (choices.length < 2 || choices.length > 4 || !choices.every((c) => typeof c === "string" && ALLOWED_CHOICE_TEXT.has(c))) {
     return { error: "live_task.choices must contain 2-4 valid PhysioLogic-3D choices." };
   }
   const answerText = typeof raw.answer === "string" ? raw.answer : raw.answer_text;
@@ -102,7 +121,7 @@ function validateLiveTask(raw, condition) {
   }
   const caseId = typeof raw.case_id === "string" && /^[A-Za-z0-9_.:-]{1,80}$/.test(raw.case_id) ? raw.case_id : "live-task";
   const variant = ALLOWED_VARIANTS.has(raw.variant) ? raw.variant : "base";
-  const route = ALLOWED_ROUTES.has(raw.route) ? raw.route : "wrist_horizontal_order";
+  const route = triple || shape ? "world_height_order" : ALLOWED_ROUTES.has(raw.route) ? raw.route : "wrist_horizontal_order";
   return {
     caseObj: {
       case_id: caseId,
@@ -533,7 +552,6 @@ module.exports = async function handler(req, res) {
   const model = isAllowedModel(body.model) ? body.model : "claude-sonnet-4-6";
   const condition = ALLOWED_CONDITIONS.has(body.condition) ? body.condition : "visual";
   const mode = ALLOWED_MODES.has(body.mode) ? body.mode : "single";
-  const shift = Number.isInteger(body.shift) && body.shift >= 0 && body.shift <= 3 ? body.shift : 0;
   const fresh = Boolean(body.fresh);
 
   if (isNvidiaModel(model) && mode !== "compare" && !process.env.NVIDIA_API_KEY) {
@@ -563,7 +581,9 @@ module.exports = async function handler(req, res) {
   }
 
   const ip = (req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
-  const units = mode === "single" ? 1 : mode === "compare" ? 2 : 4;
+  const rotations = baseObj.choices.length === 5 ? 5 : 4;
+  const shift = Number.isInteger(body.shift) && body.shift >= 0 && body.shift < rotations ? body.shift : 0;
+  const units = mode === "single" ? 1 : mode === "compare" ? 2 : mode === "rotations" ? rotations : 4;
   if (!checkRateLimit(ip, units)) {
     return res.status(429).json({ error: "Live demo rate limit reached. Wait a few minutes and try again." });
   }
@@ -576,7 +596,7 @@ module.exports = async function handler(req, res) {
       const models = ["claude-haiku-4-5-20251001", "claude-sonnet-4-6", "claude-sonnet-5-5", "gemini-3-flash-preview"];
       tasks = models.map((m) => ({ model: m, caseObj: baseObj, shift }));
     } else if (mode === "rotations") {
-      tasks = [0, 1, 2, 3].map((s) => ({ model, caseObj: baseObj, shift: s }));
+      tasks = Array.from({ length: rotations }, (_, shift) => ({ model, caseObj: baseObj, shift }));
     } else if (mode === "triplet") {
       const tid = baseObj.triplet_id || "triplet-000";
       const pick = (v) => cases.find((c) => c.triplet_id === tid && c.variant === v);
@@ -614,7 +634,7 @@ module.exports = async function handler(req, res) {
       const uniqueAnswers = [...new Set(results.map((r) => r.normalized.semantic_text).filter(Boolean))];
       summary = {
         mode: "rotations",
-        all_4_correct: allCorrect,
+        ["all_" + rotations + "_correct"]: allCorrect && results.length === rotations,
         permutation_invariant: uniqueAnswers.length === 1 && results.every((r) => r.normalized.valid),
         correct_count: results.filter((r) => r.normalized.correct).length,
         total: results.length,

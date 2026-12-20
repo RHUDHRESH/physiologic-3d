@@ -68,3 +68,4 @@
  #cbOrder figure :is(canvas,figcaption,.cb-fields){grid-column:1;grid-row:auto}
  #cbOrder figure figcaption{order:-1}
 }
+#cbOrder .cc-models label input{height:15px;width:15px;min-width:0;padding:0;flex:none}#cbOrder .cc-models label{display:flex;width:auto;align-items:center;gap:6px}

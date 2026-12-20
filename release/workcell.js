@@ -22,13 +22,13 @@ function mountWorkcell(host,api){
  const action=(key,label,k)=>`<button type="button" data-action="${key}" title="${label}" aria-label="${label}">${icon(k)}</button>`;
  const segments=(prop,items,label)=>`<div class="wc-segment" role="group" aria-label="${label}">${Object.entries(items).map(([key,title])=>`<button type="button" data-${prop}="${key}">${title}</button>`).join('')}</div>`;
  const tasks={
-   height:['Relative height','Which ball is higher?','objects'],
+   height:['Relative height','Which marker is higher?','objects'],
    wrist:['Wrist perspective','Which ball is farther right?','camera'],
    hidden:['Occlusion','Is there enough evidence?','hidden'],
    width:['Pillar width','Experimental · Which is wider?','layout']
  };
  const fields={
-  heightA:['Height A',50,320,'mm'],heightB:['Height B',50,320,'mm'],
+  heightA:['Height A',50,320,'mm'],heightB:['Height B',50,320,'mm'],heightC:['Height C',50,320,'mm'],
   widthA:['Width A',65,130,'mm'],widthB:['Width B',65,130,'mm'],
   roomAzimuth:['Room angle',-180,180,'°'],roomElevation:['Room tilt',15,65,'°'],
   extraAzimuth:['Extra angle',-180,180,'°'],extraElevation:['Extra tilt',15,90,'°'],
@@ -37,14 +37,46 @@ function mountWorkcell(host,api){
   azimuth:['Azimuth',-180,180,'°'],elevation:['Elevation',15,65,'°'],
   light:['Intensity',50,140,'%'],relight:['Relit level',25,85,'%'],clearance:['Clearance',5,30,'mm']
  };
- let s=structuredClone(api.settings||engine.sceneDefaults()),count=api.count||3,index=0,variant=0,mode='rgb',view='orbit';
+ let taskChosen=api.explicit===true;
+ let s=structuredClone(api.settings||engine.sceneDefaults()),count=taskChosen?api.count:null,index=0,variant=0,mode='rgb',view='orbit';
+ const three=()=>s.task==='height'&&s.objectCount===3;
+ const markerName=()=>s.task==='height'&&s.markerShape&&s.markerShape!=='sphere'?'Marker':'Ball';
+ const balls=()=>three()?['A','B','C']:['A','B'];
+ const centered=id=>three()&&id.endsWith('B');
+ const direction=id=>centered(id)?0:(id.endsWith('A')?-1:1)*(three()?1:2);
  let trio,ids,drag,verified=false,revision=0,checkTimer,frame,custom=false,problem='',section;
  const home=()=>({azimuth:24,elevation:23,zoom:1});
  let cam=home();
  const current=()=>trio?.[variant];
- const chooseSection=()=>s.task==='hidden'?'hidden':s.task==='wrist'?'camera':'objects';
+ const chooseSection=()=>s.terrain==='blocks'?'layout':s.task==='hidden'?'hidden':s.task==='wrist'?'camera':'objects';
+ let blockIndex=0,savedBlocks;
+ const blockFields={x:['Center X',-580,580],y:['Center Y',-480,480],w:['Width',40,200],d:['Depth',40,200],h:['Height',40,180]};
+ function nextBlock(blocks){
+  for(const y of [300,-300,420,-420])for(const x of [-225,-75,75,225,-375,375,0]){
+   if(blocks.every(b=>Math.abs(x-b.x)>=60+b.w/2||Math.abs(y-b.y)>=55+b.d/2))
+    return {x,y,w:100,d:90,h:80};
+  }
+ }
+ function blockPanel(){
+  const panel=$('.wc-terrain');
+  panel.hidden=s.terrain!=='blocks';
+  if(panel.hidden){panel.replaceChildren();return}
+  const blocks=s.blocks;
+  blockIndex=clamp(blockIndex,0,blocks.length-1);
+  const fields=Object.entries(blockFields).map(([k,[label,min,max]])=>
+   `<label>${label}<input type="number" data-block-field="${k}" aria-label="Block ${blockIndex+1} ${label.toLowerCase()}" required min="${min}" max="${max}" value="${Number(blocks[blockIndex][k])}"></label>`);
+  panel.innerHTML=`<div class="wc-flex"><select aria-label="Terrain block" data-block-index>
+   ${blocks.map((b,i)=>`<option value="${i}" ${i===blockIndex?'selected':''}>Block ${i+1} of ${blocks.length}</option>`).join('')}</select>
+   ${action('block-add','Add block','plus')}${action('block-delete','Remove block','minus')}</div>
+   <div class="wc-block-fields">${fields.slice(0,2).join('')}</div>
+   <div class="wc-block-fields">${fields.slice(2).join('')}</div>
+   <p>All values in mm. Keep blocks within ±600 on X and between 230 and 500 on either side of Y = 0. Leave at least 10 mm between blocks.</p>`;
+  panel.querySelector('[data-action=block-add]').disabled=blocks.length>=12||!nextBlock(blocks);
+  panel.querySelector('[data-action=block-delete]').disabled=blocks.length===1;
+ }
  const cameras=()=>s.views===1?[s.task==='wrist'?'wrist':'room']:s.views===3?['room','wrist','extra']:['room','wrist'];
  const active=k=>{
+  if(k==='heightC')return three();
   if(k==='clearance')return s.task==='hidden';
   if(k==='widthA'||k==='widthB')return s.task==='width';
   if(k==='width')return s.task!=='width';
@@ -54,7 +86,7 @@ function mountWorkcell(host,api){
   return true;
  };
  const colorOptions=Object.keys(engine.sceneColors);
- const select=(key,label,options)=>`<label class="wc-select"><span>${label}</span><select data-choice="${key}" aria-label="${label}">${options.map(v=>`<option value="${v}">${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>`;
+ const select=(key,label,options,dot)=>`<label class="wc-select"><span>${dot?`<i data-dot="${dot}"></i>`:''}${label}</span><select data-choice="${key}" aria-label="${label}">${options.map(v=>`<option value="${v}">${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>`;
  function control(k){
   const [label,min,max,unit]=fields[k];
   return `<div class="wc-control">
@@ -66,10 +98,15 @@ function mountWorkcell(host,api){
    </div>`;
  }
  function objectPanel(){
+  const height=s.task==='height';
+  fields.radius[0]=height?'Marker half-width':'Ball radius';
+  const objectCount=height?`<div class="wc-flex wc-objects"><strong>Marker count</strong>${segments('objects',{2:'2',3:'3'},'Marker count')}</div>
+    ${select('markerShape','Marker shape',['sphere','cube','cylinder'])}`:'';
+  const placement=three()?'Separation and depth are measured from B to C. A mirrors C across B. Steps and ridges sit between A and B.':'Depth moves B relative to A. Terrain changes the surface around the pillars.';
   const groups=[
-   ['objects','Balls & pillars',`<div class="wc-colors">${['A','B'].map(key=>select('color'+key,`<i data-dot="${key}"></i>Ball ${key}`,colorOptions)).join('')}</div>
-   ${control('heightA')}${control('heightB')}${control('radius')}${s.task==='width'?control('widthA')+control('widthB'):control('width')}${select('shape','Pillar shape',['cylinder','box'])}`],
-   ['layout','Placement & terrain',control('spacing')+control('depth')+select('terrain','Terrain',['flat','steps','ridge'])+'<p>Depth moves B relative to A. Terrain changes the surface around the pillars.</p>'],
+   ['objects',height?'Markers & pillars':'Balls & pillars',`${objectCount}<div class="wc-colors${three()?' wc-three':''}">${balls().map(key=>select('color'+key,(height?'Marker ':'Ball ')+key,colorOptions,key)).join('')}</div>
+   ${balls().map(key=>control('height'+key)).join('')}${control('radius')}${s.task==='width'?control('widthA')+control('widthB'):control('width')}${select('shape','Pillar shape',['cylinder','box'])}`],
+   ['layout','Placement & terrain',control('spacing')+control('depth')+select('terrain','Terrain',['flat','steps','ridge','blocks'])+'<div class="wc-terrain" hidden></div><p>'+placement+'</p>'],
    ['camera','Camera positions',cameras().map(id=>`<div class="wc-flex"><strong>${id[0].toUpperCase()+id.slice(1)} camera</strong><button type="button" data-align="${id}" title="Use the last orbit angle and nearest allowed tilt for the original ${id} camera">Use orbit</button></div>`+(id==='wrist'?control('azimuth')+control('elevation'):control(id+'Azimuth')+control(id+'Elevation'))).join('')+'<p>Drag the grid in Orbit, then use that angle for a camera. Tilt stays within its limits.</p>'],
    ['light','Lighting',control('light')+control('relight')+'<p>Relit level is a percentage of the original intensity.</p>']
   ];
@@ -77,6 +114,7 @@ function mountWorkcell(host,api){
   $('.wc-sections').innerHTML=groups.map(([key,label,body])=>`<section>
    <button type="button" data-section="${key}" aria-controls="wc-panel-${key}">${icon(key)}${label}${icon('chevron')}</button>
    <div id="wc-panel-${key}" class="wc-pane">${body}</div></section>`).join('');
+  blockPanel();
   openSection(section||chooseSection());
  }
  function openSection(key){
@@ -100,6 +138,7 @@ function mountWorkcell(host,api){
   $('#wc-add').hidden=!options.length;
  }
  host.innerHTML=`<div class="workcell">
+  <div class="wc-required" hidden></div>
   <div class="wc-tasks" role="group" aria-label="Choose a vision task">
    ${Object.entries(tasks).map(([key,[name,q,id]])=>`<button type="button" data-task="${key}">${icon(id)}<span><strong>${name}</strong><small>${q}</small></span></button>`).join('')}
   </div>
@@ -117,7 +156,7 @@ function mountWorkcell(host,api){
     <div class="wc-viewer">
      <canvas tabindex="0" aria-label="Scene preview. Press A or B to select, arrows to move, Escape to clear. Use arrows without a selection to orbit."></canvas>
      <span class="wc-outline" hidden></span>
-     <span class="wc-tag" data-ball="A" hidden>A</span><span class="wc-tag" data-ball="B" hidden>B</span>
+     ${['A','B','C'].map(key=>`<span class="wc-tag" data-ball="${key}" hidden>${key}</span>`).join('')}
      <div class="wc-zoom">${action('in','Zoom in','plus')}${action('out','Zoom out','minus')}${action('home','Reset view','expand')}</div>
      <div class="wc-tip"><span role="status"></span><button type="button" data-action="place" hidden>Position</button><button type="button" data-action="clear" hidden>Clear</button></div><span class="wc-angle"></span>
     </div>
@@ -134,7 +173,7 @@ function mountWorkcell(host,api){
     <div class="wc-head"><strong>Batch settings</strong></div>
     <div class="wc-block">
      <div class="wc-flex wc-count"><label for="wc-count">Number of sets</label><div class="wc-flex">
-      ${action('less','Remove one set','minus')}<input type="number" id="wc-count" required min="1" max="100" value="${count}">${action('more','Add one set','plus')}
+      ${action('less','Remove one set','minus')}<input type="number" id="wc-count" required min="1" max="100" placeholder="1–100" value="${count??''}">${action('more','Add one set','plus')}
      </div></div>
      <label class="wc-flex wc-views" for="wc-views">Cameras<select id="wc-views">
        <option value="1">One view</option><option value="2">Room + wrist</option><option value="3">Room + wrist + extra</option>
@@ -155,16 +194,18 @@ function mountWorkcell(host,api){
     </div>
     <div class="wc-bottom">
      <div role="status" class="wc-status"></div>
-     <button type="button" class="wc-generate" data-action="generate">Generate batch ${icon('next')}</button>
+     <button type="button" class="wc-generate" data-action="generate" disabled>Generate batch ${icon('next')}</button>
     </div>
    </div>
   </div>
  </div>`;
  const root=$('.workcell'),canvas=$('.wc-viewer canvas'),countInput=$('#wc-count'),seedInput=$('#wc-seed');
- const initial=()=>engine.sceneDefaults(s.task,s.tier);
+ const initial=()=>engine.sceneDefaults(s.task,s.tier,three()?3:2);
+ const explicit=()=>taskChosen&&countInput.validity.valid&&count!=null;
  function setupCameras(){
   s.views??=2;
   s.terrain??='flat';
+  if(s.terrain==='blocks'&&!s.blocks?.length)s.blocks=[nextBlock([])];
   $('#wc-views').options[0].textContent=s.task==='wrist'?'Wrist only':'Room only';
   $('#wc-views').value=s.views;
   const ids=cameras();
@@ -177,17 +218,20 @@ function mountWorkcell(host,api){
   function pressed(prop,value){
    for(const node of all('[data-'+prop+']'))node.setAttribute('aria-pressed',node.dataset[prop]===String(value));
   }
-  pressed('task',s.task);pressed('view',view);pressed('mode',mode);pressed('tier',s.tier);pressed('variant',variant);
+  pressed('task',taskChosen?s.task:null);pressed('objects',three()?3:2);
+  pressed('view',view);pressed('mode',mode);pressed('tier',s.tier);pressed('variant',variant);
+  $('[data-task=height] small').textContent=three()?'Which marker is highest?':tasks.height[1];
+  canvas.setAttribute('aria-label','Scene preview. Press '+(three()?'A, B or C to select. Up and down adjust B’s height.':'A or B to select.')+' Use arrows to move or orbit and Escape to clear.');
   $('.wc-cover').hidden=s.task!=='hidden';
   pressed('cover',variant===1?s.cover:'both');
   $('.wc-difficulty span').textContent=custom?'Custom · T'+s.tier:['Easy','Light','Medium','Hard','Extreme'][s.tier-1];
   $('.wc-explain').textContent=({width:'Smaller differences in pillar width are harder to judge.',height:'Smaller height differences make the comparison harder.',wrist:'The closer the balls appear horizontally, the harder the call.',hidden:'Compare both balls, then hide one to test abstention.'})[s.task];
-  $('.wc-pages strong').textContent=`${index+1} / ${count}`;
-  for(const [key,state] of Object.entries({next:index===count-1,prev:index===0,less:count<=1,more:count>=100})){
+  $('.wc-pages strong').textContent=count?`${index+1} / ${count}`:'Preview';
+  for(const [key,state] of Object.entries({next:!count||index===count-1,prev:index===0,less:count<=1,more:count>=100})){
     $('[data-action="'+key+'"]').disabled=state;
   }
-  $('.wc-total').textContent=`${count} × 3 scenes · ${count*3} questions · ${count*3*s.views} RGB images`;
-  for(const node of all('[data-choice]'))node.value=s[node.dataset.choice];
+  $('.wc-total').textContent=count?`${count} × 3 scenes · ${count*3} questions · ${count*3*s.views} RGB images`:'Enter 1–100 sets. Each set has 3 scenes.';
+  for(const node of all('[data-choice]'))node.value=s[node.dataset.choice]??(node.dataset.choice==='markerShape'?'sphere':'');
   for(const node of all('[data-dot]'))node.style.background=engine.sceneColors[s['color'+node.dataset.dot]];
   for(const node of all('[data-slide]')){
     const k=node.dataset.slide,number=$('#wc-'+k),vary=$('[data-vary="'+k+'"]');
@@ -209,21 +253,24 @@ function mountWorkcell(host,api){
   if(v==='CANNOT_DETERMINE')return 'Abstain';
   if(v==='SAME_WITHIN_25_MM')return 'Within 25 mm';
   if(s.task==='width')return 'Pillar '+v+' wider';
-  return 'Ball '+v+(s.task==='wrist'?' right':' higher');
+  return markerName()+' '+v+(s.task==='wrist'?' right':three()?' highest':' higher');
  }
  function status(){
   const node=$('.wc-status');
   node.classList.toggle('wc-error',!!problem);
-  node.textContent=problem||(verified?'Preview verified · Set '+(index+1)+' of '+count:'Checking preview…');
-  if(verified&&!problem)node.insertAdjacentHTML('afterbegin',icon('check'));
-  $('.wc-generate').disabled=!!problem||!verified||!!api.busy;
+  const prompt=taskChosen?'Enter the number of sets (1–100).':count?'Choose a test objective.':'Choose a test objective and enter the number of sets (1–100).';
+  $('.wc-required').hidden=explicit();
+  $('.wc-required').textContent=prompt;
+  node.textContent=problem||(!explicit()?prompt:verified?'Preview verified · Set '+(index+1)+' of '+count:'Checking preview…');
+  if(explicit()&&verified&&!problem)node.insertAdjacentHTML('afterbegin',icon('check'));
+  $('.wc-generate').disabled=!explicit()||!!problem||!verified||!!api.busy;
  }
  function preview(){
   frame=null;
   if(!root.isConnected)return;
   const n=revision;
   try{
-   const invalid=all('input[type=number]').find(el=>!el.validity.valid);
+   const invalid=all('input[type=number]').find(el=>el!==countInput&&!el.validity.valid);
    if(invalid){
     const name=invalid.getAttribute('aria-label')||invalid.labels?.[0]?.textContent||'Value';
     problem=name+' needs a whole number from '+invalid.min+' to '+invalid.max+'.';
@@ -238,6 +285,7 @@ function mountWorkcell(host,api){
    trio=engine.scenePreview(s,index);
    sync(trio[0].settings);
    drawAll();
+   if(!explicit())return;
    checkTimer=setTimeout(async()=>{
     try{
      const result=await engine.sceneSet(structuredClone(s),index);
@@ -258,10 +306,10 @@ function mountWorkcell(host,api){
   revision++;
   verified=false;problem='';
   clearTimeout(checkTimer);
-  index=clamp(index,0,count-1);
+  index=clamp(index,0,(count||1)-1);
   if(!frame)frame=requestAnimationFrame(preview);
   status();
-  api.onChange(structuredClone(s),count);
+  api.onChange(structuredClone(s),count,explicit());
  }
  let picked=null;
  function selection(item,w,h){
@@ -282,16 +330,17 @@ function mountWorkcell(host,api){
    }else picked=null;
   }
   const canMove=!variant&&(view==='top'||view==='orbit');
-  $('[data-action=place]').hidden=!picked||(view==='top'&&!variant);
+  $('[data-action=place]').hidden=!picked||(centered(picked)?view==='orbit':view==='top')&&!variant;
+  $('[data-action=place]').textContent=picked&&centered(picked)?'Height':'Position';
   $('[data-action=clear]').hidden=!picked;
   if(picked){
    const ball=picked.length===1;
-   const label=(ball?'Ball ':'Pillar ')+picked.at(-1);
-   const hint=!canMove?'Position in original':ball&&view==='orbit'?'Drag to set height':'Drag to move pair';
+   const label=(ball?markerName():'Pillar')+' '+picked.at(-1);
+   const hint=!canMove?'Edit in original':centered(picked)&&view==='top'?'Use ↑ or ↓ to set height':(ball||centered(picked))&&view==='orbit'?'Drag to set height':three()?'Drag to move A and C':'Drag to move pair';
    tip.textContent=label+' selected · '+hint;
   }else if(cameras().includes(view)){
    tip.textContent=view==='wrist'&&variant===1&&s.task==='wrist'?'Drag the background to aim the original wrist camera':'Drag the background to aim the '+view+' camera';
-  }else tip.textContent=!canMove?'Select an object to reposition it':view==='top'?'Drag either ball to move the pair':'Select a ball for height · Drag a pillar to move the pair';
+  }else tip.textContent=!canMove?'Select an object to edit it':three()?view==='top'?'Drag A or C to adjust spacing · B stays centered':'Drag a marker for height · Drag pillar A or C for spacing':view==='top'?'Drag either marker to move the pair':'Select a marker for height · Drag a pillar to move the pair';
   canvas.title=tip.textContent;
  }
  function clearSelection(){
@@ -330,7 +379,7 @@ function mountWorkcell(host,api){
   const margin=item.marginMm;
   const gap=Number.isFinite(margin)&&item.answer!=='CANNOT_DETERMINE'?' · '+Math.abs(margin).toFixed(1)+' mm '+(s.task==='width'?'width gap':s.task==='wrist'?'horizontal gap':'height gap'):'';
   $('.wc-objective').textContent={
-    height:'Which ball centre is higher above the table?',
+    height:three()?'Which marker centre is highest above the table?':'Which marker centre is higher above the table?',
     wrist:'Which ball is farther right in the wrist camera?',
     hidden:'Which ball is higher? Abstain if either ball is hidden.',
     width:'Which pillar is wider beneath its ball?'
@@ -359,13 +408,33 @@ function mountWorkcell(host,api){
   variant=s.task==='hidden'?1:0;
   view=s.task==='wrist'?'wrist':'orbit';
  }
- function preset(task,tier){
+ function preset(task,tier,reset=false){
   section=null;
-  const defaults=engine.sceneDefaults(task,tier);
+  const defaults=engine.sceneDefaults(task,tier,task==='height'&&three()?3:2);
+  if(!reset&&task==='height'&&s.task===task&&s.markerShape)defaults.markerShape=s.markerShape;
+  if(!reset&&s.terrain==='blocks'){defaults.terrain='blocks';defaults.blocks=s.blocks}
   if(task===s.task)for(const key of ['metric','threshold'])if(s[key]!==undefined)defaults[key]=s[key];
   s={...defaults,seed:s.seed,views:s.views};
   index=0;trio=null;ids=null;picked=null;cam=home();focusTask();custom=false;
   setupCameras();objectPanel();ranges();changed();
+ }
+ function changeObjects(n){
+  if(s.task!=='height'||n===balls().length)return;
+  const previous=initial(),defaults=engine.sceneDefaults('height',s.tier,n);
+  if(s.heightA===previous.heightA)s.heightA=defaults.heightA;
+  if(JSON.stringify(s.ranges.heightA)===JSON.stringify(previous.ranges.heightA))s.ranges.heightA=defaults.ranges.heightA;
+  s.objectCount=n;
+  if(three()){
+   s.heightC=defaults.heightC;
+   s.ranges.heightC=defaults.ranges.heightC;
+   s.colorC=[defaults.colorC,...colorOptions].find(color=>color!==s.colorA&&color!==s.colorB);
+  }else{
+   delete s.colorC;delete s.heightC;delete s.ranges.heightC;
+  }
+  picked=drag=trio=ids=null;
+  index=variant=0;
+  objectPanel();ranges();sync();changed();
+  $('[data-objects="'+n+'"]').focus({preventScroll:true});
  }
  function zoom(factor){
   view='orbit';cam.zoom=clamp(cam.zoom*factor,.65,2.4);
@@ -375,6 +444,14 @@ function mountWorkcell(host,api){
   const button=event.target.closest('button');
   if(!button||button.disabled)return;
   const d=button.dataset,k=d.action;
+  if(k==='block-add'||k==='block-delete'){
+   if(k==='block-add'){
+    const b=nextBlock(s.blocks);
+    if(!b||s.blocks.length>=12)return;
+    blockIndex=s.blocks.push(b)-1;
+   }else if(s.blocks.length>1)s.blocks.splice(blockIndex,1);
+   custom=true;blockPanel();changed();$('[data-block-index]').focus({preventScroll:true});return;
+  }
   if(d.cover&&s.task==='hidden'){
    picked=null;
    variant=d.cover==='both'?0:1;
@@ -383,12 +460,18 @@ function mountWorkcell(host,api){
    return;
   }
   if(k==='clear'){clearSelection();canvas.focus({preventScroll:true});return}
-  if(k==='place'){
-   view='top';variant=0;openSection('layout');sync(trio?.[0].settings);drawAll();
+  if(k==='place'&&picked){
+   view=centered(picked)?'orbit':'top';variant=0;openSection(centered(picked)?'objects':'layout');sync(trio?.[0].settings);drawAll();
    canvas.focus({preventScroll:true});return;
   }
-  if(d.task){if(d.task!==s.task)preset(d.task,s.tier);return}
-  if(d.tier||k==='defaults'){preset(s.task,Number(d.tier||s.tier));return}
+  if(d.task){
+   taskChosen=true;
+   if(d.task!==s.task)preset(d.task,s.tier);
+   else changed();
+   return;
+  }
+  if(d.objects){changeObjects(Number(d.objects));return}
+  if(d.tier||k==='defaults'){preset(s.task,Number(d.tier||s.tier),k==='defaults');return}
   if(d.section){openSection(d.section===section?null:d.section);return}
   if(d.align){
    const wrist=d.align==='wrist';
@@ -399,11 +482,11 @@ function mountWorkcell(host,api){
   if(d.vary){setRange(d.vary,!s.ranges[d.vary]);return}
   if(k?.startsWith('remove-')){setRange(k.slice(7),false);return}
   if(k==='generate'){
-   if(verified&&!problem&&!api.busy)api.generate(structuredClone(s),count);
+   if(explicit()&&verified&&!problem&&!api.busy)api.generate(structuredClone(s),count);
    return;
   }
   if(k==='shuffle'){s.seed=crypto.getRandomValues(new Uint32Array(1))[0]%1000000;seedInput.value=s.seed;changed();return}
-  if(k==='more'||k==='less'){count=clamp(count+(k==='more'?1:-1),1,100);countInput.value=count;changed();return}
+  if(k==='more'||k==='less'){count=clamp((count||0)+(k==='more'?1:-1),1,100);countInput.value=count;changed();return}
   if(k==='next'||k==='prev'){index+=k==='next'?1:-1;changed();return}
   if(k==='in'||k==='out'){zoom(k==='in'?1.16:1/1.16);return}
   if(k==='home'){view='orbit';cam=home()}
@@ -415,23 +498,36 @@ function mountWorkcell(host,api){
  });
  root.addEventListener('input',event=>{
   const node=event.target,d=node.dataset,x=node.valueAsNumber;
+  if(node===countInput){count=node.validity.valid?x:null;changed();return}
   if(node.id==='wc-add'){if(node.value)setRange(node.value,true);return}
   if(!node.validity.valid){changed();return}
+  if('blockIndex' in d){
+   blockIndex=Number(node.value);blockPanel();$('[data-block-index]').focus({preventScroll:true});changed();return;
+  }
+  if(d.blockField){
+   s.blocks[blockIndex][d.blockField]=x;
+   $('[data-action=block-add]').disabled=s.blocks.length>=12||!nextBlock(s.blocks);
+   custom=true;changed();return;
+  }
   if(node.id==='wc-views'){
    s.views=Number(node.value);
    for(const k of Object.keys(s.ranges))if(!active(k))delete s.ranges[k];
    section='camera';
    setupCameras();objectPanel();ranges();changed();return;
   }
-  if(node===countInput)count=x;
-  else if(node===seedInput)s.seed=x;
+  if(node===seedInput)s.seed=x;
   else if(d.slide||d.fixed)fix(d.slide||d.fixed,x);
   else if(d.choice){
    if(d.choice.startsWith('color')){
-    const other=d.choice==='colorA'?'colorB':'colorA';
-    if(node.value===s[other])s[other]=s[d.choice];
+    const other=balls().map(id=>'color'+id).find(key=>key!==d.choice&&s[key]===node.value);
+    if(other)s[other]=s[d.choice];
    }
    s[d.choice]=node.value;custom=true;
+   if(d.choice==='terrain'){
+    if(s.terrain==='blocks')s.blocks=savedBlocks??[nextBlock([])];
+    else if(s.blocks){savedBlocks=s.blocks;delete s.blocks}
+    blockPanel();
+   }
   }else if(d.bound){s.ranges[d.bound][Number(d.side)]=x;custom=true}
   changed();
  });
@@ -448,17 +544,18 @@ function mountWorkcell(host,api){
   changed();
  }
  canvas.addEventListener('keydown',e=>{
-  if(/^[ab]$/i.test(e.key)&&current()){
-   picked=e.key.toUpperCase();variant=0;view='top';openSection('layout');sync(trio[0].settings);drawAll();return;
+  if(balls().includes(e.key.toUpperCase())&&current()){
+   picked=e.key.toUpperCase();variant=0;view=centered(picked)?'orbit':'top';openSection(centered(picked)?'objects':'layout');sync(trio[0].settings);drawAll();return;
   }
   if(e.key==='+'||e.key==='-'){e.preventDefault();zoom(e.key==='+'?1.1:1/1.1);return}
   if(!e.key.startsWith('Arrow'))return;
   e.preventDefault();
   if(picked&&current()){
    const horizontal=e.key==='ArrowLeft'||e.key==='ArrowRight';
-   const field=horizontal?'spacing':'depth';
-   const sign=(picked.endsWith('A')?-2:2)*(e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1);
-   variant=0;view='top';openSection('layout');
+   if(centered(picked)&&horizontal)return;
+   const field=centered(picked)?'heightB':horizontal?'spacing':'depth';
+   const sign=(direction(picked)||1)*(e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1);
+   variant=0;view=centered(picked)?'orbit':'top';openSection(centered(picked)?'objects':'layout');
    fix(field,(s.ranges[field]?current().settings:s)[field]+sign*(e.shiftKey?10:1));changed();return;
   }
   if(cameras().includes(view)&&trio){
@@ -474,7 +571,7 @@ function mountWorkcell(host,api){
   const scale=canvas.width/canvas.clientWidth;
   const id=ids[Math.floor(e.offsetY*canvas.height/canvas.clientHeight)*canvas.width+Math.floor(e.offsetX*scale)];
   const key=current().spec.bodies[id-1]?.id;
-  picked=['A','B','pillarA','pillarB'].includes(key)?key:null;
+  picked=balls().some(id=>key===id||key==='pillar'+id)?key:null;
   canvas.focus({preventScroll:true});
   selection(current(),canvas.clientWidth,canvas.clientHeight);
   if(cameras().includes(view)&&!id){
@@ -483,12 +580,13 @@ function mountWorkcell(host,api){
    return;
   }
   if(!['orbit','top'].includes(view))return;
-  const moveBall=variant===0&&view==='orbit'&&(key==='A'||key==='B');
-  const movePair=variant===0&&(key==='pillarA'||key==='pillarB'||(view==='top'&&(key==='A'||key==='B')));
+  const moveBall=variant===0&&view==='orbit'&&picked&&(picked.length===1||centered(picked));
+  const movePair=variant===0&&picked&&!centered(picked)&&(picked.length>1||view==='top');
+  const height=moveBall?'height'+picked.at(-1):null;
   if(view==='top'&&!movePair)return;
   drag={x:e.clientX,y:e.clientY,pointer:e.pointerId,cam:{...cam},mm:1000*scale/ids.pixelsPerMetre,
-    direction:movePair?(key.endsWith('A')?-2:2):0,settings:current().settings,
-    key:moveBall?'height'+key:null,start:current().settings['height'+key]};
+    direction:movePair?direction(picked):0,settings:current().settings,
+    key:height,start:current().settings[height]};
   if(moveBall)openSection('objects');
   if(movePair)openSection('layout');
   canvas.setPointerCapture(e.pointerId);

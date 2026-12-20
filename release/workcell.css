@@ -17,6 +17,7 @@
 .workcell button[data-action]:not(.wc-generate){width:30px;height:30px;flex-shrink:0;color:var(--wc-sub)}
 .workcell p,.workcell small{margin:0;font-size:12px;color:var(--wc-sub);line-height:1.45}
 .workcell .wc-tasks{display:flex;background:white;border:1px solid var(--wc-line);border-radius:13px;padding:4px;margin:0 0 14px}
+.workcell .wc-required{margin:0 0 8px;color:var(--wc-green);font-weight:600}
 .workcell .wc-tasks button{text-align:left;justify-content:flex-start;flex:1 1 0;padding:11px var(--wc-pad);gap:14px;border:1px solid transparent;border-radius:9px}
 .workcell .wc-tasks svg{width:27px;height:27px;stroke-width:1.6;color:var(--wc-sub)}
 .workcell .wc-tasks strong,.workcell .wc-tasks small{display:block}
@@ -47,6 +48,17 @@
 .workcell .wc-select span{display:inline-flex;align-items:center;gap:6px}
 .workcell .wc-colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .workcell .wc-colors .wc-select{flex-direction:column;align-items:stretch}
+.workcell .wc-objects .wc-segment{width:48%}
+.workcell select[data-choice="markerShape"]{width:48%}
+.workcell .wc-terrain:not([hidden]){display:grid;gap:9px;background:#f3faf7;padding:9px;border-radius:7px;border:1px solid var(--wc-line)}
+.workcell .wc-terrain select{min-width:0;max-width:100%;flex:1}
+.workcell .wc-terrain button[data-action]{background:white;border:1px solid var(--wc-line);color:var(--wc-green)}
+.workcell .wc-block-fields{display:flex;gap:6px}
+.workcell .wc-block-fields label{flex:1;min-width:0;display:grid;gap:3px;font-size:12px}
+.workcell .wc-block-fields input[type=number]{width:100%;min-width:0}
+.workcell .wc-colors.wc-three{grid-template-columns:1fr;gap:6px}
+.workcell .wc-three .wc-select{flex-direction:row;align-items:center}
+.workcell .wc-three select{width:53%}
 .workcell [data-dot]{width:13px;height:13px;display:inline-block;border-radius:50%;border:1px solid #15384630}
 .workcell input[type=number],.workcell select{height:32px;padding:0 7px;border:1px solid #c9d6d9;border-radius:6px;background:white;font-size:13px;font-weight:500}
 .workcell input[type=number]{appearance:textfield;width:48px;text-align:center;padding:0 2px}
@@ -93,6 +105,7 @@
 .workcell .wc-feeds svg{height:14px;width:14px}
 .workcell .wc-count>div{gap:0;border:1px solid #c9d6d9;border-radius:7px}
 .workcell .wc-count input{border-width:0 1px;border-radius:0;font-size:15px;font-weight:700}
+.workcell .wc-count input:placeholder-shown{width:55px;border-color:#c9d6d9;font-size:13px;font-weight:500}
 .workcell .wc-total{font-size:13px;font-weight:600;color:var(--wc-green)}
 .workcell .wc-seed input{width:86px}
 .workcell .wc-views{justify-content:space-between}

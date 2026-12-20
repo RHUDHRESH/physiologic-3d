@@ -28,28 +28,36 @@ export async function study(engine){
  }
  return scenes
 }
-export function parseReply(raw,shift=0,direct=false){
+const pairChoices=['A','B','SAME_WITHIN_25_MM','CANNOT_DETERMINE']
+const tripleChoices=['A','B','C','SAME_WITHIN_25_MM','CANNOT_DETERMINE']
+export function parseReply(raw,shift=0,direct=false,choices=pairChoices){
  try{
   const p=JSON.parse(String(raw).trim().replace(/^\x60{3}(?:json)?\s*\n([\s\S]*?)\n\x60{3}$/i,'$1'))
-  const answers=['A','B','SAME_WITHIN_25_MM','CANNOT_DETERMINE']
+  const answers=choices.length===5?tripleChoices:pairChoices
+  if(!Array.isArray(choices)||choices.length!==answers.length||answers.some((v,i)=>choices[i]!==v))throw Error()
   const confidence=p.confidence_0_to_100
   if(!Number.isFinite(confidence)||confidence<0||confidence>100)throw Error()
   const a=p.final_answer
-  if(!direct && (Object.keys(p).length!==3||!Object.hasOwn(p,'ego_quadrant_or_contact_check')||!Number.isInteger(shift)||shift<0||shift>3))throw Error()
-  const reply=direct||a===answers[3]?a:typeof a==='string'&&/^[A-D]$/.test(a)?answers[('ABCD'.indexOf(a)+shift)%4]:null
+  if(!direct && (Object.keys(p).length!==3||!Object.hasOwn(p,'ego_quadrant_or_contact_check')||!Number.isInteger(shift)||shift<0||shift>=answers.length))throw Error()
+  let reply=a
+  if(!direct && a!=='CANNOT_DETERMINE'){
+   const index=typeof a==='string'&&a.length===1?'ABCDE'.indexOf(a):-1
+   if(index<0||index>=answers.length)throw Error()
+   reply=answers[(index+shift)%answers.length]
+  }
   if(!answers.includes(reply))throw Error()
   return {reply,confidence,raw}
  }catch{return {reply:null,confidence:null,raw,invalid:true}}
 }
 export function replay(scenes,rows){
- const runs=new Map(),ids=new Set(scenes.map(s=>s.id))
+ const runs=new Map(),choicesById=new Map(scenes.map(s=>[s.id,s.choices]))
  for(const row of rows){
   const {model,id,raw,shift,latency_ms,direct}=row
-  if(!ids.has(id)||!Object.hasOwn(models,model))throw Error('Unexpected scene or model')
+  if(!choicesById.has(id)||!Object.hasOwn(models,model))throw Error('Unexpected scene or model')
   if(!runs.has(model))runs.set(model,{id:model,label:models[model],answers:{}})
   const answers=runs.get(model).answers
   if(Object.hasOwn(answers,id))throw Error('Duplicate answer')
-  answers[id]={...parseReply(raw,shift,direct),latency_ms}
+  answers[id]={...parseReply(raw,shift,direct,choicesById.get(id)),latency_ms}
  }
  return [...runs.values()]
 }

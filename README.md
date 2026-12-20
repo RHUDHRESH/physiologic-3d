@@ -4,6 +4,12 @@
 
 **[+ New camera batch](https://physiologic-3d.vercel.app/camera#new)** · [Interactive benchmark](https://physiologic-3d.vercel.app/camera#benchmark) · [72 decisions with raw replies, images and scoring](site/study-v2/README.md) · [Camera lab walkthrough](release/CAMERA-LAB.md)
 
+**Try a generated scene.** Select **Cube staircase**, choose a model and preview. Ask “Make the lighting 70%” or “Lower B to 60 mm.” Use **Position objects** to edit the individual terrain blocks. [See the live planner output](release/camera-proof/ai-stairs.png) and [the lighting edit](release/camera-proof/ai-light.png).
+
+**Inspect a score.** Open the [benchmark](https://physiologic-3d.vercel.app/camera#benchmark), expand the heatmap and select a square for its images and individual answers. In the 18-scene camera study, Sonnet 4.6 answered 2/6 wrist-order scenes correctly. Astra used a different direct-session protocol. [Full-screen comparison](release/camera-proof/reference-heatmap.png) · [Underlying scenes](release/camera-proof/reference-tile.png) · [Haiku review](release/camera-proof/haiku-feedback.png).
+
+Each batch tests one goal with 1–3 cameras and 1–100 triplets. Visible height tests support two or three markers of one shape, all balls, cubes or cylinders. Wrist order, occlusion and experimental pillar width use two balls. The recorded study below covers the original two-ball scenes.
+
 **All three API models picked a side on the same 16.748 mm wrist comparison under both lighting conditions.** The specified tie band is 25 mm. A separate [PNG audit](site/study-v2/pixel-audit.json) recovered 18/18 reference answers using the saved camera calibration. This small study contains six matched triplets.
 
 **[Extend successes](https://physiologic-3d.vercel.app/camera#benchmark)** generates a separate challenge from each model’s fully correct triplets. See the [Haiku 5.5 report](site/extensions/haiku/README.md), [Sonnet 4.6 report](site/extensions/sonnet/README.md) and [Gemini 3 Flash report](site/extensions/gemini/README.md). The 27 follow-up replies cover 12 distinct images. The models qualified for different sets.

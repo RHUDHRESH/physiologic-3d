@@ -47,7 +47,14 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
   let previous, settings, busy = false, selected = 0, matches = [], pending = '', controller
   const heading = add(root,'div','New batch','cb-chip')
   const title = add(root,'h2','What would you like to test?')
-  const intro = add(root,'p','Describe a test with 2 balls, 2 pillars and up to 3 cameras.','cc-meta')
+  const intro = add(root,'p','One question per test. Design a scene with 2–3 objects, up to 12 terrain blocks and 1–3 cameras.','cc-meta')
+  const presets=add(root,'div','','cb-inline cc-presets')
+  for(const [label,text] of [
+    ['Cube staircase','Which cube is highest? Place 2 cubes on box supports. Make A blue and B red. Build a staircase of 4 blocks behind them. Use 2 cameras, 2 triplets.'],
+    ['Three cylinders','Identify the highest of three cylindrical markers on box supports. Make A red, B teal and C yellow. Use a ridge, 3 cameras and 4 triplets.'],
+    ['Dim light','Compare heights of 3 balls with 2 cameras and 60% lighting. Vary the pillar heights in 3 triplets.'],
+    ['Occlusion','Test whether the model abstains when ball A is hidden. Use two cameras and 6 scenes.']
+  ])button(presets,label,()=>{editor.reset();input.value=text;input.focus();update()})
   const request = add(root,'p','','cc-request')
   request.style.overflowWrap = 'anywhere'
   request.hidden = true
@@ -55,7 +62,7 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
   const form = add(root,'form','','cb-prompt')
   const input = add(form,'textarea')
   input.maxLength = 600
-  input.placeholder = 'Compare ball heights in 10 triplets with two cameras…'
+  input.placeholder = 'Describe the scene, e.g. three balls on pillars of different heights, two cameras…'
   input.setAttribute('aria-label','Describe your camera benchmark')
   const tools = add(form,'div','','cc-tools')
   const controls = add(tools,'div','','cb-inline')
@@ -65,6 +72,9 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     input.focus()
     update()
   })
+  const editor=setupBrief(form,input,initial)
+  let activeBrief=null,validDraft=false
+  editor.box.oninput=ev=>{editor.touched(ev.target);update()}
   const working = add(root,'div','','cc-working')
   working.hidden = true
   const progress = add(working,'span')
@@ -100,19 +110,9 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     input.placeholder = previous ? 'What would you like to change?' : 'Describe your test…'
   }
   const examples = add(root,'div','','cc-examples')
-  add(examples,'small','Start with an example')
-  const chips = add(examples,'div','','cc-samples')
-  for (const text of ['Compare heights in dim light with 90% reliability','Compare pillar widths in 12 triplets','Test wrist order at tier 4','Can it abstain on hidden balls?']) {
-    button(chips,text,() => {
-      input.value = text
-      input.focus()
-      update()
-    }).dataset.example = text
-  }
-  const example = add(examples,'div','','cc-rule')
-  add(example,'strong','Example · '+questions.height+' ')
-  add(example,'span','Choose A or B. A difference of 25 mm or less is a tie. Change the pillar heights, then relight the original scene.')
-
+  mountCameraGuide(examples,text=>{
+    editor.reset();input.value=text;input.focus();update()
+  })
   function token() {
     return input.value.slice(0,input.selectionStart).match(/(?:^|\s)([@/][a-z]*)$/i)?.[1]
   }
@@ -122,9 +122,9 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     const space = start && !/\s/.test(input.value[start-1]) ? ' ' : ''
     if (tag === 'terrain') {
       choices.replaceChildren()
-      for (const surface of ['flat','steps','ridge']) {
+      for (const surface of ['flat','steps','ridge','blocks']) {
         button(choices,surface,() => {
-          input.setRangeText(space+'Use '+surface+' terrain. ',start,input.selectionEnd,'end')
+          input.setRangeText(space+(surface==='blocks'?'Build a staircase of 4 blocks behind the objects. ':'Use '+surface+' terrain. '),start,input.selectionEnd,'end')
           input.focus()
           update()
         })
@@ -155,7 +155,12 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     selected = 0
     suggest()
     const changed = !!input.value.trim()
-    submit.disabled = busy || !changed
+    editor.box.hidden=!!previous&&!changed&&!pending
+    editor.box.inert=busy
+    const info=editor.parse(activeBrief)
+    validDraft=!info.problem
+    submit.disabled = busy || !validDraft || !!previous&&!changed
+    if(previous&&activeBrief)editor.box.querySelectorAll('[name=test-model]').forEach(el=>{if(!changed)el.checked=activeBrief.models.includes(el.value)})
     submit.textContent = busy ? 'Preparing preview…' : previous ? 'Update preview' : 'Preview scene'
     confirm.hidden = !previous || changed || busy || !!pending
     if (position) {
@@ -169,10 +174,11 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     progress.textContent = busy ? previous ? 'Updating your scene…' : 'Planning your scene…' : ''
     footer.hidden = busy
     examples.hidden = busy || !!previous || !!pending
+    presets.hidden = examples.hidden
     commandsButton.disabled = busy
     clarify.inert = busy
     preview.inert = busy
-    for (const b of chips.children) b.disabled = busy
+    examples.inert=busy
   }
   input.oninput = input.onclick = update
   input.onkeydown = e => {
@@ -188,21 +194,32 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     }
   }
 
-  function show(plan) {
+  function show(plan,brief,receipt={}) {
     const {task,tier,views,count,model,settings: overrides} = plan
-    const defaults = engine.sceneDefaults(task,tier)
+    const defaults = engine.sceneDefaults(task,tier,overrides.objectCount)
+    const third=overrides.objectCount===3
     const ranges = {...defaults.ranges}
     for (const key of Object.keys(overrides)) delete ranges[key]
     const next = {...defaults,...overrides,views,ranges:{...ranges,...overrides.ranges}}
+    if(third&&!overrides.colorC)next.colorC=['magenta','yellow','teal'].find(c=>![next.colorA,next.colorB].includes(c))
+    next.goal=brief.goal
+    next.testModels=brief.models.slice()
     if (plan.metric !== undefined) next.metric = plan.metric
     if (plan.threshold !== undefined) next.threshold = plan.threshold
     let items = engine.scenePreview(next)
     const cameras = views === 1 ? [task === 'wrist' ? 'wrist' : 'room'] : ['room','wrist','extra'].slice(0,views)
     const content = document.createDocumentFragment()
     const success = add(content,'p','','cc-success')
-    add(success,'strong','Success measure · ')
+    add(success,'strong',brief.goal+' · ')
     add(success,'span',measures[plan.metric ?? 'accuracy']+
       (plan.threshold == null ? ' · Report the score' : ' · At least '+plan.threshold+'%'))
+    add(content,'p',brief.models.map(id=>camera.models[id]).join(' · '),'cc-meta')
+    if(receipt.note)add(content,'strong',receipt.note,'cc-note')
+    if(receipt.suggestion)add(content,'p',receipt.suggestion,'cc-suggest')
+    if(receipt.trace){
+      const {planner,input,output}=receipt.trace
+      add(content,'small','Anthropic · '+planner+' · '+input+' input / '+output+' output tokens','cc-trace')
+    }
     const changes = {
       height:'Change the pillar heights.',
       wrist:'Rotate the wrist camera while both balls stay in place.',
@@ -210,10 +227,17 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
       width:'Change the pillar widths.'
     }
     const rule = add(content,'p','','cc-rule')
+    if(third){
+      add(rule,'strong','A is '+next.colorA+', B is '+next.colorB+' and C is '+next.colorC+'. ')
+      add(rule,'span','Choose the highest center. The top two within 25 mm count as a tie.')
+    }else{
     add(rule,'strong','A is '+next.colorA+' and B is '+next.colorB+'. ')
     add(rule,'span','Choose A or B. A difference of 25 mm or less is a tie.'+
       (task === 'hidden' ? ' If a ball is hidden, choose “Cannot determine”.' : ''))
+    }
     const change = add(content,'p',changes[task]+' Then relight the original scene.','cc-change')
+    const ids=third?['A','B','C']:['A','B']
+    add(content,'div',ids.map(k=>k+' '+next['height'+k]+' mm').join('  ·  ')+'  ·  Light '+next.light+'%  ·  Relight '+next.relight+'%','cc-geometry')
     const variants = add(content,'div','','cb-inline cc-switch')
     const grid = add(content,'div','','cb-preview')
     const labels = task==='hidden'?['Show both','Cover A','Cover B','Relit']:['Original','Comparison','Relit']
@@ -287,22 +311,25 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     }))
     draw(task === 'hidden' ? 1 : 0)
     preview.replaceChildren(content)
+    activeBrief={...brief,objectCount:third?3:2,views}
     previous = plan
     settings = next
     root.classList.add('cc-edit')
     heading.textContent = 'Scene preview · Objective'
-    title.textContent = questions[task]
-    intro.textContent = '2 balls · 2 '+(next.shape === 'box' ? 'box' : 'cylindrical')+' pillars · '+
-      ({flat:'Flat terrain',steps:'Steps',ridge:'Ridge'})[next.terrain]+' · '+views+' camera'+(views===1?'':'s')+
-      ' · '+count+' triplet'+(count === 1 ? '' : 's')+' · '+count*3+' scenes · Tier '+tier
+    title.textContent = task==='height'?questionFor(next):questions[task]
+    intro.textContent = ids.length+' '+markerName(next)+'s · '+ids.length+' '+(next.shape === 'box' ? 'box' : 'cylindrical')+' pillars · '+
+      ({flat:'Flat terrain',steps:'Steps',ridge:'Ridge',blocks:next.blocks?.length+' terrain blocks'})[next.terrain]+' · '+views+' camera'+(views===1?'':'s')+
+      ' · '+count+' triplet'+(count === 1 ? '' : 's')+' · '+count*3+' scenes · '+count*3*brief.models.length+' evaluation calls'
     input.value = ''
-    input.placeholder = 'Describe a change, like “Move the pillars 400 mm apart.”'
+    input.placeholder = 'Edit this scene, e.g. “Lower B to 60 mm and dim the light to 70%.”'
     input.style.height = '56px'
   }
 
   form.onsubmit = async event => {
     event.preventDefault()
-    const message = input.value.trim()
+    const {brief,problem}=editor.parse(activeBrief)
+    if(problem||!validDraft)return
+    const message = input.value.trim()||brief.goal
     if (!message || busy) return
     const text = pending ? pending+'\n'+message : message
     if (text.length > 600) {
@@ -319,13 +346,13 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
     try {
       const response = await fetch('/api/camera-plan',{
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({text,previous}), signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])
+        body:JSON.stringify({text,previous,brief}), signal:AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])
       })
       const result = await response.json()
       if (!root.isConnected || controller.signal.aborted) return
       if (!response.ok || !result.plan) {
         status.textContent = result.error || 'Try another description or use manual setup.'
-        if (result.unsupported === 'objective' && text.length < 560) {
+        if (!previous && result.unsupported === 'objective' && text.length < 560) {
           pending = text
           context.textContent = 'You asked · '+pending
           question.textContent = result.error
@@ -341,9 +368,10 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
         return
       }
       clearPending()
-      show(result.plan)
+      if(result.plan.task!==brief.task||result.plan.count!==brief.count)throw Error('Plan mismatch')
+      show(result.plan,brief,result)
       request.textContent = 'You asked · '+text
-      request.hidden = false
+      request.hidden = text===brief.goal
       if (modal) modal.scrollTop = 0
     } catch {
       status.textContent = controller.signal.aborted ? '' : 'Preview unavailable. Try again or use manual setup.'
@@ -357,18 +385,19 @@ function mountCameraChat(host, {onAccept, onPosition, initial, close}) {
   }
   if (initial) {
     const {task,tier,views,metric,threshold,...rest} = initial.settings
-    const defaults = engine.sceneDefaults(task,tier)
+    const defaults = engine.sceneDefaults(task,tier,rest.objectCount)
     const overrides = {}
     for (const [key,value] of Object.entries(rest)) {
-      if (!Object.hasOwn(defaults,key) || key === 'ranges') continue
+      if ((!Object.hasOwn(defaults,key)&&!['markerShape','blocks'].includes(key)) || key === 'ranges') continue
+      if(task!=='height'&&key==='markerShape')continue
       if (task !== 'hidden' && ['cover','clearance'].includes(key)) continue
       if (task === 'width' && key === 'width') continue
       if (value !== defaults[key] || Object.hasOwn(defaults.ranges,key)) overrides[key] = value
     }
     overrides.ranges = rest.ranges ?? defaults.ranges
-    const supported = Object.hasOwn(models,initial.model)
+    const supported = benchModelIds.includes(initial.model)
     show({task,tier,metric:metric ?? undefined,threshold:threshold ?? undefined,views:views ?? defaults.views,count:initial.count,
-      model:supported ? initial.model : 'claude-haiku-5-5',settings:overrides})
+      model:supported ? initial.model : 'claude-haiku-5-5',settings:overrides},{task,goal:initial.settings.goal,count:initial.count,models:initial.settings.testModels})
     if (!supported) status.textContent = 'Your selected model is unavailable in this planner. This draft uses Haiku 5.5.'
   }
   update()

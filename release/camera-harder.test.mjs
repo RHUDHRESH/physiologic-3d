@@ -44,6 +44,32 @@ test('all tasks at maximum tier keep camera count and terrain with fresh lightin
   }
 })
 
+test('three-marker follow-ups tighten the highest two while keeping winners and ties',async()=>{
+  for(const [heightA,heightB,heightC] of [[190,100,310],[220,300,210],[320,319,318],[50,50,50]]) {
+    const settings={...sceneDefaults('height',5,3),heightA,heightB,heightC}
+    const rows=(await sceneSet(settings)).map((row,i)=>({...row,id:'three'+i,group:0}))
+    const [plan]=harderPlans(rows,perfect(rows))
+    assert.equal(plan.settings.objectCount,3)
+    const next=await sceneSet(plan.settings)
+    assert.ok(next.every(row=>row.verified))
+    assert.deepEqual(next.map(r=>r.answer),rows.map(r=>r.answer))
+    assert.equal(next[0].marginMm,rows[0].marginMm<=25?25:26)
+    assert.equal(settings.heightC,heightC)
+  }
+})
+
+test('height follow-ups preserve marker geometry separately from pillar geometry',async()=>{
+  for(const markerShape of ['cube','cylinder'])for(const count of [2,3]){
+    const settings={...sceneDefaults('height',4,count),markerShape,shape:'box'}
+    const rows=(await sceneSet(settings)).map((row,i)=>({...row,id:'shape'+i,group:0}))
+    const [plan]=harderPlans(rows,perfect(rows))
+    assert.equal(plan.settings.markerShape,markerShape)
+    assert.equal(plan.settings.shape,'box')
+    const next=await sceneSet(plan.settings)
+    assert.deepEqual(next.map(r=>r.answer),rows.map(r=>r.answer))
+  }
+})
+
 test('reject missing, duplicate, incorrect and invalid results',()=>{
   const rows = scenes.slice(0,3), run = perfect(rows)
   assert.deepEqual(harderPlans(rows.slice(0,2),run),[])

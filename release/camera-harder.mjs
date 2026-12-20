@@ -18,11 +18,14 @@ function tighten(s) {
     return best
   }
   const width = s.task === 'width'
-  const a = width ? 'widthA' : 'heightA', b = width ? 'widthB' : 'heightB'
-  const gap = Math.abs(s[a] - s[b])
+  const fields = width ? ['widthA','widthB'] : ['heightA','heightB']
+  if (s.objectCount === 3) fields.push('heightC')
+  const [upper, lower, third] = fields.sort((a,b) => s[b] - s[a])
+  const gap = s[upper] - s[lower]
   const target = gap <= 25 ? 25 : Math.min(gap, 26 + (5 - s.tier) * 4)
-  const lower = s[a] < s[b] ? a : b, upper = lower === a ? b : a
   s[lower] = Math.min(s[lower], (width ? 130 : 320) - target)
+  // When a tie is near the height ceiling the runner-up may move below third place.
+  if (third) s[third] = Math.min(s[third], s[lower])
   s[upper] = s[lower] + target
   return target
 }
@@ -47,11 +50,16 @@ export function harderPlans(scenes, run) {
     if (!['height','width','hidden','wrist'].includes(task) || source?.task !== task ||
         !Number.isInteger(sourceTier) || sourceTier < 1 || sourceTier > 5 ||
         source.tier !== sourceTier || !Number.isInteger(source.seed)) continue
+    const triple = source.objectCount === 3
+    if (triple && (task !== 'height' || !Number.isInteger(source.heightC))) continue
+    const labels = ['A','B','SAME_WITHIN_25_MM','CANNOT_DETERMINE']
+    if (triple) labels.push('C')
     if (rows.some(row => {
       const result = run.answers[row.id]
       return !row.id || duplicates.has(row.id) || row.task !== task || row.tier !== sourceTier ||
         row.verified === false || !row.settings || result?.invalid || result?.error ||
-        !['A','B','SAME_WITHIN_25_MM','CANNOT_DETERMINE'].includes(row.answer) ||
+        (row.settings.objectCount === 3) !== triple ||
+        !labels.includes(row.answer) ||
         result?.reply !== row.answer
     })) continue
     const settings = {...source, ranges:{}, tier:Math.min(5, sourceTier + 1),

@@ -32,9 +32,10 @@ test("camera planner validates both sides of the model call", async t => {
     if (output === null) throw Error("PRIVATE");
     return {ok:true,json:async () => ({content:[{type:"text",text:JSON.stringify(output)}]})};
   });
+  const brief={goal:"Identify the highest ball",task:"height",count:100,models:[plan.model]}
   delete process.env.ANTHROPIC_API_KEY;
   assert.deepEqual((await call(null,"GET")).data,{ready:false});
-  assert.equal((await call({text:"height"})).code,503);
+  assert.equal((await call({text:"height",brief})).code,503);
   process.env.ANTHROPIC_API_KEY = "PRIVATE";
   assert.deepEqual((await call(null,"GET")).data,{ready:true});
   assert.equal((await call(null,"PUT")).code,405);
@@ -49,12 +50,26 @@ test("camera planner validates both sides of the model call", async t => {
   const body = {text:"hide A with three cameras",previous:plan};
   assert.deepEqual(await call(JSON.stringify(body)),{code:200,data:{plan}});
   assert.deepEqual(JSON.parse(JSON.parse(send.mock.calls[0].arguments[1].body).messages[0].content),body);
-  const objective = text => call({text},"POST","objective");
+  const objective = text => call({text,brief:{...brief,goal:text,task:output.task||"height"}},"POST","objective");
   output = {unsupported:"objective"};
-  assert.equal((await objective("make it harder")).data.unsupported,"objective");
+  assert.equal((await call({text:"make it harder"})).data.unsupported,"objective");
+  const screenshot="i want 3 balls on 3 pillars with 2 cameras and variying eights"
+  assert.equal((await call({text:screenshot})).data.unsupported,"objective")
+  assert.equal((await call({text:screenshot,brief:{...brief,count:null}})).data.unsupported,"count")
+  assert.equal((await call({text:screenshot,brief:{...brief,models:[]}})).data.unsupported,"models")
+  assert.equal((await call({text:screenshot,brief:{...brief,goal:"Compare heights and compare widths"}})).code,422)
+  assert.equal((await call({text:"3 balls on 2 pillars",brief})).code,422)
+  output={...plan,task:"height",count:1,settings:{objectCount:3,heightC:175,colorC:"yellow"}}
+  const first=(await call({text:screenshot,brief},"POST","three")).data.plan
+  assert.equal(first.count,100)
+  assert.equal(first.views,2)
+  assert.equal(first.settings.objectCount,3)
+  assert.ok(first.settings.ranges.heightB)
+  output={...output,settings:{objectCount:3,colorC:"teal"}}
+  assert.equal((await call({text:screenshot,brief},"POST","three")).code,422)
   output = {...plan,task:"height",settings:{relight:45},metric:"preserve",threshold:90};
   assert.deepEqual((await objective("Can it still tell which ball is higher under dimmer light with at least 90% reliability?")).data.plan,output);
-  assert.equal((await objective("Compare heights")).code,422);
+  assert.equal((await objective("Compare heights")).data.plan.threshold,undefined);
   const prior = output;
   output = {...plan,task:"height",settings:{},views:2};
   assert.deepEqual((await call({text:"use 2 cams",previous:prior},"POST","objective")).data.plan,{...prior,views:2});
@@ -82,7 +97,7 @@ test("camera planner validates both sides of the model call", async t => {
     assert.equal((await call(body)).code,422);
   }
   output = {unsupported:"objects"};
-  assert.match((await call(body)).data.error,/two balls/);
+  assert.match((await call(body)).data.error,/two balls/i);
   output = null;
   assert.equal((await call(body)).code,502);
   output = plan;

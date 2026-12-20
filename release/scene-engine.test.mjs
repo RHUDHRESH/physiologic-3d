@@ -59,6 +59,136 @@ test('all presets pass contact, projection, visibility and answer-change checks 
   }
 })
 
+test('height markers use distinct rendered and simulated solids on the same supports',async()=>{
+  for(const count of [2,3]){
+    const settings={...sceneDefaults('height',3,count),views:3}
+    const ids=['A','B','C'].slice(0,count)
+    const original=await sceneSet(settings)
+    const sphere=await sceneSet({...settings,markerShape:'sphere'})
+    const silhouettes=[]
+    for(const [i,row] of sphere.entries()){
+      const {markerShape,...defaults}=row.settings
+      assert.deepEqual({...row,settings:defaults},original[i])
+    }
+    for(const markerShape of ['sphere','cube','cylinder']){
+      const rows=markerShape==='sphere'?sphere:await sceneSet({...settings,markerShape})
+      assert.deepEqual(rows.map(row=>row.answer),['A','B','A'])
+      for(const [i,row] of rows.entries()){
+        assert.equal(row.question,original[i].question.replaceAll('sphere',markerShape))
+        assert.equal(row.settings.markerShape,markerShape)
+        assert.match(row.proof.engine,/^MuJoCo /)
+        assert.ok(row.verified&&row.proof.contacts>=count)
+        assert.equal(row.marginMm,original[i].marginMm)
+        for(const id of ids){
+          const marker=body(row,id)
+          assert.deepEqual(marker,{...body(original[i],id),shape:markerShape==='cube'?'box':markerShape})
+          assert.deepEqual(body(row,'pillar'+id),body(original[i],'pillar'+id))
+          assert.ok(row.proof.support[id].maxGapMm<1)
+          for(const view of ['room','wrist','extra'])assert.ok(row.proof[view][id]>=40)
+        }
+      }
+      silhouettes.push(rows[0].proof.room.A)
+    }
+    assert.equal(new Set(silhouettes).size,3)
+  }
+})
+
+test('flat contacts preserve the inclusive 25 mm threshold across marker and support shapes',async()=>{
+  for(const markerShape of ['cube','cylinder'])for(const shape of ['box','cylinder']){
+    for(const count of [2,3]){
+      const s={...sceneDefaults('height',3,count),markerShape,shape,width:65,radius:55,heightB:110}
+      if(count===3)s.heightC=85
+      for(const gap of [25,26]){
+        const [base,change,relit]=await sceneSet({...s,heightA:110+gap})
+        assert.equal(base.answer,gap===25?'SAME_WITHIN_25_MM':'A')
+        assert.equal(relit.answer,base.answer)
+        assert.notEqual(change.answer,base.answer)
+        assert.equal(base.marginMm,gap)
+        assert.equal(base.proof.projectedMm,gap)
+      }
+    }
+  }
+})
+
+test('only visible height trials support cube and cylinder markers',()=>{
+  for(const task of ['hidden','wrist','width']){
+    assert.equal(body(scenePreview({task,markerShape:'sphere'})[0],'A').shape,'sphere')
+    for(const markerShape of ['cube','cylinder'])assert.throws(()=>sceneSample({task,markerShape}),RangeError)
+  }
+  for(const markerShape of ['box','cone',null,1,['sphere']])assert.throws(()=>sceneSample({markerShape}),RangeError)
+})
+
+test('three-ball presets verify all supports, cameras and progressively smaller height gaps',async()=>{
+  const ids=['A','B','C']
+  for(let tier=1;tier<=5;tier++) {
+    const s={...sceneDefaults('height',tier,3),views:3,depth:65}
+    const rows=await sceneSet(s)
+    const [base,flip,keep]=rows
+    assert.deepEqual(rows.map(row=>row.answer),['A','B','A'])
+    assert.deepEqual(base.choices,[...ids,'SAME_WITHIN_25_MM','CANNOT_DETERMINE'])
+    assert.match(base.question,/marker C is the magenta sphere.*highest.*two highest centers are within 25 mm/)
+    assert.deepEqual(base.spec,keep.spec)
+    assert.deepEqual(base.frame,keep.frame)
+    assert.equal(body(flip,'pillarB').size[2],body(base,'pillarA').size[2])
+    for(const row of rows) {
+      assert.deepEqual(validateRigid(row.spec),[])
+      assert.ok(row.verified && row.proof.contacts>=3)
+      assert.equal(row.marginMm,[150,105,70,44,29][tier-1])
+      assert.equal(row.proof.signedMm,row.marginMm)
+      assert.ok(Math.abs(row.proof.projectedMm-row.marginMm)<.001)
+      for(const [index,id] of ids.entries()) {
+        const marker=body(row,id), pillar=body(row,'pillar'+id)
+        assert.equal(marker.fixed,false)
+        assert.equal(pillar.fixed,true)
+        assert.deepEqual(marker.position.slice(0,2),[(index-1)*s.spacing/1000,(index-1)*s.depth/1000])
+        assert.deepEqual(marker.position.slice(0,2),pillar.position.slice(0,2))
+        assert.ok(row.proof.support[id].maxGapMm<1 && row.proof.support[id].maxOffsetMm<1)
+        for(const view of ['room','wrist','extra']) assert.ok(row.proof[view][id]>=40)
+      }
+    }
+    assert.equal(base.proof.room.C,pixels(base).filter(id=>id===6).length)
+  }
+})
+
+test('three-ball comparisons use the two highest centers and swap the extremes unless tied',async()=>{
+  const s={...sceneDefaults('height',3,3),shape:'box',spacing:260,width:130,depth:-120}
+  for(const [heightA,heightB,heightC,answer,changed,gap,terrain] of [
+    [50,200,226,'C',[226,200,50],26,'steps'],
+    [220,300,120,'B',[220,120,300],80,'ridge'],
+    [50,295,320,'SAME_WITHIN_25_MM',[300,150,100],25,'flat'],
+    [150,150,150,'SAME_WITHIN_25_MM',[300,150,100],0,'flat']
+  ]) {
+    const rows=await sceneSet({...s,heightA,heightB,heightC,terrain})
+    const [base,flip,keep]=rows
+    assert.equal(base.answer,answer)
+    assert.equal(keep.answer,answer)
+    assert.equal(base.proof.signedMm,gap)
+    assert.equal(flip.answer,answer==='B'?'C':'A')
+    assert.deepEqual(['A','B','C'].map(id=>body(flip,'pillar'+id).size[2]*1000),changed)
+    if(terrain!=='flat') assert.ok(base.proof.room.terrainPixels>=40)
+  }
+})
+
+test('third marker ranges, color, independent support and visibility are enforced',async()=>{
+  const s={...sceneDefaults('height',3,3),ranges:{heightC:[315,320]}}
+  assert.equal(sceneSample(s).heightC,150)
+  assert.equal(sceneSample({objectCount:3,colorA:'magenta'}).colorC,'orange')
+  const sample=sceneSample(s,1)
+  assert.ok(sample.heightC>=315 && sample.heightC<=320)
+  assert.deepEqual(sceneSample(s,1),sample)
+  for(const patch of [{objectCount:4},{task:'wrist'},{colorC:'teal'},{colorC:'pink'},{heightC:321},{ranges:{heightC:[49,55]}}]) {
+    assert.throws(()=>sceneSample({...s,...patch}),RangeError)
+  }
+  const {spec}=scenePreview(s)[0]
+  const run=await simulateRigid(spec)
+  run.frames[1].poses.find(p=>p.id==='C').position[0]+=.002
+  assert.throws(()=>verifySceneSupport(spec,run),/Marker C moved/)
+  run.frames.at(-1).contacts=2
+  assert.throws(()=>verifySceneSupport(spec,run),/contact check/)
+  await assert.rejects(sceneSet({...s,views:3,extraAzimuth:-90,extraElevation:30,
+    heightC:50,heightB:200,heightA:130,spacing:260}),/Marker C is obscured in the extra view/)
+})
+
 test('support proof measures each marker throughout the run and rejects drift despite solver contacts',async()=>{
   const {spec}=scenePreview({...sceneDefaults(),depth:90})[0]
   const run=await simulateRigid(spec)
@@ -157,6 +287,59 @@ test('terrain is visible fixed geometry with invariant labels, including width a
       }
     }
   }
+})
+
+test('custom terrain validates footprints, integer dimensions, and the 10 mm clearance',()=>{
+  const b={x:0,y:300,w:100,d:90,h:60}
+  const sample=blocks=>sceneSample({terrain:'blocks',blocks})
+  for(const blocks of [undefined,[],Array(13).fill(b),[null],[b,b],[b,{...b,x:109}],[b,{...b,y:399}]])
+    assert.throws(()=>sample(blocks),RangeError)
+  for(const patch of [{w:39},{w:201},{d:39},{d:201},{h:39},{h:181},{x:-551},{y:274},{y:-456},{x:1.5},{z:2}])
+    assert.throws(()=>sample([{...b,...patch}]),RangeError)
+  assert.throws(()=>sceneSample({terrain:'flat',blocks:[b]}),RangeError)
+  const blocks=[b,{...b,x:110},{...b,y:400},{x:-550,y:-455,w:100,d:90,h:180}]
+  const row=sample(blocks)
+  assert.deepEqual(row.blocks,blocks)
+  assert.notEqual(row.blocks[0],b)
+})
+
+test('twelve fixed terrain boxes survive simulation, visibility checks and relighting',async()=>{
+  const blocks=Array.from({length:12},(_,i)=>({x:(i%6-2.5)*150,y:i<6?300:-300,w:100,d:90,h:60+i%5*20}))
+  for(const task of tasks){
+    const s={...sceneDefaults(task,3,task==='height'?3:2),views:3}
+    const rows=await sceneSet({...s,terrain:'blocks',blocks})
+    assert.deepEqual(rows.map(r=>r.answer),scenePreview(s).map(r=>r.answer))
+    for(const row of rows){
+      assert.deepEqual(validateRigid(row.spec),[])
+      assert.ok(row.verified)
+      const ids=pixels(row,'extra')
+      const counts=row.proof.extra.terrainBlockPixels
+      assert.equal(counts.reduce((a,b)=>a+b),row.proof.extra.terrainPixels)
+      for(const [i,{x,y,w,d,h}] of blocks.entries()){
+        const block=body(row,'terrainBlock'+i)
+        assert.ok(block.fixed && !block.noShadow && block.shape==='box')
+        assert.deepEqual(block.position,[x/1000,y/1000,h/2000])
+        assert.deepEqual(block.size,[w/1000,d/1000,h/1000])
+        const label=row.spec.bodies.indexOf(block)+1
+        assert.ok(counts[i]>=40)
+        assert.equal(counts[i],ids.filter(id=>id===label).length)
+      }
+    }
+    assert.deepEqual(rows[0].spec,rows[2].spec)
+    const spec=structuredClone(rows[1].spec)
+    spec.bodies.at(-1).fixed=false
+    assert.ok(validateRigid(spec).length)
+    spec.bodies.at(-1).fixed=true
+    delete spec.terrainBlockCount
+    assert.ok(validateRigid(spec).length)
+  }
+})
+
+test('a visible block cannot mask another block failing its visibility check',async()=>{
+  const s={...sceneDefaults(),views:1,roomAzimuth:0,roomElevation:15,terrain:'blocks',
+    blocks:[{x:300,y:300,w:80,d:60,h:60},{x:-160,y:300,w:40,d:40,h:40}]}
+  await assert.rejects(sceneSet(s),/Terrain block 2 is obscured/)
+  assert.ok((await sceneSet({...s,views:3}))[0].proof.extra.terrainBlockPixels[1]>=40)
 })
 
 test('custom poses and optional third camera are checked and independently exported',async()=>{

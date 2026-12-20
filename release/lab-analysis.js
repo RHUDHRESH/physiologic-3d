@@ -2,6 +2,18 @@
 function labMetrics(scenes, runs) {
   const hidden = 'CANNOT_DETERMINE';
   const labels = ['A','B','SAME_WITHIN_25_MM',hidden];
+  const tripleLabels = ['A','B','C','SAME_WITHIN_25_MM',hidden];
+  const sceneLabels = scenes.map(({choices,task,settings})=>{
+    if (choices?.length===5) {
+      if (!Array.isArray(choices) || tripleLabels.some((label,i)=>choices[i]!==label) ||
+          (task!=null && task!=='height') || (settings?.objectCount!=null && settings.objectCount!==3)) {
+        throw new Error('Three-marker height scenes need A, B, C, tie and abstention in order.');
+      }
+      return tripleLabels;
+    }
+    if (settings?.objectCount===3) throw new Error('Missing three-marker choices.');
+    return labels;
+  });
   const variants = ['base','critical_flip','nuisance_keep'];
   const rate = (hits,n) => n ? hits/n : null;
   const count = (arr,fn) => arr.filter(fn).length;
@@ -43,14 +55,14 @@ function labMetrics(scenes, runs) {
     return {n,hits,misses,auc:rate(area,hits*misses),roc,pr,averagePrecision:hits?ap:null,bins,ece:rate(error,n)};
   }
   if(new Set(scenes.map(s=>String(s.id))).size!==scenes.length ||
-     scenes.some(s=>s.id==null || !labels.includes(s.answer) || !variants.includes(s.variant))) {
+     scenes.some((s,i)=>s.id==null || !sceneLabels[i].includes(s.answer) || !variants.includes(s.variant))) {
     throw new Error('Each scene needs a unique ID, a reference answer and a recognized variant.');
   }
   const models = runs.map(run=>{
-    const rows=scenes.map(({id,group,task,variant,tier,question,answer,marginMm,light,room,wrist})=>{
+    const rows=scenes.map(({id,group,task,variant,tier,question,answer,marginMm,light,room,wrist},i)=>{
       const item=Object.hasOwn(run.answers,id) ? run.answers[id] : null;
       const reply=item?.reply??null, raw=String(item?.raw??'');
-      const valid=labels.includes(reply);
+      const valid=sceneLabels[i].includes(reply);
       const correct=valid && answer===reply;
       const status=correct?'correct':valid?'wrong':item==null || item.missing===true || (reply==null && !raw.trim() && !item.invalid)?'missing':'invalid';
       const c=item?.confidence, latency=item?.latency_ms??item?.latencyMs, illumination=room?.light??wrist?.light??light;
@@ -129,10 +141,37 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   const table=(name,heads,body)=>`<div class="la-scroll" tabindex="0" role="region" aria-label="${name}"><table><thead><tr>${heads.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
   const tr=cells=>`<tr><th scope="row">${cells[0]}</th>${cells.slice(1).map(c=>'<td>'+c+'</td>').join('')}</tr>`;
   const choose=i=>`<button type="button" data-la-model="${i}">${esc(models[i].label)}</button>`;
-  const consistencyRow=(name,t)=>tr([name,t.eligible+'/'+t.n,metric(t.revise,t.eligible),metric(t.preserve,t.eligible),'<b>'+pp(t.gap)+'</b>',metric(t.complete,t.n),t.answered+'/'+t.n]);
+  const bar=(fraction,color)=>`<i aria-hidden="true" class="la-track"><i style="width:${fraction*100}%;background:${color}"></i></i>`;
+  const rateBar=(hits,n,color)=>metric(hits,n)+(n?bar(hits/n,color):'');
+  const outcomes=(good,wrong,invalid=0,missing=0)=>{
+    const parts=[good,wrong,invalid,missing],total=parts.reduce((a,b)=>a+b);
+    return `<span class="la-split" role="img" aria-label="${good} correct, ${wrong} wrong, ${invalid} invalid, ${missing} missing">${parts.map(n=>`<i style="flex:${n}"></i>`).join('')}</span>`;
+  };
+  const scoreRow=(m,i)=>{
+    const [lo,hi]=m.interval;
+    const range=`<span aria-hidden="true" class="la-track la-range"><i style="margin-left:${lo*100}%;width:${100*(hi-lo)}%"></i><em style="left:${m.accuracy*100}%"></em></span>`;
+    return tr([choose(i),`<button type="button" class="la-score" data-la-model="${i}" aria-label="Inspect ${esc(m.label)}, ${m.hits} correct out of ${m.n}"><b>${pct(m.accuracy)}</b> ${m.hits}/${m.n}${outcomes(m.hits,m.valid.n-m.hits,m.invalid,m.missing)}</button>`,
+      m.interval.map(pct).join(' – ')+range,metric(m.hits,m.valid.n),m.invalid,m.missing,auc(m.confidence.auc),m.confidence.n+'/'+m.n]);
+  };
+  const consistencyRow=(name,t)=>tr([name,t.eligible+'/'+t.n,rateBar(t.revise,t.eligible,'#186adb'),rateBar(t.preserve,t.eligible,'#008668'),'<b>'+pp(t.gap)+'</b>',rateBar(t.complete,t.n,'#077993'),t.answered+'/'+t.n]);
   const consistencyTable=rows=>table('Consistency by intervention',['Run or task','Original right','Revise','Preserve','Gap','All three right','All three valid'],rows);
-  const colors=['#9b3919','#dd8258','#f6cbb1','#f0f1e9','#a9e0d3','#187c71','#07534c'];
-  const legend=`<div class="la-legend">0% ${colors.map(color=>`<i style="background:${color}"></i>`).join('')} 100%</div>`;
+  const colors=['#ffffd9','#edf8b1','#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#253494','#081d58'];
+  const legend=`<div class="la-legend" aria-label="Accuracy color scale"><i style="background:linear-gradient(to right,${colors.join(',')})"></i><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
+  const comparison=`<div class="la-comparison">
+    <h4>Accuracy and calibration by model</h4>
+    <div class="la-key"><span>Accuracy</span><span>Expected calibration error (ECE)</span></div>
+    <div class="la-pair la-ticks" aria-hidden="true"><span></span><span>${[0,25,50,75,100].map(t=>`<small style="left:${t}%">${t}%</small>`).join('')}</span></div>
+    ${models.map((m,i)=>{
+      const c=m.confidence;
+      const label=`${esc(m.label)} · Accuracy ${pct(m.accuracy)} · ECE ${c.n?pct(c.ece):'unavailable'} · ${c.n} answers with confidence`;
+      return `<button class="la-pair" type="button" data-la-model="${i}" aria-label="${label}" title="${label}">
+        <span>${esc(m.label)}</span>
+        <span class="la-pair-bars"><i style="width:${100*m.accuracy}%"></i>${c.n?`<i style="width:${100*c.ece}%"></i>`:'<small>No confidence</small>'}</span>
+        <span class="la-pair-values"><span>${pct(m.accuracy)}</span><span>${pct(c.ece)}</span></span>
+      </button>`;
+    }).join('')}
+    <p>Lower ECE means confidence is closer to observed accuracy. ECE uses valid replies with confidence. Select a model to inspect it.</p>
+  </div>`;
   const dims={model:'Model run',task:'Task',variant:'Edit',tier:'Tier',light:'Light multiplier',marginMm:'Margin (mm)'};
   const dimension=(axis,selected)=>`<label>${axis} <select aria-label="Heatmap ${axis} axis" data-la-h${axis.toLowerCase()}>${Object.keys(dims).map(key=>`<option value="${key}" ${selected===key?'selected':''}>${dims[key]}</option>`).join('')}</select></label>`;
   const matrixKeys={
@@ -168,18 +207,20 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   host.innerHTML=`<div class="la">
     <div class="la-line"><h3>Run comparison</h3><div class="la-actions"><button type="button" data-la-export="csv">Results CSV</button><button type="button" data-la-export="json">Audit JSON</button></div></div>
     <p>${scenes.length} scenes per run · ${countFull}/${models.length} runs fully answered. Missing and invalid replies count as misses. Partial scores are provisional.</p>
-    ${table('Accuracy and coverage',['Run','Batch accuracy','95% Wilson','Valid accuracy','Invalid','Missing','AUROC','Confidence'],
-       models.map((m,i)=>tr([choose(i),metric(m.hits,m.n),m.interval.map(pct).join(' – '),metric(m.hits,m.valid.n),m.invalid,m.missing,auc(m.confidence.auc),m.confidence.n+'/'+m.n])).join(''))}
+    <div class="la-key"><span>Correct</span><span>Wrong</span><span>Invalid</span><span>Missing</span> Select a run to explore its scenes.</div>
+    ${table('Accuracy and coverage',['Run','Batch accuracy','95% Wilson','Valid accuracy','Invalid','Missing','AUROC','Confidence'],models.map(scoreRow).join(''))}
     <h4>When should the answer change?</h4><p>Revise and preserve use only correct originals. Gap measures preserve minus revise in percentage points.${excluded?` ${excluded} malformed or incomplete groups excluded.`:''}</p>
     ${consistencyTable(models.map((m,i)=>consistencyRow(choose(i),m.consistency)).join(''))}
     ${comparisons.length?`<details><summary>Paired changes on shared valid answers</summary><p>A win means only the second run got the scene right. The delta is the second accuracy minus the first.</p>
       ${table('Matched outcomes',['First → Second','Shared','Wins','Losses','Both right','Both wrong','Delta'],comparisons.map(c=>tr([esc(models[c.first].label)+' → '+esc(models[c.second].label),c.n+'/'+scenes.length,c.wins,c.losses,c.bothRight,c.bothWrong,pp(c.delta)])).join(''))}</details>`:''}
-    <div class="la-line"><h4>Accuracy heatmap</h4>${legend}</div>
+    <div data-la-dock><div data-la-board>
+    <div class="la-line"><h3>Accuracy heatmap</h3><button type="button" data-la-expand>Full screen</button></div>
     <div class="la-actions">${dimension('X','task')}${dimension('Y','model')}
       <label>Display <select data-la-display aria-label="Heatmap display"><option value="percent">Accuracy %</option><option value="counts">Correct / total</option></select></label>
     </div>
-    <p>Color shows accuracy. Choose a square for its camera images and responses. Without a model axis, counts pool responses across all runs.</p>
+    <p>Hover or focus a square to preview a scene. Select it to see every response. Without a model axis, counts pool responses across runs.</p>
     <div data-la-matrix class="la-heat"></div>
+    </div></div><dialog data-la-full aria-label="Accuracy heatmap and model comparison"></dialog>
     <div class="la-line" data-la-focus><h3>Inspect a run</h3><select data-la-select aria-label="Inspect run">${models.map((m,i)=>`<option value="${i}">${esc(m.label)}</option>`).join('')}</select></div>
     <div class="la-line"><h4>Explore measurements</h4><div class="la-actions">
       ${picker('x',['tier','marginMm','light','confidence','latency_ms'])}
@@ -221,25 +262,38 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       if(!entries) return '<td>—</td>';
       const name=matrixLabels[y](b)+' · '+matrixLabels[x](a);
       const n=entries.length,hits=entries.filter(([j,i])=>models[j].rows[i].correct).length;
-      const k=Math.round(hits/n*6),index=cells.length;
+      const k=Math.round(hits/n*(colors.length-1)),index=cells.length;
       const hint=`${name} · ${hits} right of ${n} · ${pct(hits/n)}`;
-        cells.push({name,entries,score:hits/n,model:x==='model'?a:y==='model'?b:null});
-      return `<td><button type="button" data-la-slice="${index}" aria-label="${hint}" title="${hint}" style="background:${colors[k]};color:${k===0||k>4?'white':'#142c35'}">${display.value==='counts'?hits+'/'+n:pct(hits/n)}<small>${display.value==='counts'?'correct':'n = '+n}</small></button></td>`;
+      cells.push({name,entries,score:hits/n,model:x==='model'?a:y==='model'?b:null});
+      return `<td><button type="button" data-la-slice="${index}" aria-label="${hint}" title="${hint}" style="background:${colors[k]};color:${k>=6?'white':'#041b2a'}">${display.value==='counts'?hits+'/'+n:pct(hits/n)}<small>${display.value==='counts'?'correct':'n = '+n}</small></button></td>`;
     };
-    const grid=table('Accuracy by '+dims[x]+' and '+dims[y],[dims[y]+' ↓',...cols.map(matrixLabels[x])],
+    const grid=table('Accuracy by '+dims[x]+' and '+dims[y],[dims[x]+' →<br>'+dims[y]+' ↓',...cols.map(matrixLabels[x])],
       sorted(y,buckets.keys()).map(b=>`<tr><th scope="row">${y==='model'?choose(b):matrixLabels[y](b)}</th>${cols.map(a=>tile(a,b)).join('')}</tr>`).join(''));
-    const low=cells.reduce((a,b)=>b.score<a.score?b:a)
-    const [j,i]=low.entries.find(([m,k])=>models[m].rows[k].status==='wrong')??low.entries[0]
-    const row=models[j].rows[i]
-    el('matrix').innerHTML=grid+`<aside class="la-example"><b>${low.score===1?'Sample':'Lowest accuracy'} · ${low.name} · ${pct(low.score)}</b>
-     ${thumbnail(i,j).replace('class="la-photo"','class="la-preview"')}
-     <span>${esc(models[j].label)} · ${esc(row.reply??row.status)} &nbsp; / &nbsp; Reference · ${esc(row.answer)}</span></aside>`
+    const low=cells.reduce((a,b)=>b.score<a.score?b:a);
+    const preview=cell=>{
+      const [j,i]=cell.entries.find(([m,k])=>models[m].rows[k].status==='wrong')??cell.entries[0];
+      const row=models[j].rows[i];
+      el('example').innerHTML=`<b>${cell===low&&cell.score<1?'Lowest accuracy':'Sample'} · ${cell.name} · ${pct(cell.score)}</b>
+        ${thumbnail(i,j).replace('class="la-photo"','class="la-preview"')}
+        <span>${esc(models[j].label)} · <strong class="la-${row.status}">${esc(row.reply??row.status)}</strong> &nbsp; / &nbsp; Reference · ${esc(row.answer)}</span>`;
+    };
+    const matrix=el('matrix');
+    matrix.innerHTML=`<div class="la-matrix-grid">${grid}${legend}</div>${comparison}<aside class="la-example" data-la-example></aside>`;
+    let shown=low;
+    preview(shown);
+    matrix.onmouseover=matrix.onfocusin=event=>{
+      const target=cells[event.target.closest('[data-la-slice]')?.dataset.laSlice];
+      if(target && target!==shown) preview(shown=target);
+    };
   }
   function chart(){
     const c=current.confidence,pr=el('curve').value==='pr',cutoff=Number(el('cutoff').value);
     el('cutoff-label').textContent=cutoff+'%';
+    el('cutoff').disabled=!c.n;
+    el('curve').disabled=!c.n;
     if(!c.n){
-      el('confidence').innerHTML='<p>AUROC and calibration are unavailable. This run has no valid answers with confidence.</p>';
+      el('confidence').innerHTML=`<div class="la-empty">AUROC and calibration are unavailable. This run has no valid answers with confidence. Report a confidence from 0 to 100 per answer.</div>
+      <p>All responses · ${current.hits} correct · ${current.valid.n-current.hits} wrong · ${current.invalid} invalid · ${current.missing} missing</p>${outcomes(current.hits,current.valid.n-current.hits,current.invalid,current.missing)}`;
       return;
     }
     const accepted=current.rows.filter(r=>r.confidence!==null&&r.confidence>=cutoff);
@@ -250,17 +304,29 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     const path=pr?'M38 14 '+c.pr.map(p=>`V${py(p.precision)} H${px(p.recall)}`).join(' '):
       c.roc.map((p,i)=>`${i?'L':'M'}${px(p.fpr)} ${py(p.tpr)}`).join(' ');
     const baseline=pr?`M38 ${py(c.hits/c.n)} H216`:'M38 192 L216 14';
-    const graph=!(pr?c.pr:c.roc).length?`<p>${pr?'Precision–recall needs a correct example.':'AUROC is undefined. Scored replies need both correct and incorrect examples.'}</p>`:
+    const coords=pr?c.pr.map(p=>[p.recall,p.precision,p.threshold]):c.roc.map(p=>[p.fpr,p.tpr,p.threshold]);
+    const ink=pr?'#007767':'#145cc9';
+    const graph=!coords.length?`<div class="la-empty">${pr?'Precision–recall needs a correct example.':'AUROC is undefined. Scored replies need both correct and incorrect examples.'}
+      ${!pr&&c.hits?'<button type="button" data-la-pr>Show precision–recall</button>':''}</div>`:
       `<svg viewBox="0 0 236 230" role="img" aria-label="${pr?'Precision–recall curve':'ROC curve'} at ${cutoff}% confidence">
-      <path d="M38 14 V192 H216" fill="none" stroke="#60818a"/><path d="${baseline}" stroke="#729499" stroke-dasharray="4 4"/>
-      <path d="${path}" stroke="#007663" stroke-width="3" fill="none"/>
-      ${mx!==null&&my!==null?`<circle cx="${px(mx)}" cy="${py(my)}" r="6" fill="#ab390f" stroke="white" stroke-width="2"/>`:''}
-      <g font-size="11" fill="#142c35"><text x="24" y="18">1</text><text x="24" y="202">0</text><text x="214" y="206">1</text><text text-anchor="middle" transform="translate(13 105) rotate(-90)">${pr?'Precision':'True positive rate'}</text><text x="127" y="224" text-anchor="middle">${pr?'Recall':'False positive rate'}</text></g></svg>`;
+      ${[0,.25,.5,.75,1].map(v=>`<path d="M38 ${py(v)} H216 M${px(v)} 14 V192" stroke="#dbe5eb" stroke-width=".75"/>
+        <g font-size="9" text-anchor="middle" fill="#425c66"><text x="24" y="${py(v)+3}">${v}</text><text x="${px(v)}" y="205">${v}</text></g>`).join('')}
+      <path d="${path} V192 H38 Z" fill="${ink}" fill-opacity=".16"/>
+      <path d="M38 14 V192 H216" fill="none" stroke="#60818a"/><path d="${baseline}" stroke="#505467" stroke-dasharray="4 4"/>
+      <path d="${path}" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+      ${coords.map(([x,y,t])=>t===null?'':`<circle cx="${px(x)}" cy="${py(y)}" r="3" fill="white" stroke="${ink}" stroke-width="1.8"><title>≥${t}% · ${pr?'Recall':'False positive rate'} ${pct(x)} · ${pr?'Precision':'True positive rate'} ${pct(y)}</title></circle>`).join('')}
+      ${mx!==null&&my!==null?`<path d="M38 ${py(my)} H${px(mx)} V192" fill="none" stroke="#bd4204" stroke-dasharray="2 2"/>
+        <circle cx="${px(mx)}" cy="${py(my)}" r="5" fill="#ed5506" stroke="white" stroke-width="1.6"/>`:''}
+      <g font-size="10" fill="#142c35"><text text-anchor="middle" transform="translate(8 105) rotate(-90)">${pr?'Precision':'True positive rate'}</text><text x="127" y="222" text-anchor="middle">${pr?'Recall':'False positive rate'}</text></g></svg>`;
+    const bucketName=b=>b.start+(b.start===80?'–100%':'–&lt;'+(b.start+20)+'%');
+    const bins=c.bins.map((b,i)=>`<button type="button" data-la-bin="${i}" ${b.n?'':'disabled'} aria-label="Confidence ${bucketName(b)}, mean ${pct(b.mean)}, accuracy ${pct(b.accuracy)}, ${b.n} answers">
+      <span>${bucketName(b)}</span>${b.n?`<span>${bar(b.mean,'#186adb')}${bar(b.accuracy,'#008668')}</span><span>${pct(b.mean)} / ${pct(b.accuracy)}</span>`:'<span>No answers</span>'}<small>n = ${b.n}</small></button>`).join('');
     el('confidence').innerHTML=`<p>AUROC <b>${auc(c.auc)}</b> · Average precision <b>${auc(c.averagePrecision)}</b> · Calibration error <b>${pct(c.ece)}</b> · ${c.hits} correct and ${c.misses} wrong with confidence</p>
       <div class="la-cal">${graph}<div><p aria-live="polite"><b>At ≥${cutoff}% confidence</b><br>${accepted.length}/${c.n} retained · ${tp} correct · ${fp} wrong<br>Precision ${pct(precision)} · Recall ${pct(recall)} · False positive rate ${pct(fpr)}</p>
       ${accepted.length?'<button type="button" data-la-retained>View retained scenes</button>':''}
-      <p>Correct answers are positive. The dot marks the cutoff when both coordinates exist. The dashed line shows ${pr?'the fraction correct.':'chance ranking.'}</p></div></div>
-      <details><summary>Confidence calibration</summary>${table('Confidence calibration',['Confidence','Mean','Accuracy','Right'],c.bins.map(b=>tr([b.start+(b.start===80?'–100%':'–&lt;'+(b.start+20)+'%'),pct(b.mean),pct(b.accuracy),b.hits+'/'+b.n])).join(''))}</details>`;
+      ${coords.length?`<p>Correct answers are positive. ${mx!==null&&my!==null?'The orange dot marks the cutoff.':'No answers retained. Precision is undefined.'} The dashed line shows ${pr?'the fraction correct ('+pct(c.hits/c.n)+').':'chance ranking (AUROC 0.500).'}</p>`:''}</div>
+      <div class="la-bins"><b>Confidence calibration</b><div class="la-key"><span>Mean confidence</span><span>Accuracy</span></div>${bins}</div></div>
+      <details><summary>Confidence calibration counts</summary>${table('Confidence calibration',['Confidence','Mean','Accuracy','Right'],c.bins.map(b=>tr([bucketName(b),pct(b.mean),pct(b.accuracy),b.hits+'/'+b.n])).join(''))}</details>`;
   }
   // Equal-count partitions of distinct X values keep adjacent labels apart.
   // No ties are split. Each point links back to exactly its contributing rows.
@@ -270,7 +336,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     const rows=current.rows.filter(r=>Number.isFinite(r[x])&&Number.isFinite(value(r)));
     points=[];
     if(!rows.length){
-      el('plot').innerHTML='<p>No scenes have both measurements. Choose another pair of axes.</p>';
+      el('plot').innerHTML='<div class="la-empty">No scenes have both measurements. Choose another pair of axes. <button type="button" data-la-reset>Show accuracy by tier</button></div>';
       return;
     }
     const xs=[...new Set(rows.map(r=>r[x]))].sort((a,b)=>a-b);
@@ -284,11 +350,18 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       const label=`${axes[x]} ${name} · Mean ${axes[y]} ${fmt(mean)} · ${items.length} scenes`;
       points.push({name,label,mean,rows:new Set(items)});
     }
-    const ceiling=y==='accuracy'||y==='confidence'?100:Math.max(...points.map(p=>p.mean))||1;
+    const percentage=y==='accuracy'||y==='confidence';
+    const ceiling=percentage?100:Math.max(...points.map(p=>p.mean))||1;
+    const mean=rows.reduce((sum,r)=>sum+value(r),0)/rows.length;
+    const label=n=>percentage?pct(n/100):fmt(n);
+    const series=points.map((p,i)=>`${(i+.5)*100/count},${100-100*p.mean/ceiling}`).join(' ');
     el('plot').innerHTML=`<p>${rows.length}/${current.n} scenes with both measurements. Points show mean ${axes[y].toLowerCase()} by ${axes[x].toLowerCase()}.${xs.length>count?' Adjacent X values are grouped.':''} Select a point to see its scenes.</p>
-      <div class="la-scroll" tabindex="0" role="region" aria-label="${axes[y]} by ${axes[x]}"><div class="la-plot" style="min-width:${count*98+94}px">
+      <div class="la-key la-mean"><span>Group mean</span><span>Overall mean · ${label(mean)}</span></div>
+      <div class="la-scroll" tabindex="0" role="region" aria-label="${axes[y]} by ${axes[x]}"><div class="la-plot" style="min-width:${count*86}px">
       ${[0,25,50,75,100].map(t=>`<div class="la-grid" style="bottom:${t}%"><span>${fmt(ceiling*t/100)}</span></div>`).join('')}
-      ${points.map((p,i)=>`<div class="la-col"><button type="button" data-la-point="${i}" style="bottom:${100*p.mean/ceiling}%" aria-label="${p.label}" title="${p.label}"><span>${fmt(p.mean)}${['accuracy','confidence'].includes(y)?'%':''}</span></button>
+      ${count>1?`<svg class="la-series" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${series}" fill="none" stroke="#125ec2" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`:''}
+      <div class="la-guide" style="bottom:${100*mean/ceiling}%"></div>
+      ${points.map((p,i)=>`<div class="la-col"><button type="button" data-la-point="${i}" style="--height:${100*p.mean/ceiling}%" aria-label="${p.label}" title="${p.label}"><span>${label(p.mean)}</span></button>
       <span>${p.name}<small>n = ${p.rows.size}</small></span></div>`).join('')}</div></div>`;
   }
   function thumbnail(i,j){
@@ -372,11 +445,38 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     plot();slice=null;page=0;showRows();
   };
   filter.onchange=()=>{page=0;showRows();};
+  const full=el('full'),board=el('board'),expand=el('expand');
+  function collapse(){
+    if(!full.open)return;
+    full.close();
+    el('dock').append(board);
+    expand.textContent='Full screen';
+    expand.focus({preventScroll:true});
+  }
+  full.oncancel=e=>{e.preventDefault();collapse();};
   host.querySelector('.la').onclick=e=>{
     const button=e.target.closest('button');
     if(!button)return;
     const d=button.dataset;
+    if('laExpand' in d){
+      if(full.open)collapse();
+      else{
+        full.append(board);
+        expand.textContent='Exit full screen';
+        full.showModal();
+      }
+      return;
+    }
+    if(d.laModel||d.laSlice||d.laInspect)collapse();
     if(d.laExport) save(d.laExport);
+    if('laReset' in d){el('x').value='tier';el('y').value='accuracy';el('y').onchange();}
+    if('laPr' in d){el('curve').value='pr';chart();}
+    if(d.laBin){
+      const bin=current.confidence.bins[+d.laBin];
+      slice={name:'Confidence '+bin.start+'–'+(bin.start===80?'100':'&lt;'+(bin.start+20))+'%',
+        test:r=>r.confidence!==null&&r.confidence>=bin.start&&(bin.start===80||r.confidence<bin.start+20)};
+      filter.value='all';page=0;showRows();el('review').scrollIntoView({block:'start'});
+    }
     if(d.laInspect) inspect(scenes[+d.laInspect].id,(models[+d.laRun]??current).id);
     if('laRetained' in d){
       const cutoff=Number(el('cutoff').value);

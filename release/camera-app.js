@@ -6,7 +6,7 @@ const goals={accuracy:'All scenes correct (%)',revise:'Correct revision (%)',pre
 const explanations={accuracy:'Score every scene against its verified answer.',revise:'Of the correct originals, how many changed to the correct new answer?',preserve:'Of the correct originals, how many stayed correct after relighting?',abstain:'Of the covered scenes, how many received “Cannot determine”?',complete:'How many sets have all three answers correct?'}
 function objective(s,results=[]){
  const metric=s.metric??'accuracy'
- return `<div class="cb-panel"><div class="cb-chip">Test objective</div><h2>${objectives[s.task]}</h2><p>${explanations[metric]} ${s.threshold!=null?'Target ≥ '+s.threshold+'%.':''}</p>
+ return `<div class="cb-panel"><div class="cb-chip">Test objective</div><b>${safe(s.goal)}</b><h2>${questionFor(s)}</h2><p>${explanations[metric]} ${s.threshold!=null?'Target ≥ '+s.threshold+'%.':''}</p>
  ${results.map(m=>{
   const d=measures(m),[hits,n]=metric==='accuracy'?[m.hits,m.n]:d[metric]
   const verdict=m.missing?'Incomplete':!n?'No eligible cases':s.threshold==null?'':hits*100>=s.threshold*n?'Target met':'Below target'
@@ -15,7 +15,7 @@ function objective(s,results=[]){
 }
 const variantNames={base:'Original',critical_flip:'Physical change',nuisance_keep:'Lighting change'}
 const ui=body=>'<div class="cb-ui">'+body+'</div>'
-let settings=engine.sceneDefaults(),count=3,model='claude-haiku-5-5',batch,recorded,token=0,working=false,stop=false,feedback
+let settings=engine.sceneDefaults(),explicit=false,count=null,model='claude-haiku-5-5',batch,recorded,token=0,working=false,stop=false,feedback
 const route=()=>location.hash.slice(1)||'design'
 function go(page){if(page===route())render();else location.hash=page}
 function closeBox(){modal.close();inner.replaceChildren()}
@@ -25,19 +25,45 @@ function box(markup){inner.innerHTML=ui(markup);if(!modal.open)modal.showModal()
 function toast(s){cb('Status').textContent=s;cb('Status').hidden=false;clearTimeout(feedback);feedback=setTimeout(()=>cb('Status').hidden=true,7000)}
 function chat(edit=false){
  box('')
- mountCameraChat(inner,{initial:edit?{settings,count,model}:null,close(){closeBox();go('design')},onPosition(s,n,m){
-  settings=s;count=n;model=m;closeBox();go('design')
+ mountCameraChat(inner,{initial:edit&&explicit&&settings.goal&&settings.testModels?.length?{settings,count,model}:null,close(){closeBox();go('design')},onPosition(s,n,m){
+  explicit=true;settings=s;count=n;model=m;closeBox();go('design')
  },onAccept(s,n,m){
-  settings=s;count=n;model=m;go('design');review(s,n)
+  explicit=true;settings=s;count=n;model=m;go('design');review(s,n)
  }})
 }
 cb('New').onclick=()=>chat()
+function addCameraTest(source){
+ const first=source.scenes[0].settings
+ const options=Object.keys(taskNames).map(key=>'<button data-decision="'+key+'">'+safe(taskNames[key])+'</button>').join('')
+ box('<div class="cb-chip">Add test</div><h2>What should the model decide?</h2><p>Reuse the first scene, camera angles, lighting and terrain. Your current results stay in this tab. Each test has its own score and charts.</p><div class="cb-inline">'+options+'</div>'+
+   (first.objectCount===3||first.markerShape&&first.markerShape!=='sphere'?'<p>Only height supports cubes, cylinders and three markers. Other decisions use two balls on the same terrain.</p>':''))
+ inner.querySelectorAll('[data-decision]').forEach(el=>el.onclick=()=>{
+  const task=el.dataset.decision
+  const copy=structuredClone(first)
+  const s=task===copy.task?copy:engine.sceneDefaults(task,copy.tier)
+  if(s!==copy){
+   for(const key of ['seed','terrain','blocks','views','roomAzimuth','roomElevation','extraAzimuth','extraElevation','azimuth','elevation','light','relight','colorA','colorB','radius','shape','heightA','heightB','spacing','depth']){
+    if(Object.hasOwn(copy,key))s[key]=copy[key]
+   }
+   s.ranges=Object.fromEntries(Object.entries(copy.ranges||{}).filter(([k])=>Object.hasOwn(s,k)&&!['clearance','width','widthA','widthB'].includes(k)))
+  }
+  s.goal=''
+  s.testModels=(source.models||copy.testModels||[]).filter(id=>benchModelIds.includes(id))
+  delete s.threshold
+  delete s.metric
+  explicit=true
+  review(s,Math.min(100,Math.max(1,Math.ceil(source.scenes.length/3))))
+ })
+}
 function design(){
- topbar.innerHTML=ui(`<div class="cb-bar"><button class="cb-go" id="cbPrompt">Describe a test</button><button id="cbEdit">Edit with a prompt</button><small>Two balls on two pillars · Up to 3 cameras · 1–100 triplets</small><button id="cbTarget">Target a model weakness</button></div>`)
+ topbar.innerHTML=ui(`<div class="cb-bar"><button class="cb-go" id="cbPrompt">Describe a test</button><button id="cbEdit">Edit with a prompt</button><small>One decision per batch · 2–3 objects · Up to 3 cameras · 1–100 triplets</small><button id="cbTarget">Target a model weakness</button></div>`)
  cb('Prompt').onclick=()=>chat()
  cb('Edit').onclick=()=>chat(true)
  cb('Target').onclick=target
- mountWorkcell(content,{settings,count,busy:false,onChange(s,n){settings=s;count=n},generate:review})
+ mountWorkcell(content,{settings,count,explicit,busy:false,onChange(s,n,ready){
+  if(settings.task===s.task&&settings.goal&&!s.goal){s.goal=settings.goal;s.testModels=settings.testModels}
+  settings=s;count=n;explicit=ready
+ },generate:review})
 }
 function target(){
  box(`<div class="cb-chip">Recorded studies</div><h2>What should we challenge next?</h2><select aria-label="Model profile" id="cbProfile">${profiles.map(([name],i)=>`<option value="${i}">${safe(name)}</option>`).join('')}</select><div id="cbPlan"></div>`)
@@ -47,7 +73,7 @@ function target(){
   const task=['height','height','hidden','height','height','wrist','wrist'][i]
   cb('Plan').innerHTML=`<div class="cb-panel"><b>${safe(protocol)} study · Observed strength</b><p>${safe(strength)}</p><b>Limit of this run</b><p>${safe(weakness)}</p><b>Proposed intervention</b><p>${safe(proposal)}</p><b>Measure next</b><p>${safe(measure)}</p></div><div class="cb-row"><a href="/report#models">Study details</a>${task?`<button class="cb-go" id="cbApply">Set up ${taskNames[task].toLowerCase()} test</button>`:'<small>Separate protocol · outside camera presets</small>'}</div>`
   if(task)cb('Apply').onclick=()=>{
-   settings=engine.sceneDefaults(task,5);settings.relight=30
+   explicit=false;count=null;settings=engine.sceneDefaults(task,5);settings.relight=30
    if(!i){settings.heightA=159;settings.ranges.heightA=[130,165]}
    model=['gemini-3-flash-preview','gemini-3.1-pro-preview','claude-sonnet-5-5','claude-sonnet-4-6','claude-opus-4-6','claude-haiku-4-5-20251001','claude-haiku-5-5'][i]
    closeBox();go('design')
@@ -60,7 +86,9 @@ function review(input,n){
  const field=(k,label,min,max)=>`<label>${label}<input required type="number" id="cbF${k}" min="${min}" max="${max}" value="${k==='count'?n:s[k]}" data-cb-field="${k}"></label>`
  box(`<div class="cb-chip">Review batch · ${taskNames[s.task]}</div><h2>Where should each camera look?</h2><p>Set the horizontal angle and elevation in degrees. The first set uses these values. Ranges apply to later sets.</p>
  <form id="cbOrder">
- <b>${objectives[s.task]}</b>
+ <b>${questionFor(s)}</b>
+ <label class="cc-review-goal">Goal for this batch<input id="cbGoal" required maxlength="220" minlength="6" value="${safe(s.goal)}" placeholder="What capability should this batch measure?"></label>
+ ${modelButtons(s.testModels)}
  <div class="cb-fields"><label>Measure<select id="cbMeasure">${Object.keys(goals).filter(k=>k!=='abstain'||s.task==='hidden').map(k=>`<option value="${k}" ${k===s.metric?'selected':''}>${goals[k]}</option>`).join('')}</select></label>
  <label>Minimum % (optional)<input id="cbMinimum" type="number" min="0" max="100" step="any" placeholder="None" value="${s.threshold??''}"></label></div>
  <p id="cbMeaning"></p>
@@ -71,10 +99,20 @@ function review(input,n){
  <p id="cbRanges"></p><p id="cbTotals"></p><div id="cbWarning" class="cb-error" role="alert"></div><div class="cb-row"><div class="cb-inline"><button type="button" id="cbBack">All settings</button><button type="button" id="cbReword">Edit prompt</button></div><button class="cb-go" id="cbConfirm">Confirm &amp; generate</button></div></form>`)
  const ranges=structuredClone(s.ranges),form=cb('Order')
  let version=0
+ for(const camera of cams)engine.drawScene(cb('Cam'+camera),engine.scenePreview(s)[0],camera,'rgb')
  async function update(ev){
   const v=++version
   cb('Confirm').disabled=true;cb('Warning').textContent=''
-  if(!form.checkValidity())return
+  cb('Totals').textContent=''
+  s.goal=cb('Goal').value.trim()
+  s.testModels=checkedModels(form)
+  const purpose=cameraIntent(s.goal)
+  if(s.goal.length<6||purpose.error||purpose.task&&purpose.task!==s.task){
+   cb('Warning').textContent='Describe one goal that matches the selected decision.'
+   return
+  }
+  if(!s.testModels.length){cb('Warning').textContent='Select at least one model.';return}
+  if(!form.checkValidity()){cb('Warning').textContent='Check the triplet count and camera settings.';return}
   s.metric=cb('Measure').value
   if(cb('Minimum').value==='')delete s.threshold
   else s.threshold=Number(cb('Minimum').value)
@@ -86,7 +124,7 @@ function review(input,n){
   }
   s.ranges=({preset:ranges,light:{light:[60,135]},space:{spacing:[280,500]},fixed:{}})[cb('Variation').value]
   cb('Ranges').textContent='Vary across triplets · '+(Object.entries(s.ranges).map(([k,r])=>k+' '+r.join('–')).join(' / ')||'Fixed scene, repeated trials')
-  cb('Totals').textContent=n+' triplets × 3 scenes × '+cams.length+' views = '+n*3*cams.length+' images. Original, physical change and relighting. Choose models after generation.'+(batch?' This replaces the current batch. Export it first to keep your results.':'')
+  cb('Totals').textContent=n+' triplets × 3 scenes × '+cams.length+' views = '+n*3*cams.length+' camera views. '+n*3+' scenes × '+s.testModels.length+' models = '+(n*3*s.testModels.length)+' evaluation calls. Generation is local. No calls until you click Run.'
   try{
    const item=engine.scenePreview(s)[0]
    for(const k of cams)engine.drawScene(cb('Cam'+k),item,k)
@@ -95,10 +133,10 @@ function review(input,n){
   }catch(e){if(v===version&&form.isConnected)cb('Warning').textContent=e.message}
  }
  form.oninput=update;update()
- const remember=()=>{settings=structuredClone(s);count=n}
+ const remember=()=>{explicit=true;settings=structuredClone(s);count=n;model=s.testModels[0]||model}
  cb('Back').onclick=()=>{if(form.reportValidity())remember();closeBox();go('design')}
  cb('Reword').onclick=()=>{if(form.reportValidity())remember();chat(true)}
- form.onsubmit=e=>{e.preventDefault();if(!cb('Confirm').disabled){remember();generate(s,n)}}
+ form.onsubmit=e=>{e.preventDefault();if(!cb('Confirm').disabled&&form.checkValidity()){remember();generate(s,n)}}
 }
 function start(title,total){
  working=true;stop=false;cb('Close').hidden=true
@@ -107,7 +145,7 @@ function start(title,total){
 }
 function finish(){working=false;cb('Close').hidden=false;closeBox()}
 async function generate(s,n){
- if(working||!Number.isInteger(n)||n<1||n>100)return
+ if(working||!explicit||!s.goal?.trim()||!s.testModels?.length||!Number.isInteger(n)||n<1||n>100)return
  start('Generating and verifying',n)
  const scenes=[]
  try{
@@ -122,7 +160,7 @@ async function generate(s,n){
   }
   finish()
   if(stop)return
-  openBatch({scenes,runs:[],rows:[],model})
+  openBatch({scenes,runs:[],rows:[],model,models:s.testModels.slice(),goal:s.goal})
  }catch(e){finish();review(s,n);cb('Warning').textContent='Set '+(Math.floor(scenes.length/3)+1)+' failed. '+e.message}
 }
 async function render(){
