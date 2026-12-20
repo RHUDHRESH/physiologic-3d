@@ -180,8 +180,8 @@ function sensorLab(){
  async function render(dest){
   main.innerHTML='<div class="instrument"><div class="pad muted">Opening sensor records…</div></div>';
   const token=lab();
-  const ui={study:()=>go('settings'),data:()=>go('data'),report};
-  if(dest==='generate'){renderSensorGenerate(token,ui);return}
+  const ui={imageURL,study:()=>go('settings'),data:()=>go('data'),report};
+  if(dest==='generate'){renderCameraOrder(token,ui);return}
   try{
    await load();if(lab()!==token)return;
    if(dest==='settings')study();else dataset()

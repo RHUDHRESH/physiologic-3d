@@ -29,7 +29,7 @@ scratch.mkdir(parents=True)
 downloads=[]
 def download(item):
     name=Path(item.suggestedFileName()).name
-    assert name.endswith(('.zip','.json','.csv','.pdf','.ipynb'))
+    assert name.endswith(('.zip','.json','.csv','.pdf','.ipynb','.svg')), name
     item.setDownloadDirectory(str(scratch))
     item.setDownloadFileName(name)
     downloads.append(item)

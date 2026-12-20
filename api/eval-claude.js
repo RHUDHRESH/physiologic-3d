@@ -2,10 +2,11 @@
  * Locked-down Vercel Serverless Function: Live Frontier VLM Arena (/api/eval-claude)
  *
  * Security invariants:
- * - ANTHROPIC_API_KEY stays strictly server-side in Vercel Environment Variables.
+ * - ANTHROPIC_API_KEY and NVIDIA_API_KEY stay strictly server-side in Vercel Environment Variables
+ *   and are never echoed in a reply or an error message.
  * - Allowlists ONLY the 40 verified Seed-42 PhysioLogic-3D cases (no arbitrary prompt proxy).
- * - Allowlists ONLY verified Claude model IDs and caps max_tokens=180.
- * - Per-IP sliding window rate limit protects API credit budget.
+ * - Allowlists ONLY verified Claude, Gemini and NVIDIA NIM model IDs and caps output tokens per call.
+ * - Per-IP sliding window rate limit (EVAL_RATE_LIMIT_UNITS, default 60 per 10 min) protects API credit budget.
  */
 
 const fs = require("node:fs");
@@ -24,13 +25,43 @@ const ALLOWED_CLAUDE_MODELS = new Set([
 const VERTEX_GEMINI_MODELS = ["gemini-3-flash-preview", "gemini-3.1-pro-preview"];
 const VERTEX_GEMINI_SET = new Set(VERTEX_GEMINI_MODELS);
 const NO_TEMP_MODELS = new Set(["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"]);
+// Claude 5.5 models think by default and thinking tokens count toward max_tokens, which left short
+// budgets with empty or cut-off replies. Each uses its documented off switch
+// (https://platform.claude.com/docs/en/build-with-claude/thinking), matching the 4.x models here,
+// which run without thinking unless asked.
+const CLAUDE_THINKING_OFF = new Map([
+  ["claude-haiku-5-5", { type: "disabled" }],
+  ["claude-sonnet-5-5", { type: "between_tools" }],
+]);
+// NVIDIA NIM (build.nvidia.com API catalog), OpenAI-style chat completions. Each entry holds the
+// fields that turn reasoning off for that model, as its build.nvidia.com API reference documents.
+const NVIDIA_CHAT_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
+const NVIDIA_MODELS = new Map([
+  ["qwen/qwen4-35b-a3b", { chat_template_kwargs: { enable_thinking: false } }],
+  ["nvidia/nemotron-3.5-super-vl-120b-a12b", { chat_template_kwargs: { enable_thinking: false } }],
+  ["thinkingmachines/inkling-2-small", { reasoning_effort: "none" }],
+]);
+const NVIDIA_MODEL_IDS = [...NVIDIA_MODELS.keys()];
+const NVIDIA_MAX_TOKENS = 2048;
+const NVIDIA_TIMEOUT_MS = 45_000; // below the 60 s maxDuration set in vercel.json
+const NVIDIA_STATUS_TEXT = {
+  202: "queued the request instead of answering; try again",
+  401: "rejected the server's API key",
+  403: "refused this model for the server's API key",
+  404: "does not serve this model",
+  413: "rejected the request as too large (the inline image is over its limit)",
+  422: "rejected the request or its image",
+  429: "rate limit reached; wait and try again",
+};
+const DEFAULT_RATE_LIMIT_UNITS = 60;
 const WIF_AUDIENCE =
   "//iam.googleapis.com/projects/846396146839/locations/global/workloadIdentityPools/vercel-pool/providers/vercel-oidc";
 const VERTEX_SA = "vercel-mujoco-invoker@innodata-physiologic-3d.iam.gserviceaccount.com";
 const VERTEX_PROJECT = "innodata-physiologic-3d";
 
 const isGeminiModel = (m) => VERTEX_GEMINI_SET.has(m);
-const isAllowedModel = (m) => ALLOWED_CLAUDE_MODELS.has(m) || isGeminiModel(m);
+const isNvidiaModel = (m) => NVIDIA_MODELS.has(m);
+const isAllowedModel = (m) => ALLOWED_CLAUDE_MODELS.has(m) || isGeminiModel(m) || isNvidiaModel(m);
 const ALLOWED_CONDITIONS = new Set(["visual", "blueprint", "blind"]);
 const ALLOWED_MODES = new Set(["single", "rotations", "triplet", "compare"]);
 const ALLOWED_CHOICE_TEXT = new Set(["A", "B", "SAME_WITHIN_25_MM", "CANNOT_DETERMINE"]);
@@ -155,10 +186,16 @@ function getWorkspace() {
   return cachedWorkspace;
 }
 
+// Units per network per 10 minutes; EVAL_RATE_LIMIT_UNITS raises it for an event without a code change.
+function rateLimitUnits() {
+  const raw = String(process.env.EVAL_RATE_LIMIT_UNITS ?? "").trim();
+  return /^[1-9]\d{0,5}$/.test(raw) ? Number(raw) : DEFAULT_RATE_LIMIT_UNITS;
+}
+
 function checkRateLimit(ip, costUnits) {
   const now = Date.now();
   const windowMs = 10 * 60 * 1000;
-  const maxUnits = 60;
+  const maxUnits = rateLimitUnits();
   const bucket = (rateBuckets.get(ip) || []).filter((ts) => now - ts < windowMs);
   if (bucket.length + costUnits > maxUnits) {
     return false;
@@ -242,6 +279,84 @@ function parseStrict(raw, order, choices) {
   return { valid: true, displayed_letter: fa, prediction: pred, abstained: pred === cannotIdx, process: payload[PROCESS_KEY], confidence: conf };
 }
 
+// Short upstream error text for the owner, with the key and any bearer token removed.
+function nvidiaDetail(body, apiKey) {
+  const d = body?.detail || body?.error?.message || body?.message || (typeof body?.error === "string" ? body.error : "");
+  if (typeof d !== "string" || !d) return "";
+  return d
+    .split(apiKey)
+    .join("[redacted]")
+    .replace(/Bearer\s+\S+/gi, "[redacted]")
+    .replace(/nvapi-[\w-]+/g, "[redacted]")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+}
+
+async function callNvidia(model, sys, prompt, imgB64, imgMime) {
+  const apiKey = process.env.NVIDIA_API_KEY;
+  if (!apiKey) throw new Error("NVIDIA_API_KEY is not configured on the server.");
+  const content = [];
+  if (imgB64) content.push({ type: "image_url", image_url: { url: `data:${imgMime};base64,${imgB64}` } });
+  content.push({ type: "text", text: prompt });
+
+  // One deadline covers the request and the body read.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), NVIDIA_TIMEOUT_MS);
+  let res;
+  let text;
+  try {
+    res = await fetch(NVIDIA_CHAT_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        Accept: "application/json",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: sys },
+          { role: "user", content },
+        ],
+        temperature: 0,
+        max_tokens: NVIDIA_MAX_TOKENS,
+        stream: false,
+        ...NVIDIA_MODELS.get(model),
+      }),
+      signal: controller.signal,
+    });
+    text = await res.text();
+  } catch {
+    if (controller.signal.aborted) throw new Error(`NVIDIA NIM did not answer within ${NVIDIA_TIMEOUT_MS / 1000} s (timed out).`);
+    throw new Error("NVIDIA NIM could not be reached.");
+  } finally {
+    clearTimeout(timer);
+  }
+  let body = null;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    // handled below
+  }
+  if (res.status === 202 || !res.ok) {
+    const what = NVIDIA_STATUS_TEXT[res.status] || (res.status >= 500 ? "had an upstream error" : "rejected the request");
+    const detail = nvidiaDetail(body, apiKey);
+    throw new Error(`NVIDIA NIM ${what} (HTTP ${res.status})${detail ? `: ${detail}` : ""}`);
+  }
+  const message = body?.choices?.[0]?.message;
+  if (!message) throw new Error("NVIDIA NIM returned a reply without a chat completion message.");
+  const c = message.content;
+  const raw = (
+    typeof c === "string"
+      ? c
+      : Array.isArray(c)
+        ? c.filter((p) => p?.type === "text" && typeof p.text === "string").map((p) => p.text).join("")
+        : ""
+  ).trim();
+  return { raw, servedModel: typeof body.model === "string" && body.model ? body.model : model };
+}
+
 async function callProvider(req, model, prompt, imgB64, imgMime = "image/png") {
   const sys =
     "You are a strict JSON visual-evaluation endpoint. Respond with ONLY one raw JSON object matching the requested keys—no reasoning prose, no markdown fences, and no trailing text.";
@@ -262,7 +377,7 @@ async function callProvider(req, model, prompt, imgB64, imgMime = "image/png") {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sys }] },
           contents: [{ role: "user", parts }],
-          generationConfig: { temperature: 0, maxOutputTokens: 1024 },
+          generationConfig: { temperature: 0, maxOutputTokens: 4096 },
         }),
       }
     );
@@ -276,6 +391,8 @@ async function callProvider(req, model, prompt, imgB64, imgMime = "image/png") {
     return { raw, servedModel: model };
   }
 
+  if (isNvidiaModel(model)) return callNvidia(model, sys, prompt, imgB64, imgMime);
+
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not configured on the server.");
   const content = [];
@@ -284,11 +401,12 @@ async function callProvider(req, model, prompt, imgB64, imgMime = "image/png") {
 
   const reqPayload = {
     model,
-    max_tokens: 300,
+    max_tokens: 2048,
     system: sys,
     messages: [{ role: "user", content }],
   };
   if (!NO_TEMP_MODELS.has(model)) reqPayload.temperature = 0;
+  if (CLAUDE_THINKING_OFF.has(model)) reqPayload.thinking = CLAUDE_THINKING_OFF.get(model);
 
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -393,12 +511,16 @@ module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     const hasOidc = Boolean(req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN);
     const geminiModels = hasOidc ? VERTEX_GEMINI_MODELS : [];
-    const models = [...ALLOWED_CLAUDE_MODELS, ...geminiModels];
+    const nvidiaReady = Boolean(process.env.NVIDIA_API_KEY);
+    const nvidiaModels = nvidiaReady ? NVIDIA_MODEL_IDS : [];
+    const models = [...ALLOWED_CLAUDE_MODELS, ...geminiModels, ...nvidiaModels];
     return res.status(200).json({
       live_claude_ready: Boolean(process.env.ANTHROPIC_API_KEY),
       live_gemini_ready: hasOidc,
       gemini_auth: "keyless-vertex-ai-wif",
       gemini_models: geminiModels,
+      live_nvidia_ready: nvidiaReady,
+      nvidia_models: nvidiaModels,
       models,
     });
   }
@@ -413,6 +535,10 @@ module.exports = async function handler(req, res) {
   const mode = ALLOWED_MODES.has(body.mode) ? body.mode : "single";
   const shift = Number.isInteger(body.shift) && body.shift >= 0 && body.shift <= 3 ? body.shift : 0;
   const fresh = Boolean(body.fresh);
+
+  if (isNvidiaModel(model) && mode !== "compare" && !process.env.NVIDIA_API_KEY) {
+    return res.status(503).json({ error: "NVIDIA NIM models are not enabled on this server (NVIDIA_API_KEY is not set)." });
+  }
 
   if (model === "claude-opus-4-6" && mode !== "single") {
     return res.status(400).json({ error: "Budget guard: Claude Opus 4.6 is enabled for single-probe mode; use Sonnet 4.6 or Haiku 4.5 for 4-call stress tests." });

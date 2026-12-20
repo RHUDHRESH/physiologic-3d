@@ -1,28 +1,20 @@
-# Build the robotics test factory
+# Build the robot camera workspace
 
-Open the [live builder](https://physiologic-3d.vercel.app/) or the [arm editor](https://physiologic-3d.vercel.app/#arm). Pick equipment, choose the question, and enter your measurements. The 3D arm view illustrates the setup. Test image shows the actual drawing used for scoring. Contact is checked only at sampled link poses.
+Open [Create](https://physiologic-3d.vercel.app/) to configure an order, [Tests](https://physiologic-3d.vercel.app/#sensors) to inspect recorded scenes and [Results](https://physiologic-3d.vercel.app/#results) to present the benchmark. See [camera orders](CAMERA-ORDER.md) for verification and delivery.
 
 ## Local application
 
-From the repository root with Node 24, run the following commands.
-
-```sh
-node release/build-desk.mjs
-node release/dynamics-build.mjs
-node release/rollout-build.mjs
-node release/portable.mjs
-node release/serve.mjs
-```
-
-Open http://127.0.0.1:5252/ or double-click the resulting release/Factory.html. The main build embeds the recorded sensor images from site/evidence for offline use. It also builds site/index.html for hosting and creates local packages. New MuJoCo camera batches require the hosted renderer. The drawing, arm and floor generators work offline.
+Run `node release/build-desk.mjs` from the repository root with Node 24. Open `release/Factory.html` for the offline camera examples, recorded study, charts and exports. The build also creates `site/index.html` for hosting. Generating new batches requires the hosted MuJoCo renderer.
 
 ## Verification
 
 ```sh
-node --test --test-isolation=none mcp/arm.test.mjs mcp/floor.test.mjs release/vision-maker.test.mjs release/vision-kit.test.mjs release/proof-kit.test.mjs release/proof-score.test.mjs release/sensor-dataset.test.mjs
+node --test --test-isolation=none release/camera-bench.test.mjs release/proof-kit.test.mjs release/proof-score.test.mjs release/sensor-dataset.test.mjs release/camera-order.test.mjs
+python release/camera-gallery-qt.py
+python release/sensors-qt.py
 ```
 
-The Chromium scripts in this folder use PySide6. Run arm-qt.py, vision-qt.py, sensors-qt.py and workspace-qt.py from the project root after the build. Screenshots go to screenshots/factory. See [the MCP instructions](../mcp/README.md) for server setup, additional tests and example requests.
+The Chromium scripts use PySide6. Run `python release/camera-order-qt.py https://physiologic-3d.vercel.app/` to render a small hosted batch and verify both downloads. Screenshots go to `screenshots/factory`.
 
 ## Data handling
 

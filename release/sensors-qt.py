@@ -3,8 +3,8 @@ source=Path('release/browser-qt.py').resolve()
 exec(source.read_text('utf8').split("print('Chromium'")[0].replace("D=Path(__file__).resolve().parent","D=source.parent"))
 live=len(sys.argv)>1
 view.load(QUrl('https://physiologic-3d.vercel.app/') if live else QUrl.fromLocalFile(str(D/'Factory.html')))
-until('document.querySelector("#armGenerate")',35)
-click('modeSensors')
+until('document.querySelector("#coStart")',35)
+click('settings')
 until('document.querySelector("#shot0 img")?.naturalWidth',35)
 snap('sensor-live' if live else 'sensor-workspace')
 click('sSweep');until('document.querySelector("#sweepImage")?.naturalWidth');wait(600);snap('sensor-sweep');click('close')
@@ -26,7 +26,7 @@ if not live:
   print(js('document.getElementById("toast").innerText'))
   with zipfile.ZipFile(scratch/downloads[i].suggestedFileName()) as z:
    assert z.testzip()==None and len(z.namelist())==(43,365)[i]
-click('generate');until('document.querySelector(".sgen")');snap('sensor-create')
-click('modeGrid');until('document.querySelector("#preview svg")')
+click('generate');until('document.querySelector(".corder")');snap('sensor-create')
+click('results');until('document.querySelector(".chartCard")')
 print('Camera study passed',flush=True)
 view.close()
