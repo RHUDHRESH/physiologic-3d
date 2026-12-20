@@ -84,7 +84,7 @@ function chooseExtension(data){
  select.onchange()
 }
 function benchmarkTools(data,isRecord){
- const actions=cb('Review').parentElement
+ const actions=cb('Audit').parentElement
  if(isRecord){
   const picker=document.createElement('select')
   picker.setAttribute('aria-label','Recorded benchmark')

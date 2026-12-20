@@ -1,0 +1,5 @@
+run_id,model,triplets,original_correct,flip_correct,keep_correct,flip_percent,keep_percent,keep_minus_flip_pp,all_three_correct,all_three_valid,excluded_groups,missing,invalid
+"gemini-3-flash-preview","Gemini 3 Flash",6,4,4,4,100,100,0,4,6,0,0,0
+"claude-haiku-5-5","Claude Haiku 5.5",6,4,3,4,75,100,25,3,6,0,0,0
+"claude-sonnet-4-6","Claude Sonnet 4.6",6,3,3,2,100,66.6667,-33.3333,2,6,0,0,0
+"gpt-6.3-astra","GPT-6.3 Astra (direct)",6,5,5,5,100,100,0,5,6,0,0,0

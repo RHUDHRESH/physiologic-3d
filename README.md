@@ -2,11 +2,13 @@
 
 # PhysioLogic-3D
 
-**[+ New camera batch](https://physiologic-3d.vercel.app/camera#new)** · [Interactive benchmark](https://physiologic-3d.vercel.app/camera#benchmark) · [72 decisions with raw replies, images and scoring](site/study-v2/README.md) · [Camera lab walkthrough](release/CAMERA-LAB.md)
+**[Open the visual editor](https://physiologic-3d.vercel.app/camera#design)** · [Interactive benchmark](https://physiologic-3d.vercel.app/camera#benchmark) · [72 decisions with raw replies, images and scoring](site/study-v2/README.md) · [Camera lab walkthrough](release/CAMERA-LAB.md)
 
-**Try a generated scene.** Select **Cube staircase**, choose a model and preview. Ask “Make the lighting 70%” or “Lower B to 60 mm.” Use **Position objects** to edit the individual terrain blocks. [See the live planner output](release/camera-proof/ai-stairs.png) and [the lighting edit](release/camera-proof/ai-light.png).
+**Design a test.** Choose **Relative height**, enter 4 triplets and select **Cube** as the marker shape. Adjust the pillars and cameras in the preview. Open **Review test**, select one scoring goal and check the models to evaluate. You can set an optional percentage target before confirming.
 
-**Inspect a score.** Open the [benchmark](https://physiologic-3d.vercel.app/camera#benchmark), expand the heatmap and select a square for its images and individual answers. In the 18-scene camera study, Sonnet 4.6 answered 2/6 wrist-order scenes correctly. Astra used a different direct-session protocol. [Full-screen comparison](release/camera-proof/reference-heatmap.png) · [Underlying scenes](release/camera-proof/reference-tile.png) · [Haiku review](release/camera-proof/haiku-feedback.png).
+**Compare flip consistency.** Every triplet contains an original, a change that flips the answer and a lighting change that keeps it. Select a model’s gap to inspect the contributing triplets. [Per-model gap report](release/CAMERA-LAB.md#flip-consistency-gap-by-model) · [CSV](release/camera-proof/flip-consistency.csv)
+
+**Inspect a score.** Open the [benchmark](https://physiologic-3d.vercel.app/camera#benchmark), expand the heatmap and select a square for its images and individual answers. In the 18-scene camera study, Sonnet 4.6 answered 2/6 wrist-order scenes correctly. Astra used a different direct-session protocol. [Full-screen comparison](release/camera-proof/reference-heatmap.png) · [Underlying scenes](release/camera-proof/reference-tile.png).
 
 Each batch tests one goal with 1–3 cameras and 1–100 triplets. Visible height tests support two or three markers of one shape, all balls, cubes or cylinders. Wrist order, occlusion and experimental pillar width use two balls. The recorded study below covers the original two-ball scenes.
 

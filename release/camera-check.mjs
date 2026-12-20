@@ -1,24 +1,37 @@
 // Independent analytic labels from intended dimensions. No simulator, renderer or model imports.
 export function checkBatch(scenes){
  const groups=new Map(), ids=new Set(), appearances=new Set(), errors=[]
+ const variants=['base','critical_flip','nuisance_keep']
  const counts={A:0,B:0,C:0,SAME_WITHIN_25_MM:0,CANNOT_DETERMINE:0}
  if(!scenes.length)errors.push('Empty batch')
  const checks=scenes.map(row=>{
-  const {id,group,settings:s,task,variant,proof:p}=row
+  const {id,group,settings:s,task,variant,proof:p}=row??{}
   const problems=[]
   const check=(ok,msg)=>{if(!ok){errors.push(id+' · '+msg);problems.push(msg)}}
+  if(!s||!p){
+   check(false,'Missing settings or verification evidence')
+   return {id,errors:problems}
+  }
   check(id&&!ids.has(id),'Duplicate or missing ID')
+  check((typeof group==='string'&&group.trim())||Number.isInteger(group),'Missing triplet ID')
+  check(variants.includes(variant),'Unknown triplet variant')
+  check(row.verified!==false,'Unverified scene')
+  check(['height','wrist','width','hidden'].includes(task),'Unknown task')
+  check(Number.isInteger(s.relight)&&s.relight>=25&&s.relight<=85,'Invalid relighting level')
   ids.add(id)
   if(!groups.has(group))groups.set(group,[])
   groups.get(group).push(row)
   const flip=variant==='critical_flip', blocked=task==='hidden'&&flip
   const triple=s.objectCount===3, markers=triple?['A','B','C']:['A','B']
-  check(triple||((s.objectCount??2)===2&&!row.choices?.includes('C')),'Marker count disagrees')
+  check(triple||(s.objectCount??2)===2,'Marker count disagrees')
+  check(JSON.stringify(row.choices)===JSON.stringify([...markers,'SAME_WITHIN_25_MM','CANNOT_DETERMINE']),'Incorrect marker choices')
+  const route=blocked?'occluded_world_height_order':task==='wrist'?'wrist_horizontal_order':task==='width'?'pillar_width_order':'world_height_order'
+  check(row.route===route,'Incorrect comparison route')
   const shape=s.markerShape??'sphere'
   check(shape==='sphere'||(task==='height'&&['cube','cylinder'].includes(shape)),'Unsupported marker shape')
   for(const key of markers){
    const label=(key==='A'?'Marker ':'marker ')+key+' is the '+s['color'+key]+' '+shape
-   check(row.question?.includes(label),'Marker '+key+' description disagrees')
+   check(typeof row.question==='string'&&row.question.includes(label),'Marker '+key+' description disagrees')
   }
   let ha=s.heightA,hb=s.heightB,wa=s.widthA??s.width,wb=s.widthB??s.width
   let heights,gap,winner
@@ -27,7 +40,6 @@ export function checkBatch(scenes){
    const colors=[s.colorA,s.colorB,s.colorC]
    check(task==='height'&&heights.every(h=>Number.isInteger(h)&&h>=50&&h<=320),'Invalid three-marker heights')
    check(colors.every(c=>typeof c==='string'&&c.length)&&new Set(colors).size===3,'Missing or repeated marker color')
-   check(JSON.stringify(row.choices)===JSON.stringify([...markers,'SAME_WITHIN_25_MM','CANNOT_DETERMINE']),'Incorrect three-marker choices')
    const [low,second,high]=[...heights].sort((a,b)=>a-b)
    gap=high-second
    if(flip){
@@ -110,9 +122,18 @@ export function checkBatch(scenes){
   return {id,answer,signedMm,near:!blocked&&Math.abs(Math.abs(signedMm)-25)<=5,duplicate,errors:problems}
  })
  for(const [group,rows] of groups){
-  const [a,b,c]=['base','critical_flip','nuisance_keep'].map(key=>rows.find(r=>r.variant===key))
+  const [a,b,c]=variants.map(key=>rows.find(r=>r.variant===key))
   if(rows.length!==3||!a||!b||!c||a.answer===b.answer||a.answer!==c.answer||
-     rows.some(r=>r.question!==a.question||r.task!==a.task||JSON.stringify(r.settings)!==JSON.stringify(a.settings)))errors.push('Broken triplet '+group)
+     rows.some(r=>r.question!==a.question||r.task!==a.task||r.tier!==a.tier||JSON.stringify(r.settings)!==JSON.stringify(a.settings))){
+   errors.push('Broken triplet '+group)
+   continue
+  }
+  // Relighting must preserve the camera pose and the geometry and visibility evidence.
+  for(const k of ['room','wrist','extra']){
+   if(!a.proof[k]&&!c.proof[k])continue
+   if(a[k]?.light===c[k]?.light||['azimuth','elevation','zoom'].some(key=>a[k]?.[key]!==c[k]?.[key])||
+      JSON.stringify(a.proof[k])!==JSON.stringify(c.proof[k]))errors.push('Relighting changed more than light or left it unchanged in '+k+' for triplet '+group)
+  }
  }
  return {ok:errors.length===0,errors,counts,checks,near:checks.filter(r=>r.near).length,duplicates:checks.filter(r=>r.duplicate).length}
 }

@@ -41,7 +41,7 @@ if (fs.existsSync(file('direct.json'))) {
   }
 }
 const runs = replay(scenes, records)
-const labMetrics = vm.runInNewContext(fs.readFileSync(new URL('./lab-analysis.js', import.meta.url), 'utf8') + '\nlabMetrics')
+const {labMetrics,tripletSummaryCsv} = vm.runInNewContext(fs.readFileSync(new URL('./lab-analysis.js', import.meta.url), 'utf8') + '\n({labMetrics,tripletSummaryCsv})')
 const apiRuns = primary.map(id => runs.find(r => r.id === id))
 assert.ok(apiRuns.every(Boolean), 'Expected all three API models')
 const {models, comparisons} = labMetrics(scenes, apiRuns)
@@ -183,4 +183,5 @@ const report = [
 fs.writeFileSync(file('README.md'),report)
 fs.writeFileSync(file('metrics.json'),JSON.stringify({schema:'camera-study-v2',apiWindow,referenceCounts,models:all,comparisons},null,2)+'\n')
 fs.writeFileSync(file('answers.csv'),csv.join('\r\n')+'\r\n')
+fs.writeFileSync(new URL('./camera-proof/flip-consistency.csv',import.meta.url),tripletSummaryCsv(all)+'\r\n')
 console.log(all.map(m=>[m.label,score(m),m.consistency.complete+' triplets']),csv.length-1,'audit rows')

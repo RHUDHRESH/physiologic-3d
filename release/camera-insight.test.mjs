@@ -58,25 +58,10 @@ test('only bounded aggregate scores reach Haiku, with measured evidence added by
   assert.equal((await call(scores,'quota')).code,429)
 })
 
-test('feedback button sends numeric aggregates, escapes text and enables retry on error',async()=>{
-  const src=readFileSync(new URL('./camera-results.js',import.meta.url),'utf8')
-  const button={nextElementSibling:{}}
-  let fail=true
-  const mock=async(url,options)=>{
-    assert.equal(url,'/api/camera-insight')
-    assert.equal(button.disabled,true)
-    assert.match(button.nextElementSibling.textContent,/reviewing/)
-    assert.deepEqual(JSON.parse(options.body),scores)
-    return fail?Response.json({error:'Retry later'},{status:429}):Response.json({...feedback,next:'<test>'})
-  }
-  const ask=Function('fetch','safe','taskNames',src+'\nreturn requestInsight')(mock,s=>s.replaceAll('<','&lt;'),{height:1,width:1,wrist:1,hidden:1})
-  const m={label:'private',rows:[{raw:'private'}],tasks:[{task:'height',hits:4,n:6}],hits:4,n:6,
-    consistency:{revise:1,preserve:1,eligible:2,complete:1,n:2},blocked:{hits:0,n:0,guesses:0},invalid:0,missing:0,confidence:{auc:.75}}
-  await ask(button,m)
-  assert.equal(button.disabled,false)
-  assert.equal(button.nextElementSibling.textContent,'Retry later')
-  fail=false
-  await ask(button,m)
-  assert.match(button.nextElementSibling.innerHTML,/&lt;test>/)
-  assert.equal(button.disabled,true)
+test('the camera editor and results do not start planner or reviewer sessions',()=>{
+  const page=readFileSync(new URL('../site/camera.html',import.meta.url),'utf8')
+  assert.doesNotMatch(page,/\/api\/camera-(?:plan|review|insight)|mountCameraChat|requestInsight|id="cbNew"|id="cbGoal"|id="cbReview"|cb\('Review'\)/)
+  assert.match(page,/type="radio" required name="test-goal"/)
+  assert.match(page,/type="checkbox"[^>]+name="test-model"/)
+  assert.match(page,/Triplet summary CSV/)
 })

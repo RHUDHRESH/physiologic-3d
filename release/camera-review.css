@@ -68,4 +68,15 @@
  #cbOrder figure :is(canvas,figcaption,.cb-fields){grid-column:1;grid-row:auto}
  #cbOrder figure figcaption{order:-1}
 }
-#cbOrder .cc-models label input{height:15px;width:15px;min-width:0;padding:0;flex:none}#cbOrder .cc-models label{display:flex;width:auto;align-items:center;gap:6px}
+#cbOrder fieldset.cc-models{display:flex;flex-wrap:wrap;gap:7px;min-width:0;border:0;padding:0;margin:15px 0 10px}
+#cbOrder .cc-models legend{font-size:14px;font-weight:700;margin:0 0 7px;padding:0}
+#cbOrder .cc-models small{font-weight:400;margin-left:6px}
+#cbOrder .cc-models label{display:flex;align-items:center;width:auto;gap:7px;margin:0;padding:8px 10px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid #bdcfd3;border-radius:7px}
+#cbOrder .cc-models label:hover{border-color:#21836d}
+#cbOrder .cc-models label:has(:checked){background:#e2f7ef;color:#005b4b;border-color:#25816c}
+#cbOrder .cc-models label input{width:15px;height:15px;padding:0;margin:0;flex:none;accent-color:#006954;cursor:pointer}
+#cbOrder .cb-threshold{display:flex;align-items:center;justify-content:space-between;gap:18px}
+#cbOrder .cb-threshold label{display:flex;align-items:center;gap:8px;font-size:13px}
+#cbOrder .cb-threshold input{width:80px}
+#cbOrder #cbMeaning{margin:0;flex:1}
+@media(max-width:580px){#cbOrder .cb-threshold{align-items:flex-start;flex-direction:column;gap:6px}#cbOrder .cc-models label{font-size:12px;padding:7px 8px}}

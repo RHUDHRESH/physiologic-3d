@@ -1,31 +1,22 @@
 # Camera lab
 
-[Create a batch](https://physiologic-3d.vercel.app/camera#new) · [Replay the study](https://physiologic-3d.vercel.app/camera#benchmark) · [Read the measured findings](../site/study-v2/README.md)
+[Open the visual editor](https://physiologic-3d.vercel.app/camera#design) · [Replay the study](https://physiologic-3d.vercel.app/camera#benchmark) · [Read the measured findings](../site/study-v2/README.md)
 
-## Define a decision before making data
+## Design and review a test
 
-**Cube staircase** asks Claude Haiku 5.5 to lay out four terrain blocks behind two cubes. For custom terrain, request 1–12 blocks in front of or behind the targets. The editor accepts block widths and depths of 40–200 mm and heights of 40–180 mm. MuJoCo simulates the targets. The renderer checks that every terrain block is visible in at least one camera. The preview reports the planning call's input and output token counts when the provider returns usage.
+1. Choose **Relative height**, **Wrist perspective**, **Occlusion** or experimental **Pillar width**. Enter 1–100 in **Triplets**. Each set is a triplet containing the original, a change that requires a different answer and a relit original that keeps the answer. Four triplets give each model 12 scenes.
+2. Adjust the objects, terrain, lighting and cameras in the visual editor. The first set uses the displayed settings. Later sets sample the ranges you select. Extra camera views show the same scene.
+3. Open **Review test**. Select one scoring goal using the radio buttons and check one or more models. Set an optional percentage threshold, inspect the views and totals, then confirm.
+4. Use **Evaluate** to run the selected models. The public service limits each chunk to 60 calls. If a run stops, resume missing calls from **Evaluate**. Keep the tab open and save the evidence ZIP before replacing a batch.
 
-![Generated staircase and two camera views](camera-proof/ai-stairs.png)
+For example, choose **Lighting consistency** with a 90% threshold. The score measures how often the model stays correct after the lighting changes. Only correct originals enter the denominator. An empty denominator leaves the score undefined.
 
-The live staircase trial included a [lighting change to 70%](camera-proof/ai-light.png) and [one three-scene test](camera-proof/ai-batch.png). Haiku answered 3/3 correctly. This is a workflow check with no errors to rank, so AUROC is undefined. The trial is separate from the recorded benchmark.
+## Adjust the scene
 
-Give each batch one goal. Try “Find the highest of 3 balls using 2 cameras in 4 triplets. Make marker B green.” Check the decision and batch size, select one or more models, then preview. Four triplets give each model 12 scenes to answer. Additional camera views show the same scene.
-
-Continue in the same conversation with “make the green ball pillar height very less”. Check the changed pillar in the preview before confirming. For a precise edit, ask “Set pillar B to 60 mm.” Pillar heights range from 50 to 320 mm. Open **Supported controls** for examples and parameter limits.
-
-For a lighting test, ask “Can it still tell which ball is higher under dimmer light with at least 90% reliability? Use three cameras and four triplets.” Only correct originals enter the relighting denominator. An empty denominator leaves the score undefined.
-
-![Follow-up edit lowers teal B from 110 to 50 mm, retaining the lighting target](camera-proof/live-green.png)
-
-- Use `/height`, `/wrist`, `/occlusion` or experimental `/width` to choose a task. Use `/terrain` for flat ground, steps or a ridge. The benchmark stays on the original three tasks.
-- Use `@light`, `@occlusion`, `@camera`, `@height`, `@difficulty` or `@terrain` to insert an editable instruction. The planner accepts 600 characters per request. It proposes a bounded configuration. No model code runs in the browser.
 - Visible height tests support two or three markers on separate pillars. Choose one shared shape per batch, either balls, cubes or cylinders. Wrist order, occlusion and experimental pillar width use two balls. The recorded study covers the original two-ball tasks.
-- Drag a preview camera to aim it. In **Position objects**, use the top view to adjust spacing. With three markers, B stays centered and A and C move symmetrically. Press Escape to clear selection.
+- Drag a marker in **Orbit** to adjust pillar height from 50 to 320 mm. Use **Top** to adjust spacing. With three markers, B stays centered and A and C move symmetrically. Press Escape to clear selection.
+- Under **Placement & terrain**, choose flat ground, steps, a ridge or 1–12 blocks in front of or behind the targets. Each block can be 40–200 mm wide and deep and 40–180 mm tall. Leave at least 10 mm between blocks. Every block must be visible in at least one camera.
 - Choose one to three orthographic views. Wrist denotes a camera coordinate frame. There is no robotic arm or robot control. An opaque enclosure can hide either marker. Partial transparency and free-form environments are outside this design.
-- Enter 1–100 triplets or 3–300 scenes in multiples of three. Each triplet contains the original, a change that requires a different answer, and a relit original that keeps the answer. The first set uses the displayed settings. Later sets sample configured ranges. Fixed settings repeat the scene.
-- **Evaluate** lets you choose the available models and shows the call count. The public service limits each chunk to 60 calls. Availability and rate limits can interrupt a run. Resume missing calls from Evaluate. Keep the tab open and save the evidence ZIP before replacing a batch.
-- **AI review** requests nine independent Haiku 5.5 suggestions on aggregate measurements. The planner is the tenth Haiku role. Neither the planner nor the reviewers set the answer key. Direct Astra answers are a separate recorded protocol.
 
 ## Check data
 
@@ -43,15 +34,28 @@ For a lighting test, ask “Can it still tell which ball is higher under dimmer 
 
 Use **Add test** to reuse a setup with a new goal. Switch between separate reports in the same tab. Select a square to see the [corresponding scenes](camera-proof/reference-tile.png). The blue comparison bars show accuracy. Red bars show expected calibration error, where lower is better.
 
-Under **Strengths, misses and what to test next**, select **Ask Haiku 5.5** to request [feedback for one model](camera-proof/haiku-feedback.png). The server computes the counts from submitted aggregates. Treat suggestions as hypotheses. Compare a proposed change with the original on held-out scenes before claiming improvement.
+In a separate [three-scene staircase trial](camera-proof/ai-batch.png), Haiku answered 3/3 correctly. This was a workflow check with no errors to rank, so AUROC was undefined. The recorded benchmark and direct Astra sessions used separate protocols.
 
 Select a heatmap cell to inspect its images, labels and replies. Compare the same scenes across models. The measurement chart has its own X and Y choices. Switch between ROC and precision–recall and change the confidence cutoff. AUROC ranks correct versus incorrect replies by confidence. It requires both classes. Related scenes within a triplet are correlated.
 
 [Individual results](../site/study-v2/answers.csv) · [Raw API responses](../site/study-v2/responses.jsonl) · [Direct responses](../site/study-v2/direct.json) · [PNG measurements](../site/study-v2/pixel-audit.json) · [Metrics](../site/study-v2/metrics.json)
 
-## Reproduce locally
+### Flip-consistency gap by model
 
-For live checks that incur provider calls, run `node release/prompt-check.mjs` for the planner, `node release/chat-browser.mjs --live --staircase` for the staircase and three Haiku evaluations, or `node release/camera-browser.mjs --live --insight` for a single feedback request.
+The gap is **Keep minus Flip**, in percentage points. Keep measures correct answers after relighting, and Flip measures correct revisions after a physical change. Both rates use only the triplets each model answered correctly on the original scene. Haiku missed one revision and Sonnet missed one relit scene. With just three to five eligible triplets per model, a zero gap can still hide errors on the originals. Astra used a separate direct session with the same [reference answers](../site/study-v2/references.json).
+
+| Model | Protocol | Originals correct | Keep | Flip | Gap |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Gemini 3 Flash | API | 4/6 | 4/4 | 4/4 | 0.0 pp |
+| Claude Haiku 5.5 | API | 4/6 | 4/4 | 3/4 | +25.0 pp |
+| Claude Sonnet 4.6 | API | 3/6 | 2/3 | 3/3 | −33.3 pp |
+| GPT-6.3 Astra | Direct | 5/6 | 5/5 | 5/5 | 0.0 pp |
+
+Select a gap in **Analysis** or **Benchmark** to inspect all three images, reference answers and model replies for each eligible triplet. **Triplet summary CSV** exports one row per run. A missing or invalid follow-up counts as a miss. A model with no correct originals has no defined gap.
+
+[Recorded CSV](camera-proof/flip-consistency.csv) · [Model comparison](camera-proof/flip-gap.png) · [Triplet evidence](camera-proof/flip-triplets.png)
+
+## Reproduce locally
 
 Run these commands from the repository root with Node 24 and Chromium. They do not initiate paid inference.
 
@@ -60,12 +64,11 @@ node release/build-camera.mjs
 node release/camera-pixels.mjs
 node release/camera-report.mjs
 node release/extend-report.mjs
-node --test --test-isolation=none release/camera-check.test.mjs release/camera-plan.test.mjs release/scene-engine.test.mjs release/camera-pixels.test.mjs release/lab-analysis.test.mjs
+node --test --test-isolation=none release/camera-check.test.mjs release/triplet-contract.test.mjs release/scene-engine.test.mjs release/camera-pixels.test.mjs release/lab-analysis.test.mjs
 node release/camera-browser.mjs --verify-images
-node release/chat-browser.mjs
 ```
 
-The browser image check uses byte equality and may depend on the browser version, installed fonts and operating system. The server-side planner uses ANTHROPIC_API_KEY. Model credentials stay on the server. Live planner requests send the request and current plan to Haiku. Evaluation sends the selected camera images and question to the chosen provider. The application scores raw responses separately.
+The browser image check uses byte equality and may depend on the browser version, installed fonts and operating system. Model credentials stay on the server. Evaluation sends the selected camera images and question to the chosen provider. The application scores raw responses separately.
 
 ## Make a harder follow-up
 

@@ -125,6 +125,17 @@ function labMetrics(scenes, runs) {
   return {models,comparisons};
 }
 
+function tripletSummaryCsv(models){
+  const quote=value=>'"'+String(value).replace(/^(\s*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+  const percent=(hits,n)=>n?+(100*hits/n).toFixed(4):'';
+  return ['run_id,model,triplets,original_correct,flip_correct,keep_correct,flip_percent,keep_percent,keep_minus_flip_pp,all_three_correct,all_three_valid,excluded_groups,missing,invalid',
+    ...models.map(m=>{
+      const t=m.consistency;
+      return [quote(m.id),quote(m.label),t.n,t.eligible,t.revise,t.preserve,percent(t.revise,t.eligible),percent(t.preserve,t.eligible),
+        percent(t.preserve-t.revise,t.eligible),t.complete,t.answered,m.excludedGroups,m.missing,m.invalid].join(',');
+    })].join('\r\n');
+}
+
 function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   const {models,comparisons}=labMetrics(scenes,runs);
   if(!models.length || !scenes.length){
@@ -137,7 +148,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   const auc=p=>p==null?'—':p.toFixed(3);
   const metric=(hits,n)=>n?`${pct(hits/n)} <small>${hits}/${n}</small>`:'—';
   const taskName=t=>({height:'Height',wrist:'Wrist order',hidden:'Occlusion',width:'Width (experimental)'}[t]||esc(t));
-  const variantName=v=>({base:'Original',critical_flip:'Changed',nuisance_keep:'Relit'}[v]);
+  const variantName=v=>({base:'Original',critical_flip:'Flip',nuisance_keep:'Keep'}[v]);
   const table=(name,heads,body)=>`<div class="la-scroll" tabindex="0" role="region" aria-label="${name}"><table><thead><tr>${heads.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
   const tr=cells=>`<tr><th scope="row">${cells[0]}</th>${cells.slice(1).map(c=>'<td>'+c+'</td>').join('')}</tr>`;
   const choose=i=>`<button type="button" data-la-model="${i}">${esc(models[i].label)}</button>`;
@@ -153,8 +164,10 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     return tr([choose(i),`<button type="button" class="la-score" data-la-model="${i}" aria-label="Inspect ${esc(m.label)}, ${m.hits} correct out of ${m.n}"><b>${pct(m.accuracy)}</b> ${m.hits}/${m.n}${outcomes(m.hits,m.valid.n-m.hits,m.invalid,m.missing)}</button>`,
       m.interval.map(pct).join(' – ')+range,metric(m.hits,m.valid.n),m.invalid,m.missing,auc(m.confidence.auc),m.confidence.n+'/'+m.n]);
   };
-  const consistencyRow=(name,t)=>tr([name,t.eligible+'/'+t.n,rateBar(t.revise,t.eligible,'#186adb'),rateBar(t.preserve,t.eligible,'#008668'),'<b>'+pp(t.gap)+'</b>',rateBar(t.complete,t.n,'#077993'),t.answered+'/'+t.n]);
-  const consistencyTable=rows=>table('Consistency by intervention',['Run or task','Original right','Revise','Preserve','Gap','All three right','All three valid'],rows);
+  const consistencyRow=(name,t,index)=>tr([name,t.eligible+'/'+t.n,rateBar(t.revise,t.eligible,'#186adb'),rateBar(t.preserve,t.eligible,'#008668'),
+    index!=null&&t.eligible?`<button type="button" data-la-gap="${index}" aria-label="Inspect ${t.eligible} eligible triplets for ${esc(models[index].label)}, gap ${pp(t.gap)}"><b>${pp(t.gap)}</b></button>`:'<b>'+pp(t.gap)+'</b>',
+    rateBar(t.complete,t.n,'#077993'),t.answered+'/'+t.n]);
+  const consistencyTable=rows=>table('Flip consistency',['Run or task','Original right','Flip correct','Keep correct','Gap (pp)','All three right','All three valid'],rows);
   const colors=['#ffffd9','#edf8b1','#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#253494','#081d58'];
   const legend=`<div class="la-legend" aria-label="Accuracy color scale"><i style="background:linear-gradient(to right,${colors.join(',')})"></i><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
   const comparison=`<div class="la-comparison">
@@ -209,8 +222,9 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     <p>${scenes.length} scenes per run · ${countFull}/${models.length} runs fully answered. Missing and invalid replies count as misses. Partial scores are provisional.</p>
     <div class="la-key"><span>Correct</span><span>Wrong</span><span>Invalid</span><span>Missing</span> Select a run to explore its scenes.</div>
     ${table('Accuracy and coverage',['Run','Batch accuracy','95% Wilson','Valid accuracy','Invalid','Missing','AUROC','Confidence'],models.map(scoreRow).join(''))}
-    <h4>When should the answer change?</h4><p>Revise and preserve use only correct originals. Gap measures preserve minus revise in percentage points.${excluded?` ${excluded} malformed or incomplete groups excluded.`:''}</p>
-    ${consistencyTable(models.map((m,i)=>consistencyRow(choose(i),m.consistency)).join(''))}
+    <div class="la-line" data-la-triplets><h4>Flip-consistency gap by model</h4><button type="button" data-la-export="gaps">Triplet summary CSV</button></div>
+    <p>Each triplet has an original, a change that flips the answer and a lighting change that keeps it. <b>Gap = Keep − Flip</b> in percentage points, using only correct originals. A positive gap means more missed flips. Select a gap to inspect its triplets. A dash means no eligible originals.${excluded?` ${excluded} malformed or incomplete groups excluded.`:''}</p>
+    ${consistencyTable(models.map((m,i)=>consistencyRow(choose(i),m.consistency,i)).join(''))}
     ${comparisons.length?`<details><summary>Paired changes on shared valid answers</summary><p>A win means only the second run got the scene right. The delta is the second accuracy minus the first.</p>
       ${table('Matched outcomes',['First → Second','Shared','Wins','Losses','Both right','Both wrong','Delta'],comparisons.map(c=>tr([esc(models[c.first].label)+' → '+esc(models[c.second].label),c.n+'/'+scenes.length,c.wins,c.losses,c.bothRight,c.bothWrong,pp(c.delta)])).join(''))}</details>`:''}
     <div data-la-dock><div data-la-board>
@@ -385,9 +399,9 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     el('rows').innerHTML=`<div class="la-line"><p aria-live="polite">${slice?.entries?(pooled?'All runs · ':''):esc(current.label)+' · '}${slice?slice.name:'All tasks'} · ${indices.length?`${start+1}–${Math.min(indices.length,start+perPage)} of `:''}${indices.length} matching ${pooled?'responses':'scenes'}</p>
       <div class="la-actions">${slice?'<button type="button" data-la-clear>Clear selection</button>':''}
       ${indices.length>perPage?`<button type="button" data-la-page="-1" ${page?'':'disabled'}>Previous</button><button type="button" data-la-page="1" ${start+perPage<indices.length?'':'disabled'}>Next</button>`:''}</div></div>
-      <div class="la-gallery">${indices.slice(start,start+perPage).map(([j,i])=>{
+      <div class="la-gallery${slice?.triplets&&mode==='all'?' la-triplets':''}">${indices.slice(start,start+perPage).map(([j,i])=>{
         const r=models[j].rows[i];
-        return `<div class="la-row">${thumbnail(i,j)}<div>${pooled?`<b>${esc(models[j].label)}</b><br>`:''}<small>${taskName(r.task)} · ${variantName(r.variant)} · T${esc(r.tier)}</small>
+        return `<div class="la-row">${thumbnail(i,j)}<div>${pooled?`<b>${esc(models[j].label)}</b><br>`:''}<small>Triplet ${esc(r.group)} · ${taskName(r.task)} · ${variantName(r.variant)} · T${esc(r.tier)}</small>
         <strong>${esc(r.question)}</strong><span class="la-${r.status}">${r.status}</span> · Confidence ${r.confidence==null?'—':r.confidence+'%'}
         <div>Reply <b>${esc(r.reply??'—')}</b></div><div>Expected <b>${esc(r.answer)}</b></div>
         <small>${esc(r.id)}</small>
@@ -398,7 +412,7 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
   function show(index){
     const m=current=models[index], t=m.consistency, b=m.blocked, v=m.visible;
     select.value=String(index);
-    const finding=`${m.label} got ${m.hits}/${m.n} scenes right and solved all three views in ${t.complete}/${t.n} triplets on this batch.`;
+    const finding=`${m.label} got ${m.hits}/${m.n} scenes right and solved ${t.complete}/${t.n} complete triplets. Flip-consistency gap · ${pp(t.gap)}`;
     el('finding').textContent=finding;
     const ranked=m.tasks.filter(x=>x.n).sort((a,b)=>a.accuracy-b.accuracy);
     const low=ranked[0],high=ranked.at(-1);
@@ -421,11 +435,11 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
       if(/^\s*[=+@-]/.test(s)) s="'"+s;
       return '"'+s.replaceAll('"','""')+'"';
     };
-    const data=format==='csv'?['run_id,run_label,'+fields.join(','),...models.flatMap(m=>m.rows.map(r=>[m.id,m.label,...fields.map(f=>r[f])].map(cell).join(',')))].join('\r\n'):
+    const data=format==='gaps'?tripletSummaryCsv(models):format==='csv'?['run_id,run_label,'+fields.join(','),...models.flatMap(m=>m.rows.map(r=>[m.id,m.label,...fields.map(f=>r[f])].map(cell).join(',')))].join('\r\n'):
       JSON.stringify({schema:'lab-analysis-v1',method,models,comparisons},null,2);
     const link=document.createElement('a');
-    link.href=URL.createObjectURL(new Blob([data],{type:format==='csv'?'text/csv;charset=utf-8':'application/json'}));
-    link.download=reportName.replace(/[^a-zA-Z0-9_-]+/g,'-')+'.'+format;
+    link.href=URL.createObjectURL(new Blob([data],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));
+    link.download=reportName.replace(/[^a-zA-Z0-9_-]+/g,'-')+(format==='gaps'?'-triplets.csv':'.'+format);
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),1500);
   }
@@ -491,6 +505,13 @@ function mountAnalysis(host,scenes,runs,inspect,reportName='batch-results') {
     if(d.laPage){page+=Number(d.laPage);showRows();}
     if('laClear' in d){page=0;slice=null;showRows();}
     if(d.laModel){slice=null;show(+d.laModel);el('focus').scrollIntoView({block:'start'});}
+    if('laGap' in d){
+      const j=Number(d.laGap),m=models[j];
+      const entries=m.triplets.filter(t=>t.base).flatMap(t=>['base','critical_flip','nuisance_keep'].map(variant=>
+        [j,m.rows.findIndex(r=>r.task===t.task&&r.group===t.group&&r.variant===variant)]));
+      slice={model:j,entries,triplets:true,name:esc(m.label)+' · '+m.consistency.eligible+' eligible triplets · '+pp(m.consistency.gap)};
+      filter.value='all';show(j);el('review').scrollIntoView({block:'start'});
+    }
     if(d.laSlice){
       slice=cells[Number(d.laSlice)];
       filter.value='all';show(slice.model??models.indexOf(current));el('review').scrollIntoView({block:'start'});

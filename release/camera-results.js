@@ -93,7 +93,7 @@ function showBatch(){
  const {scenes,runs}=batch,n=scenes.length
  content.innerHTML=ui(`<div class="cb-row"><div><div class="cb-chip">Verified in MuJoCo · ${scenes[0].settings.views} camera views</div><h1>${safe(batch.name)} · ${n} scenes</h1></div>
  <div class="cb-inline"><button id="cbAudit">Check data</button><button id="cbBlind">Blind ZIP</button><button id="cbProof">Evidence ZIP</button>${runs.length?'<a class="cb-link" href="#results">Analysis</a>':''}<button id="cbEval" class="cb-go">Evaluate</button></div></div>
- <p>Each row is a matched triplet. Select an image to check the question, answer and geometry. Your batches stay in this tab. Export before leaving.</p>
+ <p>Each row is one verified triplet. Flip changes the reference answer. Keep changes only the lighting. Select any image to inspect the evidence. Your batches stay in this tab. Export before leaving.</p>
  ${batch.extension?'<p>Harder versions of fully correct sets. This batch has its own answers and report.</p>':batch.retest?'<p>Selected for earlier errors. Test repeatability using the same images.</p>':objective(scenes[0].settings)}${batch.models?.length?'<p>Selected models · '+batch.models.map(id=>safe(camera.models[id])).join(' · ')+'</p>':''}<div id="cbSets"></div><div class="cb-row"><button id="cbPrev">Previous</button><b id="cbPage"></b><button id="cbNext">Next</button></div>`)
  batchPicker(cb('Eval').parentElement)
  addTestButton()
@@ -102,7 +102,7 @@ function showBatch(){
  cb('Audit').onclick=()=>dataAudit(batch)
  let first=0
  function draw(){
-  cb('Sets').innerHTML=scenes.slice(first,first+12).map((s,i)=>`${i%3?'':`<div class="cb-grid">`}<button data-scene="${s.id}"><img alt="${variantNames[s.variant]}" src="${s.camera}">${s.group} · ${variantNames[s.variant]}<br><small>Tier ${s.tier} · ${Math.round(s.room.light*100)}% light</small></button>${i%3===2?'</div>':''}`).join('')
+  cb('Sets').innerHTML=scenes.slice(first,first+12).map((s,i)=>`${i%3?'':`<div class="cb-grid">`}<button data-scene="${s.id}"><img alt="${variantNames[s.variant]}" src="${s.camera}">${s.group} · ${variantNames[s.variant]}<br><small>Reference · ${safe(s.answer)} · Tier ${s.tier} · ${Math.round(s.room.light*100)}% light</small></button>${i%3===2?'</div>':''}`).join('')
   cb('Page').textContent='Sets '+(first/3+1)+'–'+Math.min(n,first+12)/3+' of '+n/3
   cb('Prev').disabled=!first;cb('Next').disabled=first+12>=n
  }
@@ -154,41 +154,21 @@ function measures(m){
  for(const t of Object.keys(taskNames)){const a=m.tasks.find(x=>x.task===t);d[t]=[a?.hits||0,a?.n||0]}
  return d
 }
-async function requestInsight(button,m){
- const output=button.nextElementSibling
- button.disabled=true
- output.textContent='Haiku is reviewing the aggregate scores…'
- try{
-  const response=await fetch('/api/camera-insight',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify(measures(m)),signal:AbortSignal.timeout(25000)})
-  const body=await response.json()
-  if(!response.ok)throw Error(body.error||'Feedback is unavailable.')
-  const fields=[['strength','Strength'],['weakness','Weakness or limitation'],['next','Next experiment']]
-  if(!fields.every(([key])=>typeof body[key]==='string'&&body[key].trim()))throw Error('Incomplete feedback.')
-  output.innerHTML=fields.map(([key,label])=>'<p><b>'+label+'</b> · '+safe(body[key])+'</p>').join('')
-  button.textContent='Haiku 5.5 feedback received'
- }catch(e){
-  button.disabled=false
-  output.textContent=e.name==='TimeoutError'?'The review timed out. Please retry.':e instanceof SyntaxError?'Feedback is unavailable. Please retry.':e.message
- }
-}
 function analysis(data,isRecord){
  const results=labMetrics(data.scenes,data.runs).models
  topbar.innerHTML=ui(`<div class="cb-row"><div><div class="cb-chip">${data.extension?'Separate follow-up':isRecord?'Recorded · original three tasks':data.retest?'Retest · selected for prior errors':'Current batch'}</div><h1>${safe(data.name||'Camera benchmark')}</h1></div>
- <div class="cb-inline">${isRecord?'<a href="/study-v2/answers.csv">Answers CSV</a><a href="https://github.com/RHUDHRESH/physiologic-3d/tree/main/site/study-v2">Study report</a>':'<a class="cb-link" href="#batch">Evaluate more models</a>'}<button id="cbAudit">Check data</button><button id="cbReview">AI review</button></div></div>
+ <div class="cb-inline">${isRecord?'<a href="/study-v2/answers.csv">Answers CSV</a><a href="https://github.com/RHUDHRESH/physiologic-3d/tree/main/site/study-v2">Study report</a>':'<a class="cb-link" href="#batch">Evaluate more models</a>'}<button id="cbAudit">Check data</button></div></div>
  <p>${data.extension?'Only fully correct sets qualified for a harder version. Results apply to this selected batch. Each follow-up has a different mix of scenes.':isRecord?'Six matched triplets · Three API models received one image per request. Astra received all 18 images in a separate direct session with explicit tie instructions. Compare protocols separately.':'Scores include missing answers as misses. Reopen Evaluate to finish partial runs.'}</p>
  ${isRecord||data.retest||data.extension?'':objective(data.scenes[0].settings,results)}
  <details class="cb-panel"><summary>Strengths, misses and what to test next</summary>
- <p>Each Haiku 5.5 review uses one provider call. Only aggregate scores are shared.</p>${results.map((m,i)=>{
+ ${results.map((m,i)=>{
  const slices=m.tasks.flatMap(t=>t.variants.filter(v=>v.n).map(v=>({...v,name:taskNames[t.task]+' / '+variantNames[v.variant]}))).sort((a,b)=>a.accuracy-b.accuracy)
  const weak=slices[0],best=slices.at(-1),miss=m.rows.find(r=>r.status==='wrong')
  const tip=m.blocked.guesses?'Check visibility before selecting a marker.':m.visible.falseRefusals?'Require a visibility check in each view before abstaining.':miss?.task==='wrist'?'Estimate the horizontal gap in millimeters before applying the tie rule.':'Measure both pillars separately using grid squares, then apply the tie rule.'
  return `<div class="cb-line"><b>${safe(m.label)}</b><p>Best slice · ${best.name} ${best.hits}/${best.n}. Lowest slice · ${weak.name} ${weak.hits}/${weak.n}.</p><p>Proposed next test · ${m.missing?'Finish the missing trials before drawing conclusions.':!miss?'Increase difficulty and repeat on unseen seeds.':tip}</p>
- <button type="button" data-insight="${i}" aria-label="Ask Haiku 5.5 about ${safe(m.label)}">Ask Haiku 5.5</button><div role="status"></div>
  ${miss?`<button data-miss="${i}">Open a missed scene</button>`:''}</div>`
  }).join('')}</details>`)
  topbar.querySelectorAll('[data-miss]').forEach(b=>b.onclick=()=>{const m=results[+b.dataset.miss];inspect(data,m.rows.find(r=>r.status==='wrong').id,m.id)})
- topbar.querySelectorAll('[data-insight]').forEach(b=>b.onclick=()=>requestInsight(b,results[+b.dataset.insight]))
  cb('Audit').onclick=()=>dataAudit(data)
  if(!isRecord)addTestButton()
  for(const b of topbar.querySelectorAll('[data-miss]')){
@@ -220,19 +200,6 @@ function analysis(data,isRecord){
    }
   }
   b.after(' ',retry)
- }
- cb('Review').onclick=()=>{
-  box(`<div class="cb-chip">Experimental · Haiku 5.5</div><h2>Review a model’s results</h2><p>Nine independent reviewers receive only aggregate scores. Their suggestions are hypotheses. This uses nine additional provider calls.</p><div class="cb-inline"><select id="cbSubject" aria-label="Model">${results.map((m,i)=>`<option value="${i}">${safe(m.label)}</option>`).join('')}</select><button class="cb-go" id="cbAsk">Request 9 reviews</button></div><div id="cbAdvice"></div>`)
-  const reply=cb('Advice'),ask=cb('Ask')
-  ask.onclick=async()=>{
-   ask.disabled=true;cb('Subject').disabled=true;reply.textContent='Reviewing results…'
-   try{
-    const r=await fetch('/api/camera-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(measures(results[+cb('Subject').value]))})
-    const body=await r.json()
-    if(!r.ok)throw Error(body.error)
-    reply.innerHTML=body.reviews.map(t=>`<div class="cb-line"><b>${safe(t.role)}</b> · ${safe(t.finding)}<p>${safe(t.text||t.error)}</p></div>`).join('')
-   }catch(e){reply.textContent=e.message}
-  }
  }
  benchmarkTools(data,isRecord)
  mountAnalysis(content,data.scenes,data.runs,(id,run)=>inspect(data,id,run),data.name||'Original camera benchmark')

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('lab-analysis.js',import.meta.url),'utf8');
-const {labMetrics,mountAnalysis}=Function(source+'\nreturn {labMetrics,mountAnalysis}')();
+const {labMetrics,mountAnalysis,tripletSummaryCsv}=Function(source+'\nreturn {labMetrics,mountAnalysis,tripletSummaryCsv}')();
 const H='CANNOT_DETERMINE',S='SAME_WITHIN_25_MM';
 const scenes=['A','B','A','B',H,'B',S,'A',S].map((answer,i)=>({
   id:'s'+i,task:['height','hidden','width'][Math.floor(i/3)],tier:i%3+1,group:Math.floor(i/3),answer,
@@ -28,6 +28,12 @@ assert.equal(m.confidence.bins[0].n,1);
 assert.ok(Math.abs(m.confidence.ece-.12)<1e-10);
 assert.deepEqual(m.consistency,{n:3,eligible:2,revise:0,preserve:1,gap:.5,complete:0,answered:2});
 assert.equal(m.tasks[2].consistency.gap,null);
+const reversed=labMetrics(scenes,[run(['A','B','B','B',H,'B'])]).models[0];
+assert.equal(reversed.consistency.gap,-.5);
+const none=labMetrics(scenes,[run([])]).models[0];
+assert.equal(none.consistency.gap,null);
+const gapRows=tripletSummaryCsv([m,reversed,none,v]).split('\r\n');
+assert.deepEqual(gapRows.slice(1).map(row=>row.split(',')[8]),['50','-50','','0']);
 assert.equal(c.delta,4/7);
 assert.equal(c.bothRight,3);
 assert.equal(c.n,7);
@@ -169,4 +175,10 @@ click({laPr:''});
 assert.match(node('confidence').innerHTML,/Precision–recall curve/);
 click({laBin:'3'});
 assert.match(gallery(),/1 matching scenes/);
+mountAnalysis(host,scenes,[a,b],()=>{});
+click({laGap:'0'});
+assert.match(gallery(),/2 eligible triplets/);
+assert.match(gallery(),/6 matching scenes/);
+assert.match(gallery(),/Original[\s\S]*Flip[\s\S]*Keep/);
+assert.doesNotMatch(gallery(),/Triplet 2 ·/);
 console.log('Scoring, triplets, paired deltas, abstention, ROC, PR, threshold, calibration bins, all matrix dimensions, preview, gallery and points passed.');

@@ -172,7 +172,7 @@ function mountWorkcell(host,api){
    <div class="wc-batch">
     <div class="wc-head"><strong>Batch settings</strong></div>
     <div class="wc-block">
-     <div class="wc-flex wc-count"><label for="wc-count">Number of sets</label><div class="wc-flex">
+     <div class="wc-flex wc-count"><label for="wc-count">Triplets</label><div class="wc-flex">
       ${action('less','Remove one set','minus')}<input type="number" id="wc-count" required min="1" max="100" placeholder="1–100" value="${count??''}">${action('more','Add one set','plus')}
      </div></div>
      <label class="wc-flex wc-views" for="wc-views">Cameras<select id="wc-views">
@@ -187,14 +187,14 @@ function mountWorkcell(host,api){
      <p class="wc-explain"></p>
     </div>
     <div class="wc-block wc-sampling">
-     <div class="wc-flex"><strong>Vary across sets</strong><small>Min / Max</small></div>
-     <p>Set 1 uses your values. Later sets sample these ranges.</p>
+     <div class="wc-flex"><strong>Vary across triplets</strong><small>Min / Max</small></div>
+     <p>The first triplet uses your values. Later triplets sample these ranges.</p>
      <div class="wc-ranges"></div>
      <select id="wc-add" aria-label="Add a variable parameter"></select>
     </div>
     <div class="wc-bottom">
      <div role="status" class="wc-status"></div>
-     <button type="button" class="wc-generate" data-action="generate" disabled>Generate batch ${icon('next')}</button>
+     <button type="button" class="wc-generate" data-action="generate" disabled>Review test ${icon('next')}</button>
     </div>
    </div>
   </div>
@@ -230,7 +230,7 @@ function mountWorkcell(host,api){
   for(const [key,state] of Object.entries({next:!count||index===count-1,prev:index===0,less:count<=1,more:count>=100})){
     $('[data-action="'+key+'"]').disabled=state;
   }
-  $('.wc-total').textContent=count?`${count} × 3 scenes · ${count*3} questions · ${count*3*s.views} RGB images`:'Enter 1–100 sets. Each set has 3 scenes.';
+  $('.wc-total').textContent=count?`${count} × 3 scenes · ${count*3} questions · ${count*3*s.views} RGB images`:'1–100 triplets. Each includes an original, a flip and a keep.';
   for(const node of all('[data-choice]'))node.value=s[node.dataset.choice]??(node.dataset.choice==='markerShape'?'sphere':'');
   for(const node of all('[data-dot]'))node.style.background=engine.sceneColors[s['color'+node.dataset.dot]];
   for(const node of all('[data-slide]')){
@@ -241,7 +241,7 @@ function mountWorkcell(host,api){
     vary.setAttribute('aria-pressed',!!s.ranges[k]);
     vary.title=s.ranges[k]?'Fix at '+sample[k]+fields[k][3]:'Sample across a range instead of one value';
   }
-  const labels=['Original',{height:'Change height',width:'Change width',wrist:'Turn wrist',hidden:'Cover '+s.cover}[s.task],'Relight'];
+  const labels=['Original','Flip · '+{height:'Height',width:'Width',wrist:'Wrist',hidden:'Cover '+s.cover}[s.task],'Keep · Light'];
   for(const [i,button] of all('[data-variant]').entries()){
    button.querySelector('strong').textContent=labels[i];
    button.querySelector('span').textContent=shortAnswer(trio?.[i]);
@@ -258,10 +258,10 @@ function mountWorkcell(host,api){
  function status(){
   const node=$('.wc-status');
   node.classList.toggle('wc-error',!!problem);
-  const prompt=taskChosen?'Enter the number of sets (1–100).':count?'Choose a test objective.':'Choose a test objective and enter the number of sets (1–100).';
+  const prompt=taskChosen?'Enter the number of triplets (1–100).':count?'Choose a task.':'Choose a task and enter the number of triplets (1–100).';
   $('.wc-required').hidden=explicit();
   $('.wc-required').textContent=prompt;
-  node.textContent=problem||(!explicit()?prompt:verified?'Preview verified · Set '+(index+1)+' of '+count:'Checking preview…');
+  node.textContent=problem||(!explicit()?prompt:verified?'Preview verified · Triplet '+(index+1)+' of '+count:'Checking preview…');
   if(explicit()&&verified&&!problem)node.insertAdjacentHTML('afterbegin',icon('check'));
   $('.wc-generate').disabled=!explicit()||!!problem||!verified||!!api.busy;
  }
