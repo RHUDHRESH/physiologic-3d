@@ -138,9 +138,10 @@ function modelXML(bodies, gravity, dt) {
     const half = b.size.map(x => x/2)
     const size = b.shape === 'sphere' ? [half[0]] : b.shape === 'cylinder' ? [half[0],half[2]] : half
     const angle = yaw(b)/2
-    return `<body pos="${b.position.join(' ')}" quat="${Math.cos(angle)} 0 0 ${Math.sin(angle)}">
+    const color = (b.color||'#3986a0').slice(1).match(/../g).map(v=>parseInt(v,16)/255).join(' ')
+    return `<body name="${b.id}" pos="${b.position.join(' ')}" quat="${Math.cos(angle)} 0 0 ${Math.sin(angle)}">
       ${b.fixed ? '' : '<freejoint/>'}
-      <geom type="${b.shape}" size="${size.join(' ')}" mass="${b.mass}"
+      <geom type="${b.shape}" size="${size.join(' ')}" mass="${b.mass}" rgba="${color} 1"
         priority="1" friction="${b.friction} 0.005 0.0001"/>
     </body>`
   })
@@ -202,6 +203,13 @@ function run(mj, model, data, spec, bodies, steps, stepSeconds) {
   const verified = replay.status === status && Math.abs(replay.displacement - displacement) < 1e-9
   return { engine: 'MuJoCo ' + mj.mj_versionString(), steps, stepSeconds, frames,
     status, displacement, goalDistance, peakContacts, replay, verified }
+}
+
+export function rigidXML(spec) {
+  const errors=validateRigid(spec)
+  if(errors.length)throw new RangeError(errors.join(' '))
+  const bodies=spec.bodies.filter(b=>spec.action.type!=='remove'||b.id!==spec.action.body)
+  return modelXML(bodies,spec.gravity,spec.duration/Math.ceil(spec.duration/MAX_DT))
 }
 
 export async function simulateRigid(input) {

@@ -25,41 +25,53 @@ function mesh(b){
  return faces;
 }
 export function renderScene(canvas,spec,frame,cam,mode='rgb'){
- const W=canvas.width,H=canvas.height,ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const W=canvas.width,H=canvas.height,ctx=mode==='ids'?null:canvas.getContext('2d',{willReadFrequently:true});
  const a=cam.azimuth*Math.PI/180,t=cam.elevation*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(t),st=Math.sin(t);
  const reach=Math.max(1.55,...spec.bodies.map(b=>Math.hypot(...b.position.slice(0,2))+Math.max(...b.size)*.45),Math.hypot(...spec.goal.center)+spec.goal.radius);
- const scale=Math.min(W/(2.45*reach),H/(2*reach*st+Math.max(1,...spec.bodies.map(b=>b.position[2]+b.size[2]/2))*ct+.45))*cam.zoom;
- const proj=([x,y,z])=>[W/2+scale*(x*ca+y*sa),H*(cam.elevation===90?.5:.56)-scale*((-x*sa+y*ca)*st+z*ct),(x*sa-y*ca)*ct+z*st];
+ const scale=(cam.bounds?Math.min(W/cam.bounds.width,H/cam.bounds.height):Math.min(W/(2.45*reach),H/(2*reach*st+Math.max(1,...spec.bodies.map(b=>b.position[2]+b.size[2]/2))*ct+.45)))*cam.zoom;
+ const origin=cam.bounds?H/2+scale*cam.bounds.z*ct:H*(cam.elevation===90?.5:.56);
+ const proj=([x,y,z])=>[W/2+scale*(x*ca+y*sa),origin-scale*((-x*sa+y*ca)*st+z*ct),(x*sa-y*ca)*ct+z*st];
  const path=(ps,stroke,fill,width=1)=>{
   ctx.beginPath();ps.forEach((p,i)=>{const [x,y]=proj(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
   if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
  };
- const mask=mode==='mask';
- ctx.fillStyle=mask?'black':'#edf3f2';ctx.fillRect(0,0,W,H);
- if(!mask){
-  for(let i=-40;i<=40;i++){
-   const c=i%4?'#d5e2e1':'#bfd3d0';
-   path([[i/4,-10,0],[i/4,10,0]],c);path([[-10,i/4,0],[10,i/4,0]],c)
+ const mask=mode==='mask',rgb=mode==='rgb',depth=mode==='depth';
+ if(ctx){ctx.fillStyle=rgb?'#edf3f2':'black';ctx.fillRect(0,0,W,H)}
+ if(rgb){
+  const step=cam.grid||.25,limit=cam.grid?Math.ceil(2/step):40,end=limit*step;
+  for(let i=-limit;i<=limit;i++){
+   const c=i%(cam.grid?5:4)?'#d5e2e1':'#bfd3d0';
+   path([[i*step,-end,0],[i*step,end,0]],c);path([[-end,i*step,0],[end,i*step,0]],c)
   }
+ }
+ if(rgb&&cam.showGoal!==false){
   const [gx,gy]=spec.goal.center;
   path(Array.from({length:81},(_,i)=>[gx+Math.cos(i*tau/80)*spec.goal.radius,gy+Math.sin(i*tau/80)*spec.goal.radius,.001]),'#07826d','#a6dfc39c',4);
   for(let i=0;i<2;i++)path([-1,1].map(s=>[gx+(i?0:s*.08),gy+(i?s*.08:0),0]),'#077458',null,3);
  }
- const faces=[];
+ const faces=[],spheres=[];
+ const intensity=cam.light??1;
  spec.bodies.forEach((b,index)=>{
   const pose=frame?.poses.find(p=>p.id===b.id);
   if(frame&&!pose)return;
   const yaw=(b.yaw||0)*Math.PI/360,Q=pose?.quat||[Math.cos(yaw),0,0,Math.sin(yaw)],position=pose?.position||b.position;
   const col=parseInt((b.color||'#5195ac').slice(1),16),base=[col>>16,(col>>8)&255,col&255];
+  const label=cam.palette?.[index]||[index+1,0,0];
   const shade=[];
-  for(const [pts,n] of mesh(b)){
+  // In the calibrated orthographic view a sphere projects to a disk. Intersect
+  // rays directly for smooth shading and identical silhouette in all passes.
+  if(cam.bounds&&b.shape==='sphere'){
+   const r=b.size[0]/2,[x,y,z]=position;
+   spheres.push([proj(position),r,base,label,index+1]);
+   if(rgb&&!b.noShadow)for(let i=0;i<40;i++)shade.push([x+.16*z+r*Math.cos(i*tau/40),y+.18*z+r*Math.sin(i*tau/40),0]);
+  }else for(const [pts,n] of mesh(b)){
    const [x,y,z]=rotate(Q,n);
    if((x*sa-y*ca)*ct+z*st<=0)continue;
    const light=.62+.46*Math.max(0,-.34*x-.46*y+.82*z)+.06*z;
    const ps=pts.map(p=>rotate(Q,p).map((x,i)=>x+position[i]));
-   const color=mask?[index+1,0,0]:base.map(v=>Math.min(255,v*light+Math.max(0,z)*12));
-   if(!mask)for(const [u,v,w] of ps)shade.push([u+.16*w,v+.18*w,0]);
+   const color=mask?label:base.map(v=>Math.min(255,(v*light+Math.max(0,z)*12)*intensity));
+   if(rgb&&!b.noShadow)for(const [u,v,w] of ps)shade.push([u+.16*w,v+.18*w,0]);
    faces.push([ps.map(proj),color,index+1]);
   }
   if(shade.length){
@@ -69,7 +81,7 @@ export function renderScene(canvas,spec,frame,cam,mode='rgb'){
    ctx.shadowBlur=12;ctx.shadowColor='#23485955';path(outline,null,'#34526121');ctx.shadowBlur=0;
   }
  });
- const pixels=ctx.getImageData(0,0,W,H),d=pixels.data,zbuf=new Float32Array(W*H).fill(-Infinity),ids=new Uint8Array(W*H);
+ const pixels=ctx?.getImageData(0,0,W,H),d=pixels?.data,zbuf=new Float32Array(W*H).fill(-Infinity),ids=new Uint8Array(W*H);
  for(const [ps,color,id] of faces)for(let j=2;j<ps.length;j++){
   const [ax,ay,az]=ps[0],[bx,by,bz]=ps[j-1],[cx,cy,cz]=ps[j];
   const bx0=bx-ax,by0=by-ay,cx0=cx-ax,cy0=cy-ay,D=bx0*cy0-by0*cx0;
@@ -80,12 +92,29 @@ export function renderScene(canvas,spec,frame,cam,mode='rgb'){
    if(u< -1e-8||v< -1e-8||u+v>1.00000001)continue;
    const z=az+u*(bz-az)+v*(cz-az),i=y*W+x;
    if(z>zbuf[i]){
-    zbuf[i]=z;ids[i]=id;d[4*i]=color[0];d[4*i+1]=color[1];d[4*i+2]=color[2]
+    zbuf[i]=z;ids[i]=id;
+    if(d){d[4*i]=color[0];d[4*i+1]=color[1];d[4*i+2]=color[2]}
    }
   }
  }
- ctx.putImageData(pixels,0,0);
+ for(const [[cx,cy,cz],r,base,label,id] of spheres){
+  const radius=r*scale;
+  for(let y=Math.max(0,Math.floor(cy-radius));y<Math.min(H,cy+radius);y++)for(let x=Math.max(0,Math.floor(cx-radius));x<Math.min(W,cx+radius);x++){
+   const u=(x+.5-cx)/radius,v=(cy-y-.5)/radius,q=1-u*u-v*v;
+   if(q<0)continue;
+   const w=Math.sqrt(q),z=cz+w*r,i=y*W+x;
+   if(z<=zbuf[i])continue;
+   zbuf[i]=z;ids[i]=id;
+   if(!d||depth)continue;
+   const diffuse=.45+.62*Math.max(0,-.44*u+.66*v+.6*w);
+   const highlight=115*Math.pow(Math.max(0,-.25*u+.37*v+.894*w),40);
+   for(let k=0;k<3;k++)d[4*i+k]=mask?label[k]:intensity*(base[k]*diffuse+highlight);
+  }
+ }
+ if(depth)for(let i=0;i<ids.length;i++)if(ids[i])d[4*i]=d[4*i+1]=d[4*i+2]=128+zbuf[i]*210;
+ if(ctx)ctx.putImageData(pixels,0,0);
  ids.project=proj;
  ids.pixelsPerMetre=scale;
+ if(depth)ids.depth=zbuf;
  return ids;
 }

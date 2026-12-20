@@ -13,14 +13,15 @@ const browser = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Applic
   .find(file => file && existsSync(file))
 assert(browser, 'Set CHROME_PATH to an installed Chromium browser')
 const live = process.argv.includes('--live')
-const url = live ? 'https://physiologic-3d.vercel.app/' : new URL('Factory.html', import.meta.url).href
+const tasks = process.argv.includes('--tasks')
+const url = live ? 'https://physiologic-3d.vercel.app/'+(tasks?'editor':'') : new URL(tasks?'Dynamics.html':'Factory.html', import.meta.url).href
 const out = fileURLToPath(new URL('../tmp/arena-qa/', import.meta.url))
 mkdirSync(out, { recursive: true })
 const profile = mkdtempSync(join(out, 'profile-'))
 const chrome = spawn(browser, ['--headless', '--remote-debugging-port=0', '--no-first-run',
   '--no-default-browser-check', '--disable-background-networking', '--disable-sync', '--disable-gpu',
   '--user-data-dir=' + profile, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] })
-const stop = setTimeout(() => { chrome.kill(); process.exit(2) }, 60000)
+const stop = setTimeout(() => { chrome.kill(); process.exit(2) }, live ? 180000 : 60000)
 let socket
 try {
   const port = await new Promise((resolve, reject) => {
@@ -56,7 +57,7 @@ try {
     return r.result.value
   }
   async function wait(expr) {
-    for (let n = 0; n < (live ? 300 : 100); n++) {
+    for (let n = 0; n < (live ? 1800 : 100); n++) {
       if (await js(expr)) return
       await sleep(60)
     }
@@ -103,6 +104,65 @@ try {
   await call('Network.enable')
   if (!live) await call('Network.setBlockedURLs', {urls: ['http://*', 'https://*']})
   await call('Page.navigate', {url})
+  if (tasks) {
+    await wait('document.querySelector("#verdict")?.textContent==="Pass"')
+    if(live)assert.deepEqual(await js('[...document.querySelectorAll("nav a")].map(a=>a.getAttribute("href"))'),['/','/camera','/editor','/#results','/report'])
+    await capture('tasks',1440,900)
+    await capture('tasks',390,844)
+    await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,mobile:false,deviceScaleFactor:1})
+    const set=async (selector,value)=>js('(()=>{const e=document.querySelector('+JSON.stringify(selector)+');e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change"))})()')
+    await click('#addRule')
+    await set('#rules .criterion:last-child input',10)
+    await click('#simulate')
+    await wait('verdict.textContent==="Fail"')
+    await set('#mode','any')
+    await click('#simulate')
+    await wait('verdict.textContent==="Pass"')
+    await set('#count',5)
+    await click('#sweep')
+    await wait('document.querySelectorAll("#bars button").length===5')
+    await click('#bars button')
+    await js('window.blobs={}; const originalURL=URL.createObjectURL; const files={};URL.createObjectURL=b=>{const k=originalURL.call(URL,b);files[k]=b;return k};HTMLAnchorElement.prototype.click=function(){window.blobs[this.download]=files[this.href]}')
+    for(const id of ['csv','challenge','ros','saveScene','trace','xml'])await click('#'+id)
+    for(const filename of ['sweep.csv','Blind-task.zip','PRIVATE-ros2-replay.zip','scene.json','PRIVATE-replay.json','scene.xml']){
+      const data=await js('window.blobs['+JSON.stringify(filename)+'].arrayBuffer().then(b=>Array.from(new Uint8Array(b)))')
+      assert(data.length>60)
+      writeFileSync(join(out,filename),Buffer.from(data))
+    }
+    for(const [id,expected] of [['height','Pass'],['wrist','Fail'],['hidden','Pass']]){
+      await set('#preset',id)
+      await click('#simulate')
+      await wait('verdict.textContent==="'+expected+'"')
+      await capture('tasks-'+id,1440,900)
+    }
+    await click('#overhead')
+    await click('#setView')
+    await click('#simulate')
+    await wait('verdict.textContent==="Fail"')
+    await set('#preset','single')
+    await click('#moveBody')
+    await js('camera.scrollIntoView({block:"center"})')
+    const [x,y]=await js(`(()=>{
+      const b=camera.getBoundingClientRect(),w=camera.width
+      const colors=camera.getContext('2d').getImageData(0,camera.height/2,w,1).data
+      const orange=Array.from({length:w},(_,i)=>i).filter(i=>colors[i*4]>200&&colors[i*4+1]<160)
+      return [b.left+b.width*orange[Math.floor(orange.length/2)]/w,b.top+b.height/2]
+    })()`)
+    for(const [type,dx,buttons] of [['mousePressed',0,1],['mouseMoved',48,1],['mouseReleased',48,0]]){
+      await call('Input.dispatchMouseEvent',{type,x:x+dx,y,button:'left',buttons,clickCount:1})
+    }
+    assert.ok(await js('document.querySelector("#edit input").valueAsNumber>-.8'))
+    await click('#moveBody')
+    await click('#add')
+    await click('#remove')
+    assert.equal(await js('document.querySelectorAll("#objects button").length'),1)
+    await js('const transfer=new DataTransfer();transfer.items.add(new File([blobs["scene.json"]],"example.json"));upload.files=transfer.files;upload.dispatchEvent(new Event("change"))')
+    await wait('document.querySelectorAll("#rules .criterion").length===2')
+    await click('#simulate')
+    await wait('verdict.textContent==="Fail"')
+    assert.deepEqual(errors,[])
+    console.log('Task editor, views, rule logic, sweep, exports and round trip passed.')
+  } else {
   await wait('document.readyState==="complete" && document.querySelector("#coStart")')
   await capture(live ? 'live-create' : 'create', 1440, 900)
   if (live) {
@@ -260,6 +320,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(live ? 'Live Chromium checks passed.' : 'Offline Chromium checks passed.')
+  }
 } finally {
   clearTimeout(stop)
   socket?.close()

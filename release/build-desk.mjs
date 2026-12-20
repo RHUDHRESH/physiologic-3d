@@ -50,9 +50,9 @@ for(const file of ['Factory.html','../site/index.html']){
  const app='(()=>{"use strict";const modules={};\nconst judgeReport='+JSON.stringify(judgeReport)+';\n'+limits+previewData+core+'\n'+lab+'\n'+read('bench-view.js')+'\n'+scripts+'\n})();';
  new Function(app);
  const out=read('workspace-template.html').replace('/*CSS*/',()=>fonts+'\n/* '+read('fonts/OFL.txt')+' */\n'+css+'\n'+read('bench-view.css')).replace('/*APP*/',()=>app.replace(/<\/script/gi,'<\\/script'));
- fs.writeFileSync(file,out);
+ fs.writeFileSync(file,file==='Factory.html'?out.replace('href="/camera#new"','href="https://physiologic-3d.vercel.app/camera#new"'):out);
  if(file==='Factory.html'){
-  const arena=out.replace('<body>','<body data-start="arena">');
+  const arena=out.replace('href="/camera#new"','href="https://physiologic-3d.vercel.app/camera#new"').replace('<body>','<body data-start="arena">');
   fs.writeFileSync('Arena.html',arena);
  }
  console.log(file,Buffer.byteLength(out),'bytes');

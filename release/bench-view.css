@@ -322,3 +322,5 @@ main .va th,main .va td{font-size:14px}
  .diagMiss small{display:inline;font-size:12px;margin-left:8px}
  #rankRows .rankLine .diagMetric{text-align:right;font-size:13px}
 }
+
+.benchBar nav a.cameraLaunch{background:#99e7d3;color:#112b35;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;padding:9px 12px;border-radius:7px}.benchBar nav a.cameraLaunch:hover{background:#cbfff0}@media(min-width:721px) and (max-width:1050px){.benchBar{gap:8px}.benchBar #benchMode{display:none}.benchBar nav button,.benchBar .benchTools button{padding:0 6px}.benchBar .brand span{display:none}}@media(max-width:860px){.benchBar nav .ic{display:none}.benchBar nav a.cameraLaunch{font-size:12px;padding:7px}.benchBar nav button{font-size:12px;padding:0 4px}}

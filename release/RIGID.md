@@ -1,5 +1,33 @@
 # 3D rigid-body scenes
 
+## Open the local task editor
+
+Open the [live editor](https://physiologic-3d.vercel.app/editor) or [Dynamics.html](Dynamics.html) offline. To rebuild both the standalone file and `site/editor.html`, run `node release/dynamics-build.mjs` from the repository root. This separate editor leaves the main camera demo unchanged.
+
+1. Pick **Relative height**, **Wrist ordering** or **Occlusion** from **Start from**. These are editable examples using the local orthographic renderer. The original recorded benchmark has its own cameras and results.
+2. Choose **New task** for a single body, or start from a push, drop or support removal. Use **Move objects** for XY placement and the position fields for height. Enter a task name, pick the moving target and set the action under **Physics**.
+3. Combine up to eight checks with **All** or **Any**. Start with a slider, set distance to the goal edge to at most zero and add a minimum displacement of 1 m. Run a force sweep from 8 to 24 N in five trials. For the default setup only 16 N satisfies both checks.
+4. Click **Run test**. Review the measured values, scrub the trajectory or pick a sweep bar. **Save task** stores the editable JSON. **Blind task ZIP** exports the specification, question and two initial views. Inspect object names before sharing user-authored scenes. The private replay includes the answers and full sampled poses. The separate sweep image ZIPs still ask only about the goal.
+
+The scoring camera stays fixed while you orbit. **Use preview as test view** stores a new camera. The rightward offset is the projected target center minus the reference center in pixels. Visibility counts target pixels after depth testing at 1080 × 700. The scorer rejects off-frame targets and hidden ordering markers. The occlusion starter tests whether zero pixels remain, and does not infer hidden geometry from the image.
+
+## ROS 2 visualization
+
+Run a test and download **ROS 2 replay ZIP**. Extract the files and run `python3 replay.py` in an environment with ROS 2, rclpy and visualization_msgs. In RViz choose fixed frame `world` and add a MarkerArray display for `/physiologic/replay`. The script publishes recorded poses for visualization only. The MJCF file represents the starting scene after any removal. The simulator applies push forces externally from the JSON action.
+
+The supported model is a collection of rigid bodies and initial actions. There is no articulated robot controller, hardware driver or general-purpose ROS graph editor.
+
+### Recheck the local build
+
+```sh
+node release/dynamics-build.mjs
+node --test --test-isolation=none release/rigid.test.mjs release/task-rules.test.mjs
+node release/arena-browser.mjs --tasks
+python release/check-task-export.py
+```
+
+After publishing, run `node release/arena-browser.mjs --live --tasks` to test the hosted editor.
+
 Run a scene locally from the release folder with Node 22 or later. The engine uses the bundled [MuJoCo 4.1.0 runtime](vendor/mujoco-LICENSE.txt). It requires no package install or network access.
 
 ```sh

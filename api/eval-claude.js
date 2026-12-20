@@ -66,11 +66,11 @@ const ALLOWED_CONDITIONS = new Set(["visual", "blueprint", "blind"]);
 const ALLOWED_MODES = new Set(["single", "rotations", "triplet", "compare"]);
 const ALLOWED_CHOICE_TEXT = new Set(["A", "B", "SAME_WITHIN_25_MM", "CANNOT_DETERMINE"]);
 const ALLOWED_VARIANTS = new Set(["base", "critical_flip", "nuisance_keep", "unanswerable_occluded"]);
-const ALLOWED_ROUTES = new Set(["wrist_horizontal_order", "world_height_order", "occluded_world_height_order"]);
+const ALLOWED_ROUTES = new Set(["wrist_horizontal_order", "world_height_order", "occluded_world_height_order","pillar_width_order"]);
 const MAX_LIVE_IMAGE_B64 = 2_400_000;
 
 const LIVE_QUESTION_RE =
-  /^The tabletop displays a calibrated 2 cm square grid\. Marker A is the (orange|teal|yellow|magenta|blue|red|green|white) sphere and marker B is the (orange|teal|yellow|magenta|blue|red|green|white) sphere\. (Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame\?|Which marker center is higher along world \+Z\?) Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden\.$/;
+  /^The tabletop displays a calibrated 2 cm square grid\. Marker A is the (orange|teal|yellow|magenta|blue|red|green|white) sphere and marker B is the (orange|teal|yellow|magenta|blue|red|green|white) sphere\. (Which marker rests on a wider pillar\?|Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame\?|Which marker center is higher along world \+Z\?) Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden\.$/;
 
 function validateLiveTask(raw, condition) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {

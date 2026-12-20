@@ -2,6 +2,10 @@
 
 # PhysioLogic-3D
 
+**[+ New camera batch](https://physiologic-3d.vercel.app/camera#new)** · [Interactive benchmark](https://physiologic-3d.vercel.app/camera#benchmark) · [72 decisions with raw replies, images and scoring](site/study-v2/README.md) · [Camera lab walkthrough](release/CAMERA-LAB.md)
+
+**All three API models picked a side on the same 16.748 mm wrist comparison under both lighting conditions.** The specified tie band is 25 mm. A separate [PNG audit](site/study-v2/pixel-audit.json) recovered 18/18 reference answers using the saved camera calibration. This small study contains six matched triplets.
+
 **[Browse the evidence on GitHub](site/findings/README.md)** · [Download the 58-file evidence ZIP](https://github.com/RHUDHRESH/physiologic-3d/raw/refs/heads/main/site/PhysioLogic-Evidence.zip) · [Build and verify locally](release/BUILD.md)
 
 [12 model profiles and capability heatmaps](https://physiologic-3d.vercel.app/report#models) · [Inference experiments](https://physiologic-3d.vercel.app/report#inference) · [Download profile data](site/findings/profiles.csv)
