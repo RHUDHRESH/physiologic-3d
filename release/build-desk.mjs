@@ -28,14 +28,14 @@ const html=read('workbench.html').replace('<!--PANELS-->',()=>'<div id="quality"
 fs.writeFileSync('Classic.html',html);
 function workspace(file,links){
  const sweep=fs.existsSync('sweep-data.json')&&fs.existsSync('sweep.js')&&fs.existsSync('sweep.css');
- const sensorLib=['proof-score','proof-kit','sensor-dataset','rules','vision-maker','vision-kit','arm'].map(bundle).join('')+
+ const sensorLib=['proof-score','proof-kit','sensor-dataset','rules','vision-maker','vision-kit','arm','arm-brief'].map(bundle).join('')+
   "const {scoreProof}=modules['proof-score'], {proofKit,readProofPredictions}=modules['proof-kit'], {sensorFiles}=modules['sensor-dataset'];\n"+
   (sweep?'const sweepData='+read('sweep-data.json')+';\n'+read('sweep.js'):'')+
   '\n'+read('instrument.js').replace('/*ARCHIVE*/',()=>file==='Factory.html'?read('recorded-sensors.json'):'null')+'\n'+read('proof-generate.js')+'\n';
  const app='(()=>{'+lib+bundle('brief')+'const workerCode='+JSON.stringify(worker)+';\n'+
-  sensorLib+['workspace-db.js','explorer.js','audit-pane.js','validation-pane.js','creator.js','generation-strip.js','model-lab.js','insights.js','custom-recipe.js','arm-3d.js','arm-results.js','arm-ui.js','guide.js','vision-studio.js','workspace.js'].map(read).join('\n')+'\n})();';
+  sensorLib+['workspace-db.js','explorer.js','audit-pane.js','validation-pane.js','creator.js','generation-strip.js','model-lab.js','insights.js','custom-recipe.js','arm-3d.js','arm-results.js','arm-order.js','arm-report.js','arm-ui.js','guide.js','vision-studio.js','workspace.js'].map(read).join('\n')+'\n})();';
  new Function(app);
- const output=read('workspace-template.html').replace('/*CSS*/',()=>['workspace.css','explorer.css','audit-pane.css','validation-pane.css','creator.css','generation-strip.css','model-lab.css','insights.css','instrument.css','proof-generate.css','custom-recipe.css','vision-studio.css','arm-ui.css','arm-3d.css','arm-results.css','guide.css',...(sweep?['sweep.css']:[])].map(read).join('\n').replace('/*SHEET*/',()=> 'data:image/webp;base64,'+fs.readFileSync('template-assets.webp').toString('base64'))).replace('/*APP*/',()=>app.replace(/<\\?\/script/gi,'<\\/script'));
+ const output=read('workspace-template.html').replace('/*CSS*/',()=>['workspace.css','explorer.css','audit-pane.css','validation-pane.css','creator.css','generation-strip.css','model-lab.css','insights.css','instrument.css','proof-generate.css','custom-recipe.css','vision-studio.css','arm-ui.css','arm-3d.css','arm-results.css','arm-order.css','arm-report.css','guide.css',...(sweep?['sweep.css']:[])].map(read).join('\n').replace('/*SHEET*/',()=> 'data:image/webp;base64,'+fs.readFileSync('template-assets.webp').toString('base64'))).replace('/*APP*/',()=>app.replace(/<\\?\/script/gi,'<\\/script'));
  fs.writeFileSync(file,output.replace('<!--TOOLS-->',()=>links.map(([url,label])=>'<a class="btn" href="'+url+'">'+label+'</a>').join('')));
  console.log(file, output.length);
 }

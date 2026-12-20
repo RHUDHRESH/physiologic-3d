@@ -188,7 +188,7 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     $arm('issue').textContent = '';
     $arm('adjust').hidden = true;
     generate.disabled = true;
-    generate.innerHTML = 'Choose tests'+icon('next');
+    generate.innerHTML = 'Customize batch'+icon('next');
     for (const k of [...links,'grip','partWidth']) {
       const slider = $arm('slide_'+k);
       slider.value = $arm(k).value;
@@ -218,7 +218,7 @@ function armDesigner(root, submit, initial = {}, options = {}) {
       $arm('question').textContent = row.question;
       $arm('topic').textContent = (spec.family==='mixed' ? 'First test · ' : '') + topics[row.meta.family];
       $arm('purpose').textContent = purpose[row.meta.family];
-      generate.innerHTML = 'Choose tests'+icon('next');
+      generate.innerHTML = 'Customize batch'+icon('next');
       $arm('reveal').disabled = false;
       reveal(!$arm('answer').hidden);
     } catch (error) {
@@ -274,60 +274,7 @@ function armDesigner(root, submit, initial = {}, options = {}) {
     e.currentTarget.setAttribute('aria-pressed',String(enlarged));
   };
   function order(){
-    const spec=copy(current), sample=copy(row.meta);
-    const choices={target:'Part position',partWidth:'Part width',fixture:'Post position',start:'Starting angles',yaw:'Tool angle'};
-    const cap=spec.family==='mixed'?5:1;
-    const fixedCount=opt.every(k=>spec[k]!=null);
-    const startCount=fixedCount?Math.min(spec.count,cap):spec.count;
-    modal('Create your tests',
-      guideSteps(4)+'<div class="armOrder"><section class="stack"><h3>What should change between tests?</h3>'+
-      '<div class="armChoices">'+opt.map(k=>'<label class="vCheck"><input type="checkbox" id="vary_'+k+'" '+(spec[k]==null?'checked':'')+'>'+choices[k]+'</label>').join('')+'</div>'+
-      '<small>Unchecked items stay as shown in your setup.</small>'+
-      '<h3>How many tests?</h3><div class="armQty">'+[1,10,100,500].map(n=>btn('qty'+n,String(n))).join('')+
-      '<input id="armOrderQty" aria-label="Custom number of tests" min="1" max="500" type="number" required value="'+startCount+'"></div>'+
-      '<small id="armOrderTip"></small></section><section class="armSummary"><h3>'+families[spec.family]+'</h3>'+
-      '<div id="orderSample"></div><p id="armOrderText"></p><small>Includes drawings, questions and a separate answer key. Each answer is checked independently before download.</small>'+
-      '<small>Geometry only. These checks cannot confirm a physical grasp.</small></section></div>'+
-      '<div class="row armConfirm">'+btn('orderBack','Edit setup','back')+btn('armGenerate','Generate tests','','primary')+'</div>',true);
-    const qty=$('armOrderQty'), confirm=$('armGenerate');
-    let ready;
-    function refreshOrder(){
-      ready=null;
-      const next={...spec,count:qty.valueAsNumber};
-      const vary=opt.filter(k=>$('vary_'+k).checked);
-      for(const k of opt){
-        if(vary.includes(k))delete next[k];
-        else next[k]=spec[k]??sample[k];
-      }
-      const n=next.count;
-      for(const size of [1,10,100,500])$('qty'+size).setAttribute('aria-pressed',size===n);
-      $('armOrderTip').textContent=(!vary.length?'This exact setup supports '+cap+(cap===1?' test.':' different questions.')+' Select an item above to make more.':
-        spec.family==='grip'&&!vary.includes('partWidth')?'The gripper and part widths are fixed, so the answer will stay the same.':
-        spec.family==='reach'&&!vary.includes('target')?'Reach stays the same when the part position is fixed.':'Choose a preset or enter a number from 1 to 500.');
-      $('notice').textContent='';
-      confirm.disabled=true;
-      confirm.innerHTML='Generate tests'+icon('next');
-      $('orderSample').replaceChildren();$('armOrderText').textContent='';
-      try{
-        if(!qty.validity.valid)throw Error('Enter a whole number from 1 to 500.');
-        if(!vary.length&&n>cap)throw Error('Choose something to vary or reduce the number of tests.');
-        const examples=makeArm({...next,count:Math.min(n,3)}).rows;
-        if(!examples.every(r=>verifyArm(r)))throw Error('These examples could not be verified. Edit the setup and try again.');
-        $('orderSample').innerHTML=examples.map(r=>r.svg.replaceAll(r.id,'order_'+r.id)).join('');
-        $('armOrderText').textContent=n+(n===1?' test':' tests')+(vary.length?' varying '+vary.map(k=>choices[k].toLowerCase()).join(', '):' with this exact setup')+'.';
-        confirm.innerHTML='Generate '+n+(n===1?' test':' tests')+icon('next');
-        ready=next;confirm.disabled=false;
-      }catch(err){$('notice').textContent=err.message}
-    }
-    for(const n of [1,10,100,500])on('qty'+n,()=>{qty.value=n;refreshOrder()});
-    qty.oninput=refreshOrder;
-    for(const k of opt)$('vary_'+k).onchange=()=>{
-      if(opt.every(key=>!$('vary_'+key).checked))qty.value=Math.min(+qty.value||1,cap);
-      refreshOrder();
-    };
-    on('orderBack',()=>dialog.close());
-    confirm.onclick=()=>{if(ready){dialog.close();submit(ready)}};
-    refreshOrder();
+    armOrder({...copy(current),...(values.request?{request:copy(values.request)}:{})},row.meta,submit,options.loadOrder);
   }
   let editing;
   form.oninput = e=>{

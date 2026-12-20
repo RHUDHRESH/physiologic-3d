@@ -34,6 +34,15 @@ try:
     tool('verify_run',{'runId':'../../.env'},True)
     tool('generate_arm',{'count':501},True)
     tool('preview_vision',{'family':'unsupported'},True)
+    targeted=dict(count=40,family='pick',seed=41,request=dict(mode='balanced',ranges=dict(partWidth=dict(min=30,max=80))))
+    assert tool('preview_arm',targeted)['settings']['count']==40
+    batch=tool('generate_arm',targeted)
+    stats=batch['generation']
+    assert stats['attempted']-stats['rejected']==40
+    assert tool('verify_run',dict(runId=batch['runId']))['verified']
+    with zipfile.ZipFile(batch['files']['private']) as z:
+        assert sum(json.loads(line)['answer']=='YES' for line in z.read('answers.jsonl').splitlines())==20
+        assert all(30<=json.loads(line)['meta']['partWidth']<=80 for line in z.read('audit.jsonl').splitlines())
     for kind,opts in [('vision',dict(count=18,family='mixed')),('floor',dict(count=10,rules=[dict(family='visibility',op='yes'),dict(family='distance',op='<=',value=6)])),('arm',dict(count=500,family='mixed',samples=51,seed=42))]:
         preview=tool('preview_'+kind,opts)
         assert 'answer' not in preview

@@ -182,6 +182,13 @@ vision-kit.mjs
 vision-kit.test.mjs
 vision-studio.js
 vision-studio.css
+arm-order.js
+arm-order.css
+arm-report.js
+arm-report.css
+arm-brief.mjs
+arm-brief.test.mjs
+arm-order-qt.py
 arm-ui.css
 arm-ui.js
 arm-3d.js
@@ -339,7 +346,7 @@ def build():
     for image in '1440 390 generate hold quality questions evaluate export library analytics'.split():
         name='workspace-'+image+'.png'
         files['previews/'+name]=(images/name).read_bytes()
-    for name in ('create-equipment.png','create-tests.png','arm-studio.png','arm-comparison.png','arm-data.png','arm-improve.png','arm-order.png','arm-replay.png','arm-phone.png','vision-data.png'):
+    for name in ('create-equipment.png','create-tests.png','arm-studio.png','arm-comparison.png','arm-data.png','arm-improve.png','arm-order.png','arm-replay.png','arm-phone.png','vision-data.png','arm-request.png','arm-request-mobile.png','arm-request-result.png'):
         files['previews/'+name]=(images/name).read_bytes()
     samples=D/'samples' if (D/'samples').is_dir() else D.parent
     hashes=json.loads(files['evidence/production.json'])['hashes']

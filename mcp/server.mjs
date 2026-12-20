@@ -12,7 +12,7 @@ import {makeVision,verifyVision} from '../release/vision-maker.mjs'
 import {visionFiles,visionGrade} from '../release/vision-kit.mjs'
 import {zipStore} from '../release/zip.mjs'
 import {makeFloor,floorSchema} from './floor.mjs'
-import {makeArm,verifyArm,armSchema} from './arm.mjs'
+import {makeArm,verifyArm,armSchema,previewArm} from './arm.mjs'
 
 const root=resolve(process.env.PHYSIOLOGIC_OUTPUT||fileURLToPath(new URL('../orders-local/mcp',import.meta.url)))
 const server=new Server({name:'physiologic-3d',version:'1.0.0'},{capabilities:{tools:{}}})
@@ -77,7 +77,8 @@ const runId={type:'string',pattern:'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab]
 const kinds=['blind','private','train','csv']
 for(const [kind,engine] of Object.entries(engines)){
  tool('preview_'+kind,'Render the first test without writing files. '+engine.description,engine.schema,input=>{
-  const run=produce(kind,{...input,count:1}),row=run.rows[0]
+  const run=kind==='arm'?previewArm(input,1):produce(kind,{...input,count:1}),row=run.rows[0]
+  if(kind==='arm'&&!verifyArm(row))throw Error('Preview verification failed.')
   return reply({kind,question:row.question,settings:{...run.spec,count:input.count??engine.schema.properties.count.default},scope:engine.description},[{type:'image',mimeType:'image/png',data:picture(row).toString('base64')}])
  })
  tool('generate_'+kind,'Create local test, private key, labeled training ZIPs and quality report. Only share test.zip with a model being evaluated. '+engine.description,engine.schema,input=>{
@@ -91,6 +92,7 @@ for(const [kind,engine] of Object.entries(engines)){
    seen.add(hash(row.svg.replaceAll(row.id,'item')+'\n'+row.question))
   }
   const report={version:1,kind,input,settings:run.spec,runId:id,count:run.rows.length,checked:run.rows.length,distinctTests:seen.size,duplicateCount:run.rows.length-seen.size,distribution,elapsedMs,scope:engine.description,fingerprint:hash(JSON.stringify(run)),sha256:{}}
+  if(run.stats)report.generation=run.stats
   mkdirSync(root,{recursive:true,mode:0o700})
   mkdirSync(join(root,id),{mode:0o700})
   function write(k,data){writeFileSync(files[k],data,{flag:'wx',mode:0o600})}
@@ -101,7 +103,7 @@ for(const [kind,engine] of Object.entries(engines)){
   }
   write('preview',picture(run.rows[0]))
   write('report',JSON.stringify(report,null,2))
-  return reply({runId:id,kind,count:report.count,checked:report.checked,duplicates:report.duplicateCount,elapsedMs,files,notice:'Only test.zip is for blind evaluation. Keep labels, report and training data private. Generate a separate seed for training.'})
+  return reply({runId:id,kind,count:report.count,checked:report.checked,duplicates:report.duplicateCount,generation:run.stats,elapsedMs,files,notice:'Only test.zip is for blind evaluation. Keep labels, report and training data private. Generate a separate seed for training.'})
  },false)
 }
 tool('verify_run','Regenerate a local batch from its stored settings. Recheck its geometry and all four ZIP files byte for byte.',object({runId},['runId']),({runId})=>{

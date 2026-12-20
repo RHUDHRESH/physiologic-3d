@@ -6,6 +6,24 @@ const coords=(names,low,high,description)=>({
   type:'object',description,additionalProperties:false,required:names,
   properties:Object.fromEntries(names.map(key=>[key,{type:'number',minimum:low,maximum:high}]))
 })
+const interval=(low,high,description)=>coords(['min','max'],low,high,description)
+const requestSchema={
+  type:'object',additionalProperties:false,
+  description:'Optional selection rules. Omit for the original sampling method. The generator rejects requests it cannot satisfy within a bounded search.',
+  properties:{
+    mode:{type:'string',default:'any',enum:['any','balanced','pass','fail','post','reach','grip','limits','close'],
+      description:'Pass means the selected check is satisfied (NO for contact questions). Balanced splits pass and fail across the order. Pick failure causes can overlap. Close means absolute post clearance at most margin.'},
+    margin:numeric(.01,500,10,'Post clearance band in mm for close mode'),
+    ranges:{type:'object',additionalProperties:false,default:{},
+      description:'Inclusive ranges override only the specified coordinates. Equal endpoints hold that coordinate constant.',
+      properties:{
+        x:interval(-2000,2000,'Target X in mm'),y:interval(-2000,2000,'Target Y in mm'),
+        z:interval(-2000,2000,'Target downward travel in mm'),partWidth:interval(1,300,'Part width in mm'),
+        yaw:interval(-180,180,'Tool orientation in degrees, +180 is equivalent to -180'),
+        postX:interval(-2000,2000,'Post X in mm'),postY:interval(-2000,2000,'Post Y in mm')
+      }}
+  }
+}
 export const armSchema={
   $schema:'http://json-schema.org/draft-07/schema#',type:'object',additionalProperties:false,
   properties:{
@@ -27,7 +45,8 @@ export const armSchema={
     partWidth:{type:'number',minimum:1,maximum:300,description:'Fixed workpiece width between jaws in mm'},
     yaw:{type:'number',minimum:-180,maximum:180,description:'Fixed absolute tool yaw from world +X in degrees. The wrist uses the principal equivalent joint angle.'},
     fixture:coords(['x','y'],-2000,2000,'Fixed fixture center in world mm'),
-    start:coords(['shoulder','elbow','wrist'],-180,180,'Fixed initial joint angles in degrees. The slide starts at zero.')
+    start:coords(['shoulder','elbow','wrist'],-180,180,'Fixed initial joint angles in degrees. The slide starts at zero.'),
+    request:requestSchema
   }
 }
 
@@ -40,7 +59,7 @@ function recipe(spec) {
       for(const k of Object.keys(value)) if(!Object.hasOwn(schema.properties,k)) throw RangeError('Unknown arm setting '+k)
       for(const [k,child] of Object.entries(schema.properties)) {
         if(Object.hasOwn(value,k)) result[k]=check(child,value[k],k)
-        else if(Object.hasOwn(child,'default')) result[k]=child.default
+        else if(Object.hasOwn(child,'default')) result[k]=child.type==='object'?{}:child.default
         else if(schema.required?.includes(k)) fail()
       }
       return result
@@ -147,7 +166,13 @@ function armScene(s,index,attempt=0) {
   const range=(a,b)=>a+(b-a)*random()
   const sign=()=>random()<.5?-1:1
   const family=s.family==='mixed'?armKinds[(index+s.seed)%5]:s.family
-  const {count,seed,family:choice,start:fixedStart,target:fixedTarget,yaw,fixture:fixedFixture,partWidth:fixedWidth,...machine}=s
+  const {count,seed,family:choice,start:fixedStart,target:fixedTarget,yaw:fixedYaw,fixture:fixedFixture,partWidth:fixedWidth,request,...machine}=s
+  const ranges=request?.ranges
+  const sample=(key,value)=>{
+    const bounds=ranges?.[key]
+    if(!bounds)return value
+    return Math.min(bounds.max,Math.max(bounds.min,round(range(bounds.min,bounds.max))))
+  }
   const failure=random()<.5?'':family==='pick'?armKinds[Math.floor(random()*4)]:family
   const start=fixedStart||Object.fromEntries(axes.map(k=>[k,Math.round(s[k]*range(-.83,.83))]))
   let goal={shoulder:Math.round(s.shoulder*range(-.8,.8)),elbow:(s.branch==='positive'?1:-1)*Math.round(s.elbow*range(.27,.88))}
@@ -164,12 +189,23 @@ function armScene(s,index,attempt=0) {
       target={...polar(s.link1+s.link2+range(15,86),goal.shoulder),z:target.z}
     }
   }
-  if(fixedTarget) goal=inverse(s,target)
+  if(ranges)target={x:sample('x',target.x),y:sample('y',target.y),z:sample('z',target.z)}
+  if(fixedTarget||ranges?.x||ranges?.y) goal=inverse(s,target)
+  const yaw=sample('yaw',fixedYaw)
   goal.wrist=yaw!==undefined?wrap(yaw-goal.shoulder-goal.elbow):goal.wrist??Math.round(s.wrist*range(-.82,.82))
-  const partWidth=fixedWidth??(failure==='grip'?Math.ceil(s.grip+range(5,30)):Math.floor(s.grip*range(.45,.94)))
+  const partWidth=sample('partWidth',fixedWidth??(failure==='grip'?Math.ceil(s.grip+range(5,30)):Math.floor(s.grip*range(.45,.94))))
   const path=trajectory(s,start,goal)
   const clearance=s.fixtureRadius+s.thickness/2
   let fixture=fixedFixture
+  if(!fixture&&request?.mode==='close'&&!ranges.postX&&!ranges.postY){
+    // A supporting line touches an extreme point of this sampled path. Moving
+    // the post out along its normal proposes positions close to first contact.
+    const normal=polar(1,range(-180,180))
+    const dot=p=>p.x*normal.x+p.y*normal.y
+    const anchor=path.flat().reduce((a,b)=>dot(a)>dot(b)?a:b)
+    const distance=clearance+range(-Math.min(clearance,request.margin),request.margin)
+    fixture={x:round(anchor.x+distance*normal.x),y:round(anchor.y+distance*normal.y)}
+  }
   if(!fixture){
     const sample=path[Math.floor(random()*path.length)]
     const anchor=along(sample[1],sample[2],range(.22,.92))
@@ -180,6 +216,7 @@ function armScene(s,index,attempt=0) {
       if(failure==='collision'||minimumDistance(path,fixture).distance>clearance+5) break
     }
   }
+  if(ranges)fixture={x:sample('postX',fixture.x),y:sample('postY',fixture.y)}
   const m={seed,index,family,machine,start,goal,target,partWidth,fixture,yaw:wrap(goal.shoulder+goal.elbow+goal.wrist)}
   m.check=measurements(m,path)
   return {m,path}
@@ -265,13 +302,134 @@ function armDrawing(m,id,path) {
   return svg+'</svg>'
 }
 
-export function makeArm(spec={}) {
+function orderIsFixed(s) {
+  const r=s.request?.ranges??{}
+  const constant=(key,value)=>r[key]?r[key].min===r[key].max:value!==undefined
+  return !!s.start&&constant('yaw',s.yaw)&&constant('partWidth',s.partWidth)&&
+    constant('postX',s.fixture?.x)&&constant('postY',s.fixture?.y)&&
+    ['x','y','z'].every(key=>constant(key,s.target?.[key]))
+}
+
+export function validateArmRecipe(spec={}) {
   const s=recipe(spec)
-  const fixedSetup=s.fixture&&s.start&&s.partWidth!==undefined&&s.yaw!==undefined
-  const capacity=s.family==='mixed'?armKinds.length:1
-  if(fixedSetup&&s.target&&s.count>capacity){
-    throw RangeError('All scene inputs are fixed. Set count to '+capacity+' or remove the fixed target to vary positions.')
+  if(s.request){
+    const {mode,ranges}=s.request
+    for(const [key,{min,max}] of Object.entries(ranges)) {
+      if(min>max)throw RangeError('The minimum for '+key+' must be at most its maximum.')
+    }
+    if(['post','reach','limits','grip'].includes(mode)&&s.family!=='pick'){
+      throw RangeError('Select the full pick question to focus on a specific failure cause.')
+    }
+    if(mode==='close'&&!['pick','collision'].includes(s.family)){
+      throw RangeError('Select the full pick or contact question to test the gap to the post.')
+    }
+    if(mode==='grip'&&(ranges.partWidth?.max??s.partWidth)<=s.grip){
+      throw RangeError('Every part fits the gripper. Vary the part width above '+s.grip+' mm or use a narrower gripper.')
+    }
   }
+  const capacity=s.family==='mixed'?armKinds.length:1
+  if(orderIsFixed(s)&&s.count>capacity){
+    throw RangeError('All scene inputs are fixed. Use '+capacity+' or fewer questions, or vary an input.')
+  }
+  return s
+}
+
+function passes(m) {
+  return decision(m.family,m.check)===(m.family==='collision'?'NO':'YES')
+}
+
+// Allocate known outcomes before splitting the remaining slots. This matters
+// for a mixed order in which every grip question has the same answer.
+function balancedPlan(s) {
+  const {ranges:r}=s.request
+  const width=r.partWidth??(s.partWidth!=null?{min:s.partWidth,max:s.partWidth}:null)
+  const grip=width?(width.max<=s.grip?true:width.min>s.grip?false:undefined):undefined
+  const fixed=orderIsFixed(s)
+  const plan=Array.from({length:s.count},(_,i)=>{
+    const family=s.family==='mixed'?armKinds[(i+s.seed)%armKinds.length]:s.family
+    if(fixed||family==='reach'&&s.target&&!r.x&&!r.y&&!r.z)return passes(armScene(s,i).m)
+    if(family==='grip')return grip
+    if(family==='pick'&&grip===false)return false
+    return undefined
+  })
+  const known=plan.filter(v=>v===true).length, misses=plan.filter(v=>v===false).length
+  const max=Math.ceil(s.count/2)
+  if(Math.max(known,misses)>max)throw RangeError('The fixed settings prevent an even split. Vary more inputs or choose any outcome.')
+  let yes=Math.max(known,Math.min(s.count-misses,Math.floor((s.count+s.seed%2)/2)))-known
+  let free=s.count-known-misses
+  return plan.map(v=>{
+    if(v!==undefined)return v
+    const pass=yes*2>free||(yes*2===free&&s.seed%2===0)
+    if(pass)yes--
+    free--
+    return pass
+  })
+}
+
+function matchesOrder(m,mode,margin,expected) {
+  const d=m.check.margins
+  switch(mode){
+    case 'any':return true
+    case 'balanced':return passes(m)===expected
+    case 'pass':return passes(m)
+    case 'fail':return !passes(m)
+    case 'post':return d.fixture<=0
+    case 'close':return Math.abs(d.fixture)<=margin
+    case 'grip':return d.grip<0
+    case 'limits':return axes.some(k=>d[k]<0)
+    case 'reach':return d.radial<0||d.vertical<0
+  }
+}
+
+function constrainedArm(s,count) {
+  const {mode,margin}=s.request, plan=mode==='balanced'?balancedPlan(s):null
+  const seen=new Set(), reasons={overlap:0,duplicate:0,outcome:0}
+  const stats={attempted:0,rejected:0,reasons}
+  const limit=orderIsFixed(s)?1:2048
+  const budget=Math.max(4096,Math.floor(48000*Math.min(1,21/s.samples)))
+  const rows=[]
+  for(let index=0;index<count;index++){
+    for(let attempt=0;attempt<limit&&stats.attempted<budget;attempt++){
+      stats.attempted++
+      const {m,path}=armScene(s,index,attempt)
+      if(length(delta(m.target,m.fixture))<=s.fixtureRadius+m.partWidth/2)reasons.overlap++
+      else if(!matchesOrder(m,mode,margin,plan?.[index]))reasons.outcome++
+      else {
+        const key=JSON.stringify([m.family,m.start,m.goal,m.target,m.partWidth,m.fixture])
+        if(!seen.has(key)){
+          seen.add(key)
+          const id=armId(m)
+          rows.push({id,svg:armDrawing(m,id,path),question:prompt(m),answer:decision(m.family,m.check),meta:m})
+          break
+        }
+        reasons.duplicate++
+      }
+      stats.rejected++
+    }
+    if(rows.length<=index){
+      const hint=reasons.overlap===stats.attempted?'Move the part away from the post.':
+        reasons.duplicate>reasons.outcome?'Vary more inputs to avoid repeated scenes.':
+        mode==='close'?'Widen the clearance band or vary the post position.':
+        'Widen the ranges, vary more inputs or choose any outcome.'
+      const error=RangeError('Found '+rows.length+' of '+s.count+' requested tests after '+stats.attempted+' attempts. '+hint)
+      error.stats=stats
+      throw error
+    }
+  }
+  return {rows,spec:s,stats}
+}
+
+export function previewArm(spec={},count=3) {
+  if(!Number.isInteger(count)||count<1||count>500)throw RangeError('Preview size must be an integer from 1 to 500.')
+  const s=validateArmRecipe(spec), n=Math.min(count,s.count)
+  if(s.request)return constrainedArm(s,n)
+  return {rows:makeArm({...s,count:n}).rows,spec:s}
+}
+
+export function makeArm(spec={}) {
+  const s=validateArmRecipe(spec)
+  if(s.request)return constrainedArm(s,s.count)
+  const fixedSetup=s.fixture&&s.start&&s.partWidth!==undefined&&s.yaw!==undefined
   const seen=new Set()
   const rows=Array.from({length:s.count},(_,index)=>{
     for(let attempt=0;attempt<128;attempt++){

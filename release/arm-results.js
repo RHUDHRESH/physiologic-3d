@@ -103,7 +103,8 @@ function armPositionMap(root, {rows, spec}, chooseRow) {
   const targets = rows.map(r => r.meta.target);
   const xy = p => Math.hypot(p.x, p.y);
   const spatial = rows.length === 1 || new Set(targets.map(p => [p.x,p.y].join(','))).size === rows.length;
-  const post = spec.fixture;
+  const first = rows[0].meta.fixture;
+  const post = rows.every(({meta:m})=>m.fixture.x===first.x&&m.fixture.y===first.y)?first:null;
   const reach = spec.link1 + spec.link2;
   const extent = Math.max(reach, ...targets.map(xy), post ? xy(post)+spec.fixtureRadius : 0);
   const k = 113/extent;
@@ -159,7 +160,7 @@ function armPositionMap(root, {rows, spec}, chooseRow) {
 // One intervention at a time. Skip post locations that would occupy any part.
 function armAlternatives({spec:s,rows}) {
   const choices = [];
-  if (s.fixture && rows.some(r => r.meta.check.margins.fixture<=0)) {
+  if (s.fixture && !s.request?.ranges?.postX && !s.request?.ranges?.postY && rows.some(r => r.meta.check.margins.fixture<=0)) {
     const f = s.fixture, radius = Math.hypot(f.x,f.y);
     const steps = [200,150,100,50];
     for (const d of steps) {
@@ -189,8 +190,9 @@ function armAlternatives({spec:s,rows}) {
 async function armMatched(run, choices, progress) {
   const {makeArm,verifyArm} = modules.arm;
   const baseline = {patch:{}};
+  const {request, ...baseSpec} = run.spec;
   const cases = run.rows.map(({meta:m}) => ({
-    ...run.spec,count:1,start:m.start,target:m.target,fixture:m.fixture,partWidth:m.partWidth,yaw:m.yaw
+    ...baseSpec,count:1,start:m.start,target:m.target,fixture:m.fixture,partWidth:m.partWidth,yaw:m.yaw
   }));
   const total = cases.length*(choices.length+1);
   let n=0;

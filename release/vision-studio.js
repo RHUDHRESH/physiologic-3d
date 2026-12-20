@@ -20,7 +20,14 @@ function visionStudio(){
  function arm(family){
   history.replaceState(null,'','#arm');
   window.scrollTo(0,0);
-  armDesigner(main,input=>{armInitial=copy(input);generate(input)},armInitial,{family:typeof family==='string'?family:undefined,back:()=>create('arm')})
+  armDesigner(main,input=>{armInitial=copy(input);generate(input)},armInitial,{family:typeof family==='string'?family:undefined,loadOrder:openOrder,back:()=>create('arm')})
+ }
+ function openOrder(input){
+  if(busy)return;
+  if(dialog.open)dialog.close();
+  armInitial=input;
+  arm('pick');
+  $('armReview').click();
  }
  function custom(){main.innerHTML='<section id="myRules"></section>';customRecipe($('myRules'))}
  function openMode(which){create(which)}
@@ -32,7 +39,7 @@ function visionStudio(){
   $('count').hidden=true;
   for(const id of ['modeGrid','modeSensors','modeVision'])$(id).setAttribute('aria-pressed',id==='modeVision');
   guideCreate({
-   back:create,
+   back:create,order:()=>openOrder(),
    arm:family=>{armInitial=undefined;arm(family)},
    parts:family=>{spec={...base,family};rememberDraft();history.replaceState(null,'','#parts');design()},
    floor:family=>{
@@ -120,8 +127,13 @@ function visionStudio(){
     }
     armRun=!!input;run=next;elapsed=performance.now()-start;grade=null;filter='all';show=armRun&&run.spec.family==='pick';currentIndex=0;
     try{localStorage.setItem('last-visual-order-v1',JSON.stringify({arm:armRun,spec:run.spec}))}catch{}
+    if(armRun)try{
+      const prior=JSON.parse(localStorage.getItem('arm-recent-v1')||'[]');
+      const other=Array.isArray(prior)?prior.filter(x=>JSON.stringify(x)!==JSON.stringify(run.spec)):[];
+      localStorage.setItem('arm-recent-v1',JSON.stringify([run.spec,...other.slice(0,7)]))
+    }catch{}
     busy=false;go('data')
-   }catch(e){busy=false;if(input)arm();else go('settings');report(e.message)}
+   }catch(e){busy=false;if(input){openOrder(input);$('notice').textContent=e.message}else{go('settings');report(e.message)}}
   },40)
  }
  function download(kind){
@@ -150,6 +162,7 @@ function visionStudio(){
   const distinct=new Set(run.rows.map(r=>r.svg.replaceAll(r.id,'scene'))).size;
   const sorted=[...answers].sort((a,b)=>b[1]-a[1]),common=sorted[0];
   main.innerHTML=heading(fullPick?total+(total===1?' pick tested':' picks tested'):total+(armRun?' arm':' vision')+(total===1?' test':' tests'),total+' drawings and answers checked in '+elapsed.toFixed(1)+' ms · '+Math.round(total*1000/Math.max(.1,elapsed)).toLocaleString()+' tests/s · Seed '+run.spec.seed,btn('vEdit','Edit setup','sliders')+btn('vPrint','Print or save PDF','doc')+btn('toExports','Get files','download','primary'))+
+  (armRun?'<section id="armReport" class="box pad" style="margin-bottom:18px"></section>':'')+
   (fullPick?'<section class="box pad" id="pickReport" style="margin-bottom:18px"></section>':'')+
   '<div class="vDesign"><div class="vLeft"><section class="box vPlate"><div class="row vTop"><div class="line">'+tool('vPrev','Previous test','back')+'<b id="vIdx"></b>'+tool('vNext','Next test','next')+'</div><label class="vCheck" '+(grade?.missed.length?'':'hidden')+'><input id="vFails" type="checkbox" '+(filter==='fail'?'checked':'')+'> Mistakes only</label><span class="pill">'+icon('check')+' '+total+' checked</span></div><div id="vScene"></div><div class="vCaption"><div class="note" id="whyPick" hidden></div><p id="vQuestion"></p><div class="row"><strong id="vTruth"></strong>'+btn('vToggle','Show answer','','ghost green')+'</div><details><summary>Object measurements</summary><pre id="vMeta"></pre></details></div></section></div>'+
   '<div class="stack"><section class="box pad stack" id="useTests"><h2>How will you use the tests?</h2><small>Share only the first ZIP with the AI. The other files include answers.</small>'+btn('vblind','Test an AI · Questions and images','download','primary')+btn('vprivate','Verify answers · Private key and settings','lock')+btn('vtrain','Train a model · Labelled JSONL','download')+btn('vcsv','Analyze in a spreadsheet · CSV','download')+'<small>Each image is an SVG drawing. Use a separate set for training.</small></section>'+
@@ -158,6 +171,13 @@ function visionStudio(){
   '<p class="muted">Always answering “'+esc(common[0])+'” would score '+(100*common[1]/total).toFixed(1)+'% across this set. '+(common[1]/total>.7?'One answer dominates. Try changing the limits or varying the question.':'')+'</p>'+
   sorted.map(([name,n])=>'<div class="vBar"><strong>'+esc(name)+'</strong><span><i style="width:'+100*n/total+'%"></i></span><b>'+n+'</b></div>').join('')+
   '<p class="muted">These are generated drawings. Checks verify the diagram and its answer. A physical grasp still needs separate testing.</p></section>';
+  if(armRun){
+   armOrderReport($('armReport'),run);
+   if(!run.spec.request){
+    $('useTests').insertAdjacentHTML('beforeend',btn('armMeasurements','Inspect measurements · Private CSV','download'));
+    on('armMeasurements',()=>saveBlob('PRIVATE-arm-'+run.spec.seed+'-measurements.csv',armMeasurementsCSV(run.rows),'text/csv;charset=utf-8'))
+   }
+  }
   const rows=filter==='fail'?run.rows.filter(r=>grade.missed.includes(r.id)):run.rows;
   if(armRun){
    $('vScene').insertAdjacentHTML('beforebegin','<div class="replayTools">'+btn('vReplay','Replay this move','play','green')+'</div>');
@@ -206,6 +226,7 @@ function visionStudio(){
    if(dest==='generate'&&main.querySelector('.guide')){
     results();if(run)$('vScene').scrollIntoView({block:'center'});return
    }
+   if(dest==='settings'&&location.hash==='#order')return openOrder();
    if(dest==='settings'&&(armDeep||location.hash==='#arm')){armDeep=false;return arm()}
    if(dest==='settings'&&location.hash!=='#parts')return create();
    if(dest==='generate'&&$('armReview')){

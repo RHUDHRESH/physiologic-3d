@@ -1,5 +1,35 @@
 # Evaluating a pick-and-place arm
 
+## Specify a batch
+
+Open [Build a test batch](https://physiologic-3d.vercel.app/#order) or use the same settings with `preview_arm` and `generate_arm`. The browser accepts short requests such as “100 balanced pick tests, part width 30–80 mm”. Review the matched fields before generating. The offline interpreter supports a limited vocabulary.
+
+```json
+{
+  "family": "pick",
+  "count": 100,
+  "seed": 42,
+  "request": {
+    "mode": "balanced",
+    "ranges": {"partWidth": {"min": 30, "max": 80}}
+  }
+}
+```
+
+Use the exported recipe for exact reproduction, including the arm and post settings. The browser keeps up to eight recent arm recipes locally when storage is available. You can also load a saved recipe under **Repeat a batch or load settings**.
+
+| Mode | Selection rule |
+|---|---|
+| `any` | Accept either outcome |
+| `balanced` | Divide passes and failures as evenly as possible across the batch |
+| `pass`, `fail` | Keep only the requested outcome |
+| `post`, `reach`, `grip`, `limits` | Require this failure in a full pick. Other causes may coexist |
+| `close` | Keep picks or collision checks within a chosen distance of post contact. The default margin is 10 mm on either side |
+
+For a collision question, YES means contact and counts as a failure. For other questions, YES counts as a pass. Each range overrides the matching value in the setup. Use `x`, `y`, `z`, `partWidth`, `postX`, and `postY` in millimeters or `yaw` in degrees. Equal bounds fix one coordinate. A request may fail if the search reaches its limit. Widen the ranges or allow more fields to vary. Filtered data cannot estimate real-world failure rates.
+
+Keep recipe, measurement data and answers private when evaluating models. Only the blind ZIP is intended for model input.
+
 Ask the supplier to demonstrate your hardest pick and placement positions with the actual tool and parts. Include the nearest and farthest tray slots, the deepest bin, the widest part and the tightest turn past a fixture. Agree on acceptable placement error, cycle time and dropped or damaged part counts before the trial.
 
 ## Preview one pick

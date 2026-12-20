@@ -137,7 +137,7 @@ function guideCreate(actions,initial){
   let content;
   if(!group){
    content='<div class="guideGrid">'+Object.entries(sections).map(([id,[title,sub]])=>card('choose'+id,id,title,sub,art(id))).join('')+'</div>'+
-    '<div class="guideExample">Want to see how it works? '+btn('guideDemo','Try the robotic arm example','play','ghost green')+'</div>'
+    '<div class="guideExample">'+btn('guideDemo','Try the robotic arm example','play','ghost green')+btn('guideOrder','Request a custom arm batch','layers')+'</div>'
   }else{
    const back='<div class="row guideBack">'+btn('guideBack','Change equipment','back','ghost green')+'<span>'+group[0]+'</span></div>';
    if(key==='arm'){
@@ -152,6 +152,7 @@ function guideCreate(actions,initial){
   if(!group){
    for(const k of Object.keys(sections))on('choose'+k,()=>display(k));
    on('guideDemo',()=>edit('arm','pick'));
+   on('guideOrder',()=>actions.order());
    bindPreview('choosearm');
    return
   }
