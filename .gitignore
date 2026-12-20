@@ -40,6 +40,7 @@ Thumbs.db
 # Generated outputs and local case files
 /release/recorded-sensors.json
 /release/Factory.html
+/release/Arena.html
 /release/Dynamics.html
 /release/Motion.html
 /release/Studio.html

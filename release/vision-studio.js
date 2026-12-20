@@ -49,11 +49,9 @@ function visionStudio(){
     setStudio(false);start(d)
    },
    camera:family=>{
-    setStudio(true);go('generate');
-    const form=main.querySelector('.sgen form');
-    form.elements.route.value=family==='hidden'?'':family;
-    form.elements.occluded.value=family==='hidden'?3:0;
-    form.dispatchEvent(new Event('input'))
+    Object.assign(cameraOrder.form,{route:family==='hidden'?'':family,hidden:family==='hidden'?4:cameraOrder.form.hidden});
+    cameraOrder.editing=true;
+    setStudio(true);go('generate')
    }
   },typeof initial==='string'?initial:undefined)
  }

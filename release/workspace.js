@@ -56,7 +56,7 @@ async function refresh(){entries=await db.list();$('count').textContent=entries.
 function heading(title,sub,actions,extra=''){
  return '<div class="title"><div><div class="line"><h1>'+esc(title)+'</h1>'+extra+'</div>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div><div class="actions">'+actions+'</div></div>'
 }
-let sensorMode=location.hash==='#sensors', authorMode=!sensorMode&&location.hash!=='#floor';
+let sensorMode=['#sensors','#order'].includes(location.hash), authorMode=!sensorMode&&location.hash!=='#floor';
 const vision=visionStudio();
 const labApp=sensorLab();
 function setStudio(useSensors,author=false){
@@ -320,6 +320,6 @@ $('upload').onchange=async()=>{
 async function boot(){
  const saved=await db.readDraft();
  if(saved){try{core.validateOrder(saved.spec);draft=saved}catch{report('Saved draft was invalid. Opening a template.')}}
- await refresh();go('settings')
+ await refresh();go(location.hash==='#order'?'generate':'settings')
 }
 boot();

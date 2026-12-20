@@ -2,6 +2,8 @@
 
 # PhysioLogic-3D
 
+**[Browse the evidence on GitHub](site/findings/README.md)** · [Download the 58-file evidence ZIP](https://github.com/RHUDHRESH/physiologic-3d/raw/refs/heads/main/site/PhysioLogic-Evidence.zip) · [Build and verify locally](release/BUILD.md)
+
 [12 model profiles and capability heatmaps](https://physiologic-3d.vercel.app/report#models) · [Inference experiments](https://physiologic-3d.vercel.app/report#inference) · [Download profile data](site/findings/profiles.csv)
 
 Replaying four answer orders per scene raised Haiku 4.5 from 23/40 to 26/40 and left Sonnet 4.6 at 33/40. The vote needs four replies. [Inspect the 80 scene and model comparisons](site/findings/inference.csv).
