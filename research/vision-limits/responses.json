@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-20",
+  "tier": "pilot",
+  "manifestSha256": "8caf7422b387eb6be3da49137a5bf1a40878480ef5fb2c8ae4b3b2b95feb88f1",
+  "protocol": "Blind visual evaluation. Read only research/vision-limits/public/manifest.json and the listed PNGs. Use functions.exec with tools.exec_command to read that manifest, then tools.view_image on each original PNG, displaying each with image() and its id and prompt. No other files, no transformations, code analysis, pixel sampling, tools for solving, network, or other context. Solve each independently by sight. Return exactly one compact JSON object mapping each id to its answer string in manifest order, no markdown or explanation. No file edits.",
+  "effort": "medium",
+  "runs": [
+    {
+      "model": "gpt-6.3-astra",
+      "agent": "direct63",
+      "raw": "{\"3abca53665\":\"B\",\"4f1544addf\":\"B\",\"63418940e4\":\"CANNOT_DETERMINE\",\"6eb9e6a143\":\"A\",\"b1f1bcd4a1\":\"A\",\"d730e64d68\":\"B\",\"d888d160f7\":\"B\",\"d8cf6e9e40\":\"B\",\"ff4f9139eb\":\"A\"}"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "agent": "direct62",
+      "raw": "{\"3abca53665\":\"B\",\"4f1544addf\":\"B\",\"63418940e4\":\"CANNOT_DETERMINE\",\"6eb9e6a143\":\"A\",\"b1f1bcd4a1\":\"A\",\"d730e64d68\":\"B\",\"d888d160f7\":\"B\",\"d8cf6e9e40\":\"B\",\"ff4f9139eb\":\"A\"}"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "agent": "direct61",
+      "raw": "{\"3abca53665\":\"B\",\"4f1544addf\":\"B\",\"63418940e4\":\"CANNOT_DETERMINE\",\"6eb9e6a143\":\"A\",\"b1f1bcd4a1\":\"A\",\"d730e64d68\":\"B\",\"d888d160f7\":\"B\",\"d8cf6e9e40\":\"B\",\"ff4f9139eb\":\"A\"}"
+    }
+  ]
+}

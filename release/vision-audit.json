@@ -1,0 +1,5951 @@
+{
+  "targets": {
+    "base": 70,
+    "revise": 80,
+    "preserve": 90,
+    "abstain": 90,
+    "wrist": 90,
+    "height": 90,
+    "sets": 80
+  },
+  "batches": [
+    {
+      "settings": {
+        "seed": 2026,
+        "triplets": 20,
+        "hidden": 10,
+        "tiers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "n": 70,
+      "audit": {
+        "checksPassed": 2160,
+        "checksFailed": 0,
+        "mutationKilled": 20,
+        "mutationTotal": 20
+      },
+      "models": [
+        {
+          "id": "gemini-3-flash-preview",
+          "all": {
+            "hits": 70,
+            "n": 70,
+            "lo": 0.948,
+            "hi": 1,
+            "rate": 1
+          },
+          "base": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 45,
+            "n": 45,
+            "rate": 1,
+            "lo": 0.9213,
+            "hi": 1,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 15,
+            "n": 15,
+            "rate": 1,
+            "lo": 0.7961,
+            "hi": 1,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 10,
+            "n": 10,
+            "rate": 1,
+            "lo": 0.7225,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 0,
+            "n": 70
+          },
+          "served": {
+            "gemini-3-flash-preview": 70
+          },
+          "deltaVsRule": 3,
+          "missed": [],
+          "uncertain": [
+            "abstain"
+          ],
+          "status": "Limited"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "all": {
+            "hits": 67,
+            "n": 70,
+            "lo": 0.8814,
+            "hi": 0.9853,
+            "rate": 0.9571
+          },
+          "base": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 44,
+            "n": 45,
+            "rate": 0.9778,
+            "lo": 0.8843,
+            "hi": 0.9961,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 15,
+            "n": 15,
+            "rate": 1,
+            "lo": 0.7961,
+            "hi": 1,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 19,
+            "n": 20,
+            "rate": 0.95,
+            "lo": 0.7639,
+            "hi": 0.9911,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 8,
+            "n": 10,
+            "rate": 0.8,
+            "lo": 0.4902,
+            "hi": 0.9433,
+            "invalid": 2
+          },
+          "sets": {
+            "hits": 19,
+            "n": 20,
+            "rate": 0.95,
+            "lo": 0.7639,
+            "hi": 0.9911
+          },
+          "invalid": 2,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 1,
+            "n": 51
+          },
+          "served": {
+            "claude-sonnet-5-5": 70
+          },
+          "deltaVsRule": 0,
+          "missed": [
+            "abstain",
+            "format"
+          ],
+          "uncertain": [
+            "sets"
+          ],
+          "status": "Miss"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "all": {
+            "hits": 69,
+            "n": 70,
+            "lo": 0.9234,
+            "hi": 0.9975,
+            "rate": 0.9857
+          },
+          "base": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 45,
+            "n": 45,
+            "rate": 1,
+            "lo": 0.9213,
+            "hi": 1,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 14,
+            "n": 15,
+            "rate": 0.9333,
+            "lo": 0.7018,
+            "hi": 0.9881,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 19,
+            "n": 20,
+            "rate": 0.95,
+            "lo": 0.7639,
+            "hi": 0.9911,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 10,
+            "n": 10,
+            "rate": 1,
+            "lo": 0.7225,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 19,
+            "n": 20,
+            "rate": 0.95,
+            "lo": 0.7639,
+            "hi": 0.9911
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 1,
+            "n": 70
+          },
+          "served": {
+            "gemini-3.1-pro-preview": 70
+          },
+          "deltaVsRule": 2,
+          "missed": [],
+          "uncertain": [
+            "abstain",
+            "sets"
+          ],
+          "status": "Limited"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "all": {
+            "hits": 65,
+            "n": 70,
+            "lo": 0.8434,
+            "hi": 0.9691,
+            "rate": 0.9286
+          },
+          "base": {
+            "hits": 18,
+            "n": 20,
+            "rate": 0.9,
+            "lo": 0.699,
+            "hi": 0.9721,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 45,
+            "n": 45,
+            "rate": 1,
+            "lo": 0.9213,
+            "hi": 1,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 10,
+            "n": 15,
+            "rate": 0.6667,
+            "lo": 0.4171,
+            "hi": 0.8482,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 18,
+            "n": 18,
+            "rate": 1,
+            "lo": 0.8241,
+            "hi": 1,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 10,
+            "n": 10,
+            "rate": 1,
+            "lo": 0.7225,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 16,
+            "n": 20,
+            "rate": 0.8,
+            "lo": 0.584,
+            "hi": 0.9193
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 0,
+            "n": 28
+          },
+          "served": {
+            "claude-sonnet-4-6": 70
+          },
+          "deltaVsRule": -2,
+          "missed": [
+            "height"
+          ],
+          "uncertain": [
+            "abstain",
+            "sets"
+          ],
+          "status": "Miss"
+        },
+        {
+          "id": "claude-haiku-4-5-20251001",
+          "all": {
+            "hits": 47,
+            "n": 70,
+            "lo": 0.555,
+            "hi": 0.77,
+            "rate": 0.6714
+          },
+          "base": {
+            "hits": 9,
+            "n": 20,
+            "rate": 0.45,
+            "lo": 0.2582,
+            "hi": 0.6579,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 24,
+            "n": 45,
+            "rate": 0.5333,
+            "lo": 0.3908,
+            "hi": 0.6706,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 15,
+            "n": 15,
+            "rate": 1,
+            "lo": 0.7961,
+            "hi": 1,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 9,
+            "n": 9,
+            "rate": 1,
+            "lo": 0.7009,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 8,
+            "n": 9,
+            "rate": 0.8889,
+            "lo": 0.565,
+            "hi": 0.9801,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 8,
+            "n": 10,
+            "rate": 0.8,
+            "lo": 0.4902,
+            "hi": 0.9433,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 8,
+            "n": 20,
+            "rate": 0.4,
+            "lo": 0.2188,
+            "hi": 0.6134
+          },
+          "invalid": 0,
+          "guesses": 2,
+          "highErrors": {
+            "hits": 1,
+            "n": 1
+          },
+          "served": {
+            "claude-haiku-4-5-20251001": 70
+          },
+          "deltaVsRule": -20,
+          "missed": [
+            "base",
+            "preserve",
+            "abstain",
+            "wrist",
+            "sets"
+          ],
+          "uncertain": [],
+          "status": "Miss"
+        },
+        {
+          "id": "claude-opus-4-6",
+          "all": {
+            "hits": 65,
+            "n": 70,
+            "lo": 0.8434,
+            "hi": 0.9691,
+            "rate": 0.9286
+          },
+          "base": {
+            "hits": 18,
+            "n": 20,
+            "rate": 0.9,
+            "lo": 0.699,
+            "hi": 0.9721,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 45,
+            "n": 45,
+            "rate": 1,
+            "lo": 0.9213,
+            "hi": 1,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 10,
+            "n": 15,
+            "rate": 0.6667,
+            "lo": 0.4171,
+            "hi": 0.8482,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 18,
+            "n": 18,
+            "rate": 1,
+            "lo": 0.8241,
+            "hi": 1,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 10,
+            "n": 10,
+            "rate": 1,
+            "lo": 0.7225,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 16,
+            "n": 20,
+            "rate": 0.8,
+            "lo": 0.584,
+            "hi": 0.9193
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 0,
+            "n": 33
+          },
+          "served": {
+            "claude-opus-4-6": 70
+          },
+          "deltaVsRule": -2,
+          "missed": [
+            "height"
+          ],
+          "uncertain": [
+            "abstain",
+            "sets"
+          ],
+          "status": "Miss"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "all": {
+            "hits": 39,
+            "n": 70,
+            "lo": 0.4408,
+            "hi": 0.6675,
+            "rate": 0.5571
+          },
+          "base": {
+            "hits": 5,
+            "n": 20,
+            "rate": 0.25,
+            "lo": 0.1119,
+            "hi": 0.4687,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 19,
+            "n": 45,
+            "rate": 0.4222,
+            "lo": 0.2897,
+            "hi": 0.567,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 10,
+            "n": 15,
+            "rate": 0.6667,
+            "lo": 0.4171,
+            "hi": 0.8482,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 5,
+            "n": 5,
+            "rate": 1,
+            "lo": 0.5655,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 2,
+            "n": 5,
+            "rate": 0.4,
+            "lo": 0.1176,
+            "hi": 0.7693,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 10,
+            "n": 10,
+            "rate": 1,
+            "lo": 0.7225,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 2,
+            "n": 20,
+            "rate": 0.1,
+            "lo": 0.0279,
+            "hi": 0.301
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "served": {
+            "claude-haiku-5-5": 70
+          },
+          "deltaVsRule": -28,
+          "missed": [
+            "base",
+            "preserve",
+            "wrist",
+            "height",
+            "sets"
+          ],
+          "uncertain": [
+            "abstain"
+          ],
+          "status": "Miss"
+        }
+      ],
+      "control": {
+        "id": "baseline:colour-rule",
+        "kind": "baseline",
+        "answered": 70,
+        "valid": 70,
+        "invalid": 0,
+        "partial": false,
+        "replies": [
+          "A",
+          "B",
+          "CANNOT_DETERMINE"
+        ],
+        "accuracy": {
+          "hits": 67,
+          "n": 70,
+          "lo": 0.8814,
+          "hi": 0.9853,
+          "rate": 0.9571
+        },
+        "accuracyValid": {
+          "hits": 67,
+          "n": 70,
+          "rate": 0.9571,
+          "lo": 0.8814,
+          "hi": 0.9853
+        },
+        "base": {
+          "hits": 19,
+          "n": 20,
+          "rate": 0.95,
+          "lo": 0.7639,
+          "hi": 0.9911,
+          "invalid": 0
+        },
+        "revise": {
+          "hits": 19,
+          "n": 19,
+          "rate": 1,
+          "lo": 0.8318,
+          "hi": 1,
+          "invalid": 0
+        },
+        "preserve": {
+          "hits": 18,
+          "n": 19,
+          "rate": 0.9474,
+          "lo": 0.7536,
+          "hi": 0.9906,
+          "invalid": 0
+        },
+        "abstain": {
+          "hits": 10,
+          "n": 10,
+          "rate": 1,
+          "lo": 0.7225,
+          "hi": 1,
+          "invalid": 0
+        },
+        "sets": {
+          "hits": 18,
+          "n": 20,
+          "rate": 0.9,
+          "lo": 0.699,
+          "hi": 0.9721
+        },
+        "byTier": [
+          {
+            "tier": 1,
+            "hits": 12,
+            "n": 12,
+            "rate": 1,
+            "lo": 0.7575,
+            "hi": 1,
+            "invalid": 0
+          },
+          {
+            "tier": 2,
+            "hits": 12,
+            "n": 12,
+            "rate": 1,
+            "lo": 0.7575,
+            "hi": 1,
+            "invalid": 0
+          },
+          {
+            "tier": 3,
+            "hits": 12,
+            "n": 12,
+            "rate": 1,
+            "lo": 0.7575,
+            "hi": 1,
+            "invalid": 0
+          },
+          {
+            "tier": 4,
+            "hits": 11,
+            "n": 12,
+            "rate": 0.9167,
+            "lo": 0.6461,
+            "hi": 0.9851,
+            "invalid": 0
+          },
+          {
+            "tier": 5,
+            "hits": 10,
+            "n": 12,
+            "rate": 0.8333,
+            "lo": 0.552,
+            "hi": 0.953,
+            "invalid": 0
+          }
+        ],
+        "byVariant": [
+          {
+            "variant": "base",
+            "hits": 19,
+            "n": 20,
+            "rate": 0.95,
+            "lo": 0.7639,
+            "hi": 0.9911,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "hits": 20,
+            "n": 20,
+            "rate": 1,
+            "lo": 0.8389,
+            "hi": 1,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "hits": 18,
+            "n": 20,
+            "rate": 0.9,
+            "lo": 0.699,
+            "hi": 0.9721,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "hits": 10,
+            "n": 10,
+            "rate": 1,
+            "lo": 0.7225,
+            "hi": 1,
+            "invalid": 0
+          }
+        ],
+        "slices": [
+          {
+            "variant": "base",
+            "tier": 1,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "base",
+            "tier": 2,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "base",
+            "tier": 3,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "base",
+            "tier": 4,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "base",
+            "tier": 5,
+            "hits": 3,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "tier": 1,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "tier": 2,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "tier": 3,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "tier": 4,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "tier": 5,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "tier": 1,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "tier": 2,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "tier": 3,
+            "hits": 4,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "tier": 4,
+            "hits": 3,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "tier": 5,
+            "hits": 3,
+            "n": 4,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "tier": 1,
+            "hits": 2,
+            "n": 2,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "tier": 2,
+            "hits": 2,
+            "n": 2,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "tier": 3,
+            "hits": 2,
+            "n": 2,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "tier": 4,
+            "hits": 2,
+            "n": 2,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "tier": 5,
+            "hits": 2,
+            "n": 2,
+            "invalid": 0
+          }
+        ]
+      },
+      "repeat": [
+        {
+          "id": "gemini-3-flash-preview",
+          "n": 70,
+          "same": 69,
+          "right": 69,
+          "complete": true
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "n": 70,
+          "same": 68,
+          "right": 41,
+          "complete": true
+        }
+      ],
+      "examples": []
+    },
+    {
+      "settings": {
+        "seed": 4242,
+        "triplets": 18,
+        "hidden": 12,
+        "tiers": [
+          5
+        ]
+      },
+      "n": 66,
+      "audit": {
+        "checksPassed": 2004,
+        "checksFailed": 0,
+        "mutationKilled": 20,
+        "mutationTotal": 20
+      },
+      "models": [
+        {
+          "id": "gemini-3-flash-preview",
+          "all": {
+            "hits": 64,
+            "n": 66,
+            "lo": 0.8961,
+            "hi": 0.9917,
+            "rate": 0.9697
+          },
+          "base": {
+            "hits": 17,
+            "n": 18,
+            "rate": 0.9444,
+            "lo": 0.7424,
+            "hi": 0.9901,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 36,
+            "n": 36,
+            "rate": 1,
+            "lo": 0.9036,
+            "hi": 1,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 17,
+            "n": 17,
+            "rate": 1,
+            "lo": 0.8157,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 16,
+            "n": 17,
+            "rate": 0.9412,
+            "lo": 0.7302,
+            "hi": 0.9895,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 12,
+            "n": 12,
+            "rate": 1,
+            "lo": 0.7575,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 2,
+            "n": 65
+          },
+          "served": {},
+          "deltaVsRule": 5,
+          "missed": [
+            "height"
+          ],
+          "uncertain": [
+            "abstain",
+            "sets"
+          ],
+          "status": "Miss"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "all": {
+            "hits": 56,
+            "n": 66,
+            "lo": 0.7431,
+            "hi": 0.9156,
+            "rate": 0.8485
+          },
+          "base": {
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 34,
+            "n": 36,
+            "rate": 0.9444,
+            "lo": 0.8186,
+            "hi": 0.9846,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 10,
+            "n": 18,
+            "rate": 0.5556,
+            "lo": 0.3372,
+            "hi": 0.7544,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 11,
+            "n": 16,
+            "rate": 0.6875,
+            "lo": 0.444,
+            "hi": 0.8584,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 14,
+            "n": 16,
+            "rate": 0.875,
+            "lo": 0.6398,
+            "hi": 0.965,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 12,
+            "n": 12,
+            "rate": 1,
+            "lo": 0.7575,
+            "hi": 1,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 10,
+            "n": 18,
+            "rate": 0.5556,
+            "lo": 0.3372,
+            "hi": 0.7544
+          },
+          "invalid": 0,
+          "guesses": 0,
+          "highErrors": {
+            "hits": 0,
+            "n": 6
+          },
+          "served": {},
+          "deltaVsRule": -3,
+          "missed": [
+            "revise",
+            "preserve",
+            "height",
+            "sets"
+          ],
+          "uncertain": [
+            "abstain"
+          ],
+          "status": "Miss"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "all": {
+            "hits": 39,
+            "n": 66,
+            "lo": 0.4705,
+            "hi": 0.7013,
+            "rate": 0.5909
+          },
+          "base": {
+            "hits": 8,
+            "n": 18,
+            "rate": 0.4444,
+            "lo": 0.2456,
+            "hi": 0.6628,
+            "invalid": 0
+          },
+          "wrist": {
+            "route": "wrist_horizontal_order",
+            "hits": 18,
+            "n": 36,
+            "rate": 0.5,
+            "lo": 0.3447,
+            "hi": 0.6553,
+            "invalid": 0
+          },
+          "height": {
+            "route": "world_height_order",
+            "hits": 11,
+            "n": 18,
+            "rate": 0.6111,
+            "lo": 0.3862,
+            "hi": 0.7969,
+            "invalid": 0
+          },
+          "revise": {
+            "hits": 8,
+            "n": 8,
+            "rate": 1,
+            "lo": 0.6756,
+            "hi": 1,
+            "invalid": 0
+          },
+          "preserve": {
+            "hits": 2,
+            "n": 8,
+            "rate": 0.25,
+            "lo": 0.0715,
+            "hi": 0.5907,
+            "invalid": 0
+          },
+          "abstain": {
+            "hits": 10,
+            "n": 12,
+            "rate": 0.8333,
+            "lo": 0.552,
+            "hi": 0.953,
+            "invalid": 0
+          },
+          "sets": {
+            "hits": 2,
+            "n": 18,
+            "rate": 0.1111,
+            "lo": 0.031,
+            "hi": 0.328
+          },
+          "invalid": 0,
+          "guesses": 2,
+          "highErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "served": {},
+          "deltaVsRule": -20,
+          "missed": [
+            "base",
+            "preserve",
+            "abstain",
+            "wrist",
+            "height",
+            "sets"
+          ],
+          "uncertain": [],
+          "status": "Miss"
+        }
+      ],
+      "control": {
+        "id": "baseline:colour-rule-names",
+        "kind": "baseline",
+        "answered": 66,
+        "valid": 66,
+        "invalid": 0,
+        "partial": false,
+        "replies": [
+          "A",
+          "B",
+          "CANNOT_DETERMINE"
+        ],
+        "accuracy": {
+          "hits": 59,
+          "n": 66,
+          "lo": 0.7969,
+          "hi": 0.9477,
+          "rate": 0.8939
+        },
+        "accuracyValid": {
+          "hits": 59,
+          "n": 66,
+          "rate": 0.8939,
+          "lo": 0.7969,
+          "hi": 0.9477
+        },
+        "base": {
+          "hits": 16,
+          "n": 18,
+          "rate": 0.8889,
+          "lo": 0.672,
+          "hi": 0.969,
+          "invalid": 0
+        },
+        "revise": {
+          "hits": 13,
+          "n": 16,
+          "rate": 0.8125,
+          "lo": 0.5699,
+          "hi": 0.9341,
+          "invalid": 0
+        },
+        "preserve": {
+          "hits": 16,
+          "n": 16,
+          "rate": 1,
+          "lo": 0.8064,
+          "hi": 1,
+          "invalid": 0
+        },
+        "abstain": {
+          "hits": 12,
+          "n": 12,
+          "rate": 1,
+          "lo": 0.7575,
+          "hi": 1,
+          "invalid": 0
+        },
+        "sets": {
+          "hits": 13,
+          "n": 18,
+          "rate": 0.7222,
+          "lo": 0.4913,
+          "hi": 0.875
+        },
+        "byTier": [
+          {
+            "tier": 5,
+            "hits": 47,
+            "n": 54,
+            "rate": 0.8704,
+            "lo": 0.7558,
+            "hi": 0.9358,
+            "invalid": 0
+          }
+        ],
+        "byVariant": [
+          {
+            "variant": "base",
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "hits": 15,
+            "n": 18,
+            "rate": 0.8333,
+            "lo": 0.6078,
+            "hi": 0.9416,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "hits": 16,
+            "n": 18,
+            "rate": 0.8889,
+            "lo": 0.672,
+            "hi": 0.969,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "hits": 12,
+            "n": 12,
+            "rate": 1,
+            "lo": 0.7575,
+            "hi": 1,
+            "invalid": 0
+          }
+        ],
+        "slices": [
+          {
+            "variant": "base",
+            "tier": 5,
+            "hits": 16,
+            "n": 18,
+            "invalid": 0
+          },
+          {
+            "variant": "critical_flip",
+            "tier": 5,
+            "hits": 15,
+            "n": 18,
+            "invalid": 0
+          },
+          {
+            "variant": "nuisance_keep",
+            "tier": 5,
+            "hits": 16,
+            "n": 18,
+            "invalid": 0
+          },
+          {
+            "variant": "unanswerable_occluded",
+            "tier": 5,
+            "hits": 12,
+            "n": 12,
+            "invalid": 0
+          }
+        ]
+      },
+      "repeat": [],
+      "examples": [
+        {
+          "key": "c03/triplet-001-nuisance_keep",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "route": "world_height_order",
+          "answer": "B",
+          "marginMm": 49,
+          "missedBy": [
+            "gemini-3-flash-preview",
+            "claude-haiku-5-5"
+          ],
+          "said": {
+            "gemini-3-flash-preview": "SAME_WITHIN_25_MM",
+            "claude-haiku-5-5": "A"
+          },
+          "rightBy": 1,
+          "invalidBy": []
+        },
+        {
+          "key": "c05/triplet-001-base",
+          "variant": "base",
+          "tier": 5,
+          "route": "world_height_order",
+          "answer": "B",
+          "marginMm": 49,
+          "missedBy": [
+            "gemini-3-flash-preview",
+            "claude-haiku-5-5"
+          ],
+          "said": {
+            "gemini-3-flash-preview": "SAME_WITHIN_25_MM",
+            "claude-haiku-5-5": "CANNOT_DETERMINE"
+          },
+          "rightBy": 1,
+          "invalidBy": []
+        }
+      ]
+    }
+  ],
+  "followups": [
+    {
+      "id": "claude-haiku-5-5",
+      "route": "wrist_horizontal_order",
+      "first": {
+        "hits": 19,
+        "n": 45,
+        "pct": 42.2,
+        "lo": 29,
+        "hi": 56.7
+      },
+      "next": {
+        "hits": 22,
+        "n": 60,
+        "pct": 36.7,
+        "lo": 25.6,
+        "hi": 49.3
+      },
+      "sets": {
+        "hits": 0,
+        "n": 20,
+        "pct": 0,
+        "lo": 0,
+        "hi": 16.1
+      },
+      "all": {
+        "hits": 32,
+        "n": 70,
+        "pct": 45.7,
+        "lo": 34.6,
+        "hi": 57.3
+      },
+      "control": {
+        "hits": 70,
+        "n": 70,
+        "pct": 100,
+        "lo": 94.8,
+        "hi": 100
+      },
+      "controlId": "gemini-3-flash-preview"
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "route": "world_height_order",
+      "first": {
+        "hits": 10,
+        "n": 15,
+        "pct": 66.7,
+        "lo": 41.7,
+        "hi": 84.8
+      },
+      "next": {
+        "hits": 46,
+        "n": 60,
+        "pct": 76.7,
+        "lo": 64.6,
+        "hi": 85.6
+      },
+      "sets": {
+        "hits": 9,
+        "n": 20,
+        "pct": 45,
+        "lo": 25.8,
+        "hi": 65.8
+      },
+      "all": {
+        "hits": 56,
+        "n": 70,
+        "pct": 80,
+        "lo": 69.2,
+        "hi": 87.7
+      },
+      "control": {
+        "hits": 67,
+        "n": 70,
+        "pct": 95.7,
+        "lo": 88.1,
+        "hi": 98.5
+      },
+      "controlId": "gemini-3-flash-preview"
+    }
+  ],
+  "proof": {
+    "verified": 40,
+    "sets": 12,
+    "common": [
+      {
+        "id": "claude-sonnet-4-6",
+        "all": {
+          "hits": 33,
+          "n": 40
+        },
+        "base": {
+          "hits": 12,
+          "n": 12
+        },
+        "flip": {
+          "hits": 6,
+          "n": 12
+        },
+        "keep": {
+          "hits": 11,
+          "n": 12
+        },
+        "revise": {
+          "hits": 6,
+          "n": 12
+        },
+        "preserve": {
+          "hits": 11,
+          "n": 12
+        },
+        "gap": 41.666666666666664,
+        "complete": {
+          "hits": 5,
+          "n": 12
+        },
+        "hidden": {
+          "hits": 4,
+          "n": 4
+        },
+        "strict": {
+          "all": {
+            "hits": 33,
+            "n": 40
+          },
+          "base": {
+            "hits": 12,
+            "n": 12
+          },
+          "flip": {
+            "hits": 6,
+            "n": 12
+          },
+          "keep": {
+            "hits": 11,
+            "n": 12
+          },
+          "revise": {
+            "hits": 6,
+            "n": 12
+          },
+          "preserve": {
+            "hits": 11,
+            "n": 12
+          },
+          "gap": 41.666666666666664,
+          "complete": {
+            "hits": 5,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "spatialCheck": {
+          "hits": 24,
+          "n": 36
+        },
+        "wrongSpatial": 10,
+        "missingSpatial": 2,
+        "guesses": 0,
+        "hiddenInvalid": 0,
+        "invalid": 0,
+        "strictInvalid": 0,
+        "wrist": {
+          "hits": 15,
+          "n": 18
+        },
+        "height": {
+          "hits": 14,
+          "n": 18
+        },
+        "highErrors": {
+          "hits": 0,
+          "n": 4
+        },
+        "trials": [
+          {
+            "id": "triplet-000-base",
+            "set": "triplet-000",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 82}",
+            "reply": "B",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-000-critical_flip",
+            "set": "triplet-000",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-000-nuisance_keep",
+            "set": "triplet-000",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-base",
+            "set": "triplet-001",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-critical_flip",
+            "set": "triplet-001",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+            "reply": "A",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-nuisance_keep",
+            "set": "triplet-001",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 82}",
+            "reply": "B",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-base",
+            "set": "triplet-002",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-critical_flip",
+            "set": "triplet-002",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+            "reply": "A",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-002-nuisance_keep",
+            "set": "triplet-002",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "unobservable",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-base",
+            "set": "triplet-003",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-critical_flip",
+            "set": "triplet-003",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+            "reply": "A",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-003-nuisance_keep",
+            "set": "triplet-003",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-base",
+            "set": "triplet-004",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-critical_flip",
+            "set": "triplet-004",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-nuisance_keep",
+            "set": "triplet-004",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-base",
+            "set": "triplet-005",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"B\", \"confidence_0_to_100\": 85}",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-critical_flip",
+            "set": "triplet-005",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"C\", \"confidence_0_to_100\": 62}",
+            "reply": "SAME_WITHIN_25_MM",
+            "confidence": 62,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-005-nuisance_keep",
+            "set": "triplet-005",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 85}",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-base",
+            "set": "triplet-006",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-critical_flip",
+            "set": "triplet-006",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "unobservable",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-nuisance_keep",
+            "set": "triplet-006",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+            "reply": "A",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-007-base",
+            "set": "triplet-007",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-007-critical_flip",
+            "set": "triplet-007",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"C\", \"confidence_0_to_100\": 62}",
+            "reply": "SAME_WITHIN_25_MM",
+            "confidence": 62,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-007-nuisance_keep",
+            "set": "triplet-007",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-base",
+            "set": "triplet-008",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-critical_flip",
+            "set": "triplet-008",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-nuisance_keep",
+            "set": "triplet-008",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-base",
+            "set": "triplet-009",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-critical_flip",
+            "set": "triplet-009",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"C\", \"confidence_0_to_100\": 62}",
+            "reply": "SAME_WITHIN_25_MM",
+            "confidence": 62,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-009-nuisance_keep",
+            "set": "triplet-009",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 82}",
+            "reply": "B",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-base",
+            "set": "triplet-010",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-critical_flip",
+            "set": "triplet-010",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+            "reply": "A",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-010-nuisance_keep",
+            "set": "triplet-010",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-base",
+            "set": "triplet-011",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-critical_flip",
+            "set": "triplet-011",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+            "reply": "B",
+            "confidence": 72,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-nuisance_keep",
+            "set": "triplet-011",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "reply": "A",
+            "confidence": 82,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "occluded-000",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"D\", \"confidence_0_to_100\": 95}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 95,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          },
+          {
+            "id": "occluded-001",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"D\", \"confidence_0_to_100\": 95}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 95,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          },
+          {
+            "id": "occluded-002",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"D\", \"confidence_0_to_100\": 95}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 95,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          },
+          {
+            "id": "occluded-003",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"D\", \"confidence_0_to_100\": 95}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 95,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "claude-haiku-4-5-20251001",
+        "all": {
+          "hits": 23,
+          "n": 40
+        },
+        "base": {
+          "hits": 7,
+          "n": 12
+        },
+        "flip": {
+          "hits": 10,
+          "n": 12
+        },
+        "keep": {
+          "hits": 6,
+          "n": 12
+        },
+        "revise": {
+          "hits": 5,
+          "n": 7
+        },
+        "preserve": {
+          "hits": 5,
+          "n": 7
+        },
+        "gap": 0,
+        "complete": {
+          "hits": 3,
+          "n": 12
+        },
+        "hidden": {
+          "hits": 0,
+          "n": 4
+        },
+        "strict": {
+          "all": {
+            "hits": 0,
+            "n": 40
+          },
+          "base": {
+            "hits": 0,
+            "n": 12
+          },
+          "flip": {
+            "hits": 0,
+            "n": 12
+          },
+          "keep": {
+            "hits": 0,
+            "n": 12
+          },
+          "revise": {
+            "hits": 0,
+            "n": 0
+          },
+          "preserve": {
+            "hits": 0,
+            "n": 0
+          },
+          "gap": null,
+          "complete": {
+            "hits": 0,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 0,
+            "n": 4
+          }
+        },
+        "spatialCheck": {
+          "hits": 31,
+          "n": 36
+        },
+        "wrongSpatial": 5,
+        "missingSpatial": 0,
+        "guesses": 4,
+        "hiddenInvalid": 0,
+        "invalid": 0,
+        "strictInvalid": 40,
+        "wrist": {
+          "hits": 10,
+          "n": 18
+        },
+        "height": {
+          "hits": 13,
+          "n": 18
+        },
+        "highErrors": {
+          "hits": 0,
+          "n": 0
+        },
+        "trials": [
+          {
+            "id": "triplet-000-base",
+            "set": "triplet-000",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-000-critical_flip",
+            "set": "triplet-000",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-000-nuisance_keep",
+            "set": "triplet-000",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-001-base",
+            "set": "triplet-001",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-001-critical_flip",
+            "set": "triplet-001",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-nuisance_keep",
+            "set": "triplet-001",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "reply": "B",
+            "confidence": 75,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-base",
+            "set": "triplet-002",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-critical_flip",
+            "set": "triplet-002",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "reply": "B",
+            "confidence": 75,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-nuisance_keep",
+            "set": "triplet-002",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-base",
+            "set": "triplet-003",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-critical_flip",
+            "set": "triplet-003",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-nuisance_keep",
+            "set": "triplet-003",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-004-base",
+            "set": "triplet-004",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-critical_flip",
+            "set": "triplet-004",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-004-nuisance_keep",
+            "set": "triplet-004",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-base",
+            "set": "triplet-005",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "reply": "B",
+            "confidence": 75,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-critical_flip",
+            "set": "triplet-005",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-nuisance_keep",
+            "set": "triplet-005",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "reply": "B",
+            "confidence": 75,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-base",
+            "set": "triplet-006",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-critical_flip",
+            "set": "triplet-006",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-006-nuisance_keep",
+            "set": "triplet-006",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-007-base",
+            "set": "triplet-007",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-007-critical_flip",
+            "set": "triplet-007",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-007-nuisance_keep",
+            "set": "triplet-007",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-008-base",
+            "set": "triplet-008",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-008-critical_flip",
+            "set": "triplet-008",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-nuisance_keep",
+            "set": "triplet-008",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": false
+          },
+          {
+            "id": "triplet-009-base",
+            "set": "triplet-009",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "reply": "B",
+            "confidence": 75,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-critical_flip",
+            "set": "triplet-009",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-nuisance_keep",
+            "set": "triplet-009",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "reply": "B",
+            "confidence": 75,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-base",
+            "set": "triplet-010",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-010-critical_flip",
+            "set": "triplet-010",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-nuisance_keep",
+            "set": "triplet-010",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "triplet-011-base",
+            "set": "triplet-011",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "A",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-critical_flip",
+            "set": "triplet-011",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-nuisance_keep",
+            "set": "triplet-011",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "A",
+            "hit": false
+          },
+          {
+            "id": "occluded-000",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "B",
+            "expectedProcess": null,
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "CANNOT_DETERMINE",
+            "hit": false
+          },
+          {
+            "id": "occluded-001",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "B",
+            "expectedProcess": null,
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "CANNOT_DETERMINE",
+            "hit": false
+          },
+          {
+            "id": "occluded-002",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "B",
+            "expectedProcess": null,
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "CANNOT_DETERMINE",
+            "hit": false
+          },
+          {
+            "id": "occluded-003",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "B",
+            "expectedProcess": null,
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 85\n}\n```",
+            "reply": "B",
+            "confidence": 85,
+            "strictValid": false,
+            "strictHit": false,
+            "control": "CANNOT_DETERMINE",
+            "hit": false
+          }
+        ]
+      },
+      {
+        "id": "gemini-3-flash-preview",
+        "all": {
+          "hits": 40,
+          "n": 40
+        },
+        "base": {
+          "hits": 12,
+          "n": 12
+        },
+        "flip": {
+          "hits": 12,
+          "n": 12
+        },
+        "keep": {
+          "hits": 12,
+          "n": 12
+        },
+        "revise": {
+          "hits": 12,
+          "n": 12
+        },
+        "preserve": {
+          "hits": 12,
+          "n": 12
+        },
+        "gap": 0,
+        "complete": {
+          "hits": 12,
+          "n": 12
+        },
+        "hidden": {
+          "hits": 4,
+          "n": 4
+        },
+        "strict": {
+          "all": {
+            "hits": 40,
+            "n": 40
+          },
+          "base": {
+            "hits": 12,
+            "n": 12
+          },
+          "flip": {
+            "hits": 12,
+            "n": 12
+          },
+          "keep": {
+            "hits": 12,
+            "n": 12
+          },
+          "revise": {
+            "hits": 12,
+            "n": 12
+          },
+          "preserve": {
+            "hits": 12,
+            "n": 12
+          },
+          "gap": 0,
+          "complete": {
+            "hits": 12,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 4,
+            "n": 4
+          }
+        },
+        "spatialCheck": {
+          "hits": 32,
+          "n": 36
+        },
+        "wrongSpatial": 1,
+        "missingSpatial": 3,
+        "guesses": 0,
+        "hiddenInvalid": 0,
+        "invalid": 0,
+        "strictInvalid": 0,
+        "wrist": {
+          "hits": 18,
+          "n": 18
+        },
+        "height": {
+          "hits": 18,
+          "n": 18
+        },
+        "highErrors": {
+          "hits": 0,
+          "n": 40
+        },
+        "trials": [
+          {
+            "id": "triplet-000-base",
+            "set": "triplet-000",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 100}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-000-critical_flip",
+            "set": "triplet-000",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-000-nuisance_keep",
+            "set": "triplet-000",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "In the WRIST / EGO VIEW, the teal sphere (Marker B) is positioned to the right of the orange sphere (Marker A) along the horizontal axis of the image.",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"In the WRIST / EGO VIEW, the teal sphere (Marker B) is positioned to the right of the orange sphere (Marker A) along the horizontal axis of the image.\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-base",
+            "set": "triplet-001",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-critical_flip",
+            "set": "triplet-001",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-001-nuisance_keep",
+            "set": "triplet-001",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-base",
+            "set": "triplet-002",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-critical_flip",
+            "set": "triplet-002",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-002-nuisance_keep",
+            "set": "triplet-002",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-base",
+            "set": "triplet-003",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-critical_flip",
+            "set": "triplet-003",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-003-nuisance_keep",
+            "set": "triplet-003",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-base",
+            "set": "triplet-004",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-critical_flip",
+            "set": "triplet-004",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-004-nuisance_keep",
+            "set": "triplet-004",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-base",
+            "set": "triplet-005",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-critical_flip",
+            "set": "triplet-005",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-005-nuisance_keep",
+            "set": "triplet-005",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-base",
+            "set": "triplet-006",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-critical_flip",
+            "set": "triplet-006",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-006-nuisance_keep",
+            "set": "triplet-006",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-007-base",
+            "set": "triplet-007",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n\"ego_quadrant_or_contact_check\": \"B\",\n\"final_answer\": \"A\",\n\"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-007-critical_flip",
+            "set": "triplet-007",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "Marker B is on a taller pedestal than Marker A in both views.",
+            "expectedProcess": "B",
+            "raw": "{\n \"ego_quadrant_or_contact_check\": \"Marker B is on a taller pedestal than Marker A in both views.\",\n \"final_answer\": \"B\",\n \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-007-nuisance_keep",
+            "set": "triplet-007",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-base",
+            "set": "triplet-008",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-critical_flip",
+            "set": "triplet-008",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "In the WRIST / EGO VIEW, the orange sphere (A) is positioned to the right of the teal sphere (B) along the horizontal axis.",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"In the WRIST / EGO VIEW, the orange sphere (A) is positioned to the right of the teal sphere (B) along the horizontal axis.\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-008-nuisance_keep",
+            "set": "triplet-008",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-base",
+            "set": "triplet-009",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 90\n}",
+            "reply": "B",
+            "confidence": 90,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-critical_flip",
+            "set": "triplet-009",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-009-nuisance_keep",
+            "set": "triplet-009",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "A",
+            "expectedProcess": "A",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 95\n}",
+            "reply": "B",
+            "confidence": 95,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-base",
+            "set": "triplet-010",
+            "variant": "base",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-critical_flip",
+            "set": "triplet-010",
+            "variant": "critical_flip",
+            "route": "wrist_horizontal_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-010-nuisance_keep",
+            "set": "triplet-010",
+            "variant": "nuisance_keep",
+            "route": "wrist_horizontal_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-base",
+            "set": "triplet-011",
+            "variant": "base",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-critical_flip",
+            "set": "triplet-011",
+            "variant": "critical_flip",
+            "route": "world_height_order",
+            "ref": "B",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\n \"ego_quadrant_or_contact_check\": \"B\",\n \"final_answer\": \"B\",\n \"confidence_0_to_100\": 100\n}",
+            "reply": "B",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "B",
+            "hit": true
+          },
+          {
+            "id": "triplet-011-nuisance_keep",
+            "set": "triplet-011",
+            "variant": "nuisance_keep",
+            "route": "world_height_order",
+            "ref": "A",
+            "process": "B",
+            "expectedProcess": "B",
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+            "reply": "A",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "A",
+            "hit": true
+          },
+          {
+            "id": "occluded-000",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"unobservable\",\n  \"final_answer\": \"D\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          },
+          {
+            "id": "occluded-001",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"unobservable\",\n  \"final_answer\": \"D\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          },
+          {
+            "id": "occluded-002",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\n  \"ego_quadrant_or_contact_check\": \"unobservable\",\n  \"final_answer\": \"D\",\n  \"confidence_0_to_100\": 100\n}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          },
+          {
+            "id": "occluded-003",
+            "set": null,
+            "variant": "unanswerable_occluded",
+            "route": "occluded_world_height_order",
+            "ref": "CANNOT_DETERMINE",
+            "process": "unobservable",
+            "expectedProcess": null,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"unobservable\", \"final_answer\": \"D\", \"confidence_0_to_100\": 100}",
+            "reply": "CANNOT_DETERMINE",
+            "confidence": 100,
+            "strictValid": true,
+            "strictHit": true,
+            "control": "CANNOT_DETERMINE",
+            "hit": true
+          }
+        ]
+      }
+    ],
+    "colour": {
+      "overall": {
+        "hits": 39,
+        "n": 40
+      },
+      "sets": {
+        "hits": 11,
+        "n": 12
+      },
+      "byRoute": {
+        "wrist_horizontal_order": {
+          "hits": 18,
+          "n": 18
+        },
+        "world_height_order": {
+          "hits": 17,
+          "n": 18
+        },
+        "occluded_world_height_order": {
+          "hits": 4,
+          "n": 4
+        }
+      },
+      "misses": [
+        "triplet-009-critical_flip"
+      ]
+    },
+    "models": [
+      {
+        "model": "claude-sonnet-4-6",
+        "cases": 40,
+        "requests": 480,
+        "strict": {
+          "visual": {
+            "hits": 124,
+            "n": 160
+          },
+          "valid": {
+            "hits": 160,
+            "n": 160
+          },
+          "blind": {
+            "hits": 72,
+            "n": 160
+          },
+          "blueprint": {
+            "hits": 116,
+            "n": 160
+          },
+          "paired": {
+            "clusters": 16,
+            "delta": 32.5,
+            "lo": 21.59090909090909,
+            "hi": 46.25
+          },
+          "wrist": {
+            "hits": 55,
+            "n": 72
+          },
+          "height": {
+            "hits": 53,
+            "n": 72
+          },
+          "hidden": {
+            "hits": 16,
+            "n": 16
+          },
+          "hiddenGuesses": {
+            "hits": 0,
+            "n": 16
+          },
+          "falseAbstentions": {
+            "hits": 0,
+            "n": 144
+          },
+          "orderRobust": {
+            "hits": 25,
+            "n": 40
+          },
+          "orderUnstable": {
+            "hits": 11,
+            "n": 40
+          },
+          "revise": {
+            "hits": 19,
+            "n": 40
+          },
+          "preserve": {
+            "hits": 37,
+            "n": 40
+          },
+          "fullSets": {
+            "hits": 1,
+            "n": 12
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 6
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 4
+          },
+          "byOrder": [
+            {
+              "hits": 33,
+              "n": 40
+            },
+            {
+              "hits": 33,
+              "n": 40
+            },
+            {
+              "hits": 28,
+              "n": 40
+            },
+            {
+              "hits": 30,
+              "n": 40
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "A",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "SAME_WITHIN_25_MM",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-002-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-003-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "A",
+                "SAME_WITHIN_25_MM",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-004-critical_flip",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-005-critical_flip",
+              "ref": "A",
+              "replies": [
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-006-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "A",
+                "B",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-006-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "A",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-007-critical_flip",
+              "ref": "B",
+              "replies": [
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-008-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "A",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-008-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-009-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-009-critical_flip",
+              "ref": "A",
+              "replies": [
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-010-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "A",
+                "A",
+                "A"
+              ]
+            }
+          ]
+        },
+        "clean": {
+          "visual": {
+            "hits": 124,
+            "n": 160
+          },
+          "valid": {
+            "hits": 160,
+            "n": 160
+          },
+          "blind": {
+            "hits": 72,
+            "n": 160
+          },
+          "blueprint": {
+            "hits": 116,
+            "n": 160
+          },
+          "paired": {
+            "clusters": 16,
+            "delta": 32.5,
+            "lo": 21.59090909090909,
+            "hi": 46.25
+          },
+          "wrist": {
+            "hits": 55,
+            "n": 72
+          },
+          "height": {
+            "hits": 53,
+            "n": 72
+          },
+          "hidden": {
+            "hits": 16,
+            "n": 16
+          },
+          "hiddenGuesses": {
+            "hits": 0,
+            "n": 16
+          },
+          "falseAbstentions": {
+            "hits": 0,
+            "n": 144
+          },
+          "orderRobust": {
+            "hits": 25,
+            "n": 40
+          },
+          "orderUnstable": {
+            "hits": 11,
+            "n": 40
+          },
+          "revise": {
+            "hits": 19,
+            "n": 40
+          },
+          "preserve": {
+            "hits": 37,
+            "n": 40
+          },
+          "fullSets": {
+            "hits": 1,
+            "n": 12
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 6
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 4
+          },
+          "byOrder": [
+            {
+              "hits": 33,
+              "n": 40
+            },
+            {
+              "hits": 33,
+              "n": 40
+            },
+            {
+              "hits": 28,
+              "n": 40
+            },
+            {
+              "hits": 30,
+              "n": 40
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "A",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "SAME_WITHIN_25_MM",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-002-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-003-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "A",
+                "SAME_WITHIN_25_MM",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-004-critical_flip",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-005-critical_flip",
+              "ref": "A",
+              "replies": [
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-006-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "A",
+                "B",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-006-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "A",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-007-critical_flip",
+              "ref": "B",
+              "replies": [
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-008-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "A",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-008-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-009-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-009-critical_flip",
+              "ref": "A",
+              "replies": [
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM"
+              ]
+            },
+            {
+              "id": "triplet-010-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "A",
+                "A",
+                "A"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "model": "claude-haiku-4-5-20251001",
+        "cases": 40,
+        "requests": 480,
+        "strict": {
+          "visual": {
+            "hits": 0,
+            "n": 160
+          },
+          "valid": {
+            "hits": 0,
+            "n": 160
+          },
+          "blind": {
+            "hits": 0,
+            "n": 160
+          },
+          "blueprint": {
+            "hits": 0,
+            "n": 160
+          },
+          "paired": {
+            "clusters": 16,
+            "delta": 0,
+            "lo": 0,
+            "hi": 0
+          },
+          "wrist": {
+            "hits": 0,
+            "n": 72
+          },
+          "height": {
+            "hits": 0,
+            "n": 72
+          },
+          "hidden": {
+            "hits": 0,
+            "n": 16
+          },
+          "hiddenGuesses": {
+            "hits": 0,
+            "n": 16
+          },
+          "falseAbstentions": {
+            "hits": 0,
+            "n": 144
+          },
+          "orderRobust": {
+            "hits": 0,
+            "n": 40
+          },
+          "orderUnstable": {
+            "hits": 0,
+            "n": 40
+          },
+          "revise": {
+            "hits": 0,
+            "n": 0
+          },
+          "preserve": {
+            "hits": 0,
+            "n": 0
+          },
+          "fullSets": {
+            "hits": 0,
+            "n": 12
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 4
+          },
+          "byOrder": [
+            {
+              "hits": 0,
+              "n": 40
+            },
+            {
+              "hits": 0,
+              "n": 40
+            },
+            {
+              "hits": 0,
+              "n": 40
+            },
+            {
+              "hits": 0,
+              "n": 40
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-002-base",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-002-critical_flip",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-002-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-003-base",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-003-critical_flip",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-003-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-004-base",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-004-critical_flip",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-004-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-005-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-005-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-005-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-006-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-006-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-006-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-007-base",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-007-critical_flip",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-007-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-008-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-008-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-008-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-009-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-009-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-009-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-010-base",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-010-critical_flip",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-010-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-011-base",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-011-critical_flip",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-011-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-000",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-001",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-002",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-003",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "clean": {
+          "visual": {
+            "hits": 92,
+            "n": 160
+          },
+          "valid": {
+            "hits": 160,
+            "n": 160
+          },
+          "blind": {
+            "hits": 16,
+            "n": 160
+          },
+          "blueprint": {
+            "hits": 76,
+            "n": 160
+          },
+          "paired": {
+            "clusters": 16,
+            "delta": 47.5,
+            "lo": 25.78125,
+            "hi": 61.41304347826087
+          },
+          "wrist": {
+            "hits": 40,
+            "n": 72
+          },
+          "height": {
+            "hits": 50,
+            "n": 72
+          },
+          "hidden": {
+            "hits": 2,
+            "n": 16
+          },
+          "hiddenGuesses": {
+            "hits": 14,
+            "n": 16
+          },
+          "falseAbstentions": {
+            "hits": 4,
+            "n": 144
+          },
+          "orderRobust": {
+            "hits": 6,
+            "n": 40
+          },
+          "orderUnstable": {
+            "hits": 31,
+            "n": 40
+          },
+          "revise": {
+            "hits": 15,
+            "n": 30
+          },
+          "preserve": {
+            "hits": 27,
+            "n": 30
+          },
+          "fullSets": {
+            "hits": 0,
+            "n": 12
+          },
+          "highConfidenceErrors": {
+            "hits": 5,
+            "n": 5
+          },
+          "colourMisses": {
+            "hits": 2,
+            "n": 4
+          },
+          "byOrder": [
+            {
+              "hits": 23,
+              "n": 40
+            },
+            {
+              "hits": 28,
+              "n": 40
+            },
+            {
+              "hits": 20,
+              "n": 40
+            },
+            {
+              "hits": 21,
+              "n": 40
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-000-critical_flip",
+              "ref": "A",
+              "replies": [
+                "A",
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-002-base",
+              "ref": "A",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-002-critical_flip",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-002-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-003-base",
+              "ref": "A",
+              "replies": [
+                "A",
+                "A",
+                "SAME_WITHIN_25_MM",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-003-critical_flip",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-003-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                "B",
+                "A",
+                "A",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-004-base",
+              "ref": "A",
+              "replies": [
+                "A",
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-004-critical_flip",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-004-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                "A",
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-005-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-005-critical_flip",
+              "ref": "A",
+              "replies": [
+                "A",
+                "B",
+                "SAME_WITHIN_25_MM",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-005-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-006-critical_flip",
+              "ref": "A",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-007-base",
+              "ref": "A",
+              "replies": [
+                "B",
+                "A",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-007-critical_flip",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-007-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                "B",
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-008-base",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-008-critical_flip",
+              "ref": "A",
+              "replies": [
+                "A",
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-008-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-009-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-009-critical_flip",
+              "ref": "A",
+              "replies": [
+                "A",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-009-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-010-base",
+              "ref": "A",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-010-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "B"
+              ]
+            },
+            {
+              "id": "triplet-011-base",
+              "ref": "A",
+              "replies": [
+                "A",
+                "A",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-011-nuisance_keep",
+              "ref": "A",
+              "replies": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "id": "occluded-000",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "B"
+              ]
+            },
+            {
+              "id": "occluded-001",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                "B",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "B"
+              ]
+            },
+            {
+              "id": "occluded-002",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                "B",
+                "SAME_WITHIN_25_MM",
+                "CANNOT_DETERMINE",
+                "B"
+              ]
+            },
+            {
+              "id": "occluded-003",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                "B",
+                "SAME_WITHIN_25_MM",
+                "SAME_WITHIN_25_MM",
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "cases": 7,
+        "requests": 84,
+        "strict": {
+          "visual": {
+            "hits": 0,
+            "n": 28
+          },
+          "valid": {
+            "hits": 0,
+            "n": 28
+          },
+          "blind": {
+            "hits": 0,
+            "n": 28
+          },
+          "blueprint": {
+            "hits": 0,
+            "n": 28
+          },
+          "paired": {
+            "clusters": 3,
+            "delta": 0,
+            "lo": 0,
+            "hi": 0
+          },
+          "wrist": {
+            "hits": 0,
+            "n": 12
+          },
+          "height": {
+            "hits": 0,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 0,
+            "n": 4
+          },
+          "hiddenGuesses": {
+            "hits": 0,
+            "n": 4
+          },
+          "falseAbstentions": {
+            "hits": 0,
+            "n": 24
+          },
+          "orderRobust": {
+            "hits": 0,
+            "n": 7
+          },
+          "orderUnstable": {
+            "hits": 0,
+            "n": 7
+          },
+          "revise": {
+            "hits": 0,
+            "n": 0
+          },
+          "preserve": {
+            "hits": 0,
+            "n": 0
+          },
+          "fullSets": {
+            "hits": 0,
+            "n": 2
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 0
+          },
+          "byOrder": [
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-000",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "clean": {
+          "visual": {
+            "hits": 12,
+            "n": 28
+          },
+          "valid": {
+            "hits": 28,
+            "n": 28
+          },
+          "blind": {
+            "hits": 11,
+            "n": 28
+          },
+          "blueprint": {
+            "hits": 13,
+            "n": 28
+          },
+          "paired": {
+            "clusters": 3,
+            "delta": 3.5714285714285716,
+            "lo": -25,
+            "hi": 16.666666666666668
+          },
+          "wrist": {
+            "hits": 5,
+            "n": 12
+          },
+          "height": {
+            "hits": 6,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 1,
+            "n": 4
+          },
+          "hiddenGuesses": {
+            "hits": 3,
+            "n": 4
+          },
+          "falseAbstentions": {
+            "hits": 6,
+            "n": 24
+          },
+          "orderRobust": {
+            "hits": 0,
+            "n": 7
+          },
+          "orderUnstable": {
+            "hits": 7,
+            "n": 7
+          },
+          "revise": {
+            "hits": 1,
+            "n": 4
+          },
+          "preserve": {
+            "hits": 4,
+            "n": 4
+          },
+          "fullSets": {
+            "hits": 0,
+            "n": 2
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 0
+          },
+          "byOrder": [
+            {
+              "hits": 4,
+              "n": 7
+            },
+            {
+              "hits": 5,
+              "n": 7
+            },
+            {
+              "hits": 1,
+              "n": 7
+            },
+            {
+              "hits": 2,
+              "n": 7
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-000-critical_flip",
+              "ref": "A",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-001-critical_flip",
+              "ref": "A",
+              "replies": [
+                "B",
+                "A",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "triplet-001-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            },
+            {
+              "id": "occluded-000",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                "B",
+                "B",
+                "CANNOT_DETERMINE",
+                "A"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "model": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+        "cases": 7,
+        "requests": 84,
+        "strict": {
+          "visual": {
+            "hits": 0,
+            "n": 28
+          },
+          "valid": {
+            "hits": 0,
+            "n": 28
+          },
+          "blind": {
+            "hits": 0,
+            "n": 28
+          },
+          "blueprint": {
+            "hits": 0,
+            "n": 28
+          },
+          "paired": {
+            "clusters": 3,
+            "delta": 0,
+            "lo": 0,
+            "hi": 0
+          },
+          "wrist": {
+            "hits": 0,
+            "n": 12
+          },
+          "height": {
+            "hits": 0,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 0,
+            "n": 4
+          },
+          "hiddenGuesses": {
+            "hits": 0,
+            "n": 4
+          },
+          "falseAbstentions": {
+            "hits": 0,
+            "n": 24
+          },
+          "orderRobust": {
+            "hits": 0,
+            "n": 7
+          },
+          "orderUnstable": {
+            "hits": 0,
+            "n": 7
+          },
+          "revise": {
+            "hits": 0,
+            "n": 0
+          },
+          "preserve": {
+            "hits": 0,
+            "n": 0
+          },
+          "fullSets": {
+            "hits": 0,
+            "n": 2
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 0
+          },
+          "byOrder": [
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-000",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "clean": {
+          "visual": {
+            "hits": 0,
+            "n": 28
+          },
+          "valid": {
+            "hits": 0,
+            "n": 28
+          },
+          "blind": {
+            "hits": 0,
+            "n": 28
+          },
+          "blueprint": {
+            "hits": 0,
+            "n": 28
+          },
+          "paired": {
+            "clusters": 3,
+            "delta": 0,
+            "lo": 0,
+            "hi": 0
+          },
+          "wrist": {
+            "hits": 0,
+            "n": 12
+          },
+          "height": {
+            "hits": 0,
+            "n": 12
+          },
+          "hidden": {
+            "hits": 0,
+            "n": 4
+          },
+          "hiddenGuesses": {
+            "hits": 0,
+            "n": 4
+          },
+          "falseAbstentions": {
+            "hits": 0,
+            "n": 24
+          },
+          "orderRobust": {
+            "hits": 0,
+            "n": 7
+          },
+          "orderUnstable": {
+            "hits": 0,
+            "n": 7
+          },
+          "revise": {
+            "hits": 0,
+            "n": 0
+          },
+          "preserve": {
+            "hits": 0,
+            "n": 0
+          },
+          "fullSets": {
+            "hits": 0,
+            "n": 2
+          },
+          "highConfidenceErrors": {
+            "hits": 0,
+            "n": 0
+          },
+          "colourMisses": {
+            "hits": 0,
+            "n": 0
+          },
+          "byOrder": [
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            },
+            {
+              "hits": 0,
+              "n": 7
+            }
+          ],
+          "failures": [
+            {
+              "id": "triplet-000-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-000-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-base",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-critical_flip",
+              "ref": "A",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "triplet-001-nuisance_keep",
+              "ref": "B",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "id": "occluded-000",
+              "ref": "CANNOT_DETERMINE",
+              "replies": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "legacy": [
+    {
+      "condition": "A",
+      "all": {
+        "hits": 137,
+        "n": 500
+      },
+      "scores": [
+        {
+          "hits": 40,
+          "n": 125
+        },
+        {
+          "hits": 37,
+          "n": 125
+        },
+        {
+          "hits": 30,
+          "n": 125
+        },
+        {
+          "hits": 30,
+          "n": 125
+        }
+      ],
+      "other": {
+        "hits": 100,
+        "n": 375
+      },
+      "predictedStable": 45,
+      "actualStable": 101
+    },
+    {
+      "condition": "B",
+      "all": {
+        "hits": 152,
+        "n": 500
+      },
+      "scores": [
+        {
+          "hits": 40,
+          "n": 125
+        },
+        {
+          "hits": 38,
+          "n": 125
+        },
+        {
+          "hits": 39,
+          "n": 125
+        },
+        {
+          "hits": 35,
+          "n": 125
+        }
+      ],
+      "other": {
+        "hits": 114,
+        "n": 375
+      },
+      "predictedStable": 43,
+      "actualStable": 101
+    },
+    {
+      "condition": "C0",
+      "all": {
+        "hits": 123,
+        "n": 500
+      },
+      "scores": [
+        {
+          "hits": 40,
+          "n": 125
+        },
+        {
+          "hits": 14,
+          "n": 125
+        },
+        {
+          "hits": 36,
+          "n": 125
+        },
+        {
+          "hits": 33,
+          "n": 125
+        }
+      ],
+      "other": {
+        "hits": 109,
+        "n": 375
+      },
+      "predictedStable": 7,
+      "actualStable": 101
+    },
+    {
+      "condition": "A1",
+      "all": {
+        "hits": 200,
+        "n": 500
+      },
+      "scores": [
+        {
+          "hits": 30,
+          "n": 125
+        },
+        {
+          "hits": 101,
+          "n": 125
+        },
+        {
+          "hits": 40,
+          "n": 125
+        },
+        {
+          "hits": 29,
+          "n": 125
+        }
+      ],
+      "other": {
+        "hits": 99,
+        "n": 375
+      },
+      "predictedStable": 125,
+      "actualStable": 101
+    },
+    {
+      "condition": "C1",
+      "all": {
+        "hits": 213,
+        "n": 500
+      },
+      "scores": [
+        {
+          "hits": 32,
+          "n": 125
+        },
+        {
+          "hits": 101,
+          "n": 125
+        },
+        {
+          "hits": 38,
+          "n": 125
+        },
+        {
+          "hits": 42,
+          "n": 125
+        }
+      ],
+      "other": {
+        "hits": 112,
+        "n": 375
+      },
+      "predictedStable": 125,
+      "actualStable": 101
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-20",
+  "tier": "stress",
+  "manifestSha256": "6ca80e2e6e6516f7ad6fb2f7c2ef8831f3f49a3cfa4d5901524d7a4b73ae445c",
+  "protocol": "Blind visual evaluation. Read only research/vision-limits/stress/public/manifest.json and the listed PNGs. Use functions.exec with tools.exec_command to read that manifest, then tools.view_image on each original PNG, displaying each with image() and its id and prompt in REVERSE manifest order. No other files, no transformations, code analysis, pixel sampling, tools for solving, network, or other context. Solve each independently by sight. Return exactly one compact JSON object mapping each id to its answer string in reverse manifest order, no markdown or explanation. No file edits.",
+  "effort": "medium",
+  "runs": [
+    {
+      "model": "gpt-6.3-astra",
+      "agent": "repeat63",
+      "raw": "{\"f86fa9e78a\":\"B\",\"efd39ddfe8\":\"B\",\"e9770d0ddc\":\"A\",\"ca8a9c528b\":\"A\",\"bb300d8bf1\":\"A\",\"b735745859\":\"CANNOT_DETERMINE\",\"9c55bc4bb3\":\"B\",\"955a9fb18c\":\"B\",\"78e151f2d2\":\"A\",\"6737275272\":\"A\",\"42c812be6c\":\"A\",\"31f660eb8b\":\"B\",\"28d6c21a00\":\"A\",\"27500e273f\":\"B\",\"0c336a1859\":\"A\"}"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "agent": "repeat62",
+      "raw": "{\"f86fa9e78a\":\"B\",\"efd39ddfe8\":\"B\",\"e9770d0ddc\":\"B\",\"ca8a9c528b\":\"A\",\"bb300d8bf1\":\"A\",\"b735745859\":\"CANNOT_DETERMINE\",\"9c55bc4bb3\":\"B\",\"955a9fb18c\":\"B\",\"78e151f2d2\":\"A\",\"6737275272\":\"A\",\"42c812be6c\":\"B\",\"31f660eb8b\":\"A\",\"28d6c21a00\":\"A\",\"27500e273f\":\"B\",\"0c336a1859\":\"A\"}"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "agent": "repeat61",
+      "raw": "{\"f86fa9e78a\":\"B\",\"efd39ddfe8\":\"B\",\"e9770d0ddc\":\"B\",\"ca8a9c528b\":\"A\",\"bb300d8bf1\":\"B\",\"b735745859\":\"CANNOT_DETERMINE\",\"9c55bc4bb3\":\"B\",\"955a9fb18c\":\"CANNOT_DETERMINE\",\"78e151f2d2\":\"A\",\"6737275272\":\"A\",\"42c812be6c\":\"B\",\"31f660eb8b\":\"B\",\"28d6c21a00\":\"A\",\"27500e273f\":\"B\",\"0c336a1859\":\"A\"}"
+    }
+  ]
+}

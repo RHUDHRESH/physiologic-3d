@@ -36,17 +36,21 @@ function saveBlob(name,data,type='application/octet-stream'){
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 const lab=sensorLab();
-const routes={generate:'order',settings:'sensors',results:'results',data:'study',hard:'hard',loop:'follow-up'};
-const titles=['Model accuracy against simple rules','Accuracy by model and confidence interval','Accuracy by task and difficulty','How accuracy changes with difficulty','Confidence calibration by model','ROC curves and area under the curve','Response time vs. accuracy','Agreement between model predictions'];
+const routes={generate:'order',settings:'sensors',results:'results',data:'study',hard:'hard',limits:'limits',loop:'follow-up',arena:'arena',editor:'editor',stress:'stress',audit:'audit'};
+const titles=['Model accuracy against simple rules','Accuracy by model and confidence interval','Misses by task and difficulty','How accuracy changes with difficulty','Confidence calibration by model','Can confidence flag a wrong answer?','Response time vs. accuracy','Agreement between model predictions'];
 function gallery(dest){
  const hard=dest==='hard',loop=dest==='loop',b=hard?cameraBenchmarkHard:cameraBenchmark;
- const tabs=[['results','Benchmark'],['hard','Hard cases'],['loop','Failure follow-up'],['data','40-scene study']];
- const summary=loop?'See how a missed question became a new set of tests.':
+ const tabs=[['results','Benchmark'],['hard','Hard cases'],['limits','GPT vision tests'],['loop','Failure follow-up'],['data','40-scene study']];
+ const summary=dest==='limits'?'Three direct agents tested on synthetic inspection tasks. These runs are separate from the camera studies.':loop?'See how a missed question became a new set of tests.':
   'Recorded results from '+b.models.length+' models on '+b.scenes+' scenes'+(hard?' at the hardest difficulty with closely matched colours.':' across '+b.tiers.length+' difficulty levels.');
- main.innerHTML=heading('Results',summary,loop?'':btn('methods','Study details','doc'))+
+ const packet=location.protocol==='file:'?'<a class="btn" href="../showcase/PhysioLogic-3D-study-packet.pdf" target="_blank" rel="noopener">'+icon('doc')+'Study packet</a>':'<a class="btn" href="report.html">'+icon('doc')+'Findings &amp; figures</a>';
+ main.innerHTML=heading('Benchmark results',summary,packet+(loop||dest==='limits'?'':btn('methods','Study details','list'))+btn('openAudit','Judge report','doc','primary'))+
   '<div class="resultTabs">'+tabs.map(([k,v])=>'<button id="tab-'+k+'" aria-pressed="'+(k===dest)+'">'+v+'</button>').join('')+'</div><div id="gallery"></div>';
  for(const [k] of tabs)on('tab-'+k,()=>go(k));
+ on('openAudit',()=>go('audit'));
+ if(dest==='limits'){showLimits();return}
  if(loop){$('gallery').innerHTML='<style>'+cameraLoopView.css+'</style>'+cameraLoopView.html(cameraLoop);return}
+ rankModels(b);
  const extra=(b.repeat||[]).map(r=>'<p>'+esc(cameraFigures.name(r.id))+' gave the same reply on '+r.same+' of '+r.n+' scenes on a second run.</p>').join('');
  on('methods',()=>modal('Study details',cameraFigures.header(b)+extra+'<p>Figures use saved model replies. Results for a batch you create stay with that batch.</p>',true));
  const figs=[cameraFigures.credibility,cameraFigures.leaderboard,cameraFigures.heatmap,cameraFigures.difficulty,cameraFigures.calibration,cameraFigures.roc,cameraFigures.speed,cameraFigures.agreement];
@@ -81,25 +85,39 @@ function gallery(dest){
 }
 function go(dest,push=true){
  if(dialog.open)dialog.close();
- const active=['generate','settings'].includes(dest)?dest:'results';
+ const inArena=['arena','editor','stress'].includes(dest);
+ const active=inArena?'arena':['generate','settings'].includes(dest)?dest:'results';
  for(const item of document.querySelectorAll('nav button')){
   item.classList.toggle('active',item.id===active);
   if(item.id===active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')
  }
  if(push&&location.hash!=='#'+routes[dest])history.pushState(null,'','#'+routes[dest]);
- const page=$(active).textContent;
+ const page=inArena?'Arena':$(active).textContent;
  document.title=page+' · PhysioLogic 3D';
- $('crumb').innerHTML='<span>Robot vision</span> / <strong>'+page+'</strong>'+(dest==='data'?btn('backGallery','All results'):'')+
-  (active!=='generate'&&cameraOrder.order?btn('currentBatch','View current batch','layers'):'');
+ $('coArena').setAttribute('aria-pressed',String(inArena));
+ $('crumb').innerHTML=(dest==='data'?btn('backGallery','All results'):'')+
+  (inArena?btn('leaveArena','Exit arena'):active!=='generate'&&cameraOrder.order?btn('currentBatch','View current batch','layers'):'');
+ if(inArena)on('leaveArena',()=>go('generate'));
  if($('backGallery'))on('backGallery',()=>go('results'));
  if($('currentBatch'))on('currentBatch',()=>{
   cameraOrder.editing=false;go('generate');$(active==='settings'?'coSets':'coModel')?.scrollIntoView({block:'center'})
  });
- if(['results','hard','loop'].includes(dest))gallery(dest);
+ if(dest==='audit'){
+  main.innerHTML='<div class="row" style="margin-bottom:16px">'+btn('auditBack','All results','back')+btn('auditSave','Save report','download')+'</div>'+
+    judgeReport.slice(judgeReport.indexOf('<article'),judgeReport.lastIndexOf('</article>')+10);
+  on('auditBack',()=>go('results'));
+  on('auditSave',()=>saveBlob('Vision-Audit.html',judgeReport,'text/html;charset=utf-8'));
+ }
+ else if(['results','hard','loop','limits'].includes(dest))gallery(dest);
  else lab.render(dest);
  window.scrollTo(0,0)
 }
-function openRoute(){go(Object.keys(routes).find(k=>location.hash==='#'+routes[k])||'generate',false)}
+function openRoute(){
+ const start=document.body.dataset.start==='arena'?'arena':'generate';
+ go(Object.keys(routes).find(k=>location.hash==='#'+routes[k])||start,false)
+}
+$('benchMode').textContent=location.protocol==='file:'?'Offline':'MuJoCo';
+on('coArena',()=>go('arena'));
 for(const id of ['generate','settings','results'])on(id,()=>go(id));
 on('present',()=>{
  const active=document.body.classList.toggle('presenting');

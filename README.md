@@ -2,11 +2,27 @@
 
 # PhysioLogic-3D
 
-[Create a test](https://physiologic-3d.vercel.app/) · [Explore a pick-and-place arm](https://physiologic-3d.vercel.app/#arm) · [Build locally](release/BUILD.md) · [Connect an MCP client](mcp/README.md)
+**[Three measured vision failures and the next experiments](https://physiologic-3d.vercel.app/report)** · [Download the public evidence pack](https://physiologic-3d.vercel.app/PhysioLogic-Evidence.zip)
+
+[Live factory](https://physiologic-3d.vercel.app/) · [Where the models missed](https://physiologic-3d.vercel.app/#results) · [GPT vision tests](https://physiologic-3d.vercel.app/#limits) · [Direct-agent recordings and verification](research/vision-limits/README.md)
+
+**The factory can make a new test when the first one stops separating models.** Three direct agents each passed all nine pilot diagrams. On 15 harder images GPT‑6.3 Astra scored 13/15, then 12/15 with a fresh agent in reverse order. All five errors involved cable tracing. GPT‑6.2 Astra scored 15/15 twice and GPT‑6.1 Terra scored 9/15 and 12/15. These small, related diagrams form a separate experiment from the simulated camera runs.
+
+**Across 12 simulated robot-camera sets, Gemini 3 Flash preview answered all three scenes correctly in 12 sets, Claude Sonnet 4.6 in 5 and Claude Haiku 4.5 in 3.**
+
+[Open the judge report](https://physiologic-3d.vercel.app/#audit) · [Inspect the scores and raw replies](release/vision-audit.json) · [Reproduce the comparison](release/BUILD.md#reproduce-the-judge-report)
+
+Each set asks the same question about the original scene, a physical change that flips the answer and a lighting change that keeps it. Across the sets with a correct original, Sonnet got 11/12 relights and 6/12 flips right, a **41.7 percentage point gap**. Gemini got 12/12 on each, and Haiku got 5/7 on each. The zero gaps hide very different performance.
+
+The shared comparison uses one fixed option order, 36 visible and four occluded scenes, fresh Gemini replies and archived Claude replies. The scorer reads the raw answers and allows one Markdown fence. Strict JSON scores are reported separately. A simple pixel rule scored 39/40. These small, simulated tests leave general 3D reasoning and physical robot performance unresolved.
+
+[Create a test](https://physiologic-3d.vercel.app/) · [Challenge the arena](https://physiologic-3d.vercel.app/#arena) · [Order robot camera tests](https://physiologic-3d.vercel.app/#order) · [Build locally](release/BUILD.md) · [Connect an MCP client](mcp/README.md)
 
 Choose equipment, choose a question, then set the dimensions and limits. The factory builds test images, separate answers and labeled training data. The arm example checks geometry at sampled poses. It does not operate hardware.
 
 ![Arm setup and test controls](screenshots/factory/arm-studio.png)
+
+The robot camera order desk builds a fresh batch of simulated room and wrist camera scenes to a buyer's settings: seed, sets of three scenes, hidden-marker scenes, difficulty and acceptance bars. Every reference answer is checked before the desk issues a certificate, a blind kit for the model team and a private answer key. A model can then be tested live or from a returned predictions file, and the verdict compares its revise, preserve and abstain rates with the bars. Open **Cameras**, then **Tests**, and see [the order guide](release/CAMERA-ORDER.md).
 
 ### Counterfactual Physical AI Visual Task Factory, Independent 3D Geometry Verifier & Anti-Shortcut VLM/VLA Evaluation Harness
 

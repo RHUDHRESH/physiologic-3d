@@ -4,6 +4,20 @@ const cameraOrder={form:{seed:42,triplets:10,hidden:4,route:'',level:'sweep',obj
  plan:null,batches:[],order:null,running:false,stop:false,error:'',active:null,times:[],files:null,fingerprint:'',issued:'',
  answers:{},replies:{},runs:{},source:'',model:'claude-haiku-5-5',gen:0,salt:'',testing:null,testError:'',panel:null,editing:false,filter:'all'};
 
+// Only an explicit Arena action can request an automatic test. Navigating back
+// to the order, reloading a URL or resuming production never arms one.
+function launchArenaRetest(settings,model){
+ const s=cameraOrder;
+ if(location.protocol==='file:')return report('Live retests need the hosted renderer. Use the recorded stress test offline.');
+ if(s.running||s.testing)return report('An order is running. Open Create to see its progress or stop it first.');
+ if(model!=='claude-sonnet-4-6'||(s.available&&!s.available.includes(model)))return report('Claude Sonnet 4.6 is unavailable for a live retest.');
+ let plan;
+ try{plan=modules['camera-order'].planOrder(settings)}catch(e){return report(e.message)}
+ if(s.plan&&!window.confirm('Replace order '+s.plan.seed+' and its results with a live stress retest on '+plan.scenes+' scenes?'))return;
+ go('generate');
+ s.startArena(plan,model)
+}
+
 function renderCameraOrder(root,ui){
  const s=cameraOrder,{planOrder,checkChunk,mergeOrder,blindKit,answerKey,readPredictions,scoreOrder,verdict,reorder,certificate,orderLimits,tierGuide,analyze,marginBins,wilson}=modules['camera-order'];
  const offline=location.protocol==='file:';
@@ -46,6 +60,7 @@ function renderCameraOrder(root,ui){
     if(!res.ok)throw Error(res.status===429?'The renderer is busy or this network reached its request limit.':'The renderer is unavailable (HTTP '+res.status+').');
     const batch=await res.json().catch(()=>null),problem=checkChunk(chunk,batch);
     if(problem)throw Error(problem);
+    if(chunk.body.routes&&batch.cases.some(c=>c.variant!=='unanswerable_occluded'&&!chunk.body.routes.includes(c.route)))throw Error('The renderer returned a different question. The batch was rejected.');
     s.times[chunk.index]=(performance.now()-t0)/1000;
     return batch
    }catch(e){throw Error(e.name==='AbortError'?'The renderer took longer than 100 seconds.':e.message)}
@@ -65,24 +80,35 @@ function renderCameraOrder(root,ui){
   s.fingerprint=await sha(list.map(f=>f.sha256+'  '+f.name).join('\n')+'\n');
   s.files=list
  }
- async function produce(){
+ async function produce(autoModel=''){
+  const gen=s.gen;
   s.running=true;s.stop=false;s.error='';
   for(const chunk of s.plan.chunks){
    if(s.batches[chunk.index])continue;
    if(s.stop)break;
    s.active=chunk.index;refresh();
-   try{s.batches[chunk.index]=await request(chunk)}catch(e){s.error=e.message;break}
-   s.order=mergeOrder(s.plan,s.batches,s.salt)
+   try{
+    const batch=await request(chunk);
+    const next=s.batches.slice();next[chunk.index]=batch;
+    s.order=mergeOrder(s.plan,next,s.salt);s.batches=next
+   }catch(e){delete s.times[chunk.index];s.error=e.message;break}
   }
   s.active=null;
   if(s.order?.complete){try{await seal()}catch{s.files=null}}
   s.running=false;
+  if(autoModel&&gen===s.gen&&s.order?.complete&&s.order.verified){
+   if(s.stop)s.testError='Automatic retest stopped. Choose Test live to run it manually.';
+   else if(cert().status!=='VERIFIED')s.testError='The certificate is on hold. Automatic testing was skipped.';
+   else if(s.available&&!s.available.includes(autoModel))s.testError='Claude Sonnet 4.6 is unavailable. No model calls were made.';
+   else return testLive([autoModel])
+  }
   refresh()
  }
- function begin(plan){
+ function begin(plan,autoModel=''){
   s.gen++;s.salt=globalThis.crypto?.getRandomValues?Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''):'';
   Object.assign(s,{plan,batches:[],order:null,times:[],files:null,fingerprint:'',answers:{},replies:{},runs:{},source:'',testing:null,testError:'',editing:false,filter:'all'});
-  produce()
+  s.arenaModel=autoModel;
+  produce(autoModel)
  }
  function cert(){return certificate(s.order,s.files||[],s.issued)}
  function download(kind){
@@ -174,46 +200,50 @@ function renderCameraOrder(root,ui){
  }
 
  function orderCard(){
-  const f=s.form,d=draft(),locked=s.running||offline;
+  const f=s.form,d=draft(),locked=s.running;
   if(s.plan&&!s.editing){const p=s.plan;return '<section class="box coCard"><div class="row"><div><h2>1 · Test settings</h2><p class="muted">Seed '+p.seed+' · '+p.triplets+' sets of three · '+p.hidden+' hidden · '+esc(p.tiers.length===5?'all five tiers':p.tiers.length?'tier '+p.tiers.join(', '):'mixed tiers')+' · '+esc(p.route?routeName[p.route].toLowerCase():'both questions')+' · bars '+f.base+' / '+f.revise+' / '+f.preserve+' / '+f.abstain+'%</p></div>'+(s.running||s.testing?'':btn('coEdit','New order','plus'))+'</div></section>'}
   const numberField=(id,label,value,min,max)=>'<label class="field">'+label+'<input id="'+id+'" type="number" min="'+min+'" max="'+max+'" value="'+esc(value)+'"'+(locked?' disabled':'')+'></label>';
   const sel=(id,label,options,value)=>select(id,label,options,String(value)).replace('<select','<select'+(locked?' disabled':''));
   const size=d.plan?num(d.plan.scenes)+' scenes · '+d.plan.chunks.length+' renderer request'+(d.plan.chunks.length>1?'s':''):'';
-  return '<div class="studioGrid"><section class="box sample"><div class="row"><h2>Camera preview</h2><div class="switch" id="channels">'+
-   ['RGB','Depth','Mask'].map((x,i)=>'<button id="channel'+i+'">'+x+'</button>').join('')+'</div></div>'+
-   '<div class="frames">'+['Room camera','Wrist camera'].map((x,i)=>'<figure><img id="frame'+i+'" alt="'+x+'"><figcaption>'+icon('camera')+x+'</figcaption></figure>').join('')+'</div>'+
-   '<div id="edits" class="switch">'+['Original','Physical change','Lighting change'].map((x,i)=>'<button id="edit'+i+'">'+x+'</button>').join('')+'</div>'+
-   '<div class="prompt"><div class="kicker">Recorded example <span id="exampleId"></span></div><h2 id="question"></h2><p id="change"></p><div class="choices">'+
+  return '<div class="studioGrid"><section class="box sample"><div class="scope"><div class="scopeTop"><div class="scopeId">Recorded set <b id="exampleId"></b></div><div class="switch" id="channels">'+
+   ['RGB','Depth','Mask'].map((x,i)=>'<button id="channel'+i+'">'+x+'</button>').join('')+'</div><div class="scopeTools">'+
+   '<button id="targets" title="Toggle marker centers" aria-label="Toggle marker centers">'+benchIcon('target')+'</button>'+tool('benchZoom','Enlarge camera pair','expand')+'</div></div>'+
+   '<div class="frames">'+['Room camera','Wrist camera'].map((x,i)=>'<figure><img id="frame'+i+'" alt="'+x+'"><div class="crosses" id="overlay'+i+'"></div><figcaption>'+icon('camera')+x+'</figcaption></figure>').join('')+'</div>'+
+   '<div id="edits" class="switch">'+['Original','Physical change','Lighting change'].map((x,i)=>'<button id="edit'+i+'"><img id="thumb'+i+'" alt=""><span>'+x+'</span></button>').join('')+'</div></div>'+
+   '<div class="prompt"><div><h2 id="question"></h2><p id="change"></p></div><div class="choices">'+
    '<button id="orange"><i></i>Orange</button><button id="teal"><i></i>Teal</button><span id="answer" role="status"></span></div></div></section>'+
-   '<section class="box coCard setup"><div class="row"><h2>Test settings</h2><span id="size">'+size+'</span></div>'+
+   '<section class="box coCard setup"><div class="row"><h2>Test setup</h2><span id="size">'+size+'</span></div>'+
    sel('coRoute','Question',{'':'Height and wrist position',...routeName},f.route)+
    sel('coLevel','Difficulty',levels,f.level)+
    '<div class="twins">'+numberField('coSets','Scene sets',f.triplets,1,orderLimits.triplets[1])+numberField('coHidden','Hidden markers',f.hidden,0,orderLimits.hidden[1])+'</div>'+
-   '<p class="hint">Each set includes the original scene, one physical change and one lighting change.</p>'+
+   '<p class="hint" id="batchMath"></p>'+
    '<div class="twins">'+numberField('coSeed','Random seed',f.seed,0,999999)+sel('coObjects','Appearance',{classic:'Original',varied:'Vary per set'},f.objects)+'</div>'+
    '<details><summary>Verification and pass rates</summary><label class="coCheck"><input id="coAudit" type="checkbox"'+(f.audit?' checked':'')+(locked?' disabled':'')+'> Test the verifier with 20 deliberate errors</label>'+
    '<div class="twins">'+numberField('coBase','Original ≥ %',f.base,0,100)+numberField('coRevise','Revise ≥ %',f.revise,0,100)+numberField('coPreserve','Preserve ≥ %',f.preserve,0,100)+numberField('coAbstain','Abstain ≥ %',f.abstain,0,100)+'</div></details>'+
    '<p role="status" id="formWarning" class="coWarn"></p>'+
-   (s.plan?btn('coCancel','Keep this order','','ghost'):'')+btn('coStart','Generate tests','play','primary')+
-   (offline?'<p class="hint">Generating new scenes requires the hosted renderer. Use Tests and Results offline.</p>':'')+'</section></div>'
+   (s.plan?btn('coCancel','Keep this order','','ghost'):'')+btn('coStart',offline?'Save test plan':'Generate tests',offline?'download':'play','primary')+
+   (offline?'<p class="hint offlineNote">Offline mode saves settings. Rendering requires the hosted factory.</p>':'')+'</section></div>'
  }
  function bindExample(){
-  const example=s.example??={channel:0,edit:0};
+  const example=s.example??={channel:0,edit:0,markers:true};
   function draw(){
    const wrist=$('coRoute').value==='wrist_horizontal_order',v=example.edit;
    const key='triplet-'+(wrist?'010':'003')+'-'+['base','critical_flip','nuisance_keep'][v];
    for(const [prefix,active] of [['edit',v],['channel',example.channel]])
     for(let i=0;i<3;i++)$(prefix+i).setAttribute('aria-pressed',i===active);
    for(const [i,cam] of ['exo','wrist'].entries())$('frame'+i).src=ui.imageURL('angles/'+key+'/'+cam+'_'+['rgb','depth','seg'][example.channel]+'.webp');
+   bindCameraTools(example,key,ui);
    $('question').textContent=wrist?'Which marker is farther right in the wrist view?':'Which marker is higher above the table?';
-   $('exampleId').textContent=wrist?' / 010':' / 003';
-   $('change').textContent=['Choose a marker, then see how your answer holds up when the scene changes.',wrist?'The wrist camera has turned. Check the markers from its new angle.':'The orange marker has moved vertically. Compare the heights again.','The original geometry is back. Only the lighting has changed.'][v];
+   $('exampleId').textContent=wrist?'010':'003';
+   $('change').textContent=['Pick a marker to check your answer.',wrist?'The wrist camera turned. Compare the new view.':'The orange marker moved vertically.','Only the lighting changed.'][v];
    $('answer').textContent='';
    for(const [i,id] of ['orange','teal'].entries()){
     $(id).setAttribute('aria-pressed',false);
     on(id,()=>{
      $('orange').setAttribute('aria-pressed',i===0);$('teal').setAttribute('aria-pressed',i===1);
-     $('answer').textContent=(exampleAnswers[key]===['A','B'][i]?'Correct. ':'Look again. ')+(exampleAnswers[key]==='B'?'Teal':'Orange')+(wrist?' is farther right.':' is higher.');
+     const correct=exampleAnswers[key]===['A','B'][i];
+     $('answer').classList.toggle('incorrect',!correct);
+     $('answer').textContent=(correct?'Correct. ':'Look again. ')+(exampleAnswers[key]==='B'?'Teal':'Orange')+(wrist?' is farther right.':' is higher.');
     })
    }
   }
@@ -239,6 +269,7 @@ function renderCameraOrder(root,ui){
    s.plan.chunks.map(c=>{const b=s.batches[c.index],g=b&&Object.values(b.summary.gates).reduce((n,x)=>n+(x.pass||0),0);
     return '<tr><td>'+(c.index+1)+'</td><td>'+c.seed+'</td><td>'+(c.tier?'Tier '+c.tier:'Mixed')+'</td><td>'+c.scenes+'</td><td>'+(b?num(g)+' passed':'—')+'</td><td>'+(s.times[c.index]?s.times[c.index].toFixed(1)+' s':'—')+'</td><td>'+
      (b?(b.summary.passed?'Verified':'Held')+(b.mutation?' · '+num(+b.mutation.killed||0)+'/'+num(+b.mutation.total||0)+' planted mistakes caught':''):s.active===c.index?'Rendering…':'Waiting')+'</td></tr>'}).join('')+'</tbody></table></div></details>'+
+   (s.arenaModel&&!s.running&&!o?.complete?'<p class="muted">Resume to finish rendering. Choose Test live after verification to start the model separately.</p>':'')+
    '<div class="line">'+(s.running?btn('coStop','Stop after this request'):!o?.complete?btn('coResume','Resume order','play','primary'):'')+'</div></section>'
  }
  const leaves=x=>x==null?0:typeof x==='object'?Object.values(x).reduce((n,y)=>n+leaves(y),0):1;
@@ -261,7 +292,16 @@ function renderCameraOrder(root,ui){
   const left=k=>o.scenes.filter(x=>!(x.key in (s.runs[k]?.answers||{}))).length,one=left(s.model),need=duel.reduce((n,k)=>n+left(k),0);
   const wordOf=(v,part)=>part?'TEST NOT FINISHED':v.state==='accept'&&v.thin.length?'PROVISIONAL ACCEPT':{accept:'ACCEPT',hold:'HOLD',incomplete:'MORE EVIDENCE NEEDED'}[v.state];
   const idle=(need?'Head-to-head asks each model every scene once · '+need+' live call'+(need>1?'s':'')+(need>60?'. The service allows 60 calls per 10 minutes from one network, so the run pauses and resumes by itself':'')+'.':'A live test sends each camera image and its question to the model once.')+' Or give the blind kit to any model team and import their file.';
-  let out='<section class="box coCard"><div class="row"><h2>3 · Model verdict</h2><span class="muted" id="coAsked">'+(asked?esc(name(s.source))+' · '+asked+' of '+total+' scenes answered':'No model tested yet')+'</span></div>'+
+  let out='<section class="box coCard"><div class="row"><h2>3 · Model verdict</h2><span class="muted" id="coAsked">'+(asked?esc(name(s.source))+' · '+asked+' of '+total+' scenes answered':'No model tested yet')+'</span></div>';
+  if(s.arenaModel&&s.source===s.arenaModel&&asked===total){
+   const misses=variant=>{
+    const rows=o.scenes.filter(x=>x.variant===variant);
+    return rows.length?rows.filter(x=>s.answers[x.key]!==x.answer).length+' / '+rows.length:'—'
+   };
+   out+='<div class="coTiles" role="status">'+['critical_flip','base','nuisance_keep','unanswerable_occluded'].map(v=>
+    tile(variantName[v],misses(v),'misses / scenes',v==='critical_flip'&&o.scenes.some(x=>x.variant===v&&s.answers[x.key]!==x.answer)?'bad':'')).join('')+'</div>'
+  }
+  out+=
    '<div class="coTest">'+btn('coDuel',icon('play')+(!need?'Head-to-head complete':need<2*total?'Continue head-to-head · '+need+' calls left':'Run head-to-head · Haiku 5.5 vs Gemini 3 Flash'),'','primary')+
    select('coModel','Or test one model',offered(),s.model).replace('<select','<select'+(busy?' disabled':''))+
    btn('coLive',!one?'Tested on every scene':one<total?'Continue · '+one+' scenes':'Test live · '+total+' scenes')+btn('coImport','Import predictions.jsonl','upload')+(busy?btn('coHalt','Stop test','','ghost'):asked?btn('coClear','Clear results','','ghost'):'')+'</div>'+
@@ -364,27 +404,38 @@ function renderCameraOrder(root,ui){
  }
  function paint(){
   const step=s.editing||!s.plan?1:s.order?.complete?3:2;
-  panel.innerHTML=heading('Create camera tests','Build paired room and wrist views to test how a model handles physical changes.',btn('coStudy','Explore recorded tests','camera'))+
+  const arena=s.arenaModel&&!s.editing;
+  panel.innerHTML=(arena?
+   heading('Arena stress retest',models[s.arenaModel]+' · '+s.plan.scenes+' fresh scenes · '+(s.plan.route?routeName[s.plan.route]:'Both questions'),btn('coStress','Back to stress test','back')) :
+   heading('Camera test bench','',btn('coStudy','Browse tests','camera')))+
    '<ol class="coSteps">'+['Configure','Verify scenes','Evaluate a model'].map((x,i)=>'<li class="'+(i+1<step?'done':i+1===step?'now':'')+'"><b>'+(i+1)+'</b>'+x+'</li>').join('')+'</ol>'+
-   orderCard()+(s.editing?'':productionCard()+deliveryCard()+modelCard()+setsCard());
-  on('coStudy',()=>ui.study());
+   orderCard()+(s.editing?'':(arena?modelCard()+productionCard()+deliveryCard():productionCard()+deliveryCard()+modelCard())+setsCard());
+  if(arena)on('coStress',()=>go('stress'));
+  else on('coStudy',()=>ui.study());
   if($('coEdit'))on('coEdit',()=>{s.editing=true;paint()});
   if($('coStart')){
    bindExample();
+   enhanceSetup(panel);
+   mountComparison(panel,ui);
    function update(){
     readForm();
     const {plan,error}=draft(),invalid=panel.querySelector('.setup input[type=number]:invalid');
     $('size').textContent=plan&&!invalid?num(plan.scenes)+' scenes':'';
-    $('formWarning').textContent=invalid?'Check the value for '+invalid.parentElement.textContent+'.':error||'';
-    $('coStart').disabled=s.running||!!s.testing||offline||!!error||!!invalid;
+    $('batchMath').textContent=plan&&!invalid?plan.triplets+' sets × 3 scenes + '+plan.hidden+' hidden = '+plan.scenes+' scenes':'';
+    $('formWarning').textContent=invalid?'Check the value for '+invalid.labels[0].firstChild.textContent+'.':error||'';
+    $('coStart').disabled=s.running||!!s.testing||!!error||!!invalid;
     return plan
    }
    panel.querySelectorAll('.setup input,.setup select').forEach(el=>{el.required=el.type==='number';el.oninput=el.onchange=update});
    update();
-   on('coStart',()=>{const plan=update();if(plan&&!$('coStart').disabled)begin(plan)});
+   on('coStart',()=>{
+    const plan=update();if(!plan||$('coStart').disabled)return;
+    if(offline)return saveBlob('camera-plan-'+plan.seed+'.json',JSON.stringify({settings:settings(),thresholds:bars(),requests:plan.chunks.map(c=>c.body)},null,2),'application/json');
+    begin(plan)
+   });
    if($('coCancel'))on('coCancel',()=>{s.editing=false;paint()})
   }
-  if($('coStop'))on('coStop',()=>{if(Date.now()-(s.guard||0)<700)return;s.stop=true;paint()});
+  if($('coStop'))on('coStop',()=>{if(!s.arenaModel&&Date.now()-(s.guard||0)<700)return;s.stop=true;paint()});
   if($('coResume'))on('coResume',()=>{s.guard=Date.now();produce()});
   if($('coBlind')){on('coBlind',()=>download('blind'));on('coPrivate',()=>download('private'));on('coCert',()=>{modal('Batch certificate','<style>'+certificateCSS+'</style><div class="coCertView">'+certificateBody(certificate(s.order,s.files||[],s.issued,'public'))+'</div>'+btn('coCertSave','Download certificate','download'),true);on('coCertSave',()=>saveBlob('certificate-'+(s.fingerprint||'order').slice(0,8)+'.html',certificatePage(certificate(s.order,s.files||[],s.issued,'public')),'text/html'))})}
   if($('coModel')){
@@ -422,6 +473,12 @@ function renderCameraOrder(root,ui){
   for(const el of panel.querySelectorAll('[data-scene]'))el.onclick=()=>sceneDialog(s.order.scenes[+el.dataset.scene])
  }
  s.repaint=paint;
+ s.startArena=(plan,model)=>{
+  const {seed,triplets,hidden,route,objects,audit,tiers}=plan;
+  Object.assign(s.form,{seed,triplets,hidden,route,objects,audit,level:tiers.length===1?String(tiers[0]):tiers.length===5?'sweep':'mixed'});
+  s.model=model;
+  begin(plan,model)
+ };
  paint()
 }
 

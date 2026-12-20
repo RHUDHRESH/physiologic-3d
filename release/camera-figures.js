@@ -201,42 +201,60 @@ const cameraFigures=(()=>{
    (b?'<tr class="cfBase"><th scope="row"><i class="cfSw" style="background:'+BASE+'"></i>Always “'+esc(b.reply)+'”</th><td>'+pct(b.accuracy.rate)+' <small>'+pct(b.accuracy.lo)+'–'+pct(b.accuracy.hi)+'</small></td><td>0</td><td>'+pct(b.accuracy.rate)+'</td><td>'+b.sets.hits+'/'+b.sets.n+'</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>':'')+R0.map(r=>'<tr class="cfBase"><th scope="row"><i class="cfSw cfSwH"></i>'+esc(refName(r))+'</th><td title="'+esc(r.accuracy.hits+'/'+r.accuracy.n+' right')+'">'+pct(r.accuracy.rate)+' <small>'+pct(r.accuracy.lo)+'–'+pct(r.accuracy.hi)+'</small></td><td>'+r.invalid+'<small>/'+r.answered+'</small></td><td>'+pct(r.accuracyValid.rate)+'</td><td>'+r.sets.hits+'/'+r.sets.n+'</td><td>n/a</td><td>n/a</td><td>n/a</td></tr>').join('')+'</tbody></table></div>';
  }
 
- // Figure 2: model × slice heatmap with a number in every cell.
+ // Figure 2. Report misses as counts with the actual denominator for every cell.
  function heatmap(s,o={}){
-  const ms=ranked(s,o),c=counts(s);
-  const title='Share right per model and slice ('+seed(s)+c.perTier+' scenes per tier cell, '+c.hidden+' hidden, '+c.scenes+' in All)';
+  const ms=ranked(s,o);
+  const title='Missed scenes by task and difficulty'+(s?.settings?.seed!=null?' · Seed '+s.settings.seed:'');
   if(!ms.length)return waiting(2,title,'cfWide');
-  const tiers=s.tiers&&s.tiers.length?s.tiers.map(t=>t.tier):[...new Set(ms.flatMap(m=>m.byTier.map(t=>t.tier)))].sort((a,b)=>a-b);
-  const cols=[];
-  ['base','critical_flip','nuisance_keep'].forEach(v=>tiers.forEach((t,i)=>cols.push({v,t,label:VARIANT[v]+' T'+t,gap:i===0&&cols.length>0})));
-  cols.push({v:'unanswerable_occluded',t:null,label:'Hidden',gap:true},{v:null,t:null,label:'All scenes',gap:true});
-  const cw=40,ch=24,Lx=150,top=6;let cx=Lx;
-  cols.forEach(col=>{if(col.gap)cx+=5;col.x=cx;cx+=cw});
-  const gridR=cx,nrX=gridR+14,cbX=nrX+cw+24,W=cbX+62,gh=ms.length*ch,cbH=Math.max(gh,150);
-  const get=(m,col)=>{const xs=m.slices.filter(z=>(col.v==null||z.variant===col.v)&&(col.t==null||z.tier===col.t));const n=xs.reduce((a,z)=>a+z.n,0),hits=xs.reduce((a,z)=>a+z.hits,0),inv=xs.reduce((a,z)=>a+(z.invalid||0),0);return {n,hits,inv,rate:n?hits/n:null}};
-  let g='';
+  const tiers=s.tiers?.length?s.tiers.map(t=>t.tier):[...new Set(ms.flatMap(m=>m.byTier.map(t=>t.tier)))].sort((a,b)=>a-b);
+  const cols=[],ch=32,top=54,left=148;
+  let x=left,g=T(6,41,'Model',{w:600});
+  for(const v of ['base','critical_flip','nuisance_keep']){
+   const start=x,cw=tiers.length===1?96:41;
+   for(const t of tiers){
+    cols.push({v,t,x,cw,label:VARIANT[v]+' T'+t});
+    g+=T(x+cw/2,41,'T'+t,{a:'middle',c:SUB});
+    x+=cw;
+   }
+   g+=T((start+x)/2,16,VARIANT[v],{a:'middle',w:700,s:12})+L(start,23,x-2,23,'#ced9da');
+   x+=9;
+  }
+  for(const [v,label] of [['unanswerable_occluded','Hidden'],[null,'Overall']]){
+   cols.push({v,t:null,x,cw:60,label});
+   g+=T(x+30,41,label,{a:'middle',w:600});
+   x+=64;
+  }
+  const W=x+68,H=top+ms.length*ch+34;
+  g+=T(x+34,16,'Of which',{a:'middle',c:SUB,s:10})+T(x+34,41,'No reply',{a:'middle',w:600});
+  const shades=['#eff4f4','#ffe8d5','#ffca9d','#e78255','#b44529','#80291b'];
   ms.forEach((m,i)=>{
-   const y=top+i*ch,nm=clip(name(m.id),Lx-36)+(m.partial?' *':'');
-   g+=R(Lx-18,y+ch/2-5,10,10,colorOf(m.id,o),' rx="2"')+T(Lx-24,y+ch/2+4,nm,{a:'end'});
-   cols.forEach(col=>{
-    const v=get(m,col),who=name(m.id)+' · '+col.label+': ';
-    g+='<g>'+tip(v.n?who+v.hits+'/'+v.n+' right = '+dec(v.rate)+(v.inv?' ('+v.inv+' with no reply, counted as misses)':''):who+'no scenes yet')+
-     R(col.x,y,cw,ch,v.n?ramp(v.rate):NA,' stroke="#fff" stroke-width="1"')+T(col.x+cw/2,y+ch/2+4,v.n?dec(v.rate):'n/a',{a:'middle',c:v.n?inkOn(v.rate):SUB})+'</g>';
-   });
-   g+='<g>'+tip(name(m.id)+': '+m.invalid+' of '+m.answered+' replies missing or unreadable')+R(nrX,y,cw,ch,'#fafafa',' stroke="#e1e1e1" stroke-width="1"')+T(nrX+cw/2,y+ch/2+4,String(m.invalid),{a:'middle',w:m.invalid?700:null,c:m.invalid?INK:SUB})+'</g>';
+   const y=top+i*ch;
+   g+=R(6,y+10,10,10,colorOf(m.id,o),' rx="2"')+T(23,y+19,clip(name(m.id),left-32)+(m.partial?' *':''),{w:600});
+   for(const col of cols){
+    const rows=m.slices.filter(z=>(col.v==null||z.variant===col.v)&&(col.t==null||z.tier===col.t));
+    const sum=k=>rows.reduce((a,z)=>a+(z[k]||0),0);
+    const n=sum('n'),miss=n-sum('hits'),inv=sum('invalid');
+    const level=miss?Math.ceil(5*miss/n):0;
+    col.miss=(col.miss||0)+miss;
+    col.n=(col.n||0)+n;
+    const tipText=n?miss+' misses in '+n+' scenes'+(inv?' including '+inv+' unusable replies':''):'no scenes scored';
+    g+='<g>'+tip(name(m.id)+' · '+col.label+' · '+tipText)+
+     R(col.x,y,col.cw-2,ch-3,n?shades[level]:NA,' rx="4"')+
+     T(col.x+col.cw/2-1,y+19,n?miss+'/'+n:'—',{a:'middle',w:miss?700:400,c:level>=4?'#fff':miss?'#542216':'#556b70'})+'</g>';
+   }
+   g+='<g>'+tip(name(m.id)+' · Missing or unreadable replies included in overall misses')+
+    T(x+34,y+19,m.invalid||0,{a:'middle',c:m.invalid?'#9b331e':'#556b70',w:m.invalid?700:400})+'</g>';
   });
-  let groupStart=null;
-  cols.forEach((col,i)=>{if(col.gap||i===0){if(groupStart)g+=spines(groupStart.x,top,cols[i-1].x+cw-groupStart.x,gh);groupStart=col}});
-  g+=spines(groupStart.x,top,gridR-groupStart.x,gh)+spines(nrX,top,cw,gh);
-  [...cols,{x:nrX,label:'No reply'}].forEach(col=>{g+=L(col.x+cw/2,top+gh,col.x+cw/2,top+gh+4,SPINE)+T(col.x+cw/2+4,top+gh+14,col.label,{a:'end',r:-40})});
-  g+=colourBar(cbX,top,cbH,'share right');
-  const H=top+Math.max(gh+70,cbH+8);
-  const means=cols.slice(0,-1).map(col=>{const rs=ms.map(m=>get(m,col)).filter(v=>v.n);return {col,n:rs.length,mean:rs.length?rs.reduce((a,v)=>a+v.rate,0)/rs.length:null}}).filter(z=>z.n);
-  const lo=means.reduce((a,z)=>!a||z.mean<a.mean?z:a,null),hi=means.reduce((a,z)=>!a||z.mean>a.mean?z:a,null);
-  const who=ms.length===1?' for '+name(ms[0].id):' (mean over '+ms.length+' models)';
-  const finding=lo&&hi&&lo.mean<hi.mean?'Hardest slice: '+lo.col.label+' at '+dec(lo.mean)+who+'; easiest: '+hi.col.label+' at '+dec(hi.mean):'Every slice scores '+dec(lo&&lo.mean)+who;
-  const method='Each cell is the share of scenes answered right. A tier cell holds '+c.perTier+' scenes per model, so one scene moves it by '+(c.perTier?(1/c.perTier).toFixed(2):'n/a')+'; read single cells as indicative. Hidden pools '+c.hidden+' scenes, All '+c.scenes+'. A missing reply counts as a miss in every cell and is totalled under “No reply”. Colour: 7 equal bins of a single-hue scale; * marks a model whose run is incomplete.';
-  return figure(2,title,'<div class="cfScroll">'+svg(W,H,'Heatmap of share right for each model and slice, numbers in every cell',g)+'</div>',finding,method,'cfWide');
+  const legendY=H-16;
+  g+=T(6,legendY+4,'Misses / scenes',{w:600})+T(left,legendY+4,'None',{c:SUB});
+  shades.forEach((c,i)=>{g+=R(left+37+i*21,legendY-6,19,12,c,' rx="2"')});
+  g+=T(left+170,legendY+4,'All missed',{c:SUB})+T(W-4,legendY+4,'Lower is better',{a:'end',w:600});
+  const slices=cols.filter(col=>col.v&&col.n).sort((a,b)=>b.miss/b.n-a.miss/a.n);
+  const summary=col=>col.label+' had '+col.miss+' misses in '+col.n+' attempts';
+  const finding=!slices.length?'No scored scenes yet.':slices[0].miss===0?'Every scored scene was correct.':
+   summary(slices[0])+'.'+(slices.length>1?' '+summary(slices.at(-1))+'.':'');
+  const method='Darker cells indicate a higher miss rate. Each model contributes one attempt per scored scene. No reply includes missing or unreadable answers already counted as misses.'+(ms.some(m=>m.partial)?' An asterisk marks a partial run.':'');
+  return figure(2,title,'<div class="cfScroll">'+svg(W,H,'Misses out of scored scenes by model and task. '+finding,g)+'</div>',finding,method,'cfWide');
  }
 
  // Figure 3: accuracy against difficulty tier, one line per model.
@@ -303,33 +321,40 @@ const cameraFigures=(()=>{
   return figure(4,title,svg(560,H,'Small multiples: reliability diagram of stated confidence for each model',g),finding,method);
  }
 
- // Figure 5: ROC of stated confidence as a detector of a right answer.
+ // Figure 5. Confidence discrimination is only defined with both outcome classes.
  function roc(s,o={}){
   const ms=ranked(s,o);
-  const title='ROC: stated confidence as a detector of a right answer ('+seed(s)+'valid replies with a confidence)';
+  const title='How well does confidence separate correct and incorrect answers?';
   if(!ms.length)return waiting(5,title);
-  const W=560,Lx=52,top=8,sz=270,x=v=>Lx+sz*v,y=v=>top+sz*(1-v);
+  const W=620,Lx=47,top=10,sz=258,x=v=>Lx+sz*v,y=v=>top+sz*(1-v);
   const ticks=[0,.2,.4,.6,.8,1];
   let g=gridX(ticks,x,top,top+sz,v=>v.toFixed(1))+gridY(ticks,y,Lx,Lx+sz,v=>v.toFixed(1))+L(x(0),y(0),x(1),y(1),AXIS,1,'4 3');
-  const ok=ms.filter(m=>m.auroc),none=ms.filter(m=>!m.auroc);
-  [...ok].reverse().forEach(m=>{const a=m.auroc;g+='<g>'+tip(name(m.id)+': AUROC '+dec(a.value)+' over '+a.positives+' right and '+a.negatives+' wrong replies with a stated confidence')+'<path d="'+a.points.map((p,j)=>(j?'L':'M')+f(x(p.fpr))+' '+f(y(p.tpr))).join('')+'" fill="none" stroke="'+colorOf(m.id,o)+'" stroke-width="2" stroke-linejoin="round"/></g>'});
-  if(!ok.length)g+=R(x(.5)-118,y(.5)-22,236,40,'#fff',' stroke="#bdbdbd" rx="2"')+T(x(.5),y(.5)-6,'No model has both right and wrong',{a:'middle',c:SUB})+T(x(.5),y(.5)+9,'replies with a stated confidence yet',{a:'middle',c:SUB});
-  g+=spines(Lx,top,sz,sz)+T(x(.5),top+sz+32,'False-positive rate (wrong replies at or above the threshold)',{a:'middle'})+T(14,y(.5),'True-positive rate (right replies)',{a:'middle',r:-90});
-  const lx=Lx+sz+16;let ly=top;
-  if(ok.length){
-   const items=ok.map(m=>({label:short(m.id)+'  '+dec(m.auroc.value)+(m.auroc.negatives<5?' †':''),color:colorOf(m.id,o),kind:'line'}));
-   g+=T(lx,ly+10,'AUROC',{w:600})+stack(lx,ly+16,items);ly+=16+stackSize(items).h+16;
-   if(ok.some(m=>m.auroc.negatives<5)){g+=T(lx,ly,'† fewer than 5 wrong replies:',{c:SUB,s:10})+T(lx,ly+12,'the curve has very few steps',{c:SUB,s:10});ly+=30}
+  const ok=ms.filter(m=>m.auroc);
+  for(const m of [...ok].reverse()){
+   const a=m.auroc;
+   g+='<g>'+tip(name(m.id)+' · AUROC '+a.value.toFixed(3)+' over '+a.positives+' right and '+a.negatives+' wrong replies with confidence')+
+    '<path d="'+a.points.map((p,j)=>(j?'L':'M')+f(x(p.fpr))+' '+f(y(p.tpr))).join('')+'" fill="none" stroke="'+colorOf(m.id,o)+'" stroke-width="2" stroke-linejoin="round"/></g>';
   }
-  const why=m=>!m.calibration.n?'no confidence':m.calibration.right===m.calibration.n?'no wrong reply':'no right reply';
-  if(none.length){g+=T(lx,ly+10,'Undefined',{w:600});none.forEach((m,i)=>{g+='<g>'+tip(name(m.id)+': AUROC needs at least one right and one wrong reply with a stated confidence ('+why(m)+')')+T(lx,ly+25+i*14,short(m.id)+': '+why(m),{c:SUB})+'</g>'})}
-  const H=Math.max(top+sz+40,ly+30+none.length*14);
-  const best=ok.reduce((a,m)=>!a||m.auroc.value>a.auroc.value?m:a,null),weak=ok.filter(m=>m.auroc.value<=0.6);
-  let finding=!best?'AUROC is undefined for every model so far: '+list(none.map(m=>name(m.id)+' ('+why(m)+')')):(ok.length===1?name(best.id)+'’s stated confidence separates right from wrong at AUROC '+dec(best.auroc.value):'Stated confidence separates right from wrong best for '+name(best.id)+' (AUROC '+dec(best.auroc.value)+')')+(best.auroc.negatives<5?', from only '+best.auroc.negatives+' wrong '+(best.auroc.negatives===1?'reply':'replies'):'');
-  if(ok.length>1&&weak.length)finding+='; '+weak.length+' of '+ok.length+' are near chance (≤ 0.60)';
-  if(best&&none.length)finding+='; undefined for '+list(none.map(m=>name(m.id)+' ('+why(m)+')'));
-  const method='Positive = a valid reply that is right; score = the confidence the model stated (0–100). AUROC = Mann–Whitney probability that a right reply carries a higher confidence than a wrong one, ties counted ½ (equal to the area under the drawn curve). Missing replies and replies without a confidence are left out; a model with no wrong reply has no ROC. Few wrong replies make a curve coarse.';
-  return figure(5,title,svg(W,H,'ROC curves of stated confidence, one per model, with AUROC in the legend',g),finding,method);
+  if(!ok.length)g+=R(x(.5)-118,y(.5)-22,236,40,'#fff',' stroke="#bdbdbd" rx="2"')+T(x(.5),y(.5)-6,'No model has both right and wrong',{a:'middle',c:SUB})+T(x(.5),y(.5)+9,'replies with a stated confidence',{a:'middle',c:SUB});
+  g+=spines(Lx,top,sz,sz)+T(x(.5),top+sz+32,'False-positive rate',{a:'middle'})+T(12,y(.5),'True-positive rate',{a:'middle',r:-90});
+  const lx=Lx+sz+20,rx=W-4;
+  g+=T(lx,top+12,'Model',{w:600})+T(rx-118,top+12,'Right',{w:600,a:'end'})+
+   T(rx-65,top+12,'Wrong',{w:600,a:'end'})+T(rx,top+12,'AUROC',{w:600,a:'end'});
+  ms.forEach((m,i)=>{
+   const y=top+38+i*27,a=m.auroc,correct=m.calibration.right,wrong=m.calibration.n-correct;
+   g+=L(lx,y-17,rx,y-17,GRID)+
+    (a?L(lx,y-4,lx+14,y-4,colorOf(m.id,o),3):L(lx,y-4,lx+14,y-4,SPARE,1,'3 2'))+
+    T(lx+20,y,short(m.id))+T(rx-118,y,correct,{a:'end'})+
+    T(rx-65,y,wrong,{a:'end',w:600,c:wrong?'#a33d20':SUB})+
+    T(rx,y,a?a.value.toFixed(3):'Undefined',{a:'end',w:a?700:400,c:a?INK:SUB});
+  });
+  const foot=top+ms.length*27+48,H=Math.max(top+sz+42,foot+24);
+  g+=T(lx,foot,'0.500 means chance separation.',{c:SUB})+T(lx,foot+16,'AUROC needs both correct and incorrect replies.',{c:SUB});
+  const perfect=ok.filter(m=>m.auroc.value===1);
+  const finding=perfect.length?list(perfect.map(m=>name(m.id)))+' ranked every correct reply above every wrong one in confidence.':
+   ok.length?'AUROC measures how well confidence predicts correctness.':'Every model lacks at least one outcome class among replies with confidence.';
+  const method='Accuracy counts correct answers. AUROC compares confidence for pairs of correct and incorrect replies, counting ties as half. Even a score of 1.000 allows errors. A model with only correct replies has undefined AUROC. Counts exclude invalid replies and replies without confidence. With few errors the estimate can change sharply.';
+  return figure(5,title,svg(W,H,'Confidence ROC curves and counts of right and wrong answers by model',g),finding,method);
  }
 
  // Figure 6: accuracy against median latency.

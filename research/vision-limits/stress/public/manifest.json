@@ -1,0 +1,77 @@
+[
+  {
+    "id": "0c336a1859",
+    "image": "0c336a1859.png",
+    "prompt": "Which plate has more open holes? Count only the solid dark circular holes. Ignore the white slotted screw heads, the labels, and the four corner bolts. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "27500e273f",
+    "image": "27500e273f.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "28d6c21a00",
+    "image": "28d6c21a00.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "31f660eb8b",
+    "image": "31f660eb8b.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "42c812be6c",
+    "image": "42c812be6c.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "6737275272",
+    "image": "6737275272.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "78e151f2d2",
+    "image": "78e151f2d2.png",
+    "prompt": "Which plate has more open holes? Count only the solid dark circular holes. Ignore the white slotted screw heads, the labels, and the four corner bolts. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "955a9fb18c",
+    "image": "955a9fb18c.png",
+    "prompt": "Which colored circular obstacle has the smaller minimum distance from its outer edge to the centerline of the straight robot path between the two white hubs? The two radii differ. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "9c55bc4bb3",
+    "image": "9c55bc4bb3.png",
+    "prompt": "Which colored circular obstacle has the smaller minimum distance from its outer edge to the centerline of the straight robot path between the two white hubs? The two radii differ. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "b735745859",
+    "image": "b735745859.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "bb300d8bf1",
+    "image": "bb300d8bf1.png",
+    "prompt": "Which colored circular obstacle has the smaller minimum distance from its outer edge to the centerline of the straight robot path between the two white hubs? The two radii differ. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "ca8a9c528b",
+    "image": "ca8a9c528b.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "e9770d0ddc",
+    "image": "e9770d0ddc.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "efd39ddfe8",
+    "image": "efd39ddfe8.png",
+    "prompt": "Which plate has more open holes? Count only the solid dark circular holes. Ignore the white slotted screw heads, the labels, and the four corner bolts. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "f86fa9e78a",
+    "image": "f86fa9e78a.png",
+    "prompt": "Trace the wire from the single red socket at the top. Which terminal is connected to it? Every crossing is a bridge with no junction. If an opaque bolted clamp covers two leads, they may pass straight through or cross underneath it. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  }
+]

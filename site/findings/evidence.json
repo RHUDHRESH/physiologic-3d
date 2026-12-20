@@ -1,0 +1,154 @@
+{
+  "gemini": {
+    "source": "release/camera-benchmark.js",
+    "coverage": "Recorded summaries only. Original 49 mm images and raw replies are unavailable here.",
+    "standard": {
+      "seed": 2026,
+      "flash": {
+        "hits": 70,
+        "n": 70
+      },
+      "colour_rules": {
+        "baseline:colour-rule": {
+          "hits": 67,
+          "n": 70
+        }
+      }
+    },
+    "hard": {
+      "seed": 4242,
+      "flash": {
+        "hits": 64,
+        "n": 66
+      },
+      "colour_rules": {
+        "baseline:colour-rule-names": {
+          "hits": 59,
+          "n": 66
+        },
+        "baseline:colour-rule": {
+          "hits": 13,
+          "n": 66
+        }
+      }
+    },
+    "hard_errors": [
+      {
+        "id": "c03/triplet-001-nuisance_keep",
+        "route": "world_height_order",
+        "tier": 5,
+        "reference": "B",
+        "margin_mm": 49,
+        "decoded": "SAME_WITHIN_25_MM"
+      },
+      {
+        "id": "c05/triplet-001-base",
+        "route": "world_height_order",
+        "tier": 5,
+        "reference": "B",
+        "margin_mm": 49,
+        "decoded": "SAME_WITHIN_25_MM"
+      }
+    ]
+  },
+  "sonnet_targeting": {
+    "source": "release/camera-loop-data.js",
+    "coverage": "Recorded summaries only. Different task mixes and seeds.",
+    "standard": {
+      "seed": 2026,
+      "all": {
+        "hits": 65,
+        "n": 70
+      },
+      "height": {
+        "hits": 10,
+        "n": 15
+      }
+    },
+    "followup": {
+      "seed": 2027,
+      "all": {
+        "hits": 56,
+        "n": 70
+      },
+      "height": {
+        "hits": 46,
+        "n": 60
+      }
+    }
+  },
+  "sonnet_camera_pair": {
+    "model": "claude-sonnet-4-6",
+    "source": "results/frontier_claude_sonnet46_40case/predictions.jsonl",
+    "coverage": "Public seed-42 comparison. These 105 mm images are separate from both orders above. Each scene was presented in four option orders.",
+    "prompt_shift_0_reconstructed": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.\n\nA. A\nB. B\nC. SAME_WITHIN_25_MM\nD. CANNOT_DETERMINE\n\nIntermediate check: Return the label A or B of the marker whose center has the larger world +X coordinate as a JSON string. Use \"unobservable\" if the evidence is missing.\n\nReturn only one JSON object with exactly these keys: \"ego_quadrant_or_contact_check\", \"final_answer\", \"confidence_0_to_100\". In final_answer use the displayed option letter (A through D), or the literal \"CANNOT_DETERMINE\" when the evidence is insufficient. Use a number from 0 to 100 for confidence. Intermediate marker names, when requested, are fixed to the images and are not option letters.",
+    "examples": [
+      {
+        "id": "triplet-005-base",
+        "source": "results/proof_seed42_release/triplet-005-base/task.json",
+        "image": "sonnet-base.png",
+        "sha256": "77c3bdb783a432460d729bf1cad4ffcd7df1c5f16d3fd9f680d57bf9acfda0ad",
+        "A_minus_B_height_mm_by_timestep_seconds": {
+          "0.001": -105,
+          "0.002": -105
+        },
+        "reference": "B",
+        "replies": [
+          {
+            "shift": 0,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"B\", \"confidence_0_to_100\": 85}",
+            "decoded": "B"
+          },
+          {
+            "shift": 1,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+            "decoded": "B"
+          },
+          {
+            "shift": 2,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"D\", \"confidence_0_to_100\": 82}",
+            "decoded": "B"
+          },
+          {
+            "shift": 3,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"B\", \"final_answer\": \"C\", \"confidence_0_to_100\": 85}",
+            "decoded": "B"
+          }
+        ]
+      },
+      {
+        "id": "triplet-005-critical_flip",
+        "source": "results/proof_seed42_release/triplet-005-critical_flip/task.json",
+        "image": "sonnet-critical_flip.png",
+        "sha256": "62d0766b509c389b172ca55c9615660a28566c6fb1d7b1326a106522b3e53789",
+        "A_minus_B_height_mm_by_timestep_seconds": {
+          "0.001": 105,
+          "0.002": 105
+        },
+        "reference": "A",
+        "replies": [
+          {
+            "shift": 0,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"C\", \"confidence_0_to_100\": 62}",
+            "decoded": "SAME_WITHIN_25_MM"
+          },
+          {
+            "shift": 1,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"B\", \"confidence_0_to_100\": 62}",
+            "decoded": "SAME_WITHIN_25_MM"
+          },
+          {
+            "shift": 2,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"A\", \"confidence_0_to_100\": 62}",
+            "decoded": "SAME_WITHIN_25_MM"
+          },
+          {
+            "shift": 3,
+            "raw": "{\"ego_quadrant_or_contact_check\": \"A\", \"final_answer\": \"D\", \"confidence_0_to_100\": 72}",
+            "decoded": "SAME_WITHIN_25_MM"
+          }
+        ]
+      }
+    ]
+  }
+}

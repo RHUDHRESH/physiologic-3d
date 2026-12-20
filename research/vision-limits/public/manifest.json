@@ -1,0 +1,47 @@
+[
+  {
+    "id": "3abca53665",
+    "image": "3abca53665.png",
+    "prompt": "Follow the cable from the red top socket to its bottom terminal. Crossings are bridges without junctions. Under the opaque gray clamp the two wires can either cross or continue straight. Which terminal is connected to red? Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "4f1544addf",
+    "image": "4f1544addf.png",
+    "prompt": "Which colored circular part lies completely within the rotated gripper opening? Use the inner edges of the four rails. Any overlap with a rail disqualifies that part. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "63418940e4",
+    "image": "63418940e4.png",
+    "prompt": "Follow the cable from the red top socket to its bottom terminal. Crossings are bridges without junctions. Under the opaque gray clamp the two wires can either cross or continue straight. Which terminal is connected to red? Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "6eb9e6a143",
+    "image": "6eb9e6a143.png",
+    "prompt": "Which colored circular part lies completely within the rotated gripper opening? Use the inner edges of the four rails. Any overlap with a rail disqualifies that part. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "b1f1bcd4a1",
+    "image": "b1f1bcd4a1.png",
+    "prompt": "A robot moves along the thin dark line between the two white hubs. Which colored circular obstacle has less minimum clearance to the robot path? Use the distance from its edge to the centerline. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "d730e64d68",
+    "image": "d730e64d68.png",
+    "prompt": "Follow the cable from the red top socket to its bottom terminal. Crossings are bridges without junctions. Under the opaque gray clamp the two wires can either cross or continue straight. Which terminal is connected to red? Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "d888d160f7",
+    "image": "d888d160f7.png",
+    "prompt": "A robot moves along the thin dark line between the two white hubs. Which colored circular obstacle has less minimum clearance to the robot path? Use the distance from its edge to the centerline. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "d8cf6e9e40",
+    "image": "d8cf6e9e40.png",
+    "prompt": "A robot moves along the thin dark line between the two white hubs. Which colored circular obstacle has less minimum clearance to the robot path? Use the distance from its edge to the centerline. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  },
+  {
+    "id": "ff4f9139eb",
+    "image": "ff4f9139eb.png",
+    "prompt": "Which colored circular part lies completely within the rotated gripper opening? Use the inner edges of the four rails. Any overlap with a rail disqualifies that part. Reply with exactly A, B or CANNOT_DETERMINE. Use CANNOT_DETERMINE only if the visible evidence does not uniquely determine the answer."
+  }
+]

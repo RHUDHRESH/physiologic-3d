@@ -184,7 +184,8 @@ function sensorLab(){
   if(dest==='generate'){renderCameraOrder(token,ui);return}
   try{
    await load();if(lab()!==token)return;
-   if(dest==='settings')study();else dataset()
+   if(['arena','editor','stress'].includes(dest))renderArena(token,dest,data,imageURL);
+   else if(dest==='settings')study();else dataset()
   }catch(e){token.innerHTML='<div class="box empty"><h2>Unable to load sensor evidence</h2><p>'+esc(e.message)+'</p>'+btn('labRetry','Retry')+'</div>';on('labRetry',()=>render(dest))}
  }
  return {render}

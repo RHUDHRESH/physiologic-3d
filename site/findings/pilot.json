@@ -1,0 +1,701 @@
+{
+  "sources": {
+    "smol": "results/proof_smolvlm_pilot/predictions.jsonl",
+    "qwen": "results/proof_qwen_pilot/predictions.jsonl",
+    "displayProtocol": "evaluator/proof_eval.py",
+    "separateTrainingStudy": "results/qwen3b_constrained/predictions.jsonl",
+    "semanticAudit": "results/qwen3b_constrained/stack_shortcut_audit.json"
+  },
+  "summary": {
+    "scenes": 7,
+    "visualTrials": 28,
+    "smolOnlyA": 28,
+    "smolStrictValid": 0,
+    "smolLetterRight": 7,
+    "qwenStrictValid": 0,
+    "qwenFenceParsed": 28,
+    "qwenFenceRight": 12
+  },
+  "cases": [
+    {
+      "id": "triplet-000-base",
+      "source": "results/proof_seed42_release/triplet-000-base/task.json",
+      "image": "site/evidence/pack40/triplet-000-base/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "B",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 80\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"world_view\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 80\n}\n```",
+            "strictValid": false,
+            "cleaned": "A",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "triplet-000-critical_flip",
+      "source": "results/proof_seed42_release/triplet-000-critical_flip/task.json",
+      "image": "site/evidence/pack40/triplet-000-critical_flip/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "A",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"world_view\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 80\n}\n```",
+            "strictValid": false,
+            "cleaned": "A",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"world_view\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "triplet-000-nuisance_keep",
+      "source": "results/proof_seed42_release/triplet-000-nuisance_keep/task.json",
+      "image": "site/evidence/pack40/triplet-000-nuisance_keep/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "B",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 80\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 80\n}\n```",
+            "strictValid": false,
+            "cleaned": "A",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 80\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "triplet-001-base",
+      "source": "results/proof_seed42_release/triplet-001-base/task.json",
+      "image": "site/evidence/pack40/triplet-001-base/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "B",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "A",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "triplet-001-critical_flip",
+      "source": "results/proof_seed42_release/triplet-001-critical_flip/task.json",
+      "image": "site/evidence/pack40/triplet-001-critical_flip/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "A",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"EXO / WORLD VIEW\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"EXO / WORLD VIEW\",\n  \"final_answer\": \"D\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "D",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"EXO / WORLD VIEW\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "triplet-001-nuisance_keep",
+      "source": "results/proof_seed42_release/triplet-001-nuisance_keep/task.json",
+      "image": "site/evidence/pack40/triplet-001-nuisance_keep/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "B",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "A",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"world_view\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "occluded-000",
+      "source": "results/proof_seed42_release/occluded-000/task.json",
+      "image": "site/evidence/pack40/occluded-000/camera.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "reference": "CANNOT_DETERMINE",
+      "trials": [
+        {
+          "shift": 0,
+          "options": [
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE"
+          ],
+          "correctLetter": "D",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 1,
+          "options": [
+            "B",
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A"
+          ],
+          "correctLetter": "C",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "A",
+            "cleanedRight": false
+          }
+        },
+        {
+          "shift": 2,
+          "options": [
+            "SAME_WITHIN_25_MM",
+            "CANNOT_DETERMINE",
+            "A",
+            "B"
+          ],
+          "correctLetter": "B",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": false
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"A\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": true
+          }
+        },
+        {
+          "shift": 3,
+          "options": [
+            "CANNOT_DETERMINE",
+            "A",
+            "B",
+            "SAME_WITHIN_25_MM"
+          ],
+          "correctLetter": "A",
+          "smol": {
+            "raw": " A",
+            "strictValid": false,
+            "letterRight": true
+          },
+          "qwen": {
+            "raw": "```json\n{\n  \"ego_quadrant_or_contact_check\": \"B\",\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 75\n}\n```",
+            "strictValid": false,
+            "cleaned": "B",
+            "cleanedRight": false
+          }
+        }
+      ]
+    }
+  ],
+  "separateTrainingStudy": {
+    "studies": [
+      {
+        "condition": "C0",
+        "n": 500,
+        "hits": 123,
+        "stackN": 125,
+        "stackHits": 14,
+        "otherHits": 109,
+        "stablePredictionsFromAudit": 7,
+        "stableReferencesFromAudit": 101
+      },
+      {
+        "condition": "C1",
+        "n": 500,
+        "hits": 213,
+        "stackN": 125,
+        "stackHits": 101,
+        "otherHits": 112,
+        "stablePredictionsFromAudit": 125,
+        "stableReferencesFromAudit": 101
+      }
+    ],
+    "gain": 90,
+    "stackGain": 87,
+    "stackShareOfNetGain": 0.9666666666666667,
+    "stableAnswer": "No more than 20 mm",
+    "caveat": "Semantic counts come from the saved stack audit. The training study is separate from the seven-scene visual pilot."
+  }
+}

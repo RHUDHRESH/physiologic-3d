@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three vision failures · PhysioLogic-3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122c36;background:#f6f8f7;font:17px/1.55 system-ui,sans-serif}main,nav{max-width:1100px;margin:auto;padding:0 5%}nav,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav{justify-content:space-between;padding-block:24px}a{color:#006954;text-underline-offset:4px}nav a{text-decoration:none;font-weight:650}header{padding:42px 0}h1,h2,h3,p{margin:0 0 16px}h1,h2{letter-spacing:-.045em;line-height:1.08;text-wrap:balance}h1{font-size:clamp(40px,6vw,72px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:21px}p{max-width:75ch}section{padding:42px 0;border-top:1px solid #becfca}.tag{font:700 13px/1.5 system-ui;color:#00735d;letter-spacing:.07em;text-transform:uppercase}.actions{font-size:15px}.cta{background:#006954;color:white;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:650}img{display:block;width:100%;border:1px solid #d8e3e3;border-radius:10px;background:white;margin-bottom:10px}.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}figure{margin:20px 0}figcaption,small{color:#485e66;font-size:15px}aside{background:#e2f1eb;padding:16px 20px;border-radius:8px;margin:20px 0}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:16px 0;white-space:nowrap}td,th{text-align:right;padding:12px 8px;border-bottom:1px solid #d3dede}td:first-child,th:first-child{text-align:left}th{background:#e2ece9}pre{background:#142e38;color:#eef9f5;padding:16px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}.warn{color:#983716;font-weight:700}.bar{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:15px}.bar span{width:120px}.bar i{background:#127663;height:14px;width:var(--w);border-radius:3px}.bar b{min-width:58px;text-align:right}.bar div{flex:1;background:#e5eceb;display:flex;border-radius:3px}.bar i.loss{background:#b65332}
+@media(max-width:640px){.pair{grid-template-columns:1fr}nav{gap:5px;font-size:14px}header,section{padding:28px 0}body{font-size:16px}figure{margin:8px 0}}@media print{nav,.actions{display:none}section{break-before:page}body{background:white;font-size:12pt}img,table{break-inside:avoid}}
+</style></head>
+<body><nav><a href="https://physiologic-3d.vercel.app/">PhysioLogic‑3D / Factory</a><a href="https://physiologic-3d.vercel.app/#results">Explore results ↗</a></nav>
+<main><header><p class="tag">VoltVisionaries · Innodata AI Hackathon · 20 December 2026</p>
+<h1>Three vision failures the factory exposed</h1>
+<p>A camera model can pass every scene in one batch and still miss a change in height. PhysioLogic‑3D lets us change one part of a scene, verify the answer and check whether the model follows the evidence.</p>
+<div class="actions"><a class="cta" download href="PhysioLogic-Evidence.zip">Download figures and data</a><a href="#gemini">Gemini</a><a href="#claude">Claude</a><a href="#astra">OpenAI</a><a href="#judges">Judge response</a></div></header>
+<section id="gemini"><p class="tag">01 / Gemini 3 Flash preview · Height discrimination</p><h2>A 49 mm difference looked like a tie</h2>
+<p>Flash passed 70/70 standard scenes. A fixed colour rule reached 67/70, so the factory produced a separate 66-scene order with closer colours and the highest difficulty tier. Flash missed two height comparisons. In both, B was higher by 49 mm and Flash chose “within 25 mm”.</p>
+<h3>Correct answers by test batch</h3>
+<div class="bar"><span>Flash · standard</span><div><i style="--w:100%"></i></div><b>70/70</b></div>
+<div class="bar"><span>Flash · hard</span><div><i style="--w:96.97%"></i></div><b>64/66</b></div>
+<div class="bar"><span>Fixed · standard</span><div><i style="--w:95.71%"></i></div><b>67/70</b></div>
+<div class="bar"><span>Fixed · hard</span><div><i class="loss" style="--w:19.70%"></i></div><b>13/66</b></div>
+<div class="bar"><span>Adaptive · hard</span><div><i style="--w:89.39%"></i></div><b>59/66</b></div>
+<p><small>The adaptive colour rule still scored 59/66. The recorded summaries preserve the two error IDs and answers. The original 49 mm images and raw replies were unavailable. The batch comparison cannot tell us which cue Flash used.</small></p>
+<aside><b>Next factory order</b> Sweep the height gap across 20, 25, 30, 40 and 49 mm. Reverse the higher marker and vary colour independently. Compare false ties with and without a calibrated second view.</aside>
+<div class="actions"><a href="findings/evidence.json">Error IDs and reference values</a><a href="https://physiologic-3d.vercel.app/#hard">Hard cases</a></div></section>
+<section id="claude"><p class="tag">02 / Claude Sonnet 4.6 · Physical changes</p><h2>Sonnet got every original right and missed half the changes</h2>
+<p>In the matched seed‑42 camera test, Sonnet answered 12/12 originals and 11/12 relit views correctly. It identified only 6/12 physical changes. Below, the higher marker switches from teal to orange. Sonnet called the second view a tie in all four answer orders.</p>
+<div class="pair"><figure><a href="findings/sonnet-base.png"><img src="findings/sonnet-base.png" alt="Original simulated room and wrist images"></a><figcaption><b>Original</b> · B higher by 105 mm. Sonnet chose B.</figcaption></figure>
+<figure><a href="findings/sonnet-critical_flip.png"><img src="findings/sonnet-critical_flip.png" alt="Physical change, A now higher"></a><figcaption><b>Changed</b> · A higher by 105 mm. <span class="warn">Sonnet chose a tie.</span></figcaption></figure></div>
+<p>The first answer order used option C for a tie. The reference was A at both 1 ms and 2 ms simulation steps. This is the raw reply for that order.</p>
+<pre>{"ego_quadrant_or_contact_check": "A", "final_answer": "C", "confidence_0_to_100": 62}</pre>
+<p><b>What regeneration changed.</b> A separate 70-scene order increased height questions from 15 to 60. Overall accuracy fell from 65/70 to 56/70, while height accuracy rose from 10/15 to 46/60. Changing the task mix changed the aggregate score. The batches used different seeds.</p>
+<aside><b>Next factory order</b> Balance height and wrist tasks, hold the camera fixed and swap only pedestal heights. Test whether explicit marker localization improves the flip score while preserving relight accuracy.</aside>
+<div class="actions"><a href="findings/evidence.json">Prompt, replies and geometry</a><a href="https://physiologic-3d.vercel.app/#arena">Try the arena</a></div></section>
+<section id="astra"><p class="tag">03 / OpenAI GPT‑6.3 Astra · Cable tracing</p><h2>All five misses came from following wires</h2>
+<p>Three direct agents passed all nine pilot images. We generated 15 harder diagrams. GPT‑6.3 Astra answered all clearance and counting cases correctly twice, but missed two wiring views on the first run and three different ones on the repeat.</p>
+<figure><a href="findings/astra.svg"><img src="findings/astra.svg" alt="A verified path through 17 stages leads to terminal A. Astra first answered B."></a><figcaption>Download the <a download href="findings/astra.svg">traced cable figure</a>. The reference path was reconstructed from the image.</figcaption></figure>
+<div class="wrap"><table><thead><tr><th>Direct agent</th><th>First</th><th>Reverse</th><th>Full sets, first / repeat</th></tr></thead><tbody>
+<tr><td>GPT‑6.3 Astra</td><td>13/15</td><td>12/15</td><td>4/5 · 4/5</td></tr>
+<tr><td>GPT‑6.2 Astra</td><td>15/15</td><td>15/15</td><td>5/5 · 5/5</td></tr>
+<tr><td>GPT‑6.1 Terra</td><td>9/15</td><td>12/15</td><td>1/5 · 3/5</td></tr></tbody></table></div>
+<p>Each pass used a fresh agent per model at medium effort. The second pass reversed the same images. Run and order changed together. These diagrams are separate from the camera experiments and cannot rank GPT against Claude or Gemini.</p>
+<aside><b>Next factory order</b> Freeze the endpoints and vary crossing count, wire spacing and clamp position. Compare unaided answers with a stepwise trace on new routes. Record the first incorrect crossing and whether hidden paths trigger abstention.</aside>
+<div class="actions"><a href="findings/direct.csv">117 recorded answers</a><a href="https://physiologic-3d.vercel.app/#limits">Explore all five sets</a><a href="https://github.com/RHUDHRESH/physiologic-3d/tree/main/research/vision-limits">Raw replies and verification</a></div></section>
+<section id="judges"><p class="tag">Judge response / Matching the conditions</p><h2>A zero gap can hide a weak model</h2>
+<p>Three models faced the same 12 triplets and four hidden scenes. The gap is preserve accuracy minus revise accuracy in percentage points, conditional on a correct original. Complete sets require all three answers.</p>
+<div class="wrap"><table><thead><tr><th>Model</th><th>All</th><th>Revise</th><th>Preserve</th><th>Gap</th><th>Full sets</th><th>Abstain</th></tr></thead><tbody>
+<tr><td>Gemini 3 Flash</td><td>40/40</td><td>12/12</td><td>12/12</td><td>0 pp</td><td>12/12</td><td>4/4</td></tr>
+<tr><td>Sonnet 4.6</td><td>33/40</td><td>6/12</td><td>11/12</td><td class="warn">41.7 pp</td><td>5/12</td><td>4/4</td></tr>
+<tr><td>Haiku 4.5</td><td>23/40</td><td>5/7</td><td>5/7</td><td>0 pp</td><td>3/12</td><td>0/4</td></tr></tbody></table></div>
+<p>We rescored all 120 raw replies against the references with one fixed option order, allowing one Markdown fence. Strict JSON scores are separate. A correct abstention earns one point on a hidden scene. A guess, an invalid answer or a refusal on a visible scene earns zero. Haiku guessed on all four hidden scenes.</p>
+<p>The seven-model study covers a broader set of models. Its 70-scene summaries and the 66-scene hard study support count checks. Full raw replay applies to the matched comparison. Simulated evidence alone cannot establish physical robot performance.</p>
+<div class="actions"><a href="findings/matched.csv">Matched scores</a><a href="https://physiologic-3d.vercel.app/#audit">Inspect all 120 replies</a></div></section>
+<section><p class="tag">Presentation evidence / Small models and camera studies</p><h2>Check what the model actually returned</h2>
+<p>SmolVLM2 returned A in all 28 trials. Removing a Markdown fence made all 28 Qwen replies readable, of which 12 were correct. In the separate 500-case Qwen study, stack questions contributed 87 of 90 additional correct answers. The model gave the same semantic answer on all 125 stacks.</p>
+<figure><a href="findings/pilot.svg"><img src="findings/pilot.svg" alt="Seven pilot images and the four repeated A answers per scene"></a></figure>
+<div class="actions"><a href="findings/pilot.svg" download>Pilot matrix</a><a href="findings/pilot.json">Pilot data</a><a href="findings/task-misses.svg">Misses by task</a><a href="findings/intervals.svg">Accuracy intervals</a><a href="findings/latency.svg">Latency</a><a href="findings/confidence.svg">Confidence ROC</a><a href="findings/camera.csv">Camera data</a></div></section>
+</main></body></html>

@@ -38,8 +38,8 @@
 .coVerdict.accept{background:#e4f5ed;color:#04553f}
 .coVerdict.hold{background:#fff0dc;color:#7c3a08}
 .coChecks{display:grid;gap:10px}
-.coCheckRow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(90px,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1px solid #e1e7e7;border-radius:10px;border-left:4px solid #b9c4c7}
-.coCheckRow.pass{border-left-color:#007761}.coCheckRow.hold{border-left-color:#d2791c}
+.coCheckRow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(90px,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1px solid #d8e1e2;border-radius:10px}
+.coCheckRow.pass{background:#f0f9f6;border-color:#accfc6}.coCheckRow.hold{background:#fff6ef;border-color:#e9bb94}
 .coCheckRow b{font-size:14px}
 .coNum{text-align:right}
 .coMeter{position:relative;height:10px;border-radius:99px;background:#e8eeee}
@@ -77,5 +77,5 @@ dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background
 @media(max-width:820px){.coRows{grid-template-columns:minmax(0,1fr)}.coVerdict.coRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.coVerdict.coRow .coMini{flex-basis:100%;justify-content:flex-start}}
 @media(max-width:820px){.coFields{grid-template-columns:1fr 1fr}.coBars{grid-template-columns:1fr 1fr 1fr}.coBars span{grid-column:1/-1}.coTiles,.coVaries{grid-template-columns:1fr 1fr}.coFigs{grid-template-columns:1fr}.coTrio{grid-template-columns:1fr}.coCheckRow{grid-template-columns:1fr}.coNum{text-align:left}@media(max-width:460px){.coFields{grid-template-columns:1fr}}}
 .coGives{margin:0;padding:10px 12px;border-radius:10px;background:#f6f9f8;font-size:13px}.coGives b{margin-right:6px}.coCompare{min-width:0}
-.coWhy{margin:0;padding:12px 14px;border-left:3px solid #17272f;background:#f6f9f8;border-radius:0 10px 10px 0}.coWhy b{margin-right:8px}
+.coWhy{margin:0;padding:12px 14px;background:#eef4f4;border-radius:10px}.coWhy b{margin-right:8px}
 .coHard{margin:26px 0 10px;font-size:17px}
