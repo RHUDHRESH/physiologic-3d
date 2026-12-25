@@ -1,0 +1,8 @@
+{
+  "family": "warehouse",
+  "variation": true,
+  "seed": "warehouse-matched-v1",
+  "count": 48,
+  "holdout": 12,
+  "speeds": [2, 4, 8]
+}

@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark atlas · PhysioLogic-3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5ebe6;color:#102934;font:16px "Segoe UI",Arial,sans-serif}main{height:calc(100dvh - 74px);display:grid;place-items:center}section{display:none;background:#f6f7f2;box-shadow:0 8px 30px #10293411;width:min(calc(100vw - 36px),calc((100dvh - 112px)*16/9))}section.active{display:block}svg{width:100%;height:auto;display:block}.g{font-family:Georgia,serif}.m{font-family:Consolas,monospace}.b{font-weight:700}
+nav{height:74px;display:flex;align-items:center;gap:10px;padding:0 3vw;background:#f6f7f2;border-top:1px solid #ccd9d4}a{color:#087563;text-decoration:none;padding:7px;font-weight:600}a:hover{text-decoration:underline}button,select{font:inherit;color:inherit;border:1px solid #c0d0ca;background:transparent;border-radius:5px;height:41px;padding:0 15px;cursor:pointer}select{min-width:225px}button:hover,select:hover{background:#e6eee8}button:disabled{opacity:.35;cursor:default}#full{background:#087563;color:white;border-color:#087563}#full:hover{background:#095b4d}.gap{flex:auto}
+.present nav{position:fixed;bottom:0;width:100%;opacity:0;transition:opacity .15s}.present nav:hover,.present nav:focus-within{opacity:1}.present main{height:100dvh}.present section{width:min(100vw,177.77778dvh);box-shadow:none}.present{background:#102934}
+@media(max-width:920px){nav{padding:8px;gap:4px;font-size:14px}nav a{padding:3px}button,select{padding:0 9px}select{min-width:0}}@media(max-width:690px){nav{height:auto;flex-wrap:wrap;justify-content:center}.gap{flex-basis:100%}main{height:auto;display:block}section{display:block;width:100%;margin-bottom:8px}body:not(.present) nav{position:sticky;bottom:0}body:not(.present) #prev,body:not(.present) #next,body:not(.present) select{display:none}.present section:not(.active){display:none}.present main{display:grid}}
+@media print{@page{size:1440px 810px;margin:0}nav{display:none}main{display:block;height:auto}section{display:block;width:100%;box-shadow:none;break-after:page}}
+</style></head><body>
+<main>@@pages@@</main>
+<nav aria-label="Presentation">
+<a href="Factory.html">Factory</a><a href="Data.html">Data</a><a href="Motion.html">Motion</a><a href="Atlas.pdf">PDF</a><span class="gap"></span>
+<button id="prev" aria-label="Previous slide">←</button><select id="jump" aria-label="Choose slide">@@nav@@</select><button id="next" aria-label="Next slide">→</button><button id="full">Present</button></nav>
+<script>
+const slides=[...document.querySelectorAll('section')],prev=document.querySelector('#prev'),next=document.querySelector('#next'),jump=document.querySelector('#jump'),full=document.querySelector('#full')
+let i=0
+function show(n){
+ i=Math.max(0,Math.min(slides.length-1,n))
+ slides.forEach((s,k)=>s.classList.toggle('active',k===i))
+ prev.disabled=!i;next.disabled=i===slides.length-1;jump.value=i
+ document.title=slides[i].ariaLabel+' · Benchmark atlas'
+}
+show(Number(location.hash.slice(1))-1||0)
+prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);jump.onchange=()=>show(+jump.value)
+function mode(on){document.body.classList.toggle('present',on);full.textContent=on?'Exit':'Present';full.blur()}
+full.onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}
+if(document.body.classList.contains('present')){mode(false);return}
+mode(true);try{await document.documentElement.requestFullscreen()}catch{}}
+document.addEventListener('fullscreenchange',()=>mode(!!document.fullscreenElement))
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select')||e.metaKey||e.altKey||e.ctrlKey)return
+ if(['ArrowRight','PageDown'].includes(e.key))show(i+1)
+ if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)
+ if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)
+ if(e.key.toLowerCase()==='f')full.click()
+ if(e.key==='Escape'&&!document.fullscreenElement)mode(false)
+})
+document.querySelector('main').onclick=e=>{if(document.body.classList.contains('present'))show(i+(e.clientX<innerWidth*.3?-1:1))}
+</script></body></html>

@@ -33,3 +33,18 @@ node_modules/
 Thumbs.db
 
 .vercel
+.recovery-local/
+/orders-local/
+/mcp/client.local.json
+/research/
+# Generated outputs and local case files
+/release/recorded-sensors.json
+/release/Factory.html
+/release/Arena.html
+/release/Dynamics.html
+/release/Motion.html
+/release/Studio.html
+/release/product-evidence/PRIVATE-*
+/release/tmp/
+/release/rollout-*/
+/screenshots/factory/qa-*/

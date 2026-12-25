@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PhysioLogic-3D · The 63 mm test</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#102934;font:clamp(16px,2.4vmin,30px)/1.39 "Segoe UI",Arial,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4vw;min-height:8vh;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd9d5;font-weight:650;font-size:18px}footer{border-top:1px solid #ccd9d5;font-size:14px}
+main{min-height:83vh;display:grid;align-items:center;justify-items:center}
+section{width:min(90vw,133vh);padding:2vh 0}small,header span{font:600 clamp(12px,1.7vmin,22px) Consolas,monospace;color:#087563;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(29px,5.6vmin,82px);letter-spacing:-.049em;line-height:1.05;margin:1.5vh 0 3vh;font-weight:640;text-wrap:balance}
+p{font-size:clamp(17px,2.9vmin,38px);max-width:63ch;margin:3vh 0;line-height:1.32}
+.views{display:block;width:100%;max-height:51vh;object-fit:contain;background:#263343;border-radius:9px}
+.result{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:clamp(21px,3.6vmin,50px);font-weight:600;letter-spacing:-.025em;margin-top:2vh;visibility:hidden}
+.result span,strong{color:#087563}
+button,a{background:#fff;border:1px solid #c5d3cc;color:#102934;text-decoration:none;display:inline-block;padding:10px 16px;border-radius:6px;cursor:pointer;font:600 15px "Segoe UI",sans-serif}
+button:hover,a:hover{border-color:#087563}button:focus-visible,a:focus-visible{outline:3px solid #d36e30}button:disabled{opacity:.45;cursor:auto}
+#next,.run[aria-pressed=true]{background:#087563;color:white}.jump{margin-top:2vh}
+.flow,.split{display:flex;gap:2vw;margin-top:3vh}.flow div{flex:1;border-top:2px solid #087563;padding:2vh 0;font-size:clamp(18px,3vmin,42px)}
+.flow b{display:block;color:#087563;margin-bottom:2vh}
+.split svg{width:49%;max-height:54vh}.split>div{flex:1}.run{display:block;margin:1vh 0;font-size:clamp(16px,2.2vmin,32px);width:100%;text-transform:capitalize;text-align:left}
+.bar{display:grid;align-items:center;grid-template-columns:27% auto 20%;gap:2vw;margin:2.4vh 0;font-weight:600}
+.bar div{height:3.5vh;background:#dee6e0}.bar i{display:block;background:#087563;height:100%}.bar b{font-family:Consolas,monospace;text-align:right}
+[hidden]{display:none!important}#fill{height:4px;background:#087563}nav{display:flex;gap:7px;align-items:center}
+@media(max-width:720px){.split,.flow{display:grid;grid-template-columns:1fr 1fr}.split svg{width:100%}.bar{grid-template-columns:30% auto 27%}.bar b{font-size:14px}header,footer{padding:8px 4vw}.hint{display:none}nav{flex-wrap:wrap}}
+@media print{header,footer,#fill,.jump{display:none}main{display:block}main section.omit{display:none!important}section[hidden],section{display:block!important;break-after:page;width:100%;height:96vh}.result{visibility:visible!important}body{print-color-adjust:exact}}
+</style></head><body>
+<header>PhysioLogic-3D <span>VoltVisionaries · Track 2</span></header>
+<main><!--pages--></main>
+<div id="fill"></div>
+<footer><div class="hint">Space to advance · ← to return · F for fullscreen</div><nav><button id="mode">Original only</button><span id="count"></span><button id="back">Back</button><button id="next">Reveal</button></nav></footer>
+<script>
+const all=Array.from(document.querySelectorAll('section')),by=id=>document.getElementById(id),runs=/*replays*/;
+let list=all,at=0,shown=false,frame=0;
+function render(){
+ cancelAnimationFrame(frame);
+ all.forEach(s=>{s.hidden=s!==list[at];s.classList.toggle("omit",!list.includes(s))});
+ const r=list[at].querySelector('.result');
+ if(r)r.style.visibility=shown?'visible':'hidden';
+ by('count').textContent=(at+1)+' / '+list.length;
+ by('fill').style.width=(at+1)/list.length*100+'%';
+ by('back').disabled=!at&&!shown;
+ by('next').textContent=r&&!shown?'Reveal':at===list.length-1?'Restart':'Next';
+}
+function move(dir){
+ if(dir<0&&!at&&!shown)return;
+ if(dir>0&&at<3&&!shown)shown=true;
+ else if(dir<0&&at<3&&shown)shown=false;
+ else {at=dir>0?(at+1)%list.length:Math.max(0,at-1);shown=at<3&&dir<0}
+ render();
+}
+by('next').onclick=()=>move(1);by('back').onclick=()=>move(-1);
+by('mode').onclick=()=>{list=list===all?[...all.slice(0,6),all.at(-1)]:all;by('mode').textContent=list===all?'Original only':'Include extension';at=0;shown=false;render()};
+document.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight',' '].includes(e.key)&&!e.repeat){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+ if(e.key.toLowerCase()==='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+if(location.protocol==='file:')document.querySelectorAll('.jump').forEach(a=>{a.href='Studio.html?view='+a.getAttribute('href').split('.')[0]});
+for(const b of document.querySelectorAll('.run'))b.onclick=()=>{
+ cancelAnimationFrame(frame);
+ document.querySelectorAll('.run').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ const r=runs[+b.dataset.run],start=performance.now();
+ const step=now=>{
+ const f=Math.min(1,(now-start)/Math.min(4500,r.seconds*1000));
+ const [x,y]=r.trace[Math.round((r.trace.length-1)*f)];
+ by('cart').setAttribute('x',x+.05);by('cart').setAttribute('y',y+.05);
+ by('verdict').textContent=f<1?'Recorded replay · '+(r.seconds*f).toFixed(2)+' s':r.status.toUpperCase()+' · '+r.seconds.toFixed(2)+' simulated seconds';
+ if(f<1)frame=requestAnimationFrame(step)};
+ frame=requestAnimationFrame(step);
+};
+render();
+</script></body></html>

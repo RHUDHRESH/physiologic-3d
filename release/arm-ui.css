@@ -1,0 +1,109 @@
+.armCompare{display:grid;grid-template-columns:1fr 1fr;gap:14px}dialog.wide:has(.armCompare){width:min(1230px,96vw)}.armCompare .stack>svg{width:100%;border-radius:9px}@media(max-width:630px){.armCompare{grid-template-columns:1fr}}
+.armDesign .vConfig .armGroup .pair{align-items:start}
+#arm_status{font-size:15px;line-height:1.5;padding:10px 12px;border-radius:8px;font-weight:600}
+#arm_status.ok{background:#e2f5ee;color:#006550}
+#arm_status.fail{background:#fdf0e7;color:#9b4316}
+#arm_findings{display:grid;gap:7px;font-size:13px}
+#arm_findings>div{display:flex;align-items:center;gap:8px}
+#arm_findings .ic{color:#00806b;stroke-width:2.3}
+#arm_findings .fail .ic{color:#c6531a}
+#arm_seek{font-size:12px;margin-left:auto;min-height:24px;flex:none;padding-inline:0}
+#armReview{width:100%;min-height:43px;justify-content:space-between}
+.armDesign .armFixed .vCheck{font-size:12px}
+.armGroup .armFixed:has(#arm_fix_partWidth:not(:checked))::before{content:'Part width varies';display:block;font-size:13px;margin-top:12px;color:var(--dim)}
+.armExample{grid-column:2;justify-self:center;margin-top:-14px}
+@media(min-width:861px){.armDesign .vLeft{grid-row:span 2}}
+.armOrder{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;margin-block:8px}
+.armChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.armChoices label{font-size:14px}
+.armSummary{background:#f3f7f6;border-radius:12px;padding:18px;display:grid;gap:13px;min-width:0}
+#orderSample{display:flex;gap:4px;align-items:center}
+#orderSample svg{min-width:0;flex:1;border-radius:5px;max-height:160px}
+.armQty{display:flex;gap:6px}
+.armQty button{flex:1;padding:0 7px}
+.armQty button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#e2f5ee}
+#armOrderQty{width:80px}
+.armConfirm{padding-top:15px;border-top:1px solid var(--line);gap:5px}
+.armConfirm button{min-height:43px}
+#useTests button{justify-content:start;text-align:left}
+#buildingImage,#buildProgress{width:min(100%,520px)}
+#buildingImage svg{width:100%;display:block;border-radius:10px}
+.armReplay{border-radius:10px;overflow:hidden}
+.replayTools{padding:0 15px 10px}
+.replayTools button{width:100%}
+@media(max-width:860px){
+ body:has(.armDesign) header{display:none}
+ body:has(.armDesign) .title{gap:5px;margin-bottom:10px}
+ .armDesign .vTop{padding:6px 10px}
+ .armDesign .armViewInfo{padding:6px 12px}
+ .armDesign .vPlate{overflow:visible}
+ .armDesign .vCaption #arm_purpose,.armDesign .vCaption #arm_topic{display:none}
+ .armDesign .vCaption .row{float:right}
+ .armDesign .vCaption:has(#arm_answer:not([hidden])) .row{float:none}
+ .armDesign .vCaption{display:flow-root}
+ .armDesign .vCaption summary{max-width:48%}
+}
+@media(max-width:370px){
+ .labSwitch button{font-size:10px;padding:0 3px}
+ header #new{font-size:11px;padding:0 5px}
+}
+@media(max-width:860px){
+ .armExample{grid-column:auto;order:4;margin:0}
+ .armDesign .vCaption{padding:9px 14px}
+ .armDesign .vCaption p,.armDesign .vCaption summary{font-size:12px}
+}
+@media(max-width:725px){
+ .armOrder{grid-template-columns:1fr;gap:14px}
+ .armSummary{padding:12px;gap:8px}
+ .armConfirm{position:sticky;bottom:0;background:white;padding-block:8px}
+ .armConfirm button{padding-inline:8px;font-size:12px}
+ .armChoices label{font-size:13px}
+}
+@media print{#toExports,.armMotion,#useTests,#useTests+section{display:none!important}}
+.armDesign .armFields,.armDesign .pair{gap:10px;align-items:end}
+.armDesign .armFields{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.armDesign .armFixed{display:grid;gap:6px;align-content:start;min-width:0}
+.armDesign .vConfig{gap:11px;padding:16px 18px}
+.armDesign .vConfig .field{font-size:12px;gap:3px}
+.armDesign .vConfig input[type=number]{font-size:14px;padding:6px 8px;min-height:34px;font-variant-numeric:tabular-nums}
+.armGroup{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px;min-width:0}
+.armBench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.armBench .vCheck{font-size:12px;gap:6px}
+#arm_varies{line-height:1.4;color:#465e5b}
+.armLink{display:grid;gap:2px;min-width:0}
+.armLink .dial input[type=range]{width:100%;min-height:20px}
+.armDesign .vConfig details{padding-top:9px}
+.armDesign .vConfig summary{font-size:13px}
+.armDesign .vTop{flex-wrap:wrap;gap:6px}
+.armDesign .vTop .seg button{min-height:32px}
+.armDesign .vTop .seg .ic{width:15px;height:15px}
+.armDesign #vScene{overflow:auto;background:#091a22}
+.armDesign #vScene.armZoom svg{width:max(1140px,135%);max-width:none}
+.armViewInfo{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:10px 18px;background:var(--wash);border-bottom:1px solid var(--line)}
+.armViewInfo .dial{flex:1 1 235px;grid-template-columns:auto minmax(74px,1fr) auto;gap:10px}
+.armViewInfo .dial input[type=range]{grid-column:2;grid-row:1;min-height:30px}
+.armViewInfo .dial output{grid-column:3;grid-row:1;min-width:47px}
+.armViewInfo small{flex:1 1 210px;font-size:12px}
+.armDesign .vCaption summary{font-size:13px;color:var(--green)}
+.armDesign .vCaption details[open] summary{margin-bottom:6px}
+#arm_question{font-size:13px;color:var(--dim)}
+.armDesign .vCaption .row{flex-wrap:wrap}
+.armScope{font-size:12px;line-height:1.55;color:var(--dim);margin-top:13px}
+.armMargins{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-block:10px}
+.armMargins b{display:block;font-variant-numeric:tabular-nums;color:var(--ink)}
+#arm_issue{color:#9a430e}
+#arm_issue:empty{display:none}
+#armGenerate{min-height:44px;justify-content:space-between;font-size:14px}
+@media(min-width:861px) and (min-height:740px){.armDesign .vLeft{position:sticky;top:12px}}
+@media(max-width:860px){.armScope{order:3;margin-top:0}.armDesign .vTop{flex-wrap:wrap}}
+@media(max-width:490px){
+  .armDesign .vConfig{padding:13px}
+  .armBench{grid-template-columns:minmax(88px,1fr) minmax(0,2fr)}
+  .armDesign .vTop>.line{margin-left:auto}
+  .armViewInfo{padding:8px 12px;gap:6px}
+  .armDesign .vTop .line{gap:4px}
+  .armDesign .vTop b{font-size:13px}
+  .armDesign .vTop .line button{padding:0 4px}
+  .armDesign .vConfig .armFields{gap:6px}
+  .armDesign .vConfig input[type=number]{padding-inline:5px}
+}

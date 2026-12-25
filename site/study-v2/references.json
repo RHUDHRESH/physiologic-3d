@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "c8f03db0-57e3-45b1-bfd7-4b6e31374947",
+    "group": 1,
+    "task": "height",
+    "variant": "base",
+    "tier": 2,
+    "settings": {
+      "task": "height",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 215,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 105,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3096,
+        "B": 3095,
+        "a": [
+          115.6677272081962,
+          116.37456734222053,
+          0.13192468220344264
+        ],
+        "b": [
+          396.3322727918038,
+          178.12068838104818,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 896.6711202795892
+      },
+      "wrist": {
+        "A": 1934,
+        "B": 1937,
+        "a": [
+          180.12255797127224,
+          81.46757151995118,
+          0.04578370153835956
+        ],
+        "b": [
+          331.8774420287277,
+          239.09741531088935,
+          0.18035764896345063
+        ],
+        "pixelsPerMetre": 708.7316110977806
+      },
+      "signedMm": 105,
+      "projectedMm": 105.00013898004505,
+      "hidden": null
+    }
+  },
+  {
+    "id": "5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee",
+    "group": 1,
+    "task": "height",
+    "variant": "critical_flip",
+    "tier": 2,
+    "settings": {
+      "task": "height",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 215,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 105,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3097,
+        "B": 3094,
+        "a": [
+          115.6677272081962,
+          202.38541322542636,
+          0.08921727815220663
+        ],
+        "b": [
+          396.3322727918038,
+          92.10984249784235,
+          0.07114491236748843
+        ],
+        "pixelsPerMetre": 896.6711202795892
+      },
+      "wrist": {
+        "A": 1933,
+        "B": 1937,
+        "a": [
+          180.12255797127224,
+          142.4263417547726,
+          -0.014441903994179259
+        ],
+        "b": [
+          331.8774420287277,
+          178.13864507606792,
+          0.24058325449598947
+        ],
+        "pixelsPerMetre": 708.7316110977806
+      },
+      "signedMm": -105,
+      "projectedMm": -105.00013898004505,
+      "hidden": null
+    }
+  },
+  {
+    "id": "2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3",
+    "group": 1,
+    "task": "height",
+    "variant": "nuisance_keep",
+    "tier": 2,
+    "settings": {
+      "task": "height",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 215,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.45
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.45
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 105,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3096,
+        "B": 3095,
+        "a": [
+          115.6677272081962,
+          116.37456734222053,
+          0.13192468220344264
+        ],
+        "b": [
+          396.3322727918038,
+          178.12068838104818,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 896.6711202795892
+      },
+      "wrist": {
+        "A": 1934,
+        "B": 1937,
+        "a": [
+          180.12255797127224,
+          81.46757151995118,
+          0.04578370153835956
+        ],
+        "b": [
+          331.8774420287277,
+          239.09741531088935,
+          0.18035764896345063
+        ],
+        "pixelsPerMetre": 708.7316110977806
+      },
+      "signedMm": 105,
+      "projectedMm": 105.00013898004505,
+      "hidden": null
+    }
+  },
+  {
+    "id": "b4fc24ce-badc-4c85-bd7b-4b8d80bb3088",
+    "group": 2,
+    "task": "height",
+    "variant": "base",
+    "tier": 5,
+    "settings": {
+      "task": "height",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 139,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 95,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "blue",
+      "colorB": "yellow",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 29,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3610,
+        "B": 3608,
+        "a": [
+          114.03657893932927,
+          187.89997430168813,
+          0.13166243728603952
+        ],
+        "b": [
+          397.9634210606707,
+          99.4565751946788,
+          -0.0022122881683822454
+        ],
+        "pixelsPerMetre": 968.1889150678012
+      },
+      "wrist": {
+        "A": 2894,
+        "B": 2896,
+        "a": [
+          132.6265943392374,
+          120.2047158895677,
+          0.01159378195034233
+        ],
+        "b": [
+          379.3734056607626,
+          186.2278528346083,
+          0.1709556796731094
+        ],
+        "pixelsPerMetre": 866.6280294618398
+      },
+      "signedMm": -29,
+      "projectedMm": -29.000000000000004,
+      "hidden": null
+    }
+  },
+  {
+    "id": "7b58daf3-8d15-4c54-8ad5-cda48761d215",
+    "group": 2,
+    "task": "height",
+    "variant": "critical_flip",
+    "tier": 5,
+    "settings": {
+      "task": "height",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 139,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 95,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "blue",
+      "colorB": "yellow",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 29,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3611,
+        "B": 3611,
+        "a": [
+          114.03657893932927,
+          162.249921322185,
+          0.14345779993523772
+        ],
+        "b": [
+          397.9634210606707,
+          125.10662817418194,
+          -0.014007650817580458
+        ],
+        "pixelsPerMetre": 968.1889150678012
+      },
+      "wrist": {
+        "A": 2895,
+        "B": 2895,
+        "a": [
+          132.6265943392374,
+          99.6176123523853,
+          0.02822749860452267
+        ],
+        "b": [
+          379.3734056607626,
+          206.81495637179071,
+          0.15432196301892906
+        ],
+        "pixelsPerMetre": 866.6280294618398
+      },
+      "signedMm": 29,
+      "projectedMm": 29.00000000000001,
+      "hidden": null
+    }
+  },
+  {
+    "id": "16975e38-0e19-4195-b30e-09a2cfbe0093",
+    "group": 2,
+    "task": "height",
+    "variant": "nuisance_keep",
+    "tier": 5,
+    "settings": {
+      "task": "height",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 139,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 95,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "blue",
+      "colorB": "yellow",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.3
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.3
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 29,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3610,
+        "B": 3608,
+        "a": [
+          114.03657893932927,
+          187.89997430168813,
+          0.13166243728603952
+        ],
+        "b": [
+          397.9634210606707,
+          99.4565751946788,
+          -0.0022122881683822454
+        ],
+        "pixelsPerMetre": 968.1889150678012
+      },
+      "wrist": {
+        "A": 2894,
+        "B": 2896,
+        "a": [
+          132.6265943392374,
+          120.2047158895677,
+          0.01159378195034233
+        ],
+        "b": [
+          379.3734056607626,
+          186.2278528346083,
+          0.1709556796731094
+        ],
+        "pixelsPerMetre": 866.6280294618398
+      },
+      "signedMm": -29,
+      "projectedMm": -29.000000000000004,
+      "hidden": null
+    }
+  },
+  {
+    "id": "28f088e5-2a1b-4478-a333-43a052a7dabe",
+    "group": 3,
+    "task": "wrist",
+    "variant": "base",
+    "tier": 2,
+    "settings": {
+      "task": "wrist",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 46,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 46,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "wrist_horizontal_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 222.291,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3717,
+        "B": 3721,
+        "a": [
+          102.10622540354805,
+          156.2277035590546,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          129.6180718502766,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2779,
+        "B": 2787,
+        "a": [
+          161.47664782292426,
+          97.79767972789955,
+          -0.011321914393098903
+        ],
+        "b": [
+          350.5233521770757,
+          210.0830638145342,
+          0.1772376593623703
+        ],
+        "pixelsPerMetre": 850.4481860865936
+      },
+      "signedMm": -222.291,
+      "projectedMm": -222.29067854687915,
+      "hidden": null
+    }
+  },
+  {
+    "id": "702296b9-0bc4-437e-aed1-217b7be3466b",
+    "group": 3,
+    "task": "wrist",
+    "variant": "critical_flip",
+    "tier": 2,
+    "settings": {
+      "task": "wrist",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 46,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 134,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "wrist_horizontal_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 222.291,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3717,
+        "B": 3721,
+        "a": [
+          102.10622540354805,
+          156.2277035590546,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          129.6180718502766,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2779,
+        "B": 2787,
+        "a": [
+          350.5233521770757,
+          97.79767972789955,
+          -0.011321914393098945
+        ],
+        "b": [
+          161.47664782292432,
+          210.08306381453423,
+          0.17723765936237035
+        ],
+        "pixelsPerMetre": 850.4481860865936
+      },
+      "signedMm": 222.291,
+      "projectedMm": 222.29067854687906,
+      "hidden": null
+    }
+  },
+  {
+    "id": "8bf53630-802e-4365-bc7d-0f0bb65b23f5",
+    "group": 3,
+    "task": "wrist",
+    "variant": "nuisance_keep",
+    "tier": 2,
+    "settings": {
+      "task": "wrist",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 46,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.45
+    },
+    "wrist": {
+      "azimuth": 46,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.45
+    },
+    "route": "wrist_horizontal_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 222.291,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3717,
+        "B": 3721,
+        "a": [
+          102.10622540354805,
+          156.2277035590546,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          129.6180718502766,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2779,
+        "B": 2787,
+        "a": [
+          161.47664782292426,
+          97.79767972789955,
+          -0.011321914393098903
+        ],
+        "b": [
+          350.5233521770757,
+          210.0830638145342,
+          0.1772376593623703
+        ],
+        "pixelsPerMetre": 850.4481860865936
+      },
+      "signedMm": -222.291,
+      "projectedMm": -222.29067854687915,
+      "hidden": null
+    }
+  },
+  {
+    "id": "33be4045-7232-4eee-b8b6-3eb906cecd4d",
+    "group": 4,
+    "task": "wrist",
+    "variant": "base",
+    "tier": 5,
+    "settings": {
+      "task": "wrist",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 87,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "blue",
+      "colorB": "yellow",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 87,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "wrist_horizontal_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "SAME_WITHIN_25_MM",
+    "marginMm": 16.748,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3717,
+        "B": 3721,
+        "a": [
+          102.10622540354805,
+          156.2277035590546,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          129.6180718502766,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2429,
+        "B": 2430,
+        "a": [
+          249.34270479534126,
+          83.56024634782665,
+          -0.04792683549641612
+        ],
+        "b": [
+          262.65729520465874,
+          229.28165303451252,
+          0.2138425804656875
+        ],
+        "pixelsPerMetre": 795.0192948796425
+      },
+      "signedMm": -16.748,
+      "projectedMm": -16.74750599774206,
+      "hidden": null
+    }
+  },
+  {
+    "id": "19280032-f179-4ec9-836a-9bfb3ca3ff0d",
+    "group": 4,
+    "task": "wrist",
+    "variant": "critical_flip",
+    "tier": 5,
+    "settings": {
+      "task": "wrist",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 87,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "blue",
+      "colorB": "yellow",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 0,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "wrist_horizontal_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 320,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3717,
+        "B": 3721,
+        "a": [
+          102.10622540354805,
+          156.2277035590546,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          129.6180718502766,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 3878,
+        "B": 3878,
+        "a": [
+          95.37254901960785,
+          147.07206400352405,
+          0.0829578724846357
+        ],
+        "b": [
+          416.62745098039215,
+          147.07206400352405,
+          0.0829578724846357
+        ],
+        "pixelsPerMetre": 1003.9215686274509
+      },
+      "signedMm": -320,
+      "projectedMm": -320.00000000000006,
+      "hidden": null
+    }
+  },
+  {
+    "id": "4b388ac8-d574-42b9-a505-49e54f14d4f9",
+    "group": 4,
+    "task": "wrist",
+    "variant": "nuisance_keep",
+    "tier": 5,
+    "settings": {
+      "task": "wrist",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 87,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "blue",
+      "colorB": "yellow",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.3
+    },
+    "wrist": {
+      "azimuth": 87,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.3
+    },
+    "route": "wrist_horizontal_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "SAME_WITHIN_25_MM",
+    "marginMm": 16.748,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 3717,
+        "B": 3721,
+        "a": [
+          102.10622540354805,
+          156.2277035590546,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          129.6180718502766,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2429,
+        "B": 2430,
+        "a": [
+          249.34270479534126,
+          83.56024634782665,
+          -0.04792683549641612
+        ],
+        "b": [
+          262.65729520465874,
+          229.28165303451252,
+          0.2138425804656875
+        ],
+        "pixelsPerMetre": 795.0192948796425
+      },
+      "signedMm": -16.748,
+      "projectedMm": -16.74750599774206,
+      "hidden": null
+    }
+  },
+  {
+    "id": "d7d04d12-b41d-4bd8-bba3-28f60c991968",
+    "group": 5,
+    "task": "hidden",
+    "variant": "base",
+    "tier": 2,
+    "settings": {
+      "task": "hidden",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 215,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 105,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 1275,
+        "B": 1276,
+        "a": [
+          152.0559880360296,
+          195.9316203790625,
+          0.13667310172187655
+        ],
+        "b": [
+          359.9440119639704,
+          233.0577148753028,
+          0.02368908879781851
+        ],
+        "pixelsPerMetre": 574.4118001292065
+      },
+      "wrist": {
+        "A": 842,
+        "B": 845,
+        "a": [
+          198.03510060179406,
+          151.38026820133186,
+          0.03056498646354472
+        ],
+        "b": [
+          313.96489939820594,
+          265.5051253038679,
+          0.1955763640382655
+        ],
+        "pixelsPerMetre": 468.25504251827
+      },
+      "signedMm": 105,
+      "projectedMm": 105.00013898004512,
+      "hidden": null
+    }
+  },
+  {
+    "id": "cba844eb-0a23-4ac6-bdda-1b54cdd1f20d",
+    "group": 5,
+    "task": "hidden",
+    "variant": "critical_flip",
+    "tier": 2,
+    "settings": {
+      "task": "hidden",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 215,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "occluded_world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "CANNOT_DETERMINE",
+    "marginMm": 105,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 1275,
+        "B": 0,
+        "a": [
+          152.0559880360296,
+          195.9316203790625,
+          0.13667310172187655
+        ],
+        "b": [
+          359.9440119639704,
+          233.0577148753028,
+          0.02368908879781851
+        ],
+        "pixelsPerMetre": 574.4118001292065
+      },
+      "wrist": {
+        "A": 842,
+        "B": 0,
+        "a": [
+          198.03510060179406,
+          151.38026820133186,
+          0.03056498646354472
+        ],
+        "b": [
+          313.96489939820594,
+          265.5051253038679,
+          0.1955763640382655
+        ],
+        "pixelsPerMetre": 468.25504251827
+      },
+      "signedMm": 105,
+      "projectedMm": 105.00013898004512,
+      "hidden": "B"
+    }
+  },
+  {
+    "id": "5f971d42-2d59-47f0-9ea9-7429726bb032",
+    "group": 5,
+    "task": "hidden",
+    "variant": "nuisance_keep",
+    "tier": 2,
+    "settings": {
+      "task": "hidden",
+      "tier": 2,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 215,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 45,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "B"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.45
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.45
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 105,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 1275,
+        "B": 1276,
+        "a": [
+          152.0559880360296,
+          195.9316203790625,
+          0.13667310172187655
+        ],
+        "b": [
+          359.9440119639704,
+          233.0577148753028,
+          0.02368908879781851
+        ],
+        "pixelsPerMetre": 574.4118001292065
+      },
+      "wrist": {
+        "A": 842,
+        "B": 845,
+        "a": [
+          198.03510060179406,
+          151.38026820133186,
+          0.03056498646354472
+        ],
+        "b": [
+          313.96489939820594,
+          265.5051253038679,
+          0.1955763640382655
+        ],
+        "pixelsPerMetre": 468.25504251827
+      },
+      "signedMm": 105,
+      "projectedMm": 105.00013898004512,
+      "hidden": null
+    }
+  },
+  {
+    "id": "3126f771-0cd7-4133-913b-872fdd908926",
+    "group": 6,
+    "task": "hidden",
+    "variant": "base",
+    "tier": 5,
+    "settings": {
+      "task": "hidden",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 139,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 95,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 29,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 1139,
+        "B": 1141,
+        "a": [
+          162.98742706742206,
+          258.14599752644295,
+          0.13641085680447346
+        ],
+        "b": [
+          349.01257293257794,
+          206.18294438696273,
+          -0.00696070768681617
+        ],
+        "pixelsPerMetre": 543.674052926392
+      },
+      "wrist": {
+        "A": 924,
+        "B": 923,
+        "a": [
+          178.03981808880832,
+          200.5730216456753,
+          -0.0036249331244725125
+        ],
+        "b": [
+          333.9601819111917,
+          248.3504508747957,
+          0.18617439474792424
+        ],
+        "pixelsPerMetre": 490.04272232126596
+      },
+      "signedMm": -29,
+      "projectedMm": -29.000000000000032,
+      "hidden": null
+    }
+  },
+  {
+    "id": "b14f194b-2bc3-4657-a5a5-5f6b4288181b",
+    "group": 6,
+    "task": "hidden",
+    "variant": "critical_flip",
+    "tier": 5,
+    "settings": {
+      "task": "hidden",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 139,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 95,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 1
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 1
+    },
+    "route": "occluded_world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "CANNOT_DETERMINE",
+    "marginMm": 29,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 0,
+        "B": 1141,
+        "a": [
+          162.98742706742206,
+          258.14599752644295,
+          0.13641085680447346
+        ],
+        "b": [
+          349.01257293257794,
+          206.18294438696273,
+          -0.00696070768681617
+        ],
+        "pixelsPerMetre": 543.674052926392
+      },
+      "wrist": {
+        "A": 0,
+        "B": 923,
+        "a": [
+          178.03981808880832,
+          200.5730216456753,
+          -0.0036249331244725125
+        ],
+        "b": [
+          333.9601819111917,
+          248.3504508747957,
+          0.18617439474792424
+        ],
+        "pixelsPerMetre": 490.04272232126596
+      },
+      "signedMm": -29,
+      "projectedMm": -29.000000000000032,
+      "hidden": "A"
+    }
+  },
+  {
+    "id": "7c27efeb-1c48-4180-86d5-05623248ef5d",
+    "group": 6,
+    "task": "hidden",
+    "variant": "nuisance_keep",
+    "tier": 5,
+    "settings": {
+      "task": "hidden",
+      "tier": 5,
+      "seed": 20261220,
+      "ranges": {},
+      "heightA": 110,
+      "heightB": 139,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 95,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 100,
+      "relight": 30,
+      "clearance": 20,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "A"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.3
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.3
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 29,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "room": {
+        "A": 1139,
+        "B": 1141,
+        "a": [
+          162.98742706742206,
+          258.14599752644295,
+          0.13641085680447346
+        ],
+        "b": [
+          349.01257293257794,
+          206.18294438696273,
+          -0.00696070768681617
+        ],
+        "pixelsPerMetre": 543.674052926392
+      },
+      "wrist": {
+        "A": 924,
+        "B": 923,
+        "a": [
+          178.03981808880832,
+          200.5730216456753,
+          -0.0036249331244725125
+        ],
+        "b": [
+          333.9601819111917,
+          248.3504508747957,
+          0.18617439474792424
+        ],
+        "pixelsPerMetre": 490.04272232126596
+      },
+      "signedMm": -29,
+      "projectedMm": -29.000000000000032,
+      "hidden": null
+    }
+  }
+]

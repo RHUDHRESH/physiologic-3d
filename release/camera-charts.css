@@ -1,0 +1,13 @@
+.ccSvg{display:block;height:auto;max-width:100%}
+.ccLegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#191919}
+.ccLegend span{display:inline-flex;align-items:center;gap:6px}
+.ccLegend i{width:10px;height:10px;border-radius:2px}
+.ccHeat{border-collapse:separate;border-spacing:2px;width:100%;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums}
+.ccHeat caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ccHeat th,.ccHeat td{border:0!important;background-clip:padding-box}
+.ccHeat th{font-weight:500;color:#666666;padding:4px!important;text-align:center!important}
+.ccHeat th[scope=row]{text-align:left!important;overflow-wrap:anywhere}
+.ccHeat tr>:first-child{width:34%}
+.ccHeat td{text-align:center!important;height:34px;border-radius:4px;padding:0!important}
+.ccHeat button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:100%;height:34px;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ccHeat button:focus-visible{outline:2px solid #191919;outline-offset:1px;border-radius:4px}

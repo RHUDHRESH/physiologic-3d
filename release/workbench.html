@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build a robotics layout, generate visual questions and verify each dataset before delivery."><title>Robotics factory · PhysioLogic-3D</title><style>/*CSS*/</style></head>
+<body class="desk"><a class="skip" href="#panel">Skip to preview</a>
+<header><a class="brand" href="Factory.html"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#0b8572" d="M16 1 30 9 16 17 2 9Z"/><path fill="#102934" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#f18b45" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic<span>3D</span></a>
+<nav aria-label="Workspaces"><a href="Factory.html" class="here">Factory</a><a href="Studio.html">World editor</a><a href="Dynamics.html">3D physics</a><a href="Data.html">Data lab</a><a href="Atlas.html">Benchmarks</a></nav>
+<div class="local"><details class="directory"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All tools</summary><div class="catalog">
+<section><strong>Build</strong><a href="Studio.html">World editor</a><a href="Rules.html">Custom tasks</a><a href="Lab.html">Tabletop views</a><a href="Dynamics.html">3D experiments</a><a href="Motion.html">Cart simulation</a></section>
+<section><strong>Produce</strong><a href="Factory.html">Order desk</a><a href="Production.html">Bulk runs</a><a href="Compute.html">Compute &amp; audit</a><a href="Data.html">Data lab</a><a href="Annotate.html">Image annotations</a></section>
+<section><strong>Evaluate</strong><a href="Trials.html">Controller trials</a><a href="Scale100.html">Motion benchmarks</a><a href="CollisionRisk.html">Collision risk</a><a href="Failure.html">Failure replay</a><a href="Push.html">Force sweep</a><a href="Learn.html">Active learning</a><a href="Studio.html?view=perception">Camera requests</a></section>
+<section><strong>Present</strong><a href="Atlas.html">Benchmark atlas</a><a href="Atlas.pdf">PDF charts</a><a href="Atlas.pptx">PowerPoint</a><a href="Stage.html">Stage demo</a><a href="Drill.html">Jury rehearsal</a></section></div></details></div></header>
+<main>
+<aside aria-label="Order settings">
+<div class="row section-title"><h1>Dataset setup</h1><button id="reset" class="plain" title="Restore the routing example"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset</button><button type="button" id="toggle" aria-expanded="false" aria-controls="order">Setup</button><button type="submit" form="order" id="quickRun" class="primary">Generate dataset</button></div>
+<form id="order">
+<div class="setup-tabs" role="tablist" aria-label="Dataset setup">
+<button type="button" role="tab" id="settingsTab" aria-controls="settingsPanel" aria-selected="true">
+<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Settings</button>
+<button type="button" role="tab" id="generateTab" aria-controls="generatePanel" aria-selected="false" tabindex="-1">
+<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Generate</button>
+<button type="button" role="tab" id="dataTab" aria-controls="dataPanel" aria-selected="false" tabindex="-1">
+<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13a8 3.5 0 0 0 16 0v-13M4 12a8 3.5 0 0 0 16 0"/></svg>Data</button>
+</div>
+<fieldset id="fields">
+<section role="tabpanel" id="settingsPanel" aria-labelledby="settingsTab">
+<div class="group setup">
+<div class="preset-picker"><span>Example orders</span><div class="presets" role="group" aria-label="Example orders"><button type="button" data-quick="0">Routing</button><button type="button" data-quick="1">Inspection</button><button type="button" data-quick="2">Mixed</button></div></div>
+<div class="row"><label>Layout<select id="preset"><option value="warehouse">Warehouse</option><option value="assembly">Assembly</option><option value="inspection">Inspection</option><option value="sorting">Sorting</option><option value="blank">Blank grid</option><option value="custom">Custom grid</option></select></label><label>Robot side (cells)<input id="robot" type="number" required min="1" max="40" value="1" title="Side length in cells"></label></div>
+<button type="button" id="replaceWorld" hidden>Import another grid ↑</button><input id="worldFile" type="file" accept=".json" aria-label="Saved grid" hidden>
+
+<label id="familyLabel">Question type<select id="family"></select></label>
+<small id="multiHelp" hidden>All seven question types are included. Choose a different sampling method in Generate to use just one.</small>
+<a href="Rules.html">Build a custom task &#8599;</a>
+</div>
+<details id="briefPanel"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h9M4 20h6M15 21l3-1 4-5-2-2-5 5z"/></svg>Describe your order</summary><div class="group"><label>Customer brief<textarea id="brief" rows="4" maxlength="600"></textarea></label><small>Review the settings matched from your text before applying them.</small><div class="row"><button id="exampleBrief" type="button" class="plain">Try example</button><button type="button" id="applyBrief">Apply settings</button></div><div id="parsed" role="status"></div></div></details>
+</section>
+<section role="tabpanel" id="generatePanel" aria-labelledby="generateTab" hidden>
+<div class="group setup">
+<label>Intended use<select id="purpose"><option value="evaluate">Model evaluation</option><option value="stress">Failure discovery</option><option value="train">Model training</option><option value="review">Human review</option></select></label>
+<label>Sampling<select id="mode"><option value="standard">Vary obstacles</option><option value="multi">All seven tasks</option><option value="counterfactual">One-change pairs</option><option value="targeted">Target weak cases</option><option value="variation">Vary dimensions</option></select></label>
+<div class="row equal"><label><span id="unit">Plans</span><input id="count" type="number" required min="1" max="1000"></label><label>Batch size<input id="batch" type="number" required min="1" max="1000"></label></div>
+<small id="scope"></small>
+</div>
+<div id="advanced" class="group setup">
+<label>Seed<input id="seed" required maxlength="60" pattern=".*\S.*" title="Enter a seed with at least one non-space character"></label>
+<label>Cost per machine hour<input id="cost" type="number" min="0" step="any" placeholder="Optional · your currency"></label>
+</div>
+</section>
+<section role="tabpanel" id="dataPanel" aria-labelledby="dataTab" hidden>
+<div class="group setup">
+<label class="deliveryformat">Output format<select id="format"><option value="jsonl">JSONL + SVG</option><option value="csv">CSV + SVG</option><option value="json">JSON + SVG</option><option value="hf">ImageFolder + PNG</option></select></label>
+<small>Export the dataset and private answer key separately after verification.</small>
+</div>
+<div id="limits" class="group setup">
+<strong>Quality checks</strong>
+<div class="row equal"><label>Min. yield %<input id="minYield" type="number" min="1" max="100" required></label><label>Top answer ≤ %<input id="maxMajority" type="number" min="1" max="100" required></label></div><small>Hold delivery if a single answer exceeds this share in any family.</small><label>Required model score %<input id="target" type="number" min="0" max="100" required></label>
+</div>
+</section>
+</fieldset>
+<div class="bar"><div class="row"><b id="estimate"></b><small id="formatLabel"></small></div><button id="start" type="submit" class="primary">Generate dataset →</button><button id="stop" type="button" hidden>Stop after this batch</button><div class="row"><button class="plain" type="button" id="save">Save recipe ↓</button><button class="plain" type="button" id="load">Import recipe ↑</button><input type="file" id="specFile" aria-label="Import saved recipe" hidden accept=".json"></div></div></form></aside>
+<article>
+<div class="row heading"><div><div id="category" class="eyebrow"></div><div class="row titleLine"><h2 id="title"></h2><span id="badge" role="status"></span></div></div><div class="row review"><select id="versions" aria-label="Order version" hidden></select><button id="editGrid"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M14 5l5 5M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z"/></svg>Edit layout</button></div></div>
+<div id="notice" role="alert" hidden></div>
+<section class="strip" aria-label="Production progress"><div id="phases"><button data-phase="0"><i>01</i>Configure</button><button data-phase="1"><i>02</i>Generate</button><button data-phase="2"><i>03</i>Verify</button><button data-phase="3"><i>04</i>Deliver</button></div>
+<div class="meter"><div id="fill"></div></div>
+<div class="row stripnote"><button id="quickStop" hidden>Stop batch</button><div id="lineInfo"></div><button id="jump" hidden>Review ↓</button></div></section>
+<div class="tabs"><button data-tab="sample" class="selected">Preview</button><button data-tab="quality">Quality</button><button data-tab="delivery">Export</button><button data-tab="scoring">Model test</button><button data-tab="logs">Run log</button><small id="batchStatus"></small></div>
+<section id="panel" tabindex="-1">
+<div id="sample" class="split">
+<div class="scene">
+
+<div class="row controls">
+<div class="switch"><button id="isoView" class="selected"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10"/></svg>3D view</button><button id="flatView"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Model input</button></div>
+<div class="row tools"><button id="routeView" aria-pressed="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 17a2.5 2.5 0 1 0 .01 5A2.5 2.5 0 0 0 5 17ZM19 2a2.5 2.5 0 1 0 .01 5A2.5 2.5 0 0 0 19 2ZM7.5 19.5H17a3.7 3.7 0 0 0 0-7.4H7a3.8 3.8 0 0 1 0-7.6h9.5"/></svg><span id="routeText">Route</span></button><button id="rotate" title="Rotate view by 90 degrees" aria-label="Rotate view"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button><button id="enlarge" aria-label="Expand preview" aria-pressed="false" title="Expand preview"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div></div>
+<div id="machine"></div><div id="plan" hidden></div>
+<div class="row toolbar"><div class="legend"><span>Robot</span><span>Goal</span><span>Obstacle</span></div><small id="dimensions"></small></div></div>
+<div class="content problem">
+<div class="question"><div class="row"><div class="eyebrow" id="kind"></div><div class="row step"><button id="back" aria-label="Previous example">←</button><small id="position"></small><button id="next" aria-label="Next example">→</button></div></div>
+<h3 id="prompt"></h3><p id="instruction"></p><small id="assetinfo"></small><div id="answer" hidden></div></div>
+<div class="reviewButtons"><button id="reveal">Show answer</button>
+<details class="downloads"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save sample</summary><div><button id="download">Plan SVG</button><button id="saveWorld">World JSON</button><button id="handoff" hidden>Private annotations</button></div></details></div>
+</div></div>
+<!--PANELS-->
+</section>
+<div id="stats"></div>
+</article></main>
+<dialog id="layoutEditor" aria-labelledby="editTitle">
+<div class="row"><h2 id="editTitle">Edit layout</h2><button id="cancelEdit" aria-label="Cancel layout changes"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+<div class="row editTools"><div class="switch"><button data-brush="wall" class="selected">Obstacles</button><button data-brush="start">Start</button><button data-brush="goal">Goal</button></div><button id="undoEdit"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 10 10 4M4 10l6 6M4 10h10a6 6 0 0 1 6 6v3"/></svg>Undo</button></div>
+<div id="editMessage" role="status"></div>
+<div class="gridScroll"><div id="editBoard" aria-label="Layout cells"></div></div>
+<div class="row editActions"><a href="Studio.html" target="_blank" rel="noopener">Full world editor ↗</a><button id="commitEdit" class="primary">Apply layout</button></div>
+</dialog>
+<script>/*APP*/</script></body></html>

@@ -4,6 +4,15 @@
 .git
 .github
 .vercel
+.recovery-local/
+release/
+mcp/
+.mcp.json
+orders-local/
+research/
+tmp/
+.venv/
+.pytest_cache/
 api
 data
 demo-review

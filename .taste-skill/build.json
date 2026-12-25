@@ -1,0 +1,11 @@
+{
+ "page": "release/Factory.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "Robot vision evaluation",
+ "primary": "Open arena",
+ "rounds": 3,
+ "start": "2026-12-20T04:31:27.205Z",
+ "by": "gate.mjs --start"
+}

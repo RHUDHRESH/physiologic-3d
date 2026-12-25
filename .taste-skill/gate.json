@@ -1,0 +1,46 @@
+{
+ "start": "2026-12-20T04:31:27.205Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 1,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-20T04:35:41.523Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "release/Factory.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "Robot vision evaluation",
+  "primary": "Open arena",
+  "rounds": 3,
+  "start": "2026-12-20T04:31:27.205Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "2c7ff7c95c9cf827",
+ "page": "release/Factory.html",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "the gate itself failed: spawn EPERM"
+  ],
+  "seconds": {}
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "note": "the gate itself failed: spawn EPERM",
+ "at": "2026-12-20T04:35:41.525Z"
+}

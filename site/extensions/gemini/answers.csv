@@ -1,0 +1,61 @@
+model,protocol,served,id,image,group,task,source_tier,tier,variant,question,signed_mm,reference,reply,confidence,status,correct,shift,latency_ms,at,raw,sha256
+"gemini-3-flash-preview","api","gemini-3-flash-preview","5242cab2-e675-4035-8791-b4406eae9839","public/5242cab2-e675-4035-8791-b4406eae9839.png","1","height","2","3","base","The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","34","A","A","100","correct","true","0","5473","2026-12-20T08:13:06.646Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""A"",
+  ""confidence_0_to_100"": 100
+}","7b1529d022c98790e71e6758dc1e3fa21c517bc122487624e085db8f3c5cb938"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","22263ba4-e819-4814-bc15-5ec94b86a1f3","public/22263ba4-e819-4814-bc15-5ec94b86a1f3.png","1","height","2","3","critical_flip","The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","-34","B","B","100","correct","true","0","6036","2026-12-20T08:12:53.273Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""B"",
+  ""confidence_0_to_100"": 100
+}","3823b16c79b98dcdc9890d2feed291a562d9b9890db94846b4a4d2084ac894a6"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","ea85bd7f-83de-4bd3-8562-c871df4c55f5","public/ea85bd7f-83de-4bd3-8562-c871df4c55f5.png","1","height","2","3","nuisance_keep","The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","34","A","A","100","correct","true","0","2846","2026-12-20T08:13:51.655Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""A"",
+  ""confidence_0_to_100"": 100
+}","7a2628477035218b7af13edfbd316f3a608011697cbf44b81bd5116c89e32c0f"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","d83b3d53-8f77-4226-8940-54ded0177cec","public/d83b3d53-8f77-4226-8940-54ded0177cec.png","2","wrist","2","3","base","The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","-27.89","B","B","90","correct","true","0","14183","2026-12-20T08:13:47.595Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""B"",
+  ""confidence_0_to_100"": 90
+}","962e396dfbcd0b682425ef1cf9952a58c6d080a9b5d1e5f255c230a2914e08e7"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","1df3ee33-79a4-4aef-8d02-4b37b259d336","public/1df3ee33-79a4-4aef-8d02-4b37b259d336.png","2","wrist","2","3","critical_flip","The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","27.89","A","A","95","correct","true","0","7691","2026-12-20T08:12:45.443Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""A"",
+  ""confidence_0_to_100"": 95
+}","49520273bcd40a422c1b5bb7b7e33b903c8b3af6e285d4b33129e32b44251806"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","626081c8-492e-43af-ab2a-7a9bfed7fcff","public/626081c8-492e-43af-ab2a-7a9bfed7fcff.png","2","wrist","2","3","nuisance_keep","The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","-27.89","B","B","100","correct","true","0","6071","2026-12-20T08:13:13.995Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""B"",
+  ""confidence_0_to_100"": 100
+}","a60ebd714c12a458275a196f15d60d7b5396b965fb8a8a9c6349729cb7f11219"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","241981cf-53d5-412a-a9e3-b3211f7842c9","public/241981cf-53d5-412a-a9e3-b3211f7842c9.png","3","hidden","2","3","base","The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","34","A","A","100","correct","true","0","4885","2026-12-20T08:12:59.855Z","{
+""ego_quadrant_or_contact_check"": null,
+""final_answer"": ""A"",
+""confidence_0_to_100"": 100
+}","0cc01c156720f8174ad7e6ec834a73e674ecbb12636f6c13d38b7b99881ce9e8"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","125fda56-6d43-4466-9743-77d409a792c6","public/125fda56-6d43-4466-9743-77d409a792c6.png","3","hidden","2","3","critical_flip","The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","34","CANNOT_DETERMINE","CANNOT_DETERMINE","100","correct","true","0","4010","2026-12-20T08:12:36.019Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""D"",
+  ""confidence_0_to_100"": 100
+}","63ea75456364de5fe43dbea1b14af30f9072193890f91586504c9cbda5195acf"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","a2e74479-a696-4750-b85c-a7c318c8ef55","public/a2e74479-a696-4750-b85c-a7c318c8ef55.png","3","hidden","2","3","nuisance_keep","The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","34","A","A","100","correct","true","0","2805","2026-12-20T08:13:23.709Z","{
+""ego_quadrant_or_contact_check"": null,
+""final_answer"": ""A"",
+""confidence_0_to_100"": 100
+}","35e15a6278b251be112594145dd80eb0c18fa3ea12177441dd6aa40260cea392"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","bb00e84c-0029-453f-96de-18a2b6451b8c","public/bb00e84c-0029-453f-96de-18a2b6451b8c.png","4","hidden","5","5","base","The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","-26","B","B","100","correct","true","0","4654","2026-12-20T08:13:31.868Z","{
+""ego_quadrant_or_contact_check"": null,
+""final_answer"": ""B"",
+""confidence_0_to_100"": 100
+}","26111c177a8f9e7d3f2ee5f014332343b8858141e2e6e064e0471a88767ccef2"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","ed2e11c3-3c8f-4091-9659-9a425b89d2a2","public/ed2e11c3-3c8f-4091-9659-9a425b89d2a2.png","4","hidden","5","5","critical_flip","The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","-26","CANNOT_DETERMINE","CANNOT_DETERMINE","100","correct","true","0","5029","2026-12-20T08:13:58.524Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""D"",
+  ""confidence_0_to_100"": 100
+}","48ff411e1aac8e2a8645839c6f886db95fa00ef243dadfe05227bea266b10f8d"
+"gemini-3-flash-preview","api","gemini-3-flash-preview","9a89da93-4338-462d-a702-5864f7bdedae","public/9a89da93-4338-462d-a702-5864f7bdedae.png","4","hidden","5","5","nuisance_keep","The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.","-26","B","B","100","correct","true","0","3277","2026-12-20T08:13:19.014Z","{
+  ""ego_quadrant_or_contact_check"": null,
+  ""final_answer"": ""B"",
+  ""confidence_0_to_100"": 100
+}","853d5146d07cd53d63b09b44bc9b1987e46c7375cd96ed829f23d79d77ea2dc2"

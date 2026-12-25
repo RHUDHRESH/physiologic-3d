@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom tasks · PhysioLogic-3D</title><style>/*CSS*/
+main{grid-template-columns:clamp(350px,28vw,420px) minmax(0,1fr)}aside{padding-bottom:24px}#clauses>div{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) 64px 76px 22px;gap:5px}#clauses select,#clauses input{padding:8px 4px;font-size:13px}
+#clauses button{background:none;padding:0;border:0;font-size:19px}#clauses .boolean{grid-column:2/4}#error{color:#9d4014}
+#viewer{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(235px,1fr);border:1px solid var(--line);border-radius:10px;background:white;margin:18px 0;overflow:hidden}
+#grid{display:grid;place-items:center;background:#e8efed;padding:14px}#grid svg{width:100%;height:clamp(260px,41vh,510px)}
+#findings{padding:22px}#values>div{margin:15px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}#values b{font:600 14px var(--mono)}
+#verdict{font-size:35px;text-transform:capitalize}#mix{display:flex;background:#d36e30;border-radius:4px;height:9px;margin:8px 0}#mix i{background:#087563}#mixLabel,#pos,#counts{font:13px/1.5 var(--mono)}#prompt{max-width:94ch;margin:8px 0 20px}h3{margin-top:10px;font-size:16px}#caption{font-size:12px;color:var(--muted);margin-bottom:6px}#name{margin-bottom:14px}#spec{margin-top:12px}article{min-width:0}aside{min-width:0}
+@media(max-width:1100px){#viewer{grid-template-columns:1fr}#values{display:flex;flex-wrap:wrap;gap:16px}#values>div{flex:1;min-width:125px}#grid svg{height:285px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#clauses>div{grid-template-columns:minmax(0,1fr) 56px 64px 17px}#clauses select{font-size:12px}.row{flex-wrap:wrap}}
+</style></head><body><!--HEADER--><main>
+<aside class="editing"><div class="row"><h1>Custom task</h1><a href="Studio.html">Edit a world ↗</a></div>
+<form id="spec" class="group"><label>Base layout<select id="layout"><option value="warehouse">Warehouse</option><option value="assembly">Assembly</option><option value="inspection">Inspection</option><option value="sorting">Sorting</option><option value="blank">Open floor</option><option value="custom" disabled>Imported grid</option></select></label>
+<details><summary>Import from World editor</summary><label>Saved grid · JSON<input type="file" accept=".json" id="source"></label><small id="fileStatus" role="status"></small></details>
+<div><div class="row"><h3>Decision conditions</h3><button type="button" class="plain" id="add">+ Add condition</button></div><div id="clauses"></div></div>
+<label>Number of conditions required<select id="minimum"></select></label>
+<label>Vary across the order<select id="variation"><option value="all">Obstacles, anchors, scale and dimensions</option><option value="walls">Obstacle cells only</option></select></label>
+<div class="row equal"><label>Layouts<input id="qty" type="number" required min="1" max="1000" value="100"></label><label>Seed<input id="key" required value="42" maxlength="128"></label></div>
+<button id="run" class="primary">Generate &amp; verify</button><p id="error" role="alert"></p><small>Layout 1 uses your original world. All other layouts are seeded variations. Distance checks fail when no path exists.</small></form></aside>
+<article><div id="caption">CUSTOM DECISION &nbsp; / &nbsp; GRID GEOMETRY</div><div class="row"><h2 id="name">Inspect the reference answer</h2><div class="actions"><button id="prev" aria-label="Previous example">←</button><span id="pos"></span><button id="next" aria-label="Next example">→</button></div></div>
+<p id="counts" role="status"></p>
+<div id="viewer"><div id="grid"></div><div id="findings"><div class="row"><b>Verified answer</b><strong id="verdict"></strong></div><div id="values"></div><div id="mixLabel"></div><div id="mix"><i></i></div><small id="warn"></small></div></div>
+<div class="row"><h3>Question sent to the evaluator</h3><button id="view">Show 3D preview</button></div><p id="prompt"></p>
+<div class="actions" id="exports"><button class="primary" id="public">Evaluation ZIP</button><button id="private">Private audit ZIP</button><button id="annotation">Private annotation JSONL</button><a href="Data.html">Data lab ↗</a></div>
+<p style="margin-top:10px"><small>Only the evaluation ZIP goes to the model. It includes the dimensioned plan and question. Keep the other files private. Open the annotation file in Data lab to review the labels.</small></p></article>
+</main><script>/*APP*/</script></body></html>

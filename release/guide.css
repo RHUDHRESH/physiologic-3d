@@ -1,0 +1,98 @@
+.guide{max-width:1090px;margin:auto}
+.guideSteps,.guideSteps span,.guideTrail,.guideDescription,.guideExample{display:flex;align-items:center;gap:10px}
+.guideSteps{gap:12px;padding:2px 0}
+.guideSteps span{gap:6px;color:var(--dim);font-size:13px}
+.guideSteps span+span:before{content:"";width:18px;border-top:1px solid #ccd9d8;margin-right:6px}
+.guideSteps b{border:1px solid #d5dede;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font-size:12px}
+.guideSteps b svg{width:14px;height:14px;stroke-width:2.5}
+.guideSteps [aria-current],.guideSteps .complete{color:var(--green)}
+.guideSteps [aria-current]{font-weight:600}
+.guideSteps [aria-current] b{color:#fff;background:var(--green);border-color:var(--green)}
+.guideSteps .complete b{background:#dcf3ed;border-color:#dcf3ed}
+.guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.guideGrid.guideTasks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guideGrid button{display:flex;position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;padding:0;overflow:hidden;line-height:1.45;border-radius:14px;background:white;border-color:#dae2e4;transition:box-shadow .18s,border-color .18s}
+.guideGrid button:is(:hover,:focus-visible),.guideOptions button:hover{border-color:var(--green);box-shadow:0 3px 12px #193f3717}
+.guideGrid button:is(:hover,:focus-visible) .guideDescription .ic{transform:translateX(3px);color:var(--green)}
+.guidePicture{display:grid;position:relative;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#1a3944,#091c26 76%);height:clamp(145px,calc((100vh - 425px)/2),244px);width:100%;isolation:isolate}
+.guidePicture:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(27deg,#8bcfd511 0 1px,transparent 1px 28px),repeating-linear-gradient(-27deg,#8bcfd511 0 1px,transparent 1px 28px);z-index:-1}
+.guidePicture svg,.guidePicture img{width:100%;height:100%;object-fit:cover;display:block;min-height:0;min-width:0}
+.guidePicture .armSpatial{background:transparent;aspect-ratio:auto}
+.guidePicture .armSpatial text,.guidePicture .armSpatial>rect{display:none}
+.guidePicture.floor svg{width:94%;height:95%}
+.guidePicture.camera img{object-position:center 38%}
+.guideViewfinder{position:absolute;inset:12% 19%;background:linear-gradient(white,white) left top / 18px 2px,linear-gradient(white,white) left top / 2px 18px,linear-gradient(white,white) right top / 18px 2px,linear-gradient(white,white) right top / 2px 18px,linear-gradient(white,white) left bottom / 18px 2px,linear-gradient(white,white) left bottom / 2px 18px,linear-gradient(white,white) right bottom / 18px 2px,linear-gradient(white,white) right bottom / 2px 18px;background-repeat:no-repeat;opacity:.85}
+.guideViewfinder i{position:absolute;height:1px;background:#6ffde7;box-shadow:0 0 5px #6ffde7;top:10%;left:0;right:0;opacity:0}
+.guideDescription{padding:15px 20px;justify-content:space-between;flex-grow:1}
+.guideDescription .ic{transition:transform .16s;color:#486265;width:19px;height:19px}
+.guide b{letter-spacing:-.2px}
+.guideDescription b{font-size:17px}
+.guide small{display:block;font-size:13px;margin-top:3px;font-weight:400;line-height:1.46}
+.guideTasks .guideDescription{align-items:flex-start;padding:14px 16px}
+.guideTasks .guideDescription b{font-size:16px}
+.guideTasks .guideDescription .ic{margin-top:3px}
+.guideTasks .guidePicture{height:clamp(120px,calc((100vh - 452px)/2),185px)}
+.guideTasks .guidePicture>svg:not(.armSpatial){height:85%}
+.guideRecommended{position:absolute;left:12px;top:10px;color:#063e37;background:#a7f1da;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:600}
+.guideExample{justify-content:center;margin-top:15px;gap:3px 7px;color:var(--dim);flex-wrap:wrap;font-size:13px}
+.guideExample button{font-weight:600}
+.guideSplit{display:grid;grid-template-columns:1fr 1.04fr;gap:24px}
+.guideSplit .guidePicture{border-radius:14px;height:auto;aspect-ratio:1.5;max-height:360px}
+.guideBack{margin:-10px 0 15px;justify-content:flex-start;gap:12px}
+.guideBack button{padding-left:0}
+.guideBack span{padding-left:14px;border-left:1px solid var(--line);font-weight:600;font-size:13px}
+.guideOptions{display:grid;gap:10px;align-content:start}
+.guideOptions button{justify-content:space-between;text-align:left;padding:13px 16px;line-height:1.45;min-height:68px}
+.guideOptions b{font-size:14px}
+.guideOptions button:hover{background:#f5fbf9}
+.guideTrail{margin:-12px 0 16px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+.guideTrail b{margin-left:auto;font-weight:600;color:var(--green)}
+.guideTrail button{padding-left:0}
+@media(prefers-reduced-motion:no-preference){
+ .guideGrid button:is(:hover,:focus-visible) :is(.guideSwing,.guideBump){transform-origin:51px 105px;animation:guideSwing 1.35s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) .guideBump{animation-name:guideBump}
+ .guideGrid button:is(:hover,:focus-visible) .guideAlert{animation:guidePulse 1.35s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) .guideTurn{animation:guideTurn 1.4s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) :is(.guideJaw0,.guideJaw1,.guideSheet0,.guideSheet2){animation:guideClose 1.2s ease-in-out;--shift:5px}
+ .guideGrid button:is(:hover,:focus-visible) .guideJaw1{--shift:-5px}
+ .guideGrid button:is(:hover,:focus-visible) .guideSheet0{--shift:-26px}
+ .guideGrid button:is(:hover,:focus-visible) .guideSheet2{--shift:26px}
+ .guideGrid button:is(:hover,:focus-visible) .guideViewfinder i{animation:guideScan 1.2s ease-in-out}
+ .guideGrid button:is(:hover,:focus-visible) .guidePicture.floor [stroke-dasharray]{animation:guidePath 1s linear 2}
+ .guideGrid button:is(:hover,:focus-visible) .guideMeasure{animation:guideMeasure 1.4s ease-in-out}
+ @keyframes guideSwing{50%{transform:rotate(-15deg)}}
+ @keyframes guideBump{0%,100%{transform:rotate(-16deg)}45%,55%{transform:rotate(0)}}
+ @keyframes guidePulse{0%,100%{opacity:0}45%,55%{opacity:.85}}
+ @keyframes guideTurn{35%{transform:rotate(42deg)}70%{transform:rotate(-42deg)}}
+ @keyframes guideClose{38%,65%{transform:translateX(var(--shift))}}
+ @keyframes guideScan{20%,75%{opacity:1}100%{top:90%;opacity:0}}
+ @keyframes guidePath{to{stroke-dashoffset:-56}}
+ @keyframes guideMeasure{40%{opacity:.3}65%{filter:drop-shadow(0 0 3px #50ffbe)}}
+}
+@media(max-width:850px){
+ .guideGrid.guideTasks{grid-template-columns:1fr 1fr}
+ .guideSplit{grid-template-columns:1fr;gap:12px}
+ .guideSplit .guidePicture{max-height:230px;aspect-ratio:auto;height:190px}
+ .guideGrid{gap:12px}
+ .guideDescription,.guideTasks .guideDescription{padding:12px}
+ .guideDescription .ic{display:none}
+ .guideDescription b,.guideTasks .guideDescription b{font-size:15px}
+ .guideDescription small{font-size:12px}
+ .guidePicture,.guideTasks .guidePicture{height:clamp(115px,25vw,188px)}
+ .guideTrail{gap:6px;margin-top:0}
+ .guideTrail b{display:none}
+}
+@media(max-width:600px){
+ .guideGrid,.guideGrid.guideTasks{grid-template-columns:1fr;gap:10px}
+ .guideGrid button{display:grid;grid-template-columns:38% 62%;align-items:center}
+ .guideGrid .guidePicture{height:100%;min-height:112px}
+ .guideGrid .guidePicture svg,.guideGrid .guidePicture img{position:absolute;inset:0;margin:auto}
+ .guideGrid .guidePicture.camera img{object-position:42% 38%}
+ .guideDescription,.guideTasks .guideDescription{padding:11px 12px}
+ .guideRecommended{font-size:10px;top:4px;left:5px;padding:1px 4px}
+ .guidePicture.pick svg{transform:translateY(7px)}
+ .guideSteps span:not([aria-current]),.guideSteps span:before{display:none}
+ .guide .title{margin-bottom:14px}
+ .guide .title .actions{order:-1}
+ .guideBack{margin-top:0}
+}

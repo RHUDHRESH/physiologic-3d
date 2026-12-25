@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "physiologic": {
+      "command": "node",
+      "args": [
+        "mcp/server.mjs"
+      ]
+    }
+  }
+}

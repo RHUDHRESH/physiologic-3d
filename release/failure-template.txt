@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-type="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<title>Failure replay · PhysioLogic-3D</title>
+<style>/* STYLE */</style></head>
+<body>
+<header class="mast">
+<a class="brand" href="Factory.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/><path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic-3D</a>
+<nav aria-label="Workspace"><a href="Factory.html">Factory</a><a href="Trials.html">Trials</a><a href="Motion.html">Motion Lab</a><a href="Failure.html" aria-current="page">Failure replay</a></nav>
+<span class="local">Offline replay</span>
+</header>
+<main>
+<div class="flex intro">
+<div><h1>One collision in 1,200 runs</h1>
+<p>The turn-aware cart grazed the warehouse boundary. Replay the same route with a lower speed cap.</p></div>
+<div class="flex"><button id="csv">Cases · CSV</button><button id="json">Worlds &amp; traces · JSON</button></div></div>
+<div class="pair">
+<section class="stage"><div class="flex"><h2>Original · 12 cells/s</h2><b id="out0"></b></div><div id="board0"></div>
+<div class="flex line"><span id="time0"></span><span id="gap0"></span></div></section>
+<section class="stage"><div class="flex"><h2 id="capTitle"></h2><b id="out1"></b></div><div id="board1"></div>
+<div class="flex line"><span id="time1"></span><span id="gap1"></span></div></section>
+</div>
+<section class="transport flex">
+<button class="primary" id="play">Play</button>
+<button id="hit">Jump to contact</button>
+<input type="range" id="cursor" min="0" step="1" aria-label="Shared playback time">
+<output id="clock" for="cursor"></output>
+<select id="rate" aria-label="Playback speed"><option value=".25">¼ speed</option><option selected value="1">1× speed</option><option value="2">2× speed</option></select>
+</section>
+<div class="pair">
+<section>
+<h2>Where the cart crossed the line</h2>
+<p>The top edge crossed the boundary by <strong id="depth"></strong> after the first turn. The simulation stops at the first sampled contact. Separate Python runs at 5 ms and 2.5 ms reproduced the collision at different times.</p>
+<div id="detail"></div>
+<p id="finding"></p>
+<p class="note">A command cap affects acceleration before a turn. The measured speed can stay below that cap. The 12 cells/s run peaked at <span id="peak"></span> cells/s before contact.</p>
+</section>
+<section>
+<h2>Choose a lower cap</h2>
+<p>Compare recorded MuJoCo runs on this exact grid. Each button shows the final outcome. The proposed cap of 6 cells/s also appears in the original trials.</p>
+<div id="speeds" aria-label="Speed caps in cells per second"></div>
+<div id="result" aria-live="polite"></div>
+<p class="note">Both replays share a clock. A completed run holds its final position. The dashed line marks the planned route. Animated positions come from the recorded 10 ms samples.</p>
+</section></div>
+<section class="study">
+<h2>How often does the failure repeat?</h2>
+<p>Each group gets 138 new reachable layouts and two runs per layout. These results always compare 12 with 6 cells/s. A recovery means a collision at 12 followed by arrival at 6.</p>
+<div id="bars"></div>
+<div class="pair">
+<p>Single edits toggle each eligible wall cell once. The matched control changes multiple cells while keeping the robot, scale and endpoints. The broader control varies warehouse tasks with fresh endpoints, scale and robot size.</p>
+<p>These are diagnostic cases derived after seeing an evaluation failure. Nearby layouts share geometry and often the same route. Their yield measures how easily the event repeats here. It cannot estimate general collision risk or establish a safe limit.</p>
+</div>
+<details><summary>Case source and verification</summary><p id="source"></p>
+<p>All 400 original comparison wall layouts were excluded. Candidate sets were fixed before simulation. All three sets have disjoint wall grids. No training set was created. The simulator and a separate swept-footprint check agreed on every displayed outcome. The model uses a 10 kg cart without rotation and a 4 m/s² acceleration limit.</p>
+<p>The CSV contains 414 paired diagnostic outcomes. JSON adds their worlds, the original world and the full 11 original-world speed traces. These files include answers. Keep them separate from blind evaluation.</p></details>
+</section>
+</main>
+<script type="application/json" id="data">/* RECORDS */</script>
+<script>/* SCRIPT */</script>
+</body></html>

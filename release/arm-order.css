@@ -1,0 +1,71 @@
+dialog.wide:has(.aoBrief){width:min(985px,96vw);max-height:95dvh}
+dialog:has(.aoBrief)>.pad{padding:0 22px;gap:16px}
+dialog:has(.aoBrief) .dialogtop{padding:14px 22px 10px;border:none}
+.aoBrief{display:grid;gap:7px;background:#f4f8f7;padding:14px 16px;border-radius:12px}
+.aoBrief label,.aoBlock h3,.armSummary h3{font-size:14px;font-weight:600}
+.aoInput,.aoSeedRow{display:flex;align-items:end;gap:8px}
+.aoInput button,.aoSeedRow button{min-height:38px;flex-shrink:0}
+.aoInput input{background:white}
+.aoExamples{display:flex;flex-wrap:wrap;gap:5px}
+.aoExamples button{min-height:28px;font-size:12px;padding:4px 9px;color:#086750;border-color:#cbdfd9}
+.aoExamples button:hover{background:#deefe9}
+#briefStatus,#aoError{font-size:12px;line-height:1.45;color:#4b6264;overflow-wrap:anywhere}
+.armOrder:has(.aoFields){grid-template-columns:1.08fr 1fr;gap:22px;margin:0}
+.aoFields,.aoBlock{min-width:0;display:grid;gap:11px}
+.aoBlock{gap:7px}
+.aoFields .pair{gap:10px}
+.aoFields select{font-size:13px}
+.aoFields summary{color:#006652;font-weight:500;font-size:13px}
+.aoFields details{min-width:0;padding-top:10px;border-top:1px solid var(--line)}
+.aoFields details small{display:block;margin:6px 0}
+.aoFields input[type=checkbox]{flex:none}
+.aoFields .armChoices{gap:7px 14px}
+.aoFields .vCheck{font-size:13px}
+.aoFields .customRange{color:#006652;font-weight:600}
+.aoRange{display:grid;gap:6px;align-items:center;grid-template-columns:minmax(110px,1.5fr) minmax(0,1fr) auto minmax(0,1fr) 25px;margin:6px 0}
+.aoRange input[type=number]{font-size:13px;padding:4px 6px;min-height:32px}
+.aoRange input:disabled{background:#f6f8f9;color:#84918e}
+.aoRange span{font-size:12px;color:var(--dim)}
+.aoSeedRow{margin-top:6px}
+.aoSeedRow .field{flex:1}
+.aoFields+.armSummary{position:sticky;top:10px;gap:10px;background:#f6f8f8;padding:14px}
+.armSummary .line{gap:6px}
+.armSummary .line button{min-height:28px;padding:0 6px}
+#aoPage{font-variant-numeric:tabular-nums;font-size:12px}
+#aoArt{background:#102934;display:grid;place-items:center;aspect-ratio:1.8;overflow:hidden;border-radius:8px;color:#c6d8da}
+#aoArt svg{width:100%;height:auto;align-self:center;margin-block:-5%}
+#aoOutcome{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;font-weight:500;font-size:13px}
+#aoOutcome small{width:100%;font-weight:400}
+#aoOutcome span{padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600}
+.aoPass{color:#006350;background:#dbf0ea}
+.aoFail{color:#98360e;background:#ffe4d1}
+#armOrderText{padding-top:9px;border-top:1px solid #dce4e4;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.aoFoot{position:sticky;bottom:0;background:white;z-index:2;padding-bottom:14px}
+.aoFoot .armConfirm{position:static;padding-top:12px;padding-bottom:0}
+#aoError{padding:8px 10px;background:#fff3e9;color:#843510;border-radius:7px}
+dialog:has(.aoBrief) #notice:not(:empty){position:sticky;bottom:82px;background:white;z-index:3}
+@media(max-width:760px){
+ .armOrder:has(.aoFields){grid-template-columns:1fr;gap:14px}
+ .aoFields+.armSummary{position:static}
+ .aoFields+.armSummary #aoArt{max-height:205px;width:100%}
+ .aoBrief{padding:10px}
+ dialog:has(.aoBrief)>.pad{padding:0 12px;gap:12px}
+ .aoFoot{padding-bottom:8px}
+ .aoFoot .line{gap:5px}
+ .aoFoot button{font-size:12px;padding:0 8px}
+ .aoFoot #aoSave .ic,.aoFoot #orderBack .ic,.aoInput .ic{display:none}
+ .aoInput button{padding-inline:8px;font-size:12px}
+ .aoInput{display:grid;grid-template-columns:1fr auto}
+ .aoFields .pair{display:grid;grid-template-columns:1fr 1fr}
+ .aoRange{grid-template-columns:minmax(94px,1.2fr) minmax(0,1fr) auto minmax(0,1fr) 21px;gap:4px}
+ .aoRange input[type=number]{padding-inline:3px}
+ .aoRange .vCheck{font-size:12px;gap:5px}
+}
+@media(max-width:430px){
+ .aoFoot .armConfirm{gap:5px;display:grid;grid-template-columns:auto 1fr}
+ .aoFoot .line{display:grid;grid-template-columns:auto 1fr}
+ .aoFoot button,.aoFoot #armGenerate{padding-inline:5px;font-size:11px}
+ .aoFoot .ic{display:none}
+ .aoFields select{padding-inline:5px}
+ .aoExamples button{font-size:11px;padding-inline:5px}
+}

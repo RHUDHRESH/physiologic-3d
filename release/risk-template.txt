@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collision risk · PhysioLogic-3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#102934;font:16px/1.5 "Segoe UI",sans-serif}main{width:min(1170px,93%);margin:24px auto}header,.line{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}header{border-bottom:1px solid;padding-bottom:15px}a{color:#087563;font-weight:600}small{font:600 12px Consolas,monospace;text-transform:uppercase;letter-spacing:1px}h1{font:normal clamp(34px,4.2vw,61px)/1.15 Georgia,serif;letter-spacing:-.035em;margin:29px 0 18px}select{padding:10px 14px;background:white;border:1px solid #bdc8c6;color:inherit;font:inherit;border-radius:6px}article{display:grid;grid-template-columns:1fr 1.3fr;gap:32px}section{background:#fff;border:1px solid #d6ded7;border-radius:10px;padding:24px;min-width:0}h2{font-size:21px;margin:0 0 8px}p{margin:8px 0 18px}input{accent-color:#087563;width:100%;margin:18px 0 24px;cursor:pointer}output{font:bold 27px Consolas,monospace;color:#087563}svg{width:100%;display:block;font:13px "Segoe UI",sans-serif}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}th,td{padding:13px 5px;text-align:right;border-bottom:1px solid #d6ded7}th{text-align:right;font-size:14px}th:first-child,td:first-child{text-align:left}aside{margin-top:24px;border-left:4px solid #d36e30;padding:4px 13px}footer{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:14px;color:#405861}button{background:none;border:0;text-decoration:underline;cursor:pointer;color:#087563}span.key{display:inline-block;border-radius:50%;margin-right:6px;width:10px;height:10px}#scope{color:#47626b}
+@media(max-width:900px){article,footer{grid-template-columns:1fr;gap:12px}section{padding:14px}table,th{font-size:13px}th,td{padding:10px 3px}footer{gap:0}footer p{margin-bottom:4px}}
+</style></head><body><main>
+<header><strong>PhysioLogic-3D &nbsp; / &nbsp; Risk lab</strong><small>Local CPU · Planned · 6 cells/s</small><a download href="Colab-Motion.ipynb">Download Colab notebook ↓</a></header>
+<div class="line"><h1>When should the robot warn you?</h1>
+<label>Holdout &nbsp;<select id="split"><option>Mixed layouts</option><option>Warehouse</option><option>Assembly</option><option>Inspection</option><option>Sorting</option></select></label></div>
+<p id="scope"></p>
+<article><section><h2>Collision ranking</h2>
+<p>Each dot shows the selected threshold on its ROC curve. The diagonal shows chance ranking.</p>
+<svg role="img" aria-label="ROC curve for each risk model" id="chart" viewBox="0 0 410 335"></svg></section>
+<section><div class="line"><label for="level"><b>Warning threshold</b> <button id="reset">Reset</button></label><output id="value"></output></div>
+<input id="level" type="range" min="0" max="100" value="50" step="1">
+<table><thead><tr><th>Model input</th><th>ROC<br>AUC</th><th>Missed<br>collisions</th><th>False<br>alarms</th></tr></thead><tbody id="results"></tbody></table>
+<aside id="trade" aria-live="polite"></aside>
+<p>Lowering the threshold flags more trials for review. A missed collision is a simulated impact with a score below the threshold. A false alarm is a warning on a successful run.</p>
+</section></article>
+<footer><p><b>What the model sees.</b> Settings include floor family, robot footprint and physical scale. The convolutional network also sees a grid of walls, floor, start and destination. The shuffled test swaps maps within the same family and footprint.</p>
+<p><b>What the experiment covers.</b> Each holdout trains a fresh pair of networks for five epochs with one seed. The four family tests withhold a whole template family. The splits overlap. Use a fresh validation set to choose an operating threshold. These are simulated outcomes.</p></footer>
+</main><script>
+const runs=STUDY_DATA, colors=['#526477','#087563','#bc5519'], el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US')
+function update(){
+ const run=runs[el('split').selectedIndex],level=+el('level').value
+ el('value').textContent=(level/100).toFixed(2)
+ el('scope').textContent=[fmt(run.train)+' training layouts',fmt(run.test)+' held out',fmt(run.positive)+' collisions',fmt(run.test-run.positive)+' successes',run.quarantined+' excluded by verification'].join('   ·   ')
+ const x=f=>50+340*f,y=t=>288-268*t
+ let chart='<text x="220" y="331" text-anchor="middle">False alarm rate</text><text transform="translate(13 154) rotate(-90)" text-anchor="middle">Collision recall</text>'
+ for(let n=0;n<=1;n+=.25)chart+='<path d="M50 '+y(n)+'H390M'+x(n)+' 20V288" stroke="#dbe3df" fill="none"/><text x="42" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text><text y="306" x="'+x(n)+'" text-anchor="middle">'+n+'</text>'
+ chart+='<path d="M50 288L390 20" stroke="#899" stroke-dasharray="6 5"/>'
+ const table=Object.entries(run.metrics).map(([name,m],i)=>{
+   const [miss,alarm]=m.counts[level]
+   chart+='<polyline stroke="'+colors[i]+'" stroke-width="2.5" fill="none" points="'+m.path.map(([a,b])=>x(a/1000)+','+y(b/1000)).join(' ')+'"/><circle cx="'+x(alarm/(run.test-run.positive))+'" cy="'+y(1-miss/run.positive)+'" r="5" fill="'+colors[i]+'" stroke="white"/>'
+   return '<tr><td><span class="key" style="background:'+colors[i]+'"></span>'+name+'</td><td>'+m.auc.toFixed(3)+'</td><td>'+fmt(miss)+'</td><td>'+fmt(alarm)+'</td></tr>'
+ })
+ el('chart').innerHTML=chart
+ el('results').innerHTML=table.join('')
+ const [a,b]=Object.values(run.metrics).map(m=>m.counts[level])
+ const delta=i=>fmt(Math.abs(b[i]-a[i]))+(a[i]===b[i]?' additional':b[i]>a[i]?' more':' fewer')
+ el('trade').textContent='Compared with settings alone, the map model produces '+delta(0)+' missed collisions and '+delta(1)+' false alarms at this threshold.'
+}
+el('reset').onclick=e=>{e.preventDefault();el('level').value=50;update()}
+el('level').oninput=el('split').onchange=update
+update()
+</script></body></html>

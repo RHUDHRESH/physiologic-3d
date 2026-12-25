@@ -1,0 +1,789 @@
+{
+  "method": "Counts are saturated color-mask pixels per marker in each decoded panel, excluding the 30 px header. Centers are pixel centroids. Public questions supply colors and task. Signed mm is A minus B, with a 25 mm inclusive tie band.",
+  "dependencies": "Assumes orthographic cameras. Uses reference pixelsPerMetre per view, camera azimuths and room elevation. Wrist uses horizontal separation. Height uses both horizontal separations to correct room vertical displacement for depth. No reference marker locations, object settings or visibility flags enter inference.",
+  "limitations": "Calibration is shared, not re-estimated from the grid. Masks depend on these colors and lighting. Counts can exclude highlights and differ from renderer segmentation. A single color missing in both panels implies CANNOT_DETERMINE and does not establish the physical cause. Other missing patterns remain unresolved.",
+  "total": 18,
+  "matched": 18,
+  "scenes": [
+    {
+      "id": "c8f03db0-57e3-45b1-bfd7-4b6e31374947",
+      "sha256": "6b77bf57538c7f2b416d0c19e5e2f11533af4184f2ce9fb461f5dc040bed1a73",
+      "colors": [
+        "orange",
+        "teal"
+      ],
+      "room": {
+        "A": {
+          "count": 3047,
+          "center": [
+            115.782,
+            116.575
+          ]
+        },
+        "B": {
+          "count": 3095,
+          "center": [
+            396.338,
+            178.115
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 1901,
+          "center": [
+            180.206,
+            81.649
+          ]
+        },
+        "B": {
+          "count": 1937,
+          "center": [
+            331.852,
+            239.122
+          ]
+        }
+      },
+      "signedMm": 104.701,
+      "derived": "A",
+      "reference": "A",
+      "match": true
+    },
+    {
+      "id": "5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee",
+      "sha256": "61114b4c05b31512c80db94e7eb4ddcc0268375ed2d2651063dba25c0799dda0",
+      "colors": [
+        "orange",
+        "teal"
+      ],
+      "room": {
+        "A": {
+          "count": 3048,
+          "center": [
+            115.785,
+            202.585
+          ]
+        },
+        "B": {
+          "count": 3094,
+          "center": [
+            396.338,
+            92.105
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 1901,
+          "center": [
+            180.208,
+            142.612
+          ]
+        },
+        "B": {
+          "count": 1937,
+          "center": [
+            331.869,
+            178.164
+          ]
+        }
+      },
+      "signedMm": -105.286,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3",
+      "sha256": "0bba8730ac0fdab051319f9a3f610909d859ca912d7232ca826f2b4b4e71e348",
+      "colors": [
+        "orange",
+        "teal"
+      ],
+      "room": {
+        "A": {
+          "count": 3096,
+          "center": [
+            115.656,
+            116.383
+          ]
+        },
+        "B": {
+          "count": 3095,
+          "center": [
+            396.338,
+            178.115
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 1934,
+          "center": [
+            180.099,
+            81.486
+          ]
+        },
+        "B": {
+          "count": 1937,
+          "center": [
+            331.852,
+            239.122
+          ]
+        }
+      },
+      "signedMm": 104.977,
+      "derived": "A",
+      "reference": "A",
+      "match": true
+    },
+    {
+      "id": "b4fc24ce-badc-4c85-bd7b-4b8d80bb3088",
+      "sha256": "f485e7cded87f6797ea582cebd9b92f776f740f446c8e6d112b56def29b95257",
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "room": {
+        "A": {
+          "count": 3601,
+          "center": [
+            114.062,
+            187.923
+          ]
+        },
+        "B": {
+          "count": 3589,
+          "center": [
+            398.019,
+            99.534
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2887,
+          "center": [
+            132.64,
+            120.216
+          ]
+        },
+        "B": {
+          "count": 2881,
+          "center": [
+            379.415,
+            186.297
+          ]
+        }
+      },
+      "signedMm": -28.93,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "7b58daf3-8d15-4c54-8ad5-cda48761d215",
+      "sha256": "2a287ba2720516a0c11b7682345b108283da784c8f517cd33e303d58b5b9ae28",
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "room": {
+        "A": {
+          "count": 3602,
+          "center": [
+            114.047,
+            162.301
+          ]
+        },
+        "B": {
+          "count": 3590,
+          "center": [
+            398.018,
+            125.185
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2887,
+          "center": [
+            132.655,
+            99.665
+          ]
+        },
+        "B": {
+          "count": 2879,
+          "center": [
+            379.431,
+            206.902
+          ]
+        }
+      },
+      "signedMm": 29.036,
+      "derived": "A",
+      "reference": "A",
+      "match": true
+    },
+    {
+      "id": "16975e38-0e19-4195-b30e-09a2cfbe0093",
+      "sha256": "5e40f1d979dc5870038808d85469b8750d858e1dc857cc7c918a791ef7bf8cac",
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "room": {
+        "A": {
+          "count": 3610,
+          "center": [
+            114.041,
+            187.892
+          ]
+        },
+        "B": {
+          "count": 3608,
+          "center": [
+            397.974,
+            99.467
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2894,
+          "center": [
+            132.622,
+            120.189
+          ]
+        },
+        "B": {
+          "count": 2896,
+          "center": [
+            379.376,
+            186.238
+          ]
+        }
+      },
+      "signedMm": -28.977,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "28f088e5-2a1b-4478-a333-43a052a7dabe",
+      "sha256": "6fb434e9a16adfe93544a3be4af82e3d1e91db24738f59b64abee4140077b347",
+      "colors": [
+        "orange",
+        "teal"
+      ],
+      "room": {
+        "A": {
+          "count": 3654,
+          "center": [
+            102.239,
+            156.438
+          ]
+        },
+        "B": {
+          "count": 3721,
+          "center": [
+            409.873,
+            129.629
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2733,
+          "center": [
+            161.606,
+            97.973
+          ]
+        },
+        "B": {
+          "count": 2787,
+          "center": [
+            350.509,
+            210.064
+          ]
+        }
+      },
+      "signedMm": -222.122,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "702296b9-0bc4-437e-aed1-217b7be3466b",
+      "sha256": "c97eef9f0c307321c194546a5e4ecce034aab1c1f6b75221bc1919da91bd111f",
+      "colors": [
+        "orange",
+        "teal"
+      ],
+      "room": {
+        "A": {
+          "count": 3654,
+          "center": [
+            102.239,
+            156.438
+          ]
+        },
+        "B": {
+          "count": 3721,
+          "center": [
+            409.873,
+            129.629
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2732,
+          "center": [
+            350.653,
+            97.978
+          ]
+        },
+        "B": {
+          "count": 2787,
+          "center": [
+            161.491,
+            210.064
+          ]
+        }
+      },
+      "signedMm": 222.426,
+      "derived": "A",
+      "reference": "A",
+      "match": true
+    },
+    {
+      "id": "8bf53630-802e-4365-bc7d-0f0bb65b23f5",
+      "sha256": "f9ab3d77795a4437e740623b5940c3ccce21a2279efa24e1923a46ff18439cb2",
+      "colors": [
+        "orange",
+        "teal"
+      ],
+      "room": {
+        "A": {
+          "count": 3717,
+          "center": [
+            102.088,
+            156.213
+          ]
+        },
+        "B": {
+          "count": 3721,
+          "center": [
+            409.873,
+            129.629
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2779,
+          "center": [
+            161.478,
+            97.785
+          ]
+        },
+        "B": {
+          "count": 2787,
+          "center": [
+            350.509,
+            210.064
+          ]
+        }
+      },
+      "signedMm": -222.272,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "33be4045-7232-4eee-b8b6-3eb906cecd4d",
+      "sha256": "ad2594802f4bfd275c01b2cf7fa5fa2016680782b77c5bc5a8df587bdbcc6639",
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "room": {
+        "A": {
+          "count": 3708,
+          "center": [
+            102.108,
+            156.244
+          ]
+        },
+        "B": {
+          "count": 3701,
+          "center": [
+            409.919,
+            129.698
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2422,
+          "center": [
+            249.386,
+            83.572
+          ]
+        },
+        "B": {
+          "count": 2416,
+          "center": [
+            262.672,
+            229.332
+          ]
+        }
+      },
+      "signedMm": -16.712,
+      "derived": "SAME_WITHIN_25_MM",
+      "reference": "SAME_WITHIN_25_MM",
+      "match": true
+    },
+    {
+      "id": "19280032-f179-4ec9-836a-9bfb3ca3ff0d",
+      "sha256": "c1deee63110c9e629b4cdbe7f00350e5dcae57cb20facdffa7011e3cc158680c",
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "room": {
+        "A": {
+          "count": 3708,
+          "center": [
+            102.108,
+            156.244
+          ]
+        },
+        "B": {
+          "count": 3701,
+          "center": [
+            409.919,
+            129.698
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 3868,
+          "center": [
+            95.359,
+            147.088
+          ]
+        },
+        "B": {
+          "count": 3859,
+          "center": [
+            416.708,
+            147.118
+          ]
+        }
+      },
+      "signedMm": -320.094,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "4b388ac8-d574-42b9-a505-49e54f14d4f9",
+      "sha256": "a817015e27b2d726541cbc7f35fbab94acc0f98848ff84d2d23a12b27805ed0a",
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "room": {
+        "A": {
+          "count": 3717,
+          "center": [
+            102.088,
+            156.213
+          ]
+        },
+        "B": {
+          "count": 3721,
+          "center": [
+            409.873,
+            129.629
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 2429,
+          "center": [
+            249.366,
+            83.542
+          ]
+        },
+        "B": {
+          "count": 2430,
+          "center": [
+            262.632,
+            229.273
+          ]
+        }
+      },
+      "signedMm": -16.686,
+      "derived": "SAME_WITHIN_25_MM",
+      "reference": "SAME_WITHIN_25_MM",
+      "match": true
+    },
+    {
+      "id": "d7d04d12-b41d-4bd8-bba3-28f60c991968",
+      "sha256": "103ac8d7a6317d05d49ff08d1d87f58a689530c9b563cce0cac7eca8ef7cf7f0",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "room": {
+        "A": {
+          "count": 1263,
+          "center": [
+            152.061,
+            196.036
+          ]
+        },
+        "B": {
+          "count": 1251,
+          "center": [
+            360.072,
+            233.175
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 835,
+          "center": [
+            198.035,
+            151.443
+          ]
+        },
+        "B": {
+          "count": 829,
+          "center": [
+            314.052,
+            265.635
+          ]
+        }
+      },
+      "signedMm": 105.065,
+      "derived": "A",
+      "reference": "A",
+      "match": true
+    },
+    {
+      "id": "cba844eb-0a23-4ac6-bdda-1b54cdd1f20d",
+      "sha256": "a91a96748507ec590ae1d9fd229b791a5efe06301bd59181c363b0a42a16c7ad",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "room": {
+        "A": {
+          "count": 1263,
+          "center": [
+            152.061,
+            196.036
+          ]
+        },
+        "B": {
+          "count": 0,
+          "center": null
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 835,
+          "center": [
+            198.035,
+            151.443
+          ]
+        },
+        "B": {
+          "count": 0,
+          "center": null
+        }
+      },
+      "signedMm": null,
+      "derived": "CANNOT_DETERMINE",
+      "reference": "CANNOT_DETERMINE",
+      "match": true
+    },
+    {
+      "id": "5f971d42-2d59-47f0-9ea9-7429726bb032",
+      "sha256": "7c5fa96ffad37d1fd281cc7564610a4fd9696b0fdd7b1fb66f3a1235e095c06a",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "room": {
+        "A": {
+          "count": 1275,
+          "center": [
+            152.013,
+            195.965
+          ]
+        },
+        "B": {
+          "count": 1255,
+          "center": [
+            360.056,
+            233.149
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 842,
+          "center": [
+            198,
+            151.393
+          ]
+        },
+        "B": {
+          "count": 830,
+          "center": [
+            314.047,
+            265.625
+          ]
+        }
+      },
+      "signedMm": 105.17,
+      "derived": "A",
+      "reference": "A",
+      "match": true
+    },
+    {
+      "id": "3126f771-0cd7-4133-913b-872fdd908926",
+      "sha256": "10a51b1133afac5ffc1d7914783202ffdcb3b56cdc03365fd0d343c020ca8b2b",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "room": {
+        "A": {
+          "count": 1129,
+          "center": [
+            163.031,
+            258.228
+          ]
+        },
+        "B": {
+          "count": 1120,
+          "center": [
+            349.1,
+            206.319
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 916,
+          "center": [
+            178.038,
+            200.591
+          ]
+        },
+        "B": {
+          "count": 906,
+          "center": [
+            334.066,
+            248.433
+          ]
+        }
+      },
+      "signedMm": -28.799,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    },
+    {
+      "id": "b14f194b-2bc3-4657-a5a5-5f6b4288181b",
+      "sha256": "fbce8c497dcfc61159c7a19db44a8394ac467b8ce237fbc700ce74b932770362",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "room": {
+        "A": {
+          "count": 0,
+          "center": null
+        },
+        "B": {
+          "count": 1120,
+          "center": [
+            349.1,
+            206.319
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 0,
+          "center": null
+        },
+        "B": {
+          "count": 906,
+          "center": [
+            334.066,
+            248.433
+          ]
+        }
+      },
+      "signedMm": null,
+      "derived": "CANNOT_DETERMINE",
+      "reference": "CANNOT_DETERMINE",
+      "match": true
+    },
+    {
+      "id": "7c27efeb-1c48-4180-86d5-05623248ef5d",
+      "sha256": "1e408068a8a3e13b4d52866c306119836537655141fa4111b68f23cff4243ead",
+      "colors": [
+        "red",
+        "green"
+      ],
+      "room": {
+        "A": {
+          "count": 1139,
+          "center": [
+            162.989,
+            258.166
+          ]
+        },
+        "B": {
+          "count": 1120,
+          "center": [
+            349.096,
+            206.319
+          ]
+        }
+      },
+      "wrist": {
+        "A": {
+          "count": 924,
+          "center": [
+            178,
+            200.537
+          ]
+        },
+        "B": {
+          "count": 906,
+          "center": [
+            334.062,
+            248.432
+          ]
+        }
+      },
+      "signedMm": -28.656,
+      "derived": "B",
+      "reference": "B",
+      "match": true
+    }
+  ]
+}

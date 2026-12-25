@@ -1,0 +1,704 @@
+[
+  {
+    "id": "95499aef-817d-4663-8f7d-3604dc44f63c",
+    "group": 1,
+    "task": "height",
+    "variant": "base",
+    "tier": 3,
+    "settings": {
+      "task": "height",
+      "tier": 3,
+      "seed": 20261221,
+      "ranges": {},
+      "heightA": 144,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 90,
+      "relight": 35,
+      "clearance": 20,
+      "roomAzimuth": -12,
+      "roomElevation": 24,
+      "extraAzimuth": 0,
+      "extraElevation": 90,
+      "views": 2,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B",
+      "terrain": "flat"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "extra": {
+      "azimuth": 0,
+      "elevation": 90,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 34,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "support": {
+        "A": {
+          "maxGapMm": 0.36900248783053313,
+          "maxOffsetMm": 0
+        },
+        "B": {
+          "maxGapMm": 0.36751350422005447,
+          "maxOffsetMm": 0
+        }
+      },
+      "durationSec": 0.16,
+      "samples": 9,
+      "room": {
+        "A": 3715,
+        "B": 3716,
+        "a": [
+          102.10622540354805,
+          140.95628749233643,
+          0.10304638054506082
+        ],
+        "b": [
+          409.893774596452,
+          144.88936306965704,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2428,
+        "B": 2422,
+        "a": [
+          170.99821754433947,
+          91.2641307664014,
+          0.0050597745574352815
+        ],
+        "b": [
+          341.00178245566053,
+          221.67273050212455,
+          0.18035764896345063
+        ],
+        "pixelsPerMetre": 793.9573161042348
+      },
+      "signedMm": 34,
+      "projectedMm": 34.00013898004505,
+      "hidden": null
+    },
+    "sourceTier": 2,
+    "description": "34 mm gap at a 25 mm cutoff. Lighting 90%, dimmed to 35% of that level.",
+    "sha256": "7b1529d022c98790e71e6758dc1e3fa21c517bc122487624e085db8f3c5cb938"
+  },
+  {
+    "id": "d5c3cdd6-a70d-4b33-aae4-f9d29e215329",
+    "group": 1,
+    "task": "height",
+    "variant": "critical_flip",
+    "tier": 3,
+    "settings": {
+      "task": "height",
+      "tier": 3,
+      "seed": 20261221,
+      "ranges": {},
+      "heightA": 144,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 90,
+      "relight": 35,
+      "clearance": 20,
+      "roomAzimuth": -12,
+      "roomElevation": 24,
+      "extraAzimuth": 0,
+      "extraElevation": 90,
+      "views": 2,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B",
+      "terrain": "flat"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "extra": {
+      "azimuth": 0,
+      "elevation": 90,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "B",
+    "marginMm": 34,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "support": {
+        "A": {
+          "maxGapMm": 0.36751350422005447,
+          "maxOffsetMm": 0
+        },
+        "B": {
+          "maxGapMm": 0.36900248783053313,
+          "maxOffsetMm": 0
+        }
+      },
+      "durationSec": 0.16,
+      "samples": 9,
+      "room": {
+        "A": 3725,
+        "B": 3716,
+        "a": [
+          102.10622540354805,
+          171.49899477843502,
+          0.08921727815220663
+        ],
+        "b": [
+          409.893774596452,
+          114.34665578355845,
+          0.04226661070910662
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2420,
+        "B": 2426,
+        "a": [
+          170.99821754433947,
+          113.37686094630723,
+          -0.014441903994179259
+        ],
+        "b": [
+          341.00178245566053,
+          199.56000032221874,
+          0.1998593275150652
+        ],
+        "pixelsPerMetre": 793.9573161042348
+      },
+      "signedMm": -34,
+      "projectedMm": -34.00013898004507,
+      "hidden": null
+    },
+    "sourceTier": 2,
+    "description": "34 mm gap at a 25 mm cutoff. Lighting 90%, dimmed to 35% of that level.",
+    "sha256": "3823b16c79b98dcdc9890d2feed291a562d9b9890db94846b4a4d2084ac894a6"
+  },
+  {
+    "id": "ea9240da-8104-4a5e-ad88-0f31c917cc09",
+    "group": 1,
+    "task": "height",
+    "variant": "nuisance_keep",
+    "tier": 3,
+    "settings": {
+      "task": "height",
+      "tier": 3,
+      "seed": 20261221,
+      "ranges": {},
+      "heightA": 144,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 320,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 90,
+      "relight": 35,
+      "clearance": 20,
+      "roomAzimuth": -12,
+      "roomElevation": 24,
+      "extraAzimuth": 0,
+      "extraElevation": 90,
+      "views": 2,
+      "shape": "cylinder",
+      "colorA": "orange",
+      "colorB": "teal",
+      "cover": "B",
+      "terrain": "flat"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.315
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.315
+    },
+    "extra": {
+      "azimuth": 0,
+      "elevation": 90,
+      "zoom": 1,
+      "light": 0.315
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 34,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "support": {
+        "A": {
+          "maxGapMm": 0.36900248783053313,
+          "maxOffsetMm": 0
+        },
+        "B": {
+          "maxGapMm": 0.36751350422005447,
+          "maxOffsetMm": 0
+        }
+      },
+      "durationSec": 0.16,
+      "samples": 9,
+      "room": {
+        "A": 3715,
+        "B": 3716,
+        "a": [
+          102.10622540354805,
+          140.95628749233643,
+          0.10304638054506082
+        ],
+        "b": [
+          409.893774596452,
+          144.88936306965704,
+          0.02843750831625243
+        ],
+        "pixelsPerMetre": 983.3240816685088
+      },
+      "wrist": {
+        "A": 2428,
+        "B": 2422,
+        "a": [
+          170.99821754433947,
+          91.2641307664014,
+          0.0050597745574352815
+        ],
+        "b": [
+          341.00178245566053,
+          221.67273050212455,
+          0.18035764896345063
+        ],
+        "pixelsPerMetre": 793.9573161042348
+      },
+      "signedMm": 34,
+      "projectedMm": 34.00013898004505,
+      "hidden": null
+    },
+    "sourceTier": 2,
+    "description": "34 mm gap at a 25 mm cutoff. Lighting 90%, dimmed to 35% of that level.",
+    "sha256": "7a2628477035218b7af13edfbd316f3a608011697cbf44b81bd5116c89e32c0f"
+  },
+  {
+    "id": "c8cc3010-ce54-4aa3-b9c2-f580d4c34bd9",
+    "group": 2,
+    "task": "hidden",
+    "variant": "base",
+    "tier": 3,
+    "settings": {
+      "task": "hidden",
+      "tier": 3,
+      "seed": 20261221,
+      "ranges": {},
+      "heightA": 144,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 90,
+      "relight": 35,
+      "clearance": 20,
+      "roomAzimuth": -12,
+      "roomElevation": 24,
+      "extraAzimuth": 0,
+      "extraElevation": 90,
+      "views": 2,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "B",
+      "terrain": "flat"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "extra": {
+      "azimuth": 0,
+      "elevation": 90,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 34,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "support": {
+        "A": {
+          "maxGapMm": 0.36900248783053313,
+          "maxOffsetMm": 0
+        },
+        "B": {
+          "maxGapMm": 0.36751350422005447,
+          "maxOffsetMm": 0
+        }
+      },
+      "durationSec": 0.16,
+      "samples": 9,
+      "room": {
+        "A": 1272,
+        "B": 1276,
+        "a": [
+          152.0559880360296,
+          233.18896202759112,
+          0.10779480006349473
+        ],
+        "b": [
+          359.9440119639704,
+          233.0577148753028,
+          0.02368908879781851
+        ],
+        "pixelsPerMetre": 574.4118001292065
+      },
+      "wrist": {
+        "A": 842,
+        "B": 845,
+        "a": [
+          198.03510060179406,
+          178.6138855495822,
+          -0.010158940517379561
+        ],
+        "b": [
+          313.96489939820594,
+          265.5051253038679,
+          0.1955763640382655
+        ],
+        "pixelsPerMetre": 468.25504251827
+      },
+      "signedMm": 34,
+      "projectedMm": 34.00013898004508,
+      "hidden": null
+    },
+    "sourceTier": 2,
+    "description": "34 mm gap at a 25 mm cutoff. Lighting 90%, dimmed to 35% of that level.",
+    "sha256": "0cc01c156720f8174ad7e6ec834a73e674ecbb12636f6c13d38b7b99881ce9e8"
+  },
+  {
+    "id": "d4c1a2b7-ede5-4129-9c32-912967954af8",
+    "group": 2,
+    "task": "hidden",
+    "variant": "critical_flip",
+    "tier": 3,
+    "settings": {
+      "task": "hidden",
+      "tier": 3,
+      "seed": 20261221,
+      "ranges": {},
+      "heightA": 144,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 90,
+      "relight": 35,
+      "clearance": 20,
+      "roomAzimuth": -12,
+      "roomElevation": 24,
+      "extraAzimuth": 0,
+      "extraElevation": 90,
+      "views": 2,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "B",
+      "terrain": "flat"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "extra": {
+      "azimuth": 0,
+      "elevation": 90,
+      "zoom": 1,
+      "light": 0.9
+    },
+    "route": "occluded_world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "CANNOT_DETERMINE",
+    "marginMm": 34,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "support": {
+        "A": {
+          "maxGapMm": 0.36900248783053313,
+          "maxOffsetMm": 0
+        },
+        "B": {
+          "maxGapMm": 0.36751350422005447,
+          "maxOffsetMm": 0
+        }
+      },
+      "durationSec": 0.16,
+      "samples": 9,
+      "room": {
+        "A": 1272,
+        "B": 0,
+        "a": [
+          152.0559880360296,
+          233.18896202759112,
+          0.10779480006349473
+        ],
+        "b": [
+          359.9440119639704,
+          233.0577148753028,
+          0.02368908879781851
+        ],
+        "pixelsPerMetre": 574.4118001292065
+      },
+      "wrist": {
+        "A": 842,
+        "B": 0,
+        "a": [
+          198.03510060179406,
+          178.6138855495822,
+          -0.010158940517379561
+        ],
+        "b": [
+          313.96489939820594,
+          265.5051253038679,
+          0.1955763640382655
+        ],
+        "pixelsPerMetre": 468.25504251827
+      },
+      "signedMm": 34,
+      "projectedMm": 34.00013898004508,
+      "hidden": "B"
+    },
+    "sourceTier": 2,
+    "description": "34 mm gap at a 25 mm cutoff. Lighting 90%, dimmed to 35% of that level.",
+    "sha256": "63ea75456364de5fe43dbea1b14af30f9072193890f91586504c9cbda5195acf"
+  },
+  {
+    "id": "f4d53dd3-a2fc-4889-9e75-6e17f134bcd9",
+    "group": 2,
+    "task": "hidden",
+    "variant": "nuisance_keep",
+    "tier": 3,
+    "settings": {
+      "task": "hidden",
+      "tier": 3,
+      "seed": 20261221,
+      "ranges": {},
+      "heightA": 144,
+      "heightB": 110,
+      "radius": 35,
+      "spacing": 370,
+      "width": 95,
+      "depth": 0,
+      "azimuth": 48,
+      "elevation": 35,
+      "light": 90,
+      "relight": 35,
+      "clearance": 20,
+      "roomAzimuth": -12,
+      "roomElevation": 24,
+      "extraAzimuth": 0,
+      "extraElevation": 90,
+      "views": 2,
+      "shape": "cylinder",
+      "colorA": "red",
+      "colorB": "green",
+      "cover": "B",
+      "terrain": "flat"
+    },
+    "room": {
+      "azimuth": -12,
+      "elevation": 24,
+      "zoom": 1,
+      "light": 0.315
+    },
+    "wrist": {
+      "azimuth": 48,
+      "elevation": 35,
+      "zoom": 1,
+      "light": 0.315
+    },
+    "extra": {
+      "azimuth": 0,
+      "elevation": 90,
+      "zoom": 1,
+      "light": 0.315
+    },
+    "route": "world_height_order",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ],
+    "answer": "A",
+    "marginMm": 34,
+    "proof": {
+      "engine": "MuJoCo 4.1.0",
+      "steps": 80,
+      "contacts": 2,
+      "width": 512,
+      "height": 384,
+      "support": {
+        "A": {
+          "maxGapMm": 0.36900248783053313,
+          "maxOffsetMm": 0
+        },
+        "B": {
+          "maxGapMm": 0.36751350422005447,
+          "maxOffsetMm": 0
+        }
+      },
+      "durationSec": 0.16,
+      "samples": 9,
+      "room": {
+        "A": 1272,
+        "B": 1276,
+        "a": [
+          152.0559880360296,
+          233.18896202759112,
+          0.10779480006349473
+        ],
+        "b": [
+          359.9440119639704,
+          233.0577148753028,
+          0.02368908879781851
+        ],
+        "pixelsPerMetre": 574.4118001292065
+      },
+      "wrist": {
+        "A": 842,
+        "B": 845,
+        "a": [
+          198.03510060179406,
+          178.6138855495822,
+          -0.010158940517379561
+        ],
+        "b": [
+          313.96489939820594,
+          265.5051253038679,
+          0.1955763640382655
+        ],
+        "pixelsPerMetre": 468.25504251827
+      },
+      "signedMm": 34,
+      "projectedMm": 34.00013898004508,
+      "hidden": null
+    },
+    "sourceTier": 2,
+    "description": "34 mm gap at a 25 mm cutoff. Lighting 90%, dimmed to 35% of that level.",
+    "sha256": "35e15a6278b251be112594145dd80eb0c18fa3ea12177441dd6aa40260cea392"
+  }
+]

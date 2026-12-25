@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "config": {
+    "version": 1,
+    "plans": 800,
+    "parts": 8,
+    "quota": 100,
+    "presets": [
+      "warehouse",
+      "assembly",
+      "inspection",
+      "sorting"
+    ],
+    "seed": "cluster-v1",
+    "candidates": 135,
+    "sources": {
+      "engine.mjs": "5f90565c5db077d2224fdae509ae0bb4524bbbe772b105c392d70088a45a4146",
+      "delivery.mjs": "9c07a518709705a984b16daed46a39807e8147971680c26c6199f0c501a3c68f",
+      "zip.mjs": "e4aea62a079000445c666dfc6245b016fa3d6f1917d349cdb050364b87a327fa",
+      "cluster.mjs": "7d4dca359f9c4d6d613e9dd4d0bbd0c6b4cf156a9b410fd778b976078fa2ca05",
+      "cluster.py": "89afe7943d2c392897b9c8b1ee0cc8dc0d8a2a07291b58a8307a56a914dd454d",
+      "check_delivery.py": "d88043340a211231842bc80500d35795c05cdee5467266595a9c9e9dda30339e"
+    }
+  },
+  "acceptedPlans": 800,
+  "verifiedQuestions": 5600,
+  "distinctIds": 6400,
+  "attempts": 1083,
+  "generated": 1080,
+  "engineRejected": 3,
+  "repeatedLayout": 5,
+  "unused": 275,
+  "customerBytes": 5189089,
+  "privateBytes": 827540,
+  "shardsSha256": "902aa15f8b635f3a45d87d1a286f98e00a3cb2642f9c8a86d8e1c581f010031d",
+  "scope": "Local rehearsal using direct Node and Python stage commands. No Slurm or cloud job.",
+  "manifestSha256": "978cd0dbdf52fcdf5d940b9da248f0c1fbfb46d2abd28f38fa70bb15a274d570",
+  "zipPairs": 8
+}

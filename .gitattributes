@@ -1,0 +1,3 @@
+# Keep proof fixtures and generated exports byte-identical on Windows and Linux.
+* text=auto eol=lf
+*.cmd text eol=crlf

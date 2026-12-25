@@ -1,0 +1,122 @@
+[
+  {
+    "id": "125fda56-6d43-4466-9743-77d409a792c6",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "1df3ee33-79a4-4aef-8d02-4b37b259d336",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "22263ba4-e819-4814-bc15-5ec94b86a1f3",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "241981cf-53d5-412a-a9e3-b3211f7842c9",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "5242cab2-e675-4035-8791-b4406eae9839",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "626081c8-492e-43af-ab2a-7a9bfed7fcff",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "9a89da93-4338-462d-a702-5864f7bdedae",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "a2e74479-a696-4750-b85c-a7c318c8ef55",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "bb00e84c-0029-453f-96de-18a2b6451b8c",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "d83b3d53-8f77-4226-8940-54ded0177cec",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "ea85bd7f-83de-4bd3-8562-c871df4c55f5",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "ed2e11c3-3c8f-4091-9659-9a425b89d2a2",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  }
+]

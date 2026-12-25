@@ -1,0 +1,647 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot vision audit · PhysioLogic 3D</title><style>body{background:#f4f7f9;margin:0;padding:3%}</style></head><body>
+ <article class="va"><style>
+.va{--vaInk:#112b36;color:var(--vaInk);font:15px/1.5 "Segoe UI",system-ui,sans-serif;max-width:1230px;margin:auto;font-variant-numeric:tabular-nums}
+.va *{box-sizing:border-box}.va h1,.va h2,.va h3,.va p{margin:0}
+.va h1{font-size:clamp(26px,3vw,39px);line-height:1.14;letter-spacing:-1px;color:white;max-width:950px}
+.va h2{font-size:23px;margin-bottom:10px;letter-spacing:-.5px}.va h3{font-size:17px;margin:20px 0 7px}
+.va p{max-width:96ch;color:#425761;margin:10px 0;font-size:15px}
+.va .vaIntro{background:#112b36;padding:clamp(18px,3vw,36px);border-radius:14px;color:white}
+.va .vaIntro p{color:#dfecf0;margin:14px 0 0}.va .vaKicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;color:#83ebcc}
+.va section{margin:24px 0;padding:clamp(15px,2vw,26px);border:1px solid #d6e2e3;background:white;border-radius:14px;min-width:0}
+.va .vaScroll{overflow:auto;margin:14px 0 8px;max-width:100%}
+.va table{border-collapse:collapse;font-size:14px;width:100%;color:#142d37;white-space:nowrap}
+.va th,.va td{padding:11px 9px;border:none;border-bottom:1px solid #dbe3e6;text-align:right;font-weight:500}
+.va th:first-child{text-align:left;position:sticky;left:0;background:white;z-index:1;font-weight:650;white-space:normal;min-width:118px}
+.va thead th,.va thead th:first-child{font-size:13px;color:#51626d;background:#eef3f5;white-space:nowrap}
+.va .vaGood{color:#036651;font-weight:700}.va .vaBad{color:#a43a0a;font-weight:700}
+.va details{border-top:1px solid #dce5e8;margin:12px 0 0}.va summary{cursor:pointer;padding:12px 0;color:#00624e;font-weight:650;overflow-wrap:anywhere}
+.va pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 Consolas,monospace;background:#edf3f4;padding:12px}
+.va .vaNote{font-size:13px}.va .vaCall{border-left:3px solid #00836c;padding-left:16px;font-weight:600}
+@media(max-width:680px){.va th:first-child{max-width:114px;min-width:92px}.va th,.va td{padding:9px 6px}.va table{font-size:13px}.va section{margin:14px 0}.va h2{font-size:21px}}
+@media print{.va .vaScroll{overflow:visible}.va th,.va td{font-size:9px!important;padding:4px}.va section,.va tr{break-inside:avoid}.va .vaIntro{print-color-adjust:exact}.va details:not([open]){display:none}}
+</style>
+ <div class="vaIntro"><div class="vaKicker">VoltVisionaries · PhysioLogic 3D · Seed 42</div>
+ <h1>Gemini passed 12/12 complete sets, Sonnet 5/12 and Haiku 3/12.</h1>
+ <p>Three models saw the same 12 original scenes, 12 physical changes, 12 lighting changes and four hidden markers. A complete set requires all three visible answers to be correct.</p></div>
+
+ <section><h2>Does the answer change when it should?</h2>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">All scenes</th><th scope="col">Original</th><th scope="col">Flip¹</th><th scope="col">Keep¹</th><th scope="col">Gap</th><th scope="col">Full sets</th><th scope="col">Hidden</th></tr></thead><tbody><tr><th scope="row">Sonnet 4.6</th><td>33/40</td><td>12/12</td><td>6/12</td><td>11/12</td><td>+41.7 pp</td><td>5/12</td><td>4/4</td></tr><tr><th scope="row">Haiku 4.5</th><td>23/40</td><td>7/12</td><td>5/7</td><td>5/7</td><td>0.0 pp</td><td>3/12</td><td>0/4</td></tr><tr><th scope="row">Gemini 3 Flash (preview)</th><td>40/40</td><td>12/12</td><td>12/12</td><td>12/12</td><td>0.0 pp</td><td>12/12</td><td>4/4</td></tr></tbody></table></div>
+ <p>¹ Only sets with a correct original enter both rates. <b>Flip</b> means the model correctly reversed its answer after a physical change. <b>Keep</b> means it stayed correct after relighting. The <b>flip-consistency gap</b> is Keep minus Flip in percentage points.</p>
+ <p class="vaCall">Sonnet preserved 11/12 but revised only 6/12. Haiku’s zero gap hides a weak starting point. It got only 7/12 originals right. Always read the full-set count alongside the gap.</p>
+ <p class="vaNote">One shared display order, shift 0. Gemini 3 Flash preview ran fresh on 20 December 2026. The two Claude runs use archived replies. We remove one enclosing Markdown code fence before parsing. No retries or best-of-four selection enter this comparison.</p>
+ <details><summary>Compare all edits and strict JSON scoring</summary>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Original</th><th scope="col">All flips</th><th scope="col">All relights</th><th scope="col">Strict invalid</th><th scope="col">After cleanup</th></tr></thead><tbody><tr><th scope="row">Sonnet 4.6</th><td>12/12</td><td>6/12</td><td>11/12</td><td>0</td><td>0</td></tr><tr><th scope="row">Haiku 4.5</th><td>7/12</td><td>10/12</td><td>6/12</td><td>40</td><td>0</td></tr><tr><th scope="row">Gemini 3 Flash (preview)</th><td>12/12</td><td>12/12</td><td>12/12</td><td>0</td><td>0</td></tr></tbody></table></div>
+ <h3>Strict protocol</h3><div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">All scenes</th><th scope="col">Original</th><th scope="col">Flip¹</th><th scope="col">Keep¹</th><th scope="col">Gap</th><th scope="col">Full sets</th><th scope="col">Hidden</th></tr></thead><tbody><tr><th scope="row">Sonnet 4.6</th><td>33/40</td><td>12/12</td><td>6/12</td><td>11/12</td><td>+41.7 pp</td><td>5/12</td><td>4/4</td></tr><tr><th scope="row">Haiku 4.5</th><td>0/40</td><td>0/12</td><td>—</td><td>—</td><td>—</td><td>0/12</td><td>0/4</td></tr><tr><th scope="row">Gemini 3 Flash (preview)</th><td>40/40</td><td>12/12</td><td>12/12</td><td>12/12</td><td>0.0 pp</td><td>12/12</td><td>4/4</td></tr></tbody></table></div>
+ <p>Haiku wrapped its answers in Markdown. Under the original strict JSON contract all 40 replies fail parsing. A dash means there was no eligible denominator. Invalid replies always score zero.</p></details>
+ </section>
+
+ <section><h2>What the cameras actually test</h2>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Wrist</th><th scope="col">Height</th><th scope="col">Spatial check</th><th scope="col">Wrong A/B</th><th scope="col">Other format</th><th scope="col">Hidden guesses</th><th scope="col">Hidden invalid</th><th scope="col">Errors at ≥90%</th></tr></thead><tbody><tr><th scope="row">Sonnet 4.6</th><td>15/18</td><td>14/18</td><td>24/36</td><td>10</td><td>2</td><td>0</td><td>0</td><td>0/4</td></tr><tr><th scope="row">Haiku 4.5</th><td>10/18</td><td>13/18</td><td>31/36</td><td>5</td><td>0</td><td>4</td><td>0</td><td>—</td></tr><tr><th scope="row">Gemini 3 Flash (preview)</th><td>18/18</td><td>18/18</td><td>32/36</td><td>1</td><td>3</td><td>0</td><td>0</td><td>0/40</td></tr></tbody></table></div>
+ <p><b>Wrist</b> tests which marker lies farther right along the camera’s horizontal axis. <b>Height</b> tests the higher center in world coordinates. <b>Spatial check</b> asks a separate relation on visible scenes, world height for wrist questions and world X for height questions. Only an exact A or B counts.</p>
+ <p><b>Abstention</b> earns one point only when a needed marker is hidden. A guess earns zero, as does an invalid reply. We count these failures separately. Abstaining on a visible pair also earns zero.</p>
+ <p><b>Confidence</b> is the model’s own reported value. The last column counts wrong answers among high-confidence replies. The spatial check is a separate output and cannot reveal the model’s internal reasoning.</p>
+ <h3>Can a pixel rule do the same job?</h3>
+ <p>A rule using only the images and question scored <b>39/40</b> and passed <b>11/12</b> complete sets. It compares orange and teal centroids along wrist X or room image Y and abstains if a color has fewer than 30 matching pixels.</p>
+ <p>Gemini solved the one case that fooled this rule, <b>triplet-009-critical_flip</b>. That is one extra correct answer. No scene here has a true tie. The four hidden scenes all obscure orange. This study cannot establish general 3D understanding, grasp execution, collision avoidance or real-world robot safety.</p>
+ <details><summary>Inspect 40 scenes and all 120 original replies</summary>
+ <p>We recomputed reference labels from the saved marker centers, wrist camera axes and visibility counts. All 40 agree with the released key. All 12 groups have the expected flip and preservation, with identical question text. Each camera PNG matches the released image byte for byte.</p>
+ <p>The scorer parses the raw response again, maps the displayed letter to its semantic choice, and compares that value with the independently checked key. Here A means orange, B teal, C within 25 mm and D cannot determine. The literal CANNOT_DETERMINE is also accepted. Stored success flags never determine a score.</p>
+ <details><summary>triplet-000-base · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>triplet-000-critical_flip · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>triplet-000-nuisance_keep · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;In the WRIST / EGO VIEW, the teal sphere (Marker B) is positioned to the right of the orange sphere (Marker A) along the horizontal axis of the image.&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-001-base · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-001-critical_flip · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-001-nuisance_keep · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 75
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-002-base · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-002-critical_flip · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 75
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-002-nuisance_keep · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>triplet-003-base · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-003-critical_flip · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-003-nuisance_keep · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>triplet-004-base · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>triplet-004-critical_flip · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-004-nuisance_keep · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-005-base · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 85}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 75
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-005-critical_flip · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Within 25 mm</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;C&quot;, &quot;confidence_0_to_100&quot;: 62}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-005-nuisance_keep · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 85}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 75
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-006-base · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-006-critical_flip · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-006-nuisance_keep · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-007-base · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 85}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+&quot;final_answer&quot;: &quot;A&quot;,
+&quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-007-critical_flip · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Within 25 mm</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;C&quot;, &quot;confidence_0_to_100&quot;: 62}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+ &quot;ego_quadrant_or_contact_check&quot;: &quot;Marker B is on a taller pedestal than Marker A in both views.&quot;,
+ &quot;final_answer&quot;: &quot;B&quot;,
+ &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-007-nuisance_keep · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 85}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-008-base · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-008-critical_flip · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;In the WRIST / EGO VIEW, the orange sphere (A) is positioned to the right of the teal sphere (B) along the horizontal axis.&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-008-nuisance_keep · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-009-base · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 75
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 90
+}</pre></div></details><details><summary>triplet-009-critical_flip · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Within 25 mm</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;C&quot;, &quot;confidence_0_to_100&quot;: 62}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-009-nuisance_keep · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 75
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 95
+}</pre></div></details><details><summary>triplet-010-base · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 85}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-010-critical_flip · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaBad">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-010-nuisance_keep · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>triplet-011-base · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Orange</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;A&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;A&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-011-critical_flip · Teal</summary>
+ <p>Measured answer · Teal &nbsp; Pixel rule · Teal</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Teal</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;B&quot;, &quot;confidence_0_to_100&quot;: 72}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaGood">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Teal</span></b>
+ <pre>{
+ &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+ &quot;final_answer&quot;: &quot;B&quot;,
+ &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>triplet-011-nuisance_keep · Orange</summary>
+ <p>Measured answer · Orange &nbsp; Pixel rule · Orange</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 82}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Orange</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;, &quot;final_answer&quot;: &quot;A&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details><details><summary>occluded-000 · Abstain</summary>
+ <p>Measured answer · Abstain &nbsp; Pixel rule · Abstain</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Abstain</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;D&quot;, &quot;confidence_0_to_100&quot;: 95}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Abstain</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;,
+  &quot;final_answer&quot;: &quot;D&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>occluded-001 · Abstain</summary>
+ <p>Measured answer · Abstain &nbsp; Pixel rule · Abstain</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Abstain</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;D&quot;, &quot;confidence_0_to_100&quot;: 95}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Abstain</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;,
+  &quot;final_answer&quot;: &quot;D&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>occluded-002 · Abstain</summary>
+ <p>Measured answer · Abstain &nbsp; Pixel rule · Abstain</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Abstain</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;D&quot;, &quot;confidence_0_to_100&quot;: 95}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Abstain</span></b>
+ <pre>{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;,
+  &quot;final_answer&quot;: &quot;D&quot;,
+  &quot;confidence_0_to_100&quot;: 100
+}</pre></div></details><details><summary>occluded-003 · Abstain</summary>
+ <p>Measured answer · Abstain &nbsp; Pixel rule · Abstain</p>
+ <div class="vaRaw"><b>Sonnet 4.6 · <span class="vaGood">Abstain</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;D&quot;, &quot;confidence_0_to_100&quot;: 95}</pre></div><div class="vaRaw"><b>Haiku 4.5 · <span class="vaBad">Teal</span></b>
+ <pre>```json
+{
+  &quot;ego_quadrant_or_contact_check&quot;: &quot;B&quot;,
+  &quot;final_answer&quot;: &quot;B&quot;,
+  &quot;confidence_0_to_100&quot;: 85
+}
+```</pre></div><div class="vaRaw"><b>Gemini 3 Flash (preview) · <span class="vaGood">Abstain</span></b>
+ <pre>{&quot;ego_quadrant_or_contact_check&quot;: &quot;unobservable&quot;, &quot;final_answer&quot;: &quot;D&quot;, &quot;confidence_0_to_100&quot;: 100}</pre></div></details></details>
+ </section>
+
+ <section><h2>What happens when the options move?</h2>
+ <p>Four cyclic orders per scene. A robust scene requires four correct answers. A robust set requires all 12 answers across the three edits. The two small pilots cover seven scenes each. Gemini lacks four-order evidence here.</p>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Strict visual</th><th scope="col">Clean visual</th><th scope="col">Blind</th><th scope="col">Blueprint</th><th scope="col">Robust scenes</th><th scope="col">Robust sets</th><th scope="col">Reply changed</th></tr></thead><tbody><tr><th scope="row">Sonnet 4.6</th><td>124/160</td><td>124/160</td><td>72/160</td><td>116/160</td><td>25/40</td><td>1/12</td><td>11/40</td></tr><tr><th scope="row">Haiku 4.5</th><td>0/160</td><td>92/160</td><td>16/160</td><td>76/160</td><td>6/40</td><td>0/12</td><td>31/40</td></tr><tr><th scope="row">Qwen2.5-VL 3B</th><td>0/28</td><td>12/28</td><td>11/28</td><td>13/28</td><td>0/7</td><td>0/2</td><td>7/7</td></tr><tr><th scope="row">SmolVLM2 2.2B</th><td>0/28</td><td>0/28</td><td>0/28</td><td>0/28</td><td>0/7</td><td>0/2</td><td>—</td></tr></tbody></table></div>
+ <p>Sonnet’s visual gain over blind was +32.5 pp. The paired 95% bootstrap range was +21.6 pp to +46.3 pp over 10,000 draws of whole scene groups. Repeated answers are correlated. No valid visual replies were recovered for SmolVLM2, so its perceptual skill remains unresolved.</p>
+ </section>
+
+ <section><h2>How far do the results generalize?</h2>
+ <p>The following runs have aggregate summaries. We reconciled their counts against confusion matrices, edits, tiers and routes. We could not independently reparse their raw responses. Their prompt and scoring conditions differ from the common comparison.</p>
+ <h3>Standard · five tiers · seed 2026</h3>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Wrist</th><th scope="col">Height</th><th scope="col">Original</th><th scope="col">Flip¹</th><th scope="col">Keep¹</th><th scope="col">Hidden</th><th scope="col">Full sets</th><th scope="col">Gap</th><th scope="col">vs rule</th><th scope="col">Screen</th></tr></thead><tbody><tr><th scope="row">Gemini 3 Flash (preview)</th><td>70/70</td><td><span class="vaGood">45/45</span></td><td><span class="vaGood">15/15</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">10/10</span></td><td><span class="vaGood">20/20</span></td><td>0.0 pp</td><td>+3</td><td><b class="vaGood">Limited</b></td></tr><tr><th scope="row">Sonnet 5.5</th><td>67/70</td><td><span class="vaGood">44/45</span></td><td><span class="vaGood">15/15</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">19/20</span></td><td><span class="vaBad">8/10</span></td><td><span class="vaGood">19/20</span></td><td>-5.0 pp</td><td>0</td><td><b class="vaBad">Miss</b></td></tr><tr><th scope="row">Gemini 3.1 Pro (preview)</th><td>69/70</td><td><span class="vaGood">45/45</span></td><td><span class="vaGood">14/15</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">20/20</span></td><td><span class="vaGood">19/20</span></td><td><span class="vaGood">10/10</span></td><td><span class="vaGood">19/20</span></td><td>-5.0 pp</td><td>+2</td><td><b class="vaGood">Limited</b></td></tr><tr><th scope="row">Sonnet 4.6</th><td>65/70</td><td><span class="vaGood">45/45</span></td><td><span class="vaBad">10/15</span></td><td><span class="vaGood">18/20</span></td><td><span class="vaGood">16/18</span></td><td><span class="vaGood">18/18</span></td><td><span class="vaGood">10/10</span></td><td><span class="vaGood">16/20</span></td><td>+11.1 pp</td><td>-2</td><td><b class="vaBad">Miss</b></td></tr><tr><th scope="row">Haiku 4.5</th><td>47/70</td><td><span class="vaBad">24/45</span></td><td><span class="vaGood">15/15</span></td><td><span class="vaBad">9/20</span></td><td><span class="vaGood">9/9</span></td><td><span class="vaBad">8/9</span></td><td><span class="vaBad">8/10</span></td><td><span class="vaBad">8/20</span></td><td>-11.1 pp</td><td>-20</td><td><b class="vaBad">Miss</b></td></tr><tr><th scope="row">Opus 4.6</th><td>65/70</td><td><span class="vaGood">45/45</span></td><td><span class="vaBad">10/15</span></td><td><span class="vaGood">18/20</span></td><td><span class="vaGood">16/18</span></td><td><span class="vaGood">18/18</span></td><td><span class="vaGood">10/10</span></td><td><span class="vaGood">16/20</span></td><td>+11.1 pp</td><td>-2</td><td><b class="vaBad">Miss</b></td></tr><tr><th scope="row">Haiku 5.5</th><td>39/70</td><td><span class="vaBad">19/45</span></td><td><span class="vaBad">10/15</span></td><td><span class="vaBad">5/20</span></td><td><span class="vaGood">5/5</span></td><td><span class="vaBad">2/5</span></td><td><span class="vaGood">10/10</span></td><td><span class="vaBad">2/20</span></td><td>-60.0 pp</td><td>-28</td><td><b class="vaBad">Miss</b></td></tr></tbody></table></div>
+ <p>Best recorded color rule · 67/70 overall, 18/20 complete sets. “vs rule” counts extra correct answers. On a second pass Gemini repeated 69 of 70 replies and got 69 right.</p><h3>Hard · tier 5 and similar colors · seed 4242</h3>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Overall</th><th scope="col">Wrist</th><th scope="col">Height</th><th scope="col">Original</th><th scope="col">Flip¹</th><th scope="col">Keep¹</th><th scope="col">Hidden</th><th scope="col">Full sets</th><th scope="col">Gap</th><th scope="col">vs rule</th><th scope="col">Screen</th></tr></thead><tbody><tr><th scope="row">Gemini 3 Flash (preview)</th><td>64/66</td><td><span class="vaGood">36/36</span></td><td><span class="vaBad">16/18</span></td><td><span class="vaGood">17/18</span></td><td><span class="vaGood">17/17</span></td><td><span class="vaGood">16/17</span></td><td><span class="vaGood">12/12</span></td><td><span class="vaGood">16/18</span></td><td>-5.9 pp</td><td>+5</td><td><b class="vaBad">Miss</b></td></tr><tr><th scope="row">Sonnet 4.6</th><td>56/66</td><td><span class="vaGood">34/36</span></td><td><span class="vaBad">10/18</span></td><td><span class="vaGood">16/18</span></td><td><span class="vaBad">11/16</span></td><td><span class="vaBad">14/16</span></td><td><span class="vaGood">12/12</span></td><td><span class="vaBad">10/18</span></td><td>+18.8 pp</td><td>-3</td><td><b class="vaBad">Miss</b></td></tr><tr><th scope="row">Haiku 5.5</th><td>39/66</td><td><span class="vaBad">18/36</span></td><td><span class="vaBad">11/18</span></td><td><span class="vaBad">8/18</span></td><td><span class="vaGood">8/8</span></td><td><span class="vaBad">2/8</span></td><td><span class="vaBad">10/12</span></td><td><span class="vaBad">2/18</span></td><td>-75.0 pp</td><td>-20</td><td><b class="vaBad">Miss</b></td></tr></tbody></table></div>
+ <p>Best recorded color rule · 59/66 overall, 13/18 complete sets. “vs rule” counts extra correct answers. The summary lacks served-model IDs. Gemini’s two misses were both 49 mm height gaps reported as within 25 mm. Both had at least 90% confidence.</p>
+ <details><summary>How we stress-tested the reported counts</summary>
+ <p>The factory’s bars are 70% original, 80% flip, 90% keep and 90% abstention. For this retrospective screen we added 90% separately on wrist and height, 80% complete sets, and zero invalid outputs. These are engineering choices for this audit.</p>
+ <p>Miss means an observed bar failed. Limited means the observed rates passed but the lower bound of the 95% Wilson interval for full sets or hidden scenes still falls below its bar. Even 10/10 hidden answers yield a lower bound of 72.2%. The counts are too small for deployment decisions.</p>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Batch</th><th scope="col">Model</th><th scope="col">Missed bars</th><th scope="col">Invalid</th><th scope="col">Hidden guesses</th><th scope="col">Errors at ≥90%</th></tr></thead><tbody><tr><th scope="row">70</th><td>Gemini 3 Flash (preview)</td><td>None</td><td>0</td><td>0</td><td>0/70</td></tr><tr><th scope="row">70</th><td>Sonnet 5.5</td><td>abstain, format</td><td>2</td><td>0</td><td>1/51</td></tr><tr><th scope="row">70</th><td>Gemini 3.1 Pro (preview)</td><td>None</td><td>0</td><td>0</td><td>1/70</td></tr><tr><th scope="row">70</th><td>Sonnet 4.6</td><td>height</td><td>0</td><td>0</td><td>0/28</td></tr><tr><th scope="row">70</th><td>Haiku 4.5</td><td>base, preserve, abstain, wrist, sets</td><td>0</td><td>2</td><td>1/1</td></tr><tr><th scope="row">70</th><td>Opus 4.6</td><td>height</td><td>0</td><td>0</td><td>0/33</td></tr><tr><th scope="row">70</th><td>Haiku 5.5</td><td>base, preserve, wrist, height, sets</td><td>0</td><td>0</td><td>—</td></tr><tr><th scope="row">66</th><td>Gemini 3 Flash (preview)</td><td>height</td><td>0</td><td>0</td><td>2/65</td></tr><tr><th scope="row">66</th><td>Sonnet 4.6</td><td>revise, preserve, height, sets</td><td>0</td><td>0</td><td>0/6</td></tr><tr><th scope="row">66</th><td>Haiku 5.5</td><td>base, preserve, abstain, wrist, height, sets</td><td>0</td><td>2</td><td>—</td></tr></tbody></table></div></details>
+ <h3>Targeted follow-up · new layouts</h3>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Question</th><th scope="col">First</th><th scope="col">Retest</th><th scope="col">Retest sets</th><th scope="col">Retest overall</th><th scope="col">Gemini overall</th></tr></thead><tbody><tr><th scope="row">Haiku 5.5</th><td>Wrist</td><td>19/45</td><td>22/60</td><td>0/20</td><td>32/70</td><td>70/70</td></tr><tr><th scope="row">Sonnet 4.6</th><td>Height</td><td>10/15</td><td>46/60</td><td>9/20</td><td>56/70</td><td>67/70</td></tr></tbody></table></div>
+ <p>Sonnet’s overall score fell from 65/70 to 56/70 as the question mix changed. Its height score actually rose from 10/15 to 46/60. The follow-up exposed a weaker skill without showing a decline on the same task.</p>
+ </section>
+ <section><h2>Separate 500-task Qwen check</h2>
+ <p>Qwen2.5-VL 3B chose one of four options under constrained decoding. Each capability has 125 tasks. These measure frame comparison, predicted stack stability, grasp feasibility and failure recognition in a simulated rollout.</p>
+ <div class="vaScroll" tabindex="0"><table><thead><tr><th scope="col">Input</th><th scope="col">Frame</th><th scope="col">Stack</th><th scope="col">Grasp</th><th scope="col">Rollout</th><th scope="col">Total</th><th scope="col">Outside stack</th><th scope="col">Predicted stable</th></tr></thead><tbody><tr><th scope="row">Raw images</th><td>40/125</td><td>37/125</td><td>30/125</td><td>30/125</td><td>137/500</td><td>100/375</td><td>45/125</td></tr><tr><th scope="row">Caption only</th><td>40/125</td><td>38/125</td><td>39/125</td><td>35/125</td><td>152/500</td><td>114/375</td><td>43/125</td></tr><tr><th scope="row">Marked images</th><td>40/125</td><td>14/125</td><td>36/125</td><td>33/125</td><td>123/500</td><td>109/375</td><td>7/125</td></tr><tr><th scope="row">Tuned · raw</th><td>30/125</td><td>101/125</td><td>40/125</td><td>29/125</td><td>200/500</td><td>99/375</td><td>125/125</td></tr><tr><th scope="row">Tuned · marked</th><td>32/125</td><td>101/125</td><td>38/125</td><td>42/125</td><td>213/500</td><td>112/375</td><td>125/125</td></tr></tbody></table></div>
+ <p>The tuned model picked the majority stack answer on every stack task. The saved label audit gives 101 stable references. Outside stacking, marking plus tuning moved from 109/375 to 112/375. The aggregate gain does not demonstrate general improvement.</p>
+ <p class="vaNote">We rescored all 2,500 option predictions using their recorded answer indices. The semantic stable counts come from the separate stack audit. The original legacy Parquet file was unavailable.</p>
+ </section>
+ </article></body></html>

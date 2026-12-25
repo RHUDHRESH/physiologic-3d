@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta name="description" content="Edit a factory floor, compare controllers in MuJoCo and export matched robot trajectory datasets offline.">
+<title>Motion Lab · PhysioLogic-3D</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to motion controls</a>
+<header class="mast">
+ <a class="brand" href="Factory.html"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/><path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/><path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/></svg>PhysioLogic-3D</a>
+ <nav aria-label="Workspace"><a href="Factory.html">Factory</a><a href="Studio.html">Studio</a><a href="Motion.html" aria-current="page">Motion Lab</a><a href="Data.html">Data</a><a href="Compute.html">Compute</a></nav>
+ <span class="local">Local session</span>
+</header>
+<noscript>Enable JavaScript to run the local MuJoCo simulator.</noscript>
+<main id="lab">
+ <aside class="settings">
+  <fieldset id="setup">
+   <section class="block">
+    <div class="between"><h1>Robot setup</h1><button id="load" class="plain">Import JSON</button><input type="file" id="upload" hidden accept=".json,application/json"></div>
+    <label>Base layout<select id="family"><option value="assembly">Assembly</option><option value="warehouse">Warehouse</option><option value="sorting">Sorting</option><option value="inspection">Inspection</option><option value="blank">Blank floor</option></select></label>
+    <div class="twin">
+     <label>Cell size (m)<input type="number" id="cell" min=".001" max="100" step=".001" required></label>
+     <label>Robot side (cells)<input type="number" id="robot" min="1" max="40" required></label>
+    </div>
+    <label>Speeds (cells/s)<input id="speeds" value="2, 6, 12" required aria-describedby="speedHint"></label>
+    <p class="hint" id="speedHint">Enter up to three speeds from 0.5 to 12. Each runs on all three controllers.</p>
+    <button id="preview">Simulate this floor</button>
+   </section>
+   <section class="block">
+    <h2>Trajectory order</h2>
+    <label>Sampling<select id="variation"><option value="fixed">Edit obstacles only</option><option value="varied">Vary positions, scale and size</option></select></label>
+    <div class="twin">
+     <label>Layouts<input id="count" value="12" type="number" min="1" max="100" required></label>
+     <label>Held out<input id="holdout" value="3" type="number" min="1" max="100" required></label>
+    </div>
+    <label>Seed<input id="seed" value="42" maxlength="80" required></label>
+    <p id="estimate" class="hint"></p>
+    <button class="primary" id="generate">Generate dataset</button>
+   </section>
+  </fieldset>
+  <div class="runstatus"><progress id="progress" value="0" max="1" hidden></progress><button id="stop" hidden>Cancel run</button><p class="hint" id="notice" role="status">Starting local runtime…</p></div>
+ </aside>
+ <section class="workspace" aria-label="Motion replay">
+  <div class="topbar between"><h2 id="title">Base layout</h2><div class="group" id="tools" role="group" aria-label="Edit floor"><button id="wall" aria-pressed="true">Wall</button><button id="start" aria-pressed="false">Start</button><button id="goal" aria-pressed="false">Goal</button><button id="undo" disabled>Undo</button></div><button id="edit" hidden>Edit base layout</button></div>
+  <div class="scene">
+    <div class="between hint"><span id="dimensions"></span><span id="runtime"></span></div>
+    <div id="board" tabindex="0" role="group" aria-label="Floor editor. Use arrow keys then Enter to edit a tile."></div>
+    <div class="legend"><span><b class="swatch"></b>Cart</span><span><b class="swatch goal"></b>Goal</span><span><b class="line"></b>Path</span><span><b class="line path"></b>Trace</span></div>
+    <p class="hint" id="tip" aria-live="polite"></p>
+  </div>
+  <div class="player" id="player" hidden>
+    <div class="between"><h2 id="policy"></h2><strong id="verdict"></strong></div>
+    <div class="transport"><button id="play">Play</button><input type="range" id="cursor" aria-label="Trajectory frame" value="0" min="0" max="1"><select id="rate" aria-label="Playback rate"><option value=".25">0.25×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="5">5×</option></select><output id="clock"></output></div>
+    <div class="between hint"><span>Speed (cells/s)</span><span id="metrics"></span></div>
+    <div id="plot"></div>
+    <div class="between hint"><span id="current"></span><button id="trace" class="plain">Trace CSV ↓</button></div>
+  </div>
+ </section>
+ <aside class="review">
+  <section class="block">
+   <div class="between"><h2>Controller results</h2><span class="eyebrow" id="mode"></span></div>
+   <div class="metrics" id="totals"></div>
+   <p class="hint" id="help">Run a simulation to compare controllers.</p>
+   <div id="matrix"></div>
+   <label>Replay episode<select id="episode" disabled></select></label>
+   <p class="hint" id="detail"></p>
+  </section>
+  <section class="block">
+   <h2>Dataset delivery</h2>
+   <p class="hint" id="delivery">Generate an order to get training traces and separate held-out questions. The base layout stays out of the dataset.</p>
+   <fieldset id="out" disabled>
+    <button id="training">Training ZIP</button>
+    <button id="public">Blind evaluation ZIP</button>
+    <button id="private">Private audit ZIP</button>
+    <button id="csv">Labeled CSV for Data</button>
+   </fieldset>
+   <p id="saved" class="hint" role="status"></p>
+   <details><summary>How to read the data</summary><p>CSV label 1 means success. The score is the success rate on other training layouts at this controller and speed. Empty means no reference examples. Use evaluation rows to measure this baseline.</p><p>Positions come from a simulated 10 kg cart on two slide joints. Velocities and forces are inferred from successive positions at 100 Hz. Contact ends a run. Training rows include failures. Keep the audit and labeled CSV private.</p></details>
+  </section>
+ </aside>
+</main>
+<script>/* BUNDLE */</script>
+</body>
+</html>

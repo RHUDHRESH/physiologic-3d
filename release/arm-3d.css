@@ -1,0 +1,23 @@
+.armSpatial{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#091c26;isolation:isolate}
+.armSpatial text{font-family:Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+.armDesign .armSpatial [data-move],.armDesign .armSpatial [data-move] *{touch-action:none;cursor:grab}
+.armDesign .armDragging,.armDesign .armDragging .armSpatial *{cursor:grabbing}
+.armDesign .armHandle:focus{outline:none}
+.armDesign .armHandle:is(:hover,:focus-visible) rect:not(.armTouchArea){fill:#274b57;stroke-width:3}
+.armDesign .armHandle:is(:hover,:focus-visible) circle:last-of-type{stroke:white;stroke-width:3}
+.armMotion:not([hidden]){display:flex;align-items:center;gap:14px;background:#102934;color:#ecf5f4;padding:10px 16px;border-top:1px solid #274451;flex-wrap:wrap}
+.armMotion button{min-height:33px;background:#183842;border-color:#3b5660;font-size:12px;color:inherit;padding:0 10px}
+.armMotion button:hover{background:#2c515c}
+.armMotion #arm_play{background:#e5f6f2;color:#113f36;min-width:83px;border-color:transparent}
+.armMotion #arm_play:hover{background:white}
+.armMotion output{font-size:12px;min-width:54px;text-align:center;color:#e2efee;font-variant-numeric:tabular-nums}
+.armMotion input[type=range]{accent-color:#5cdebe;flex:1 0 60px;height:32px;cursor:pointer;margin:0}
+@media(max-width:600px){
+  .armMotion:not([hidden]){padding:6px 10px;gap:3px 8px}
+  .armMotion input[type=range]{order:-1;flex-basis:100%}
+  .armMotion #arm_near{margin-left:auto}
+  .armSpatial>text{font-size:24px}
+  .armHandle text{font-size:29px}
+  .armHandle rect:not(.armTouchArea){x:-66px;y:-28px;width:132px;height:56px}
+  .armSpatial>text[y="580"]{display:none}
+}

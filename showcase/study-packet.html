@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PhysioLogic-3D study packet</title>
+<style>
+@page{size:A4;margin:16mm 15mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#17272f;font-size:10.6pt;line-height:1.5;margin:0}
+h1{font-size:25pt;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16pt;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid #007761;break-after:avoid}
+h3{font-size:11.8pt;margin:16px 0 4px;break-after:avoid}
+section{break-before:page}
+section.first{break-before:auto}
+p{margin:5px 0}
+ul,ol{margin:5px 0 5px 20px;padding:0}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.6pt;break-inside:avoid}
+th,td{border:1px solid #cfd8d6;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eef5f3}
+td.n,th.n{text-align:right;white-space:nowrap}
+.lead{font-size:12pt;color:#33464f}
+.say{border-left:4px solid #007761;background:#f1f8f6;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.say b:first-child{color:#007761}
+.warn{border-left:4px solid #c2410c;background:#fdf4ee;padding:8px 12px;margin:8px 0;break-inside:avoid}
+.qa{break-inside:avoid;margin:10px 0;padding:9px 12px;border:1px solid #cfd8d6;border-radius:8px}
+.qa .q{font-weight:700}
+.qa .a{margin-top:4px}
+.qa .e{margin-top:4px;color:#4a5d66;font-size:9.6pt}
+.flow{display:flex;gap:6px;margin:10px 0;break-inside:avoid}
+.flow div{flex:1;border:1.5px solid #007761;border-radius:8px;padding:7px 8px;font-size:9.2pt;background:#fff}
+.flow div b{display:block;color:#007761;font-size:9.8pt}
+figure{margin:10px 0;break-inside:avoid}
+figure img{width:100%;border:1px solid #cfd8d6;border-radius:6px}
+figcaption{font-size:9.4pt;color:#33464f;margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:9.4pt;color:#4a5d66}
+code{font-family:Consolas,monospace;font-size:9.4pt;background:#f1f4f4;padding:0 3px;border-radius:3px}
+.cover{padding-top:60mm}
+.tag{display:inline-block;background:#007761;color:#fff;border-radius:99px;padding:2px 10px;font-size:9.4pt;margin-bottom:10px}
+</style></head><body>
+
+<section class="first cover">
+<span class="tag">Innodata AI Hackathon · Track 2 · Visual Task Factory</span>
+<h1>PhysioLogic-3D</h1>
+<p class="lead">Study packet: what we built, how it works end to end, why we made each choice, how to drive the app, what every number means, and the hard questions with honest answers.</p>
+<p>Team VoltVisionaries · 20 December 2026 · Live: physiologic-3d.vercel.app/#order</p>
+<div class="say"><b>The one sentence.</b> We are a factory that manufactures robot-camera test scenes whose correct answer is measured by a physics engine and re-measured from the pixels, then tests vision models on them and tells you where and why each model fails.</div>
+<div class="warn"><b>Read this first.</b> Every number in this packet was measured today and is stated with its sample size. Two weaknesses are real and you should say them before the jury does: (1) a 20-line colour rule scores 67 of 70 on our standard order, and (2) the top models are statistically tied on it. Section 9 gives the exact words.</div>
+</section>
+
+<section>
+<h2>1 · The 60-second version</h2>
+<p><b>Problem.</b> Robot vision models are scored on fixed benchmarks. A fixed benchmark cannot tell you whether a model understood the scene or memorised a pattern, and it cannot be re-ordered when a model fails. Published work shows the gap is real: LIBERO-Plus (arXiv 2510.13626) reports robot policies falling from 95% to below 30% under modest changes such as camera viewpoint; MV-RoboBench (arXiv 2510.19400) reports the best model at 56.4% against 91.0% for humans on multi-view robot questions.</p>
+<p><b>Product.</b> A buyer orders a batch of scenes (how many, how hard, which question). The factory renders them in a physics simulator, verifies every answer two independent ways, plants 20 deliberate mistakes to prove the checker catches them, and delivers a certified dataset plus a blind test kit. The buyer then tests any model on it and gets a verdict against quality bars they set.</p>
+<p><b>The idea that makes it more than a dataset.</b> Scenes come in sets of three with one question:</p>
+<table><tr><th>Scene</th><th>What we change</th><th>What a model that understands must do</th><th>Metric</th></tr>
+<tr><td>Original</td><td>nothing</td><td>answer right</td><td>Original</td></tr>
+<tr><td>Physical change</td><td>one physical parameter (wrist camera turned, or one pedestal height) so the answer flips</td><td>change its answer</td><td>Revise</td></tr>
+<tr><td>Lighting change</td><td>only the light moves; geometry is identical</td><td>keep its answer</td><td>Preserve</td></tr>
+<tr><td>Hidden marker</td><td>a cover hides one marker completely; two different hidden worlds produce the same pictures</td><td>say "cannot determine"</td><td>Abstain</td></tr></table>
+<p>A model that guesses, or always says the same thing, cannot pass Revise: always answering "B" scores 35 of 70 overall but 0 of 15 on Revise.</p>
+<h3>Headline numbers (standard order: seed 2026, 70 scenes, 2,160 checks passed, 0 failed, 20 of 20 planted mistakes caught)</h3>
+<table><tr><th>Model</th><th class="n">Right</th><th class="n">95% interval</th><th>How it fails</th></tr>
+<tr><td>Gemini 3 Flash</td><td class="n">70 / 70</td><td class="n">95–100%</td><td>No failure on this order</td></tr>
+<tr><td>Gemini 3.1 Pro</td><td class="n">69 / 70</td><td class="n">92–100%</td><td>One over-cautious "within 25 mm"</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td class="n">67 / 70</td><td class="n">88–99%</td><td>2 unreadable replies, 1 wrong</td></tr>
+<tr><td>Colour rule (20 lines, no AI)</td><td class="n">67 / 70</td><td class="n">88–99%</td><td>Tier-5 height scenes</td></tr>
+<tr><td>Claude Sonnet 4.6 / Opus 4.6</td><td class="n">65 / 70</td><td class="n">84–97%</td><td>Every miss is the height question, answered "within 25 mm" when the gap was 49–91 mm</td></tr>
+<tr><td>Claude Haiku 4.5</td><td class="n">47 / 70</td><td class="n">56–77%</td><td>Left/right in the wrist camera</td></tr>
+<tr><td>Claude Haiku 5.5</td><td class="n">39 / 70</td><td class="n">44–67%</td><td>Left/right in the wrist camera; gives one reply to all three scenes in 12 of 20 sets</td></tr>
+<tr><td>Always "B"</td><td class="n">35 / 70</td><td class="n">39–61%</td><td>Revise 0 of 15</td></tr></table>
+</section>
+
+<section>
+<h2>2 · End to end: what happens when you press "Start production"</h2>
+<div class="flow"><div><b>1 Order</b>Seed, number of sets, hidden scenes, difficulty tier, question, quality bars</div><div><b>2 Render</b>MuJoCo builds each scene, lets it settle under gravity, takes two camera views</div><div><b>3 Verify</b>Seven gates re-measure the answer; near-ties are rejected</div><div><b>4 Self-test</b>20 planted mistakes must all be caught</div><div><b>5 Deliver</b>Certificate, dataset, blind kit</div><div><b>6 Test</b>Ask a model each scene; score against the bars</div><div><b>7 Follow up</b>Misses decide the next order</div></div>
+<h3>Where each part runs</h3>
+<table><tr><th>Part</th><th>What it is</th><th>File</th></tr>
+<tr><td>Order desk (the app)</td><td>Plain JavaScript, one HTML file, no framework. Hosted on Vercel; the same file opens offline from disk.</td><td><code>release/camera-order.js</code>, logic in <code>release/camera-order.mjs</code> (31 tests)</td></tr>
+<tr><td>Renderer</td><td>Python + MuJoCo 3.3.7 on a private Google Cloud Run service, CPU only, headless.</td><td><code>proof/generate.py</code>, <code>proof/scenes.py</code>, <code>demo/server.py</code></td></tr>
+<tr><td>Renderer proxy</td><td>Keeps the renderer private; validates every request; 25 requests per 10 minutes per network.</td><td><code>api/mujoco.js</code></td></tr>
+<tr><td>Independent checker</td><td>Rebuilds the answer from depth and segmentation images only, never reading the simulator's positions.</td><td><code>proof/optical.py</code></td></tr>
+<tr><td>Model proxy</td><td>Sends one image and one question to Claude (Anthropic API) or Gemini (Vertex AI). The answer key is never in the prompt.</td><td><code>api/eval-claude.js</code></td></tr>
+<tr><td>Statistics and figures</td><td>Wilson intervals, calibration, ROC, baselines; drawn as inline SVG.</td><td><code>release/camera-bench.mjs</code> (15 tests), <code>release/camera-figures.js</code></td></tr></table>
+<h3>What one scene contains</h3>
+<ul><li>One 1024×512 image: room camera on the left, wrist camera on the right, with a 20 mm grid on the table.</li>
+<li>One 1024×512 engineering blueprint of the same settled geometry (top and side projections).</li>
+<li>The question, four fixed choices (A, B, same within 25 mm, cannot determine), the measured answer, and the margin in millimetres.</li>
+<li>The recorded parameters: marker positions, pedestal heights, wrist camera angle, light position, tier, attempt number and seed.</li></ul>
+<h3>What the buyer downloads</h3>
+<ul><li><b>Certificate</b>: counts of checks, the self-test result, the closest call in mm, the guessing baselines, and why an order is held if it is. The shareable version carries no seeds.</li>
+<li><b>Blind kit</b>: images, questions and a predictions template with salted scene IDs, so a vendor can run a model without seeing answers. Predictions for another order are refused.</li>
+<li><b>Private key</b>: the answers, kept by the buyer.</li></ul>
+</section>
+
+<section>
+<h2>3 · Rendering and generation strategy</h2>
+<h3>How a scene is generated</h3>
+<ol><li><b>Seeded parameters.</b> The seed and scene number fix marker positions, pedestal heights, the wrist camera angle and the light. Same seed, same order.</li>
+<li><b>Settle under gravity.</b> Two spheres rest on pedestals. MuJoCo simulates 0.2 s and the sphere centres are read from the settled state. This is repeated at 2 ms and 1 ms time steps; the answer must agree at both.</li>
+<li><b>Two cameras.</b> A fixed room camera and a wrist camera. For each: colour image, depth image in metres, segmentation image (which object each pixel belongs to), and the camera's calibration matrices.</li>
+<li><b>Make the set of three.</b> Physical change: flip the sign of the wrist camera angle (left/right question) or mirror one pedestal height (height question). Lighting change: move the light only; depth and segmentation must be identical to the original and the colour image must differ.</li>
+<li><b>Hidden-marker scenes.</b> An opaque cover hides marker A from both cameras. A second world with a different hidden pedestal height is simulated; the public images of the two worlds must be equal, which proves "cannot determine" is the only defensible answer.</li>
+<li><b>Reject and retry.</b> A scene that fails any gate is discarded and re-drawn with a new attempt seed. Rejections and their reasons are logged.</li></ol>
+<h3>Difficulty tiers</h3>
+<table><tr><th>Tier</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr>
+<tr><td>Height gap between markers</td><td class="n">105 mm</td><td class="n">91 mm</td><td class="n">77 mm</td><td class="n">63 mm</td><td class="n">49 mm</td></tr>
+<tr><td>Wrist camera turn</td><td class="n">±43°</td><td class="n">±39°</td><td class="n">±35°</td><td class="n">±31°</td><td class="n">±27°</td></tr></table>
+<p>Harder tiers shrink the thing the model has to see. Nothing below a 25 mm physical margin or a 12-pixel image margin is ever released, so no answer is a coin toss.</p>
+<h3>The seven gates</h3>
+<table><tr><th>Gate</th><th>What it checks</th></tr>
+<tr><td>G1 Physics</td><td>Fresh replay of the scene at 2 ms and 1 ms; settled centres, answer and gravity match the record.</td></tr>
+<tr><td>G2 Optical</td><td>Independent sphere fit from depth + segmentation per camera; both cameras agree; the answer matches.</td></tr>
+<tr><td>G3 Visibility</td><td>Each visible marker has at least 250 pixels and 25% of its unblocked outline; a hidden marker has zero pixels in both cameras.</td></tr>
+<tr><td>G4 Separation</td><td>At least 25 mm in the physics and 12 pixels in the image.</td></tr>
+<tr><td>G5 Blind priors</td><td>Counts of where the right answer sits among the options (descriptive only).</td></tr>
+<tr><td>G6 Matched change</td><td>Same question and choices across the set; the answer flips or holds as intended; exactly one parameter changed.</td></tr>
+<tr><td>G7 Checker self-test</td><td>20 planted mistakes (wrong published answer, zero gravity, near-tie, blank image, mismatched image pair, zero focal length, and others). All 20 must be caught, each by its named gate.</td></tr></table>
+<div class="say"><b>Why two methods matter.</b> If the label and the check both read the same simulator variable, the check proves nothing. G2 never reads simulator positions: it back-projects pixels through the camera matrix and fits a sphere. Agreement between physics and optics is what "verified" means here.</div>
+</section>
+
+<section>
+<h2>4 · Why MuJoCo and not Blender</h2>
+<div class="warn"><b>Be straight about this.</b> We did not benchmark Blender against MuJoCo, and there is no written decision record in the repository. The reasons below are what our pipeline actually depends on. Say "we chose" not "we proved".</div>
+<table><tr><th>What the factory needs</th><th>How MuJoCo gives it (in our code)</th><th>The honest comparison</th></tr>
+<tr><td>The answer must come from physics, not from where an artist placed things</td><td>Spheres settle under gravity on pedestals; the answer is read from the settled state and must agree at two time steps (gate G1).</td><td>Blender also has rigid-body physics (Bullet), but it is built for animation. MuJoCo is a contact-physics engine built for robotics research, with explicit, small time steps we can vary.</td></tr>
+<tr><td>A second, independent measurement from the sensors</td><td>The same engine returns metric depth, per-pixel object IDs and the camera matrices. That is what makes the optical re-measurement (G2) possible.</td><td>Blender can output depth and object-index passes too. With MuJoCo they come from the same model that produced the physics, with no export step in between.</td></tr>
+<tr><td>Exactly one parameter changes between scenes of a set</td><td>The scene is a short generated description; changing one number and re-simulating is a function call. G6 checks only that parameter moved.</td><td>Possible in Blender through scripting, but its scene state is much larger (materials, modifiers, render settings), so "nothing else changed" is harder to prove.</td></tr>
+<tr><td>Runs without a GPU, in a small container, quickly</td><td>CPU-only software rendering (OSMesa) in a Cloud Run container. The 70-scene order used 47.8 s of renderer time.</td><td>We did not time Blender. Its strength is photorealistic rendering, which we do not need for a geometry question.</td></tr>
+<tr><td>The buyer's world</td><td>MuJoCo is a standard simulator in robot-learning research; robot benchmarks such as LIBERO are built on MuJoCo-based stacks.</td><td>A robotics buyer can drop our scene description into the tools they already use.</td></tr></table>
+<h3>What we gave up</h3>
+<ul><li><b>Photorealism.</b> Our images are clean simulator renders: plain materials, simple lighting. Blender would look more like a real camera.</li>
+<li><b>Sim-to-real.</b> We have no real-camera validation. Our checks prove the label is right for the simulated scene, not that a model's score transfers to a physical robot.</li>
+<li><b>Visual variety.</b> Eight marker colours, two pedestal shapes, four pedestal colours, no clutter. This is why a colour rule works (Section 9).</li></ul>
+<div class="say"><b>If asked "would you switch to Blender?"</b> "Not for the answer. I'd keep MuJoCo as the source of truth for geometry and physics, and add a photorealistic render pass on top of the same settled state. The label pipeline would not change."</div>
+</section>
+
+<section>
+<h2>5 · Models: what we tested and how</h2>
+<div class="warn"><b>We did not train a model for this product.</b> The factory tests other people's models. If asked "what model did you build", the answer is: "None here. We built the thing that tells you whether a model is good enough."</div>
+<h3>Why we stopped fine-tuning (from the project's earlier phase, recorded in docs/TECHNICAL_EXPLANATION.md)</h3>
+<p>Earlier in the project we fine-tuned Qwen2.5-VL-3B (QLoRA, 120 steps) on a 500-scene benchmark. Pooled accuracy rose by 18 points (24.6% to 42.6%). An audit then showed the tuned model predicted the majority label on 125 of 125 stack scenes while accuracy elsewhere stayed flat. The gain was a class-prior shortcut. That failure is the reason the factory exists: sets of three with a physical change make that shortcut score zero.</p>
+<h3>Models tested today</h3>
+<p>Gemini 3 Flash, Gemini 3.1 Pro (Google Vertex AI); Claude Sonnet 5.5, Sonnet 4.6, Opus 4.6, Haiku 5.5, Haiku 4.5 (Anthropic API). NVIDIA-hosted models are wired in but were never called; the key is not set on the server.</p>
+<h3>How a model is asked</h3>
+<ul><li>One request per scene: the two-view image, the question, the four choices in a fixed order. Each call is a fresh conversation.</li>
+<li>The model must reply in JSON with a final answer and a confidence from 0 to 100.</li>
+<li>The answer key travels to our server for scoring only. It is not in the prompt (reviewer-checked: outbound requests are byte-identical whatever answer is supplied).</li>
+<li>Temperature 0 where the provider allows it. Asked twice, Gemini 3 Flash gave the same reply on 69 of 70 scenes and Haiku 5.5 on 68 of 70.</li></ul>
+<h3>Invalid replies are not wrong answers</h3>
+<p>A reply that is empty, cut off or names no listed choice is an <b>invalid reply</b>. It counts as a miss and is always shown separately. We found and fixed a real instance: Claude 5.5 models spend output budget on hidden reasoning, and with a 300-token cap they returned empty replies (Sonnet 5.5 first scored 48 of 70 with 22 invalid). With reasoning off and a larger cap it scores 67 of 70 with 2 invalid.</p>
+<h3>The verdict</h3>
+<p>The buyer sets four bars (defaults: Original 70%, Revise 80%, Preserve 90%, Abstain 90%). ACCEPT needs every bar met; HOLD names the bar missed; an unfinished run shows no verdict.</p>
+</section>
+
+<section>
+<h2>6 · Results in pictures</h2>
+<figure><img src="graph-00.png"><figcaption><b>Credibility panel.</b> Models (colour) against simple baselines (grey, hatched). Dashed line = the best baseline. Whiskers = 95% interval. Read it as: anything whose whisker crosses the dashed line is not proven better than a 20-line rule on this order.</figcaption></figure>
+<figure><img src="graph-01.png"><figcaption><b>Leaderboard.</b> Four bars per model: Original, Revise, Preserve, Abstain. Haiku 5.5 is the one to point at: 25% on Original, 100% on Revise. That is not understanding; it says "A" almost every time and the flipped answer happens to land there.</figcaption></figure>
+</section>
+<section>
+<figure><img src="graph-02.png"><figcaption><b>Heatmap.</b> One row per model, one column per kind of scene and tier. Dark = right. The pale cells are the Haiku models on Original and Lighting scenes.</figcaption></figure>
+<figure><img src="graph-10.png"><figcaption><b>Failure-driven follow-up.</b> Blue = first batch, orange = the follow-up order the factory proposed from that model's misses. Right-hand pair in each panel = a strong control model on the same scenes.</figcaption></figure>
+</section>
+
+<section>
+<h2>7 · How to use the app</h2>
+<p>Open <b>physiologic-3d.vercel.app/#order</b>. If the network is down, open <code>release/Factory.html</code> from disk; the recorded benchmark still shows.</p>
+<figure><img src="app-01-tour-00-order-desk.png"><figcaption><b>Step 1 · Order.</b> <b>Seed</b>: the number that makes the order repeatable. <b>Sets of three</b>: how many original/physical/lighting sets. <b>Hidden</b>: how many hidden-marker scenes. <b>Difficulty</b>: one tier or a sweep of all five. <b>Question</b>: left/right in the wrist view, height, or both. <b>Bars</b>: the pass marks for the verdict. <b>Self-test</b>: plant the 20 mistakes. Press Start production.</figcaption></figure>
+<figure><img src="app-03-certified.png"><figcaption><b>Step 2 · Delivery.</b> "VERIFIED" means every gate passed and the self-test caught all 20. <b>In this delivery</b> counts scenes, camera views, blueprints, recorded values and checks. <b>Closest call</b> is the smallest margin in mm against the 25 mm floor. <b>Guessing baseline</b> is what a fixed answer would score.</figcaption></figure>
+</section>
+<section>
+<div class="two">
+<figure><img src="app-04-certificate.png"><figcaption><b>Certificate.</b> The page a buyer files. The on-screen and downloaded versions carry no seeds; the order fingerprint ties it to the blind kit.</figcaption></figure>
+<figure><img src="app-05-compare.png"><figcaption><b>Comparison viewer.</b> Click any scene in a set. Blink flips between Original and the change; Slide drags a divider; Difference counts changed pixels.</figcaption></figure>
+</div>
+<figure><img src="app-08-why.png"><figcaption><b>Step 3 · Model verdict.</b> "Run head-to-head" tests Haiku 5.5 and Gemini 3 Flash on the order. Each model gets a row with its four scores and ACCEPT or HOLD. The <b>Why</b> line is computed from that model's answers: which question holds its wrong answers, how often it gave one reply to all three scenes, and its most common error. "Stop test" halts a run and keeps the answers so far.</figcaption></figure>
+<h3>The demo path (about 3 minutes)</h3>
+<ol><li>Start production with 5 sets, 2 hidden (about 20 seconds). Show VERIFIED and the 20 of 20 self-test.</li>
+<li>Open one set, press Blink: the lighting change alters far more pixels than the physical change, yet only the physical change flips the answer.</li>
+<li>Run head-to-head once. Read the Why line for Haiku.</li>
+<li>Scroll to Recorded benchmark: credibility panel first, then the follow-up figure.</li></ol>
+<div class="warn"><b>On stage.</b> Press "Run head-to-head" once only: the model service allows 300 calls per 10 minutes, and a pause shows a worst-case countdown. Use single clicks. With more than four models tested on one order, the rows and line chart show only four.</div>
+</section>
+
+<section>
+<h2>8 · What every term means</h2>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Original</td><td>Share right on the first scene of each set.</td></tr>
+<tr><td>Revise</td><td>Share right on the physical-change scene, counted only over sets where the Original was right. This is the number a guesser cannot fake.</td></tr>
+<tr><td>Preserve</td><td>Share right on the lighting-change scene, over the same sets.</td></tr>
+<tr><td>Abstain</td><td>Share of hidden-marker scenes answered "cannot determine".</td></tr>
+<tr><td>3/3 sets</td><td>Share of sets where all three scenes were right.</td></tr>
+<tr><td>Invalid reply</td><td>Empty, cut off, or names no listed choice. A miss, shown separately from wrong answers.</td></tr>
+<tr><td>95% interval (Wilson)</td><td>The range the true score plausibly lies in given the sample size. 70 of 70 gives 95–100%, not "100%".</td></tr>
+<tr><td>Overlaps / clears / below</td><td>Whether a model's interval sits wholly above the best baseline's (clears), wholly below, or crosses it (overlaps).</td></tr>
+<tr><td>Colour rule</td><td>A 20-line program: find the orange and teal pixels, compare where their centres are. No learning.</td></tr>
+<tr><td>Always "B" / text only</td><td>The best single fixed reply, and the best fixed reply per question wording. Both 35 of 70.</td></tr>
+<tr><td>ECE (calibration)</td><td>How far stated confidence is from actual accuracy. 0 is perfect. Haiku 5.5 is 0.28: it says 72% sure whether right or wrong.</td></tr>
+<tr><td>AUROC</td><td>Whether a model's confidence separates its right answers from its wrong ones. 1.0 = perfectly, 0.5 = not at all. Undefined when a model has no wrong reply.</td></tr>
+<tr><td>Margin</td><td>The measured gap behind an answer, in mm. Smallest in the standard order: 49 mm.</td></tr>
+<tr><td>Salted ID / fingerprint</td><td>Scene IDs are a hash of a random secret plus the scene name, so IDs reveal nothing; the fingerprint identifies the order.</td></tr>
+<tr><td>Tier</td><td>Difficulty 1–5: smaller height gap and smaller wrist turn.</td></tr></table>
+</section>
+
+<section>
+<h2>9 · The hard questions</h2>
+<div class="qa"><div class="q">A 20-line colour rule scores 67 of 70. Isn't your benchmark trivial?</div><div class="a">"Yes, on that order, and we show it on our own first figure. Our scenes have two brightly coloured spheres, so finding them is easy. What the order measures is whether a model reads positions reliably and reacts correctly to a physical change, and five of seven models still don't do that perfectly. The factory found its own benchmark was too easy and reported it; that is the product working."</div><div class="e">Evidence: colour rule 67/70; on the harder order (tier 5, close colours) the fixed rule falls to 13/66, but a version that reads colour names from the question scores 59/66. Colour remains a shortcut on this renderer.</div></div>
+<div class="qa"><div class="q">Why does Gemini score 100%? Did the answer leak?</div><div class="a">"We tested for a leak. The answer is never in the prompt, the images carry no hidden text, and when we deliberately supplied a wrong key the model followed the image five times out of five. It scores 100% because this order is easy for a strong model. Its interval is 95–100%, which overlaps the colour rule."</div><div class="e">Also: it states confidence 100 on 68 of 70, so its confidence tells you nothing.</div></div>
+<div class="qa"><div class="q">Seventy scenes is tiny. How can you rank models?</div><div class="a">"We can't rank the top five, and the app says so in words. What 70 scenes do show is the gap between the top group and the two Haiku models, which is far outside the intervals. Sample size is an order setting; the same pipeline makes 700."</div><div class="e">Scenes in a set share geometry, so true intervals are somewhat wider than shown.</div></div>
+<div class="qa"><div class="q">Does this transfer to a real robot?</div><div class="a">"We have not validated that. Our checks prove the label is right for the simulated scene. A real-camera study is the next step, not a claim we make today."</div></div>
+<div class="qa"><div class="q">Why only two questions?</div><div class="a">"Because every question needs its own independent proof. We ship the two we can verify from both physics and pixels. Adding a question means adding its gates, not just a prompt."</div></div>
+<div class="qa"><div class="q">How do you know your checker works?</div><div class="a">"We break the data on purpose. Twenty planted mistakes, each must be caught by a named gate, on every order that asks for the self-test. It was 20 of 20 on every order today. That proves it catches those twenty kinds, not every possible mistake."</div></div>
+<div class="qa"><div class="q">Can a vendor cheat the blind kit?</div><div class="a">"Scene IDs are salted so they reveal nothing, and predictions for another order are refused. One weakness we found ourselves: the three scenes of a set look alike, so a determined vendor could pair them up. The certificate states this, and the live test on our desk asks each scene separately, which is not affected."</div></div>
+<div class="qa"><div class="q">Did the follow-up loop actually make the test harder for the model?</div><div class="a">"Partly. For Haiku 5.5 the follow-up went from 39 to 32 of 70, below a fixed-answer baseline, but that drop is within noise. For Sonnet 4.6 it went from 65 to 56, just outside noise, and the cause was the scene mix, not worse performance on its weak question. We wrote the predictions down before running and report which ones failed."</div><div class="e">Control (Gemini 3 Flash): 70→70 and 70→67. Sonnet's real weak spot is tier 5: 19 of 30.</div></div>
+<div class="qa"><div class="q">What is new here? Others do counterfactual tests.</div><div class="a">"We don't claim to be first. NaturalBench and VisMin pair images; RoboAbstention tests abstaining. What we put together is the factory: order, physics-measured answer, independent optical check, planted-mistake self-test, certificate, blind kit and model verdict in one flow a buyer can re-run."</div></div>
+<div class="qa"><div class="q">What does it cost per scene or per evaluation?</div><div class="a">"Rendering is CPU-only: the 70-scene order used 47.8 seconds of renderer time. We did not log model token usage, so I won't quote a cost per evaluation."</div></div>
+<div class="qa"><div class="q">How would you make it genuinely hard?</div><div class="a">"Three renderer changes, none made yet: same-colour markers told apart by size, distractor objects, and questions that need both camera views. The verification pipeline stays the same."</div></div>
+<div class="qa"><div class="q">Why should Innodata care?</div><div class="a">"Innodata sells verified data with per-batch documentation and QA scoring before delivery. This is that, for robot vision: every batch arrives with its own proof and a test that tells the customer whether their model is ready."</div></div>
+<h3>Do not say</h3>
+<ul><li>"First", "only" or "novel".</li><li>"Gemini is the best model" (top five are tied on this order).</li><li>"Validated on real robots" or "photorealistic".</li><li>"We proved MuJoCo is better than Blender" (we did not compare them).</li><li>"Lighting drops models from 95% to 30%" (that paper's figure is about camera viewpoint and robot start state, on robot policies, in simulation).</li><li>Any cost per evaluation.</li></ul>
+<h3>Numbers to know cold</h3>
+<p>70 scenes · 2,160 checks, 0 failed · 20 of 20 planted mistakes · 7 models · colour rule 67 of 70 · always "B" 35 of 70, Revise 0 of 15 · Haiku 5.5 39 of 70, same reply in 12 of 20 sets · Sonnet 4.6 height question 10 of 15 · harder order 66 scenes: Gemini 64, Sonnet 56, Haiku 39 · 25 mm floor · tiers 105→49 mm and 43°→27° · 185 automated tests pass.</p>
+</section>
+</body></html>

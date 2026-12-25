@@ -1,0 +1,993 @@
+{
+  "summary": {
+    "scenarios": 20,
+    "worlds": 2400,
+    "questions": 7200,
+    "matched": 7200,
+    "svgPlans": 2400,
+    "passingOrders": 12,
+    "rejectedCorruptions": 100,
+    "publicReplaySHA256": "abdccec6c5fe392c6220a1a97c03a48c6d4191f3e175cba3cd03bab50fbb0145"
+  },
+  "protocol": "Seed 42. 100 requested units, four batches of 25. One route question per world or all seven for multi and variation. 70% top-answer limit per family. Same layouts may recur across orders. Five corruption types in 20 pairs each on one separate control order. No model inference.",
+  "matrix": [
+    {
+      "p": "warehouse",
+      "mode": "standard",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "warehouse",
+      "mode": "variation",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "warehouse",
+      "mode": "multi",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "warehouse",
+      "mode": "targeted",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "warehouse",
+      "mode": "counterfactual",
+      "worlds": 200,
+      "questions": 200,
+      "matched": 200,
+      "plans": 200,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "assembly",
+      "mode": "standard",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "assembly",
+      "mode": "variation",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "assembly",
+      "mode": "multi",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "assembly",
+      "mode": "targeted",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "assembly",
+      "mode": "counterfactual",
+      "worlds": 200,
+      "questions": 200,
+      "matched": 200,
+      "plans": 200,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "inspection",
+      "mode": "standard",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "inspection",
+      "mode": "variation",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "inspection",
+      "mode": "multi",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "inspection",
+      "mode": "targeted",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "inspection",
+      "mode": "counterfactual",
+      "worlds": 200,
+      "questions": 200,
+      "matched": 200,
+      "plans": 200,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "sorting",
+      "mode": "standard",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "sorting",
+      "mode": "variation",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "sorting",
+      "mode": "multi",
+      "worlds": 100,
+      "questions": 700,
+      "matched": 700,
+      "plans": 100,
+      "eligible": false,
+      "holds": [
+        "Answer concentration"
+      ]
+    },
+    {
+      "p": "sorting",
+      "mode": "targeted",
+      "worlds": 100,
+      "questions": 100,
+      "matched": 100,
+      "plans": 100,
+      "eligible": true,
+      "holds": []
+    },
+    {
+      "p": "sorting",
+      "mode": "counterfactual",
+      "worlds": 200,
+      "questions": 200,
+      "matched": 200,
+      "plans": 200,
+      "eligible": true,
+      "holds": []
+    }
+  ],
+  "faultsLog": [
+    {
+      "kind": "wrongLabel",
+      "index": 0,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 2,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 4,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 6,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 8,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 10,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 12,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 14,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 16,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 18,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 20,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 22,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 24,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 26,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 28,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 30,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 32,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 34,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 36,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongLabel",
+      "index": 38,
+      "failedChecks": [
+        "Geometry recheck",
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 0,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 2,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 4,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 6,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 8,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 10,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 12,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 14,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 16,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 18,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 20,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 22,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 24,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 26,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 28,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 30,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 32,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 34,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 36,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "wrongPrompt",
+      "index": 38,
+      "failedChecks": [
+        "Independent verification"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 0,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 2,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 4,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 6,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 8,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 10,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 12,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 14,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 16,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 18,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 20,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 22,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 24,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 26,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 28,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 30,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 32,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 34,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 36,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "sameId",
+      "index": 38,
+      "failedChecks": [
+        "Unique IDs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 0,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 2,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 4,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 6,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 8,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 10,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 12,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 14,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 16,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 18,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 20,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 22,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 24,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 26,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 28,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 30,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 32,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 34,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 36,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "missingChange",
+      "index": 38,
+      "failedChecks": [
+        "Counterfactual pairs"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 0,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 2,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 4,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 6,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 8,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 10,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 12,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 14,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 16,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 18,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 20,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 22,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 24,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 26,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 28,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 30,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 32,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 34,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 36,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    },
+    {
+      "kind": "brokenPair",
+      "index": 38,
+      "failedChecks": [
+        "Counterfactual pairs",
+        "Order yield",
+        "Question coverage"
+      ]
+    }
+  ]
+}

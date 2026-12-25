@@ -1,0 +1,11 @@
+seed,model,correct,n,complete,sets,wrist_right,wrist_n,height_right,height_n,hidden_right,hidden_n,invalid,confidence_auroc,median_ms
+2026,gemini-3-flash-preview,70,70,20,20,45,45,15,15,10,10,0,undefined,4458.5
+2026,claude-sonnet-5-5,67,70,19,20,44,45,15,15,8,10,2,0.6791,2490.5
+2026,gemini-3.1-pro-preview,69,70,19,20,45,45,14,15,10,10,0,0.9928,4939.5
+2026,claude-sonnet-4-6,65,70,16,20,45,45,10,15,10,10,0,1,2287.5
+2026,claude-haiku-4-5-20251001,47,70,8,20,24,45,15,15,8,10,0,0.4783,1652.5
+2026,claude-opus-4-6,65,70,16,20,45,45,10,15,10,10,0,1,2590
+2026,claude-haiku-5-5,39,70,2,20,19,45,10,15,10,10,0,0.4648,1569
+4242,gemini-3-flash-preview,64,66,16,18,36,36,16,18,12,12,0,0.9844,
+4242,claude-sonnet-4-6,56,66,10,18,34,36,10,18,12,12,0,0.8964,
+4242,claude-haiku-5-5,39,66,2,18,18,36,11,18,10,12,0,0.4573,

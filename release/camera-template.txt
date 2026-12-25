@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Camera lab · PhysioLogic 3D</title></head>
+<body>
+<header class="cb-head"><a href="/" class="cb-logo"><svg viewBox="0 0 32 32" width="29" height="29"><path fill="#65dabe" d="M16 1 31 9 16 17 1 9Z"/><path fill="#fff" d="M1 13 16 21 31 13V18L16 26 1 18Z"/></svg>PhysioLogic <small>3D</small></a>
+<nav><a href="#design">Design</a><a href="#batch" id="cbBatch">Batch</a><a href="#results">Analysis</a><a href="#benchmark">Benchmark</a></nav>
+</header>
+<main id="cbMain">
+<section id="cbTop"></section>
+<section id="cbContent"></section>
+</main>
+<dialog id="cbModal" aria-label="Camera lab"><button id="cbClose" aria-label="Close">Close</button><div id="cbInner"></div></dialog>
+<div id="cbStatus" role="status" hidden></div>
+</body></html>

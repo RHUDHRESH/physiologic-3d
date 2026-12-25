@@ -1,0 +1,62 @@
+[
+  {
+    "id": "95499aef-817d-4663-8f7d-3604dc44f63c",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "c8cc3010-ce54-4aa3-b9c2-f580d4c34bd9",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "d4c1a2b7-ede5-4129-9c32-912967954af8",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "d5c3cdd6-a70d-4b33-aae4-f9d29e215329",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "ea9240da-8104-4a5e-ad88-0f31c917cc09",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  },
+  {
+    "id": "f4d53dd3-a2fc-4889-9e75-6e17f134bcd9",
+    "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+    "choices": [
+      "A",
+      "B",
+      "SAME_WITHIN_25_MM",
+      "CANNOT_DETERMINE"
+    ]
+  }
+]

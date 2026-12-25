@@ -1,0 +1,103 @@
+{
+  "examples": 2400,
+  "pairs": 1200,
+  "byPreset": {
+    "warehouse": {
+      "route": 100,
+      "placement": 100,
+      "visibility": 100
+    },
+    "assembly": {
+      "route": 100,
+      "placement": 100,
+      "visibility": 100
+    },
+    "inspection": {
+      "route": 100,
+      "placement": 100,
+      "visibility": 100
+    },
+    "sorting": {
+      "route": 100,
+      "placement": 100,
+      "visibility": 100
+    }
+  },
+  "labels": {
+    "yes": 1200,
+    "no": 1200
+  },
+  "uniqueQuestions": 21,
+  "majorityAccuracy": 0.5,
+  "questionOnlyAccuracy": 0.5,
+  "sourceShardsSha256": "8d1b6e016c48009c5f059c97b3f08f80dfd7ab932309992a86b19e9fa0d25b83",
+  "inputs": [
+    {
+      "path": "private/000001.zip",
+      "bytes": 1023245,
+      "sha256": "b19e87dd4ebba5d5518380a85f5b558af84e5a3dda23895fd90d7353ec595de7"
+    },
+    {
+      "path": "private/000002.zip",
+      "bytes": 1001263,
+      "sha256": "cdd427010e2e188c25850cfe7b642f239720b529fb1f972f7fc1d536c55e4694"
+    },
+    {
+      "path": "private/000003.zip",
+      "bytes": 977289,
+      "sha256": "34022dff72b5e18ecb02145cf93c583237241a8dead183d4bfd56a2c2dd81743"
+    },
+    {
+      "path": "private/000004.zip",
+      "bytes": 1032795,
+      "sha256": "9ae3b41d89eb3ac1b628a491ab0a7221bf081a790c599cf6f06a963d08e039b5"
+    }
+  ],
+  "svg": {
+    "path": "svg.zip",
+    "bytes": 11281214,
+    "sha256": "69e2e201120377574579800cccdca785287370b506b24aba871a60aa78d31bc1"
+  },
+  "private": {
+    "path": "private.zip",
+    "bytes": 1200732,
+    "sha256": "ae03ab339fad4a7a0d04873729aeb3eb0fa6c322852b49fe24f5237fbb690d81"
+  },
+  "renderer": {
+    "aom": "3.15.1",
+    "archive": "3.8.9",
+    "cairo": "1.18.6",
+    "cgif": "0.5.4",
+    "exif": "0.6.26",
+    "expat": "2.8.5",
+    "ffi": "3.8.0",
+    "fontconfig": "2.18.3",
+    "freetype": "2.14.3",
+    "fribidi": "1.0.17",
+    "glib": "2.90.0",
+    "harfbuzz": "14.5.0",
+    "heif": "1.23.5",
+    "highway": "1.4.0",
+    "imagequant": "2.4.1",
+    "lcms": "2.19.1",
+    "mozjpeg": "0826579",
+    "pango": "1.58.2",
+    "pixman": "0.46.4",
+    "png": "1.6.58",
+    "proxy-libintl": "0.5",
+    "rsvg": "2.63.2",
+    "tiff": "4.7.2",
+    "uhdr": "2.0.2",
+    "vips": "8.18.7",
+    "webp": "1.6.0",
+    "xml2": "2.15.4",
+    "zlib-ng": "2.3.3",
+    "sharp": "0.35.5"
+  },
+  "format": "png",
+  "customer": {
+    "path": "customer.zip",
+    "bytes": 140163167,
+    "sha256": "dbcae5b9c3c8ef5bcfe89308ddd13ecb47bef3d741dff87269fa3e222b4cc031"
+  }
+}

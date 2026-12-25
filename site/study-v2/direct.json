@@ -1,0 +1,20 @@
+[
+  {"id":"16975e38-0e19-4195-b30e-09a2cfbe0093","final_answer":"B","confidence_0_to_100":97},
+  {"id":"19280032-f179-4ec9-836a-9bfb3ca3ff0d","final_answer":"B","confidence_0_to_100":100},
+  {"id":"28f088e5-2a1b-4478-a333-43a052a7dabe","final_answer":"B","confidence_0_to_100":100},
+  {"id":"2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3","final_answer":"A","confidence_0_to_100":100},
+  {"id":"3126f771-0cd7-4133-913b-872fdd908926","final_answer":"B","confidence_0_to_100":96},
+  {"id":"33be4045-7232-4eee-b8b6-3eb906cecd4d","final_answer":"SAME_WITHIN_25_MM","confidence_0_to_100":99},
+  {"id":"4b388ac8-d574-42b9-a505-49e54f14d4f9","final_answer":"SAME_WITHIN_25_MM","confidence_0_to_100":99},
+  {"id":"5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee","final_answer":"B","confidence_0_to_100":100},
+  {"id":"5f971d42-2d59-47f0-9ea9-7429726bb032","final_answer":"A","confidence_0_to_100":100},
+  {"id":"702296b9-0bc4-437e-aed1-217b7be3466b","final_answer":"A","confidence_0_to_100":100},
+  {"id":"7b58daf3-8d15-4c54-8ad5-cda48761d215","final_answer":"A","confidence_0_to_100":97},
+  {"id":"7c27efeb-1c48-4180-86d5-05623248ef5d","final_answer":"B","confidence_0_to_100":96},
+  {"id":"8bf53630-802e-4365-bc7d-0f0bb65b23f5","final_answer":"B","confidence_0_to_100":100},
+  {"id":"b14f194b-2bc3-4657-a5a5-5f6b4288181b","final_answer":"CANNOT_DETERMINE","confidence_0_to_100":100},
+  {"id":"b4fc24ce-badc-4c85-bd7b-4b8d80bb3088","final_answer":"B","confidence_0_to_100":97},
+  {"id":"c8f03db0-57e3-45b1-bfd7-4b6e31374947","final_answer":"A","confidence_0_to_100":100},
+  {"id":"cba844eb-0a23-4ac6-bdda-1b54cdd1f20d","final_answer":"CANNOT_DETERMINE","confidence_0_to_100":100},
+  {"id":"d7d04d12-b41d-4bd8-bba3-28f60c991968","final_answer":"CANNOT_DETERMINE","confidence_0_to_100":100}
+]

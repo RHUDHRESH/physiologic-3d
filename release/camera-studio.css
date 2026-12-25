@@ -1,0 +1,97 @@
+:root{--ink:#15232c;--rail:198px;--green:#00755e;--line:#dfe5e7;--dim:#596973}
+body{background:#f6f8fa;color:var(--ink);-webkit-font-smoothing:antialiased}
+aside{background:#11222b;color:#f9fbfc;border:0}
+.brand{letter-spacing:-.7px}.brand span,.navlabel,.device,.device small{color:#a6bac4}
+.brand svg path:nth-child(1){fill:#71e2c7}.brand svg path:nth-child(2){fill:#2db797}
+nav button{color:#cbd9df;background:none;font-size:14px;min-height:43px}
+nav button:hover,nav button.active{background:#253c47;color:white}
+nav button.active .ic{color:#7be8c8}
+.device{border-color:#33434b}
+header{height:58px;background:#fff}
+.crumb{color:#697882}.crumb strong{color:#263843}
+.presenting aside{display:none}.presenting .shell{margin:0}
+main{max-width:1640px;margin:auto;padding:28px 3.4% 48px}
+h1{font-size:29px;letter-spacing:-1px}.title{margin:0 0 22px}
+.corder>.title{margin:0}.title .sub{font-size:14px;margin-top:4px}
+button{transition:background-color .15s,border-color .15s,color .15s}
+button:focus-visible,summary:focus-visible{outline:3px solid #35a690;outline-offset:2px}
+.coSteps{flex-wrap:nowrap;align-items:center;gap:14px}
+.coSteps li,.coSteps .now{padding:0;border:0;background:none}
+.coSteps li:not(:last-child):after{content:"";display:block;width:clamp(15px,3vw,50px);height:1px;background:#c8d3d8;margin-left:6px}
+.coSteps b{background:#e4eaed}.coSteps .now b{background:var(--green)}
+.studioGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(333px,28vw,398px);gap:20px;align-items:start}
+.sample,.setup,.chartCard{min-width:0;background:white;border:1px solid var(--line);box-shadow:0 2px 4px #172f3c04;border-radius:14px}
+.sample{padding:20px}.switch{display:flex;align-items:center;padding:3px;background:#edf1f3;border-radius:9px;gap:2px}
+.switch button{border:0;background:none;flex:1;white-space:nowrap;color:#53646e;min-height:30px;padding:0 11px;font-size:13px;border-radius:6px}
+.switch button:hover{color:var(--green)}
+.switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #11222b22;color:#17272f;font-weight:600}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px}
+.frames figure{position:relative;overflow:hidden;background:#dfe7eb;border-radius:9px;margin:0}
+.frames img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.frames figcaption{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;color:#fff;background:#11222bd9;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:500}
+.frames .ic{width:14px;height:14px}
+#edits button{min-height:34px}
+.prompt{padding:20px 2px 2px}
+.kicker{font-size:11px;color:#61747e;text-transform:uppercase;font-weight:650;letter-spacing:1.1px}
+.prompt h2{font-size:20px;line-height:1.3;margin:5px 0}
+.prompt p{font-size:14px;color:#53656e}
+.choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.choices i{height:11px;width:11px;border-radius:50%;background:#ed762c}
+#teal i{background:#008675}
+.choices button{min-width:98px}
+.choices button[aria-pressed=true]{border-color:var(--green);background:#eaf8f5}
+#answer{color:var(--green);font-size:14px;font-weight:600}
+.setup{padding:21px;gap:15px;grid-template-columns:minmax(0,1fr)}
+.setup .field{font-size:13px;font-weight:550;min-width:0}
+.setup input,.setup select{height:40px;font-size:14px;font-weight:400;width:100%;text-overflow:ellipsis}
+#size{font-size:13px;color:var(--green);font-weight:600}
+.setup .hint{font-size:13px;line-height:1.5;color:var(--dim)}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.setup details{font-size:13px;border-block:1px solid var(--line);padding:13px 0}
+.setup details summary{font-weight:600}
+.setup .coCheck{margin:10px 0}.setup input[type=checkbox]{width:16px;height:16px}
+#formWarning:empty{display:none}#coStart{min-height:44px;font-size:15px}
+.resultTabs{display:flex;gap:24px;border-bottom:1px solid #d5dee2;margin-bottom:22px;overflow:auto}
+.resultTabs button{color:#596973;flex:none;min-height:42px;padding:0 2px;border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;font-size:14px}
+.resultTabs button:hover,.resultTabs button[aria-pressed=true]{color:var(--green);border-color:currentColor}
+.chartGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.chartCard{padding:18px 20px}
+.chartCard:focus-within,.chartCard:hover{border-color:#a5b7c1}
+.chartCard button{padding:0;display:block;width:100%;background:none;border:none;cursor:zoom-in;border-radius:3px}
+.chartCard button>span{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:8px;font-size:17px;color:#20292e;font-weight:600;letter-spacing:-.25px;line-height:1.35}
+.chartCard .ic{color:#75858d;flex:none}
+.plot{display:grid;place-items:center;margin-top:16px;border:1px solid #dce2e5;border-radius:7px;aspect-ratio:1.92;padding:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.plot .cfSvg{width:100%;max-height:100%;height:100%}
+.chartCard p{font-size:15px;line-height:1.5;color:#5c6873;margin:12px 0 0}
+dialog.wide:has(.galleryFull){width:min(1260px,96vw);max-height:95vh}
+.galleryFull{min-width:0}.galleryFull .cfSvg{width:100%;max-height:53vh;margin:auto}
+.galleryFull figcaption{font-size:15px}.galleryFull .cfTitle{font-size:16px}
+.dial{display:grid;grid-template-columns:1fr auto;gap:6px}.dial input{grid-column:1/-1;width:100%}
+@media(max-width:1200px){:root{--rail:174px}.studioGrid{gap:14px}.sample,.setup{padding:15px}.switch button{padding:0 7px}}
+@media(max-width:1030px){nav button{min-height:37px}main{padding-top:18px}}
+@media(max-width:860px){.studioGrid,.chartGrid{grid-template-columns:minmax(0,1fr)}.setup{padding:20px}.resultTabs{gap:15px}.chartCard{padding:16px}.corder{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ h1{font-size:25px}.title .sub{font-size:13px}.title{gap:12px;margin-bottom:12px}.corder{gap:14px}
+ .sample,.setup{padding:12px}.sample .row{gap:4px}
+ .sample h2{font-size:15px}.prompt h2{font-size:18px}.prompt p{font-size:13px}
+ .frames{gap:5px;margin:12px 0}.frames figcaption{font-size:10px;top:5px;left:5px;padding:3px 6px}.frames .ic{display:none}
+ .coSteps{gap:8px;justify-content:space-between}.coSteps li,.coSteps .now{font-size:11px;gap:4px}.coSteps li:not(:last-child):after{display:none}
+ .coSteps b{height:17px;width:17px;font-size:10px}
+ .switch button{font-size:11px;padding:0 4px}.prompt{padding:15px 1px 2px}
+ .chartCard button>span{font-size:16px}.chartCard p{font-size:14px}.plot{padding:4px}.crumb strong{display:none}.crumb{font-size:0;gap:4px}
+ .resultTabs{display:grid;grid-template-columns:1fr 1fr;gap:0}.resultTabs button{font-size:13px}
+ #present,.crumb button{font-size:12px;padding:0 8px}
+ .galleryFull figcaption{font-size:13px}
+}
+@media(max-width:380px){.coSteps b{display:none}.sample .row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+input[type=range]{accent-color:var(--green)}
+.choices button{min-height:36px}
+.chartCard:nth-child(6) .plot,.chartCard:nth-child(5) .plot{aspect-ratio:1.35}
+@media(max-width:600px){
+ header{height:44px}.crumb strong{display:block;font-size:13px}
+ .galleryFull .cfFig{padding:8px}.galleryFull+.row{flex-wrap:wrap}
+ .galleryFull+.row button{font-size:12px;padding:0 6px}
+ .galleryFull+.row span{display:none}
+ .choices button{min-height:40px}.switch button{min-height:34px}
+}

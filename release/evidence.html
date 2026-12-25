@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#F6F7F2">
+  <meta name="description" content="Edit a robot floor plan, simulate motion and generate independently checked spatial reasoning tasks on this device.">
+  <title>Evidence · PhysioLogic-3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23087563' d='M16 1 30 9 16 17 2 9Z'/%3E%3Cpath fill='%23102934' d='M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body class="review">
+  <a class="skip" href="#top">Skip to workspace</a>
+  <header class="mast">
+    <a class="brand" href="./index.html#studio">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/>
+        <path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/>
+        <path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/>
+      </svg>PhysioLogic-3D
+    </a>
+    <nav aria-label="Workspace">
+      <a href="./Factory.html">Order desk</a>
+      <a href="./index.html#studio">Studio</a>
+      <a href="./index.html#factory">Factory</a>
+      <a href="./index.html#datasets">Datasets</a>
+      <a href="./evaluation.html">Evaluation</a>
+      <a href="./evidence.html" aria-current="page">Evidence</a>
+      <a href="./Lab.html">Tabletop</a>
+      <a href="./Production.html">Production</a>
+    </nav>
+    <span class="local">Local session</span>
+  </header>
+<main id="top"><div class="spread"><div><div class="kicker">Original submission / Camera study</div><h1>Which sphere is higher?</h1></div><div class="actions"><a href="./Drill.html">Jury drill</a><a href="./Stage.html" class="go">Present experiment ↗</a></div></div>
+<div class="columns"><section><div id="scenes" class="actions"></div><img class="scene" id="views" alt="Paired world and wrist views of the orange and teal markers" src="./evidence/base.png">
+<div class="spread"><strong>Orange = marker A · Teal = marker B</strong><button id="reveal">Reveal measurements</button></div><p id="height" class="callout" hidden></p></section>
+<section class="pane"><div class="kicker">Independent geometry check</div><h2>Grade a prediction</h2><p>Choose the higher center along world +Z. If the gap is at most 25 mm, select a tie.</p><label for="order">Display order </label><select id="order"><option value="0">Rotation 1</option><option value="1">Rotation 2</option><option value="2">Rotation 3</option><option value="3">Rotation 4</option></select><div id="choices"></div><output id="grade" aria-live="polite">Choose one answer.</output><div class="rule actions"><button id="change" aria-pressed="false">Corrupt answer key</button><span id="check"></span></div><p class="muted">The checker compares the stored label with the height difference from both archived camera reconstructions. Corruption is temporary.</p></section></div>
+<div class="columns rule"><section><div class="kicker">Claude Sonnet 4.6 / archived responses</div><h2>The physical change was harder</h2><div id="variants"></div><p>One selected triplet illustrates a failure. The bars include every camera response for each variant. Each scene appears in four option orders.</p></section><section><div class="kicker">Same 40 scenes / 3 inputs</div><h2>What did the image add?</h2><div id="conditions"></div><p id="gain"></p></section></div>
+<div class="columns"><section class="pane"><div class="kicker">Qwen2.5-VL-3B / marked images</div><h2>Where did the fine-tuning gain come from?</h2><div id="qwen"></div><p id="shortcut" class="callout"></p></section>
+<section class="pane"><div class="kicker">Extension / warehouse seed 42</div><h2>Can one guess beat the test?</h2><div id="bias"></div><p id="lot"></p><a href="./evaluation.html">Run a shortcut audit</a></section></div>
+<div class="columns rule"><section><div class="kicker">Extension / MuJoCo planar dynamics</div><h2>Same route, different controller</h2><div id="motion"></div><p id="runtime"></p></section><section><h2>What the replay tests</h2><p id="agreement"></p><p>Four preset families, 24 reachable variants each. Several layouts share the same path. Trials are correlated, and these measurements apply to this planar controller only.</p><div class="actions"><a href="./index.html#studio">Run in Studio</a><a href="./perception.html">Compare viewpoints</a></div></section></div>
+<div class="columns rule"><section><div class="kicker">Paired uncertainty / Archived predictions</div><h2>What can the data establish?</h2><div id="intervals"></div><p>Each draw keeps related scenes and answer orders together. The first two comparisons use 12 triplets. The last includes four occluded scenes as separate clusters. These intervals describe this small synthetic sample.</p></section><section><div class="kicker">Production test / CPU</div><h2>Throughput on this machine</h2><p id="throughput"></p><label for="rate">Assumed machine cost per hour</label> <input id="rate" type="number" min="0" step="any" placeholder="Enter a rate"><output id="cost"></output><p class="muted">Compute time only. Excludes model fees, human review, storage and delivery.</p></section></div><div class="rule"><h2>Inspect the evidence</h2><p>These recipes reproduce the demonstration data. For a blind evaluation, generate a private order and share only its customer ZIP.</p><div class="actions" id="files"></div></div></main><script type="module" src="./evidence.mjs"></script></body></html>

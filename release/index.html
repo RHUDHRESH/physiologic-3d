@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#F6F7F2">
+  <meta name="description" content="Edit a robot floor plan, simulate motion and generate independently checked spatial reasoning tasks on this device.">
+  <title>Studio · PhysioLogic-3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23087563' d='M16 1 30 9 16 17 2 9Z'/%3E%3Cpath fill='%23102934' d='M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to workspace</a>
+  <header class="mast">
+    <a class="brand" href="#studio">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/>
+        <path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/>
+        <path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/>
+      </svg>PhysioLogic-3D
+    </a>
+    <nav aria-label="Workspace">
+      <a href="./Factory.html">Order desk</a>
+      <a href="#studio" aria-current="page">Studio</a>
+      <a href="#factory">Factory</a>
+      <a href="#datasets">Datasets</a>
+      <a href="./evaluation.html">Evaluation</a>
+      <a href="./evidence.html">Evidence</a>
+      <a href="./Lab.html">Tabletop</a>
+      <a href="./Production.html">Production</a>
+    </nav>
+    <span class="local">Local session</span>
+  </header>
+  <noscript>Enable JavaScript and open Studio through the local server to edit a world.</noscript>
+  <main id="top" tabindex="-1">
+    <section id="studio" aria-label="World studio">
+      <aside class="settings rail">
+        <h1 class="heading"><span data-icon="sliders"></span>World settings</h1>
+        <div class="stack">
+          <label>Preset
+            <select id="preset">
+              <option value="warehouse">Warehouse</option>
+              <option value="assembly">Assembly</option>
+              <option value="inspection">Inspection</option>
+              <option value="sorting">Sorting</option>
+              <option value="blank">Blank grid</option>
+              <option value="custom" disabled>Custom layout</option>
+            </select>
+          </label>
+          <div class="split">
+            <label>Columns<input type="number" id="width" min="2" max="40" required></label>
+            <label>Rows<input type="number" id="height" min="2" max="40" required></label>
+          </div>
+          <label>Cell size<span class="unit"><input type="number" id="cell" min=".001" max="100" step=".001" required><span>m</span></span></label>
+        </div>
+        <div class="stack">
+          <h2><span data-icon="box"></span>Footprints</h2>
+          <label>Robot side<span class="unit"><input type="number" id="robot" min="1" max="40" required><span>cells</span></span></label>
+          <div class="split">
+            <label>Pallet width<input type="number" id="palletW" min="1" max="40" required></label>
+            <label>Pallet depth<input type="number" id="palletH" min="1" max="40" required></label>
+          </div>
+          <p class="hint">Sizes are in cells. Start and goal mark the robot’s top-left corner.</p>
+        </div>
+        <div class="stack">
+          <h2><span data-icon="file"></span>World JSON</h2>
+          <div class="split">
+            <button id="save"><span data-icon="down"></span>Save</button>
+            <button id="importWorld"><span data-icon="up"></span>Import</button>
+            <input type="file" id="file" accept=".json,application/json" hidden>
+          </div>
+          <p id="worldNote" role="status" class="hint"></p>
+        </div>
+      </aside>
+
+      <section class="canvas" aria-label="Floor plan editor">
+        <div class="heading">
+          <h2><span data-icon="grid"></span>Floor plan</h2>
+          <div class="segment" role="group" aria-label="Projection">
+            <button id="plan" aria-pressed="true">Plan</button>
+            <button id="iso" aria-pressed="false"><span data-icon="box"></span>Isometric</button>
+          </div>
+        </div>
+        <div class="worktop">
+          <div class="ribbon" role="group" aria-label="Editing tools">
+            <button data-tool="wall" aria-pressed="true"><span data-icon="pen"></span>Wall</button>
+            <button data-tool="erase" aria-pressed="false"><span data-icon="erase"></span>Erase</button>
+            <button data-tool="start" aria-pressed="false"><span data-icon="start"></span>Start</button>
+            <button data-tool="goal" aria-pressed="false"><span data-icon="goal"></span>Goal</button>
+            <button id="undo" title="Undo" aria-label="Undo" disabled><span data-icon="undo"></span></button>
+            <button id="redo" title="Redo" aria-label="Redo" disabled><span data-icon="redo"></span></button>
+          </div>
+          <svg id="board" tabindex="0" role="application" aria-label="Editable grid. Move with arrow keys. Press Enter or space to use the selected tool."></svg>
+          <div class="guide">
+            <span id="toolHelp"></span><output id="coords"></output>
+          </div>
+        </div>
+        <div class="measures" aria-live="polite">
+          <div>Floor size<strong id="dimensions"></strong></div>
+          <div>Wall cells<strong id="walls"></strong></div>
+          <div>Shortest route<strong id="distance"></strong></div>
+        </div>
+      </section>
+
+      <aside class="rail preview">
+        <h2 class="heading"><span data-icon="question"></span>Question preview</h2>
+        <div class="stack">
+          <label>Task family<select id="previewFamily"></select></label>
+          <div class="qa" aria-live="polite">
+            <p id="question"></p>
+            <div class="answer"><span id="verified"></span><strong id="answer"></strong></div>
+          </div>
+          <button id="flip"><span data-icon="flip"></span>Find counterfactual</button>
+          <p id="change" role="status" class="hint"></p>
+        </div>
+        <div class="stack">
+          <h2><span data-icon="motion"></span>Robot motion</h2>
+          <div class="motion-fields">
+            <label>Controller<select id="policy">
+              <option value="direct">Direct</option>
+              <option value="planned" selected>Planned</option>
+              <option value="turn-aware">Turn-aware</option>
+            </select></label>
+            <label>Speed (cells/s)<input id="speed" type="number" min=".5" max="12" step="any" value="2" required></label>
+          </div>
+          <div class="motion-actions">
+            <button id="simulate"><span data-icon="play"></span>Run motion</button>
+            <button id="replay" disabled><span data-icon="replay"></span>Replay</button>
+          </div>
+          <div id="motionResult" class="hint" role="status">MuJoCo simulates the robot and checks for contact with walls.</div>
+        </div>
+        <div class="stack next">
+          <a href="#factory" class="action primary">Open Factory<span data-icon="arrow"></span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="factory" class="page" hidden>
+      <div class="page-title"><h1>Dataset factory</h1><a href="#studio" class="action">Edit world<span data-icon="arrow"></span></a></div>
+      <div class="production">
+        <form id="recipe" class="panel stack">
+          <h2><span data-icon="sliders"></span>Generation settings</h2>
+          <div class="source">
+            <svg id="sourceBoard" aria-label="Source floor plan" role="img"></svg>
+            <div><strong id="sourceName"></strong><p class="hint" id="sourceInfo"></p></div>
+          </div>
+          <details id="order">
+            <summary>Type an order</summary>
+            <div>
+              <label>Order for this world<input id="instruction" autocomplete="off" maxlength="180" placeholder="20 distance pairs, seed 42"></label>
+              <p class="hint">Try “50 targeted reachability worlds” or “100 multi-task worlds”. Add “seed” and a name or number to set the seed.</p>
+              <button type="button" id="applyOrder">Preview settings</button>
+              <p id="orderResult" class="hint" role="status"></p>
+            </div>
+          </details>
+          <label>Mode<select id="mode">
+            <option value="standard">Standard</option>
+            <option value="multi">Multi-task</option>
+            <option value="counterfactual">Counterfactual pairs</option>
+            <option value="targeted">Targeted</option>
+            <option value="variation">World variations</option>
+          </select></label>
+          <p class="hint" id="modeHelp"></p>
+          <label>Task family<select id="family"></select></label>
+          <div class="split">
+            <label>Seed<input id="seed" maxlength="100" required value="42"></label>
+            <label><span id="quantity">Worlds</span><input id="count" type="number" min="1" max="1000" value="100" required></label>
+          </div>
+          <p class="hint" id="estimate"></p>
+          <button id="generate" class="primary"><span data-icon="play"></span>Generate dataset</button>
+          <p class="hint" id="progress" role="status"></p>
+        </form>
+        <article class="panel stack report">
+          <h2><span data-icon="chart"></span>Latest generation</h2>
+          <div id="emptyRun" class="empty">
+            <h3>Ready to generate</h3>
+            <p>Each accepted task must pass an independent answer check. Review the results here before exporting.</p>
+          </div>
+          <div id="stats" hidden>
+            <p class="hint" id="summary"></p>
+            <div class="measures" id="numbers"></div>
+            <h3>Questions by family</h3>
+            <div id="distribution"></div>
+            <h3>Quality checks</h3>
+            <div id="warnings"></div>
+          </div>
+          <a id="inspect" href="#datasets" class="action primary" hidden>Inspect dataset<span data-icon="arrow"></span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="datasets" class="page" hidden>
+      <div class="page-title"><h1>Datasets</h1><a href="#factory" class="action">Open Factory<span data-icon="arrow"></span></a></div>
+      <div id="emptyData" class="panel empty">
+        <h2>No dataset in this session</h2>
+        <p>Generate a dataset in Factory to inspect tasks and download the public and private packages.</p>
+      </div>
+      <div id="data" hidden>
+        <div class="data-tools">
+          <span id="dataInfo"></span>
+          <label>World<select id="worldIndex"></select></label>
+          <label>Task<select id="taskIndex"></select></label>
+        </div>
+        <div class="inspector panel">
+          <div class="worktop"><svg id="sampleBoard" role="img" aria-label="Selected floor plan"></svg></div>
+          <div class="stack">
+            <h2><span data-icon="question"></span>Question</h2>
+            <p id="dataQuestion"></p>
+            <div class="answer"><span id="dataVerified"></span><strong id="dataAnswer"></strong></div>
+            <p id="pair" class="hint"></p>
+            <details><summary>World and task IDs</summary><pre id="ids"></pre></details>
+            <button id="editSample">Edit in Studio<span data-icon="arrow"></span></button>
+          </div>
+        </div>
+        <div class="downloads">
+          <div><button id="public" class="primary"><span data-icon="down"></span>Download public package</button>
+            <p class="hint">Share the worlds and questions with the model.</p></div>
+          <div><button id="private"><span data-icon="down"></span>Download private package</button>
+            <p class="hint">Keep the answers and verification records with the evaluator.</p></div>
+        </div>
+        <p role="status" id="downloadNote" class="hint"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

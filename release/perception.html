@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#F6F7F2">
+  <meta name="description" content="Request a second camera angle and measure how often it resolves an occluded label.">
+  <title>Camera lab · PhysioLogic-3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23087563' d='M16 1 30 9 16 17 2 9Z'/%3E%3Cpath fill='%23102934' d='M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./review.css">
+  <style>
+    #map svg {display:block;width:100%;height:clamp(220px,39vh,490px)}
+    #scan svg {display:block;width:100%;margin:14px auto 0}
+    #floor {width:auto}
+    .review .spread h2 {margin:0}
+    .review .spread:has(h2) {margin-bottom:16px}
+    .review .counts {margin-bottom:6px}
+    .review .go:enabled:hover {background:#055d50}
+    .review .bar {grid-template-columns:130px 1fr 116px}
+    .review .bar b {font-size:13px}
+    .review .actions label {flex:1}
+    .review .summary {margin-bottom:8px}
+    .review button:disabled {cursor:default}
+    #observation {font-family:var(--mono);font-size:14px}
+    #choice {margin:14px 0 0}
+    @media(max-width:520px){
+      .review .bar {grid-template-columns:94px 1fr 101px}
+      .review .bar b {font-size:12px}
+      .review .pane {padding:12px}
+      .review .mast nav {font-size:12px}
+    }
+  </style>
+</head>
+<body class="review">
+  <a class="skip" href="#top">Skip to workspace</a>
+  <header class="mast">
+    <a class="brand" href="./index.html#studio">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/>
+        <path fill="currentColor" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/>
+        <path fill="#D36E30" d="M21 4 26 1 31 4 26 7Z"/>
+      </svg>PhysioLogic-3D
+    </a>
+    <nav aria-label="Workspace">
+      <a href="./Factory.html">Order desk</a>
+      <a href="./index.html#studio">Studio</a>
+      <a href="./index.html#factory">Factory</a>
+      <a href="./index.html#datasets">Datasets</a>
+      <a href="./evaluation.html" aria-current="page">Evaluation</a>
+      <a href="./evidence.html">Evidence</a>
+      <a href="./Lab.html">Tabletop</a>
+      <a href="./Production.html">Production</a>
+    </nav>
+    <span class="local">Local session</span>
+  </header>
+  <main id="top" tabindex="-1">
+    <div class="spread">
+      <div>
+        <div class="kicker">Active perception / One extra camera</div>
+        <h1>Which bay has the copper tag?</h1>
+      </div>
+      <div class="actions">
+        <select id="floor" aria-label="Floor plan">
+          <option value="warehouse">Warehouse</option>
+          <option value="assembly">Assembly</option>
+          <option value="inspection">Inspection</option>
+          <option value="sorting">Sorting</option>
+        </select>
+        <button id="next">New case</button>
+      </div>
+    </div>
+    <div class="columns">
+      <section class="pane">
+        <div class="spread">
+          <h2 id="title">Camera 1</h2>
+          <div class="actions">
+            <button id="original" aria-pressed="true">First view</button>
+            <button id="second" aria-pressed="false" disabled>Extra view</button>
+          </div>
+        </div>
+        <div id="map"></div>
+        <div id="scan"></div>
+      </section>
+      <section>
+        <div id="case" class="kicker"></div>
+        <h2>Read the evidence</h2>
+        <p>The tag can be in bay A, bay B or neither. Dark walls hide the striped cells. A camera can read a tag only if it sees the bay’s center.</p>
+        <div id="observation"></div>
+        <output id="decision" aria-live="polite"></output>
+        <div class="rule">
+          <h2>Choose another angle</h2>
+          <label for="policy">Camera selection</label>
+          <select id="policy">
+            <option value="informed">Most hidden bays revealed</option>
+            <option value="random">Seeded random</option>
+            <option value="fixed">Fixed camera 2</option>
+            <option value="3">Manual camera 3</option>
+            <option value="4">Manual camera 4</option>
+          </select>
+          <p id="choice" class="callout"></p>
+          <div class="actions">
+            <button id="request" class="go">Request view</button>
+            <button id="reset">Start over</button>
+            <button id="save">Save evidence</button>
+          </div>
+          <p class="muted">The selector knows the walls, camera positions and bay locations. It receives only the first observation. Each trial permits one request after abstaining.</p>
+        </div>
+      </section>
+    </div>
+    <section class="rule">
+      <div class="spread">
+        <h2>How often does one view resolve the case?</h2>
+        <div class="actions">
+          <button id="uncertain">Inspect unresolved case</button>
+          <button id="rerun">Rerun benchmark</button>
+          <button id="download">Download trials</button>
+        </div>
+      </div>
+      <div class="columns">
+        <div>
+          <div class="counts">Correct answers / All trials</div>
+          <div id="bars"></div>
+          <output id="stats" aria-live="polite"></output>
+        </div>
+        <div>
+          <h3>What the experiment measures</h3>
+          <p id="interpret"></p>
+          <p>These are geometric rules with perfect tag readings. The benchmark uses 48 edited plans from each of four layouts. Each plan runs once per tag state. All methods receive the same first view. A correct answer earns one point. Abstentions earn zero.</p>
+          <p>All three possible tag states are checked against the observations. If several remain possible, the correct decision is to abstain. Rays touching a wall corner count as blocked.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./perception.mjs"></script>
+</body>
+</html>

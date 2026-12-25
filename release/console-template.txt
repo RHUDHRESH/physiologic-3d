@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production · PhysioLogic-3D</title><style>
+/*BASE*/
+body{height:auto;overflow:auto;background:#f6f7f2;display:block}
+.mast{position:relative}
+main{display:block;width:min(1510px,96%);margin:28px auto 56px;padding:0;height:auto}
+header,.line,nav,.actions,.spread,.metrics{display:flex;align-items:center;gap:12px}
+.spread{justify-content:space-between;flex-wrap:wrap}
+.actions{flex-wrap:wrap}
+main h1{font:600 clamp(27px,3vw,44px)/1.1 "Segoe UI",sans-serif;letter-spacing:-.05em;margin:6px 0 10px}
+main h2{font-size:18px;letter-spacing:-.025em;margin-bottom:12px}
+p{color:#51656b;font-size:14px;line-height:1.52}
+.kicker,small,output,code,td:not(:first-child),.metric strong,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kicker{font-size:12px;color:#087563;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+small{font-size:12px;color:#51656b}
+main a{color:#087563;font-weight:600;border-bottom:1px solid #9fc6bd}
+main button,main select,main input{height:39px;padding:7px 11px;border-radius:5px;font-weight:500}
+main button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+main button.go{background:#087563;color:white;border-color:#087563;font-weight:600}
+main button:disabled{opacity:.52;cursor:default}
+.meter{height:6px;background:#e0e8e4;overflow:hidden;border-radius:4px}
+.meter i{display:block;height:100%;background:#087563}
+.meter i.warn{background:#c65c24}
+.metrics{margin:22px 0 14px;background:#102934;color:#fff;gap:0;border-radius:8px;display:grid;grid-template-columns:repeat(5,1fr);padding:22px 4px}
+.metric{padding:0 clamp(12px,2vw,32px);border-right:1px solid #34505a}
+.metric:last-child{border:0}
+.metric strong{display:block;font-size:clamp(22px,2.4vw,34px);font-weight:500;letter-spacing:-.05em;margin-top:5px}
+.metric:first-child strong{color:#7de7ca}
+.metric small{color:#c1d6d8;font:500 13px "Segoe UI",sans-serif}
+.work{display:grid;grid-template-columns:minmax(248px,23%) minmax(330px,1fr) minmax(270px,27%);gap:14px;align-items:start;margin:14px 0}
+section{padding:20px;background:white;border:1px solid #d7ded9;border-radius:8px;min-width:0}
+form label,.stack{display:grid;gap:6px;font-size:13px;font-weight:600}
+form,.side{display:grid;gap:14px}
+form .line>*{flex:1;min-width:0}
+form input,form select{width:100%}
+input[type=file]{padding:5px;font-size:12px}
+hr{border:0;border-top:1px solid #d7ded9;width:100%;margin:6px 0}
+#preview{display:block;width:100%;height:clamp(235px,34vh,425px);object-fit:contain}
+#question{color:#102934;font-weight:550;font-size:16px;min-height:65px}
+#warning,#message{font-size:13px;color:#914112;overflow-wrap:anywhere}
+#source{padding:7px 0}
+#bars>div{margin:12px 0}
+#bars .spread{margin-bottom:5px;font-size:13px}
+#bars b{font:600 13px var(--mono)}
+#trace{border-left:3px solid #d36e30;padding-left:12px;margin:14px 0 4px}
+#demo{margin-top:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0;text-align:left;white-space:nowrap}
+th{font-size:12px;color:#51656b;font-weight:500}
+th,td{border-bottom:1px solid #e2e8e4;padding:10px 10px 10px 0}
+td{font-size:13px}td button{height:30px;min-height:30px;padding:3px 10px}
+#job{max-width:52vw}
+#filename{max-width:100%;overflow-wrap:anywhere}
+#tip{font-size:13px;color:#52666b}
+#trace small{display:block}
+#score{background:#e9f4ef;border-radius:6px;padding:14px;margin-top:16px}
+#score p{margin-top:6px;color:#244c45}
+#command{display:block;overflow-wrap:anywhere;font-size:12px;background:#f3f6f4;padding:9px;border-radius:4px;user-select:all}
+@media(max-width:1020px){.work{grid-template-columns: minmax(260px,34%) auto}.side{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.work,.side{display:grid;grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);gap:16px;padding:14px 4px}.metric{border:0}.metric:last-child{grid-column:1/-1}main{width:94%}.work>section:nth-child(2){grid-row:1}#job{max-width:86vw}section{padding:14px}#preview{height:260px}}
+</style></head><body>
+<header class="mast"><a class="brand" href="Studio.html"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#087563" d="M16 1 30 9 16 17 2 9Z"/><path fill="#102934" d="M2 12 15 20V31L2 23ZM17 20 30 12V23L17 31Z"/></svg>PhysioLogic-3D</a>
+<nav><a href="Factory.html">Order desk</a><a href="Studio.html">Studio</a><a href="Lab.html">Tabletop</a><a href="Production.html" aria-current="page">Production</a><a href="Studio.html?view=evaluation">Evaluation</a><a href="Studio.html?view=evidence">Evidence</a></nav><span class="local" id="mode">Offline</span></header>
+<main>
+<div class="spread"><div><div class="kicker" id="status">Production record</div><h1>Batch production</h1><p id="source"></p></div><div class="actions"><select id="job" aria-label="Select run"></select><button id="resume" hidden>Resume job</button><button id="manifest">Private report ↓</button></div></div>
+<div class="metrics" id="metrics"></div><div class="meter"><i id="progress"></i></div>
+<div class="work">
+<section><h2>New order</h2><form id="form">
+<label>Source<select id="basis"><option value="all">Four floor layouts</option><option value="one">Studio world JSON</option></select></label>
+<label id="choose" hidden>Saved grid<input type="file" accept=".json" id="world"></label>
+<p id="basisText">Warehouse, assembly, inspection and sorting. Each layout contributes an equal share, rounded to whole plans.</p>
+<div class="line"><label>Plans<input required type="number" min="1" max="144000" step="1" value="1000" id="plans"></label><label>Workers<select id="workers"><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div>
+<label>Seed<input id="seed" required maxlength="64" value="order-42" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,63}"></label>
+<div class="actions"><button type="button" id="mini">100 plans</button><button type="button" id="max">100× sample</button></div>
+<output id="total"></output>
+<p>Vary walls, anchors, physical scale, robot and pallet dimensions. All seven geometric tasks run on every plan.</p>
+<button class="go" id="run">Start production</button>
+<p id="tip"></p><code id="command" hidden></code><p id="message" role="status"></p>
+</form></section>
+<section><div class="spread"><div class="kicker">Blind input</div><select id="sample" aria-label="Preview shard"></select></div>
+<img id="preview" alt="Floor plan from the selected evaluation shard">
+<p id="question"></p><small id="filename"></small>
+<hr><div class="spread"><p id="sampleinfo"></p><button id="cycle">Next plan →</button></div>
+<div id="score" hidden><b>Could the prompt give it away?</b><p id="shortcut"></p></div>
+</section>
+<div class="side"><section><h2>Answer concentration</h2><p>Share of the most common answer in each family. High values make constant guessing easier.</p><div id="bars"></div><p id="warning"></p></section>
+<section><h2>Verification</h2><p id="verified"></p><div id="trace"></div><p id="cost"></p></section></div>
+</div>
+<section><div class="spread"><div><h2>Delivery files</h2><p id="shipping"></p></div><div class="actions"><button id="prev">←</button><small id="page"></small><button id="next">→</button></div></div>
+<div class="scroll"><table><thead><tr><th>Layout</th><th>Shard</th><th>Plans</th><th>Questions</th><th>Public ZIP</th><th>Private ZIP</th><th>Public SHA-256</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Only distribute the customer ZIPs. Keep private files, the manifest and this console with the evaluation team. Run time excludes model calls, physics and separate Python verification.</p></section>
+</main>
+<script type="application/json" id="snapshot">SNAPSHOT_DATA</script><script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en-US'),mb=n=>(n/1e6).toFixed(2)+' MB';
+const snap=JSON.parse($('snapshot').textContent);
+const labels={route:'Reachability',distance:'Shortest distance',sizing:'Robot clearance',visibility:'Line of sight',capacity:'Pallet capacity',groups:'Obstacle groups',placement:'Pallet fit'};
+const live=location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname);
+let job,page=0,serial=0,poll,previewN=0,serving=false;
+function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function error(e){$('message').textContent=e.message}
+async function api(url,body){
+ const r=await fetch('/orders'+url,body?{method:'POST',headers:{'Content-Type':'application/json','X-Factory':'local'},body:JSON.stringify(body)}:{});
+ if(!r.headers.get('content-type')?.includes('application/json'))throw Error('Use START-FACTORY.cmd to connect to the production service.');
+ const data=await r.json();if(!r.ok)throw Error(data.error);return data
+}
+function showPreview(p){
+ $('preview').hidden=!p;$('preview').style.display=p?'block':'none';
+ if(p)$('preview').src=p.image;
+ $('filename').textContent=p?'ID  '+p.id:'';
+ $('question').textContent=p?.question||'Sample plans become available once the order completes.'
+}
+async function preview(){
+ const key=++previewN,s=job.manifest?.shards[+$('sample').value];
+ if(!s||job.manifest.status!=='complete'){showPreview(null);return}
+ $('sampleinfo').textContent=s.preset+' / '+fmt(s.verifiedQuestions)+' questions';
+ if(job===snap)return showPreview(snap.previews[s.index]);
+ try{const p=await api('/'+job.id+'/preview/'+s.customer.path.split('/')[1]);if(key===previewN)showPreview(p)}
+ catch(e){if(key===previewN){showPreview(null);error(e)}}
+}
+function table(){
+ const m=job.manifest,shards=m?.shards||[],available=job!==snap&&m?.status==='complete';
+ $('shipping').textContent=available?'Each download is checked against its recorded hash.':'The offline report includes sample images and file hashes. Full ZIPs stay in the local order folder.';
+ $('rows').replaceChildren();$('prev').disabled=!page;$('next').disabled=(page+1)*8>=shards.length;
+ $('page').textContent=(shards.length?page+1:0)+' / '+Math.ceil(shards.length/8);
+ for(const s of shards.slice(page*8,page*8+8)){
+  const row=node('tr','');for(const v of [s.preset,String(s.index).padStart(6,'0'),fmt(s.acceptedPlans),fmt(s.verifiedQuestions)])row.append(node('td',v));
+  for(const key of ['customer','private']){
+   const item=s[key],td=node('td',''),el=node(available?'a':'span',mb(item.bytes)+(available?' ↓':''));
+   if(available){el.href='/orders/'+job.id+'/'+item.path;el.download=''}td.append(el);row.append(td)
+  }
+  const code=node('td',s.customer.sha256.slice(0,16)+'…');code.title=s.customer.sha256;row.append(code);$('rows').append(row)
+ }
+}
+function render(){
+ const m=job.manifest||{config:{plans:+$('plans').value},shards:[],acceptedPlans:0,verifiedQuestions:0,distribution:{},elapsedMs:0},a=job.audit;
+ const status=job.running?'Running':m.status==='complete'?'Complete':job.error?'Failed':'Interrupted';
+ $('status').textContent=(job===snap?'Recorded run':'Local job')+' / '+status;
+ $('source').textContent=(m.config.seed||'Preparing')+'   ·   '+fmt(m.config.plans)+' plans requested   ·   '+fmt(m.shards.length)+' ZIP pairs   ·   '+(m.workers||0)+' workers';
+ $('resume').hidden=job===snap||job.running||!job.manifest||status==='Complete';
+ $('manifest').disabled=!job.manifest||status!=='Complete';
+ $('run').disabled=!!job.running;
+ $('message').textContent=job.error||'';
+ const fields=[['Verified questions',fmt(m.verifiedQuestions)],['Distinct plans',fmt(m.acceptedPlans)],['Elapsed time',(m.elapsedMs/1000).toFixed(2)+' s'],['Questions / sec',m.elapsedMs?fmt(Math.round(m.verifiedQuestions*1000/m.elapsedMs)):'—'],['Customer files',mb(m.customerBytes||0)]];
+ $('metrics').replaceChildren(...fields.map(([k,v])=>{let d=node('div','');d.className='metric';d.append(node('small',k),node('strong',v));return d}));
+ $('progress').style.width=m.acceptedPlans*100/m.config.plans+'%';
+ $('bars').replaceChildren();let high=[];
+ for(const [key,name] of Object.entries(labels)){
+  const counts=m.distribution[key]||{},first=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0],pct=first?100*first[1]/m.acceptedPlans:0;
+  const row=node('div',''),top=node('div',''),track=node('div',''),bar=node('i','');top.className='spread';track.className='meter';
+  if(pct>=65){bar.className='warn';high.push(name)}
+  top.append(node('span',name),node('b',first?first[0]+' · '+pct.toFixed(1)+'%':'—'));bar.style.width=pct+'%';track.append(bar);row.append(top,track);$('bars').append(row)
+ }
+ $('warning').textContent=high.length?'At least 65% in one answer group for '+high.join(', ')+'. Use targeted orders to probe shortcuts.':'';
+ $('verified').textContent=a?fmt(a.verified)+' answers recomputed independently in Python from the delivered SVGs. All matched.':'Generation checks each label twice in JavaScript. No separate Python report is attached.';
+ $('trace').replaceChildren(...['Generation rejects · '+fmt(m.engineRejected||0),'Repeated layouts or SVGs · '+fmt((m.repeatedLayout||0)+(m.repeatedSvg||0)),'ID conflicts · '+fmt(m.repeatedId||0),'Unused candidates · '+fmt(m.unused||0)].map(x=>node('small',x)));
+ $('cost').textContent=mb(m.privateBytes||0)+' private files';
+ const totals={};
+ for(const group of Object.values(a?.holdouts||{}))for(const [key,v]of Object.entries(group)){const k=totals[key]??={total:0,constant:0,questionOnly:0};for(const f in k)k[f]+=v[f]}
+ const top=Object.entries(totals).sort((a,b)=>(b[1].questionOnly-b[1].constant)-(a[1].questionOnly-a[1].constant))[0];
+ $('score').hidden=!top;
+ if(top){const [key,v]=top;$('shortcut').textContent=labels[key]+' · A question-only lookup scored '+(100*v.questionOnly/v.total).toFixed(1)+'% versus '+(100*v.constant/v.total).toFixed(1)+'% for a constant guess. Each layout family was held out in turn.'}
+ const samples=job===snap?m.shards.filter(s=>snap.previews[s.index]):m.shards;
+ $('sample').replaceChildren(...samples.map(s=>new Option(s.preset+' / '+s.index,String(s.index-1))));
+ $('sample').disabled=$('cycle').disabled=!samples.length||status!=='Complete';
+ preview();table()
+}
+async function select(id,reset=true){
+ clearTimeout(poll);const request=++serial;if(reset)page=0;
+ try{
+ const data=id==='snapshot'?snap:await api('/'+id);
+ if(request!==serial)return;job=data;render();
+ if(job.running)poll=setTimeout(()=>select(id,false),1300);
+ }catch(e){if(request===serial)error(e)}
+}
+function order(){
+ const custom=$('basis').value==='one';
+ $('choose').hidden=!custom;$('workers').disabled=custom;
+ $('basisText').textContent=custom?'Upload a saved Studio grid. Its variants use one worker. Small grids can exhaust distinct layouts.':'Each of four layouts contributes an equal share, rounded to whole plans.';
+ $('total').textContent=fmt(7*Number($('plans').value))+' questions requested';
+ if(!serving){const seed=$('seed').value;$('command').textContent=$('form').checkValidity()?'node bulk.mjs --out ../orders-local/my-order --plans '+Number($('plans').value)+' --seed '+seed+' --workers '+(custom?'1 --world world.json':$('workers').value):'Review the order settings.'}
+}
+function connection(){
+ $('mode').textContent=serving?'Local service':'Offline report';
+ $('tip').textContent=serving?'Jobs run while the local server is open. Results are saved under orders-local.':'Open START-FACTORY.cmd for one-click production. Alternatively run this command from the release folder with a new output folder.';
+ $('command').hidden=serving;$('run').hidden=!serving;
+ if(!serving){$('run').style.display='none'}else $('run').style.display='';
+ order()
+}
+async function init(){
+ $('job').add(new Option('Million-question record','snapshot'));connection();await select('snapshot');
+ if(!live)return;
+ try{
+  const list=await api('');serving=true;connection();
+  for(const id of list.ids)$('job').add(new Option(id,id));
+  const active=list.current||list.ids.find(id=>id==='million');
+  if(active){if(!list.ids.includes(active))$('job').add(new Option(active,active));$('job').value=active;await select(active)}
+ }catch(e){error(e)}
+}
+$('form').oninput=order;$('basis').onchange=order;
+$('mini').onclick=()=>{$('plans').value=100;order()};$('max').onclick=()=>{$('plans').value=144000;order()};
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(!serving)return;
+ const data={plans:Number($('plans').value),seed:$('seed').value,workers:+$('workers').value};
+ try{
+  $('run').disabled=true;
+  if($('basis').value==='one'){const file=$('world').files[0];if(!file||file.size>50000)throw Error('Choose a Studio world JSON file under 50 KB.');data.world=JSON.parse(await file.text())}
+  const {id}=await api('',data);$('job').add(new Option(id,id));$('job').value=id;await select(id);
+ }catch(e){error(e);$('run').disabled=false}
+};
+$('resume').onclick=async()=>{try{const {id}=await api('/'+job.id+'/resume',{});await select(id)}catch(e){error(e)}};
+$('manifest').onclick=()=>{
+ if(job!==snap){location.href='/orders/'+job.id+'/manifest.json';return}
+ const a=node('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify({manifest:job.manifest,audit:job.audit},null,2)],{type:'application/json'}));a.download='PRIVATE-production-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+};
+$('job').onchange=()=>select($('job').value);$('sample').onchange=preview;
+$('cycle').onclick=()=>{$('sample').selectedIndex=($('sample').selectedIndex+1)%$('sample').options.length;preview()};
+$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};init()
+</script></body></html>

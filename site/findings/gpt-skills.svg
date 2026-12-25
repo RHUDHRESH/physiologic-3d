@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" font-family="Arial, sans-serif">
+<title>GPT-6.3 Astra missed different cables on each pass</title><desc>Its two first-pass errors came from Cable 3. On the repeat, it missed all three Cable 2 views and solved Cable 3. Each task has three related images. Full sets require all three correct. Cable 3 includes one hidden connection that requires abstention. The repeat used a fresh agent and reversed the same 15 images. Both factors changed together, so the cause of the difference is unknown.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="white"/>
+<text x="60" y="55" fill="#006e61" font-size="20" font-weight="700" text-anchor="start">PHYSIOLOGIC–3D     /     DIRECT AGENTS     /     15 DIAGRAMS     /     TWO PASSES</text>
+<text x="60" y="124" fill="#112d39" font-size="49" font-weight="700" text-anchor="start">GPT-6.3 Astra missed different cables on each pass</text>
+<text x="60" y="173" fill="#47636e" font-size="26" font-weight="400" text-anchor="start">Its two first-pass errors came from Cable 3. On the repeat, it missed all three Cable 2 views and solved Cable 3.</text>
+<text x="60" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="start">Model</text>
+<text x="296" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="start">Order</text>
+<text x="530" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Cable 1</text>
+<text x="682" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Cable 2</text>
+<text x="834" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Cable 3</text>
+<text x="986" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Clearance</text>
+<text x="1138" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Hole count</text>
+<text x="1290" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">All images</text>
+<text x="1442" y="238" fill="#47636e" font-size="21" font-weight="700" text-anchor="middle">Full sets</text>
+<text x="60" y="302" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
+<text x="296" y="302" fill="#47636e" font-size="22" font-weight="400" text-anchor="start">Forward</text>
+<g><title>GPT-6.3 Astra · Forward · Cable 1 · 3/3</title>
+<rect x="458" y="260" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="530" y="303" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Forward · Cable 2 · 3/3</title>
+<rect x="610" y="260" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="682" y="303" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Forward · Cable 3 · 1/3</title>
+<rect x="762" y="260" width="144" height="68" rx="6" fill="#a24126"/>
+<text x="834" y="303" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">1/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Forward · Clearance · 3/3</title>
+<rect x="914" y="260" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="986" y="303" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Forward · Hole count · 3/3</title>
+<rect x="1066" y="260" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1138" y="303" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Forward · All images · 13/15</title>
+<rect x="1218" y="260" width="144" height="68" rx="6" fill="#bce7da"/>
+<text x="1290" y="303" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">13/15</text>
+</g>
+<g><title>GPT-6.3 Astra · Forward · Full sets · 4/5</title>
+<rect x="1370" y="260" width="144" height="68" rx="6" fill="#bce7da"/>
+<text x="1442" y="303" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">4/5</text>
+</g>
+<text x="60" y="376" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
+<text x="296" y="376" fill="#47636e" font-size="22" font-weight="400" text-anchor="start">Reverse</text>
+<g><title>GPT-6.3 Astra · Reverse · Cable 1 · 3/3</title>
+<rect x="458" y="334" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="530" y="377" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Reverse · Cable 2 · 0/3</title>
+<rect x="610" y="334" width="144" height="68" rx="6" fill="#a24126"/>
+<text x="682" y="377" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">0/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Reverse · Cable 3 · 3/3</title>
+<rect x="762" y="334" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="834" y="377" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Reverse · Clearance · 3/3</title>
+<rect x="914" y="334" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="986" y="377" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Reverse · Hole count · 3/3</title>
+<rect x="1066" y="334" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1138" y="377" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.3 Astra · Reverse · All images · 12/15</title>
+<rect x="1218" y="334" width="144" height="68" rx="6" fill="#bce7da"/>
+<text x="1290" y="377" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">12/15</text>
+</g>
+<g><title>GPT-6.3 Astra · Reverse · Full sets · 4/5</title>
+<rect x="1370" y="334" width="144" height="68" rx="6" fill="#bce7da"/>
+<text x="1442" y="377" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">4/5</text>
+</g>
+<text x="60" y="460" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">GPT-6.2 Astra</text>
+<text x="296" y="460" fill="#47636e" font-size="22" font-weight="400" text-anchor="start">Forward</text>
+<g><title>GPT-6.2 Astra · Forward · Cable 1 · 3/3</title>
+<rect x="458" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="530" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Forward · Cable 2 · 3/3</title>
+<rect x="610" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="682" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Forward · Cable 3 · 3/3</title>
+<rect x="762" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="834" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Forward · Clearance · 3/3</title>
+<rect x="914" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="986" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Forward · Hole count · 3/3</title>
+<rect x="1066" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1138" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Forward · All images · 15/15</title>
+<rect x="1218" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1290" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">15/15</text>
+</g>
+<g><title>GPT-6.2 Astra · Forward · Full sets · 5/5</title>
+<rect x="1370" y="418" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1442" y="461" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">5/5</text>
+</g>
+<text x="60" y="534" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">GPT-6.2 Astra</text>
+<text x="296" y="534" fill="#47636e" font-size="22" font-weight="400" text-anchor="start">Reverse</text>
+<g><title>GPT-6.2 Astra · Reverse · Cable 1 · 3/3</title>
+<rect x="458" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="530" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Reverse · Cable 2 · 3/3</title>
+<rect x="610" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="682" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Reverse · Cable 3 · 3/3</title>
+<rect x="762" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="834" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Reverse · Clearance · 3/3</title>
+<rect x="914" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="986" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Reverse · Hole count · 3/3</title>
+<rect x="1066" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1138" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.2 Astra · Reverse · All images · 15/15</title>
+<rect x="1218" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1290" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">15/15</text>
+</g>
+<g><title>GPT-6.2 Astra · Reverse · Full sets · 5/5</title>
+<rect x="1370" y="492" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1442" y="535" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">5/5</text>
+</g>
+<text x="60" y="618" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">GPT-6.1 Terra</text>
+<text x="296" y="618" fill="#47636e" font-size="22" font-weight="400" text-anchor="start">Forward</text>
+<g><title>GPT-6.1 Terra · Forward · Cable 1 · 2/3</title>
+<rect x="458" y="576" width="144" height="68" rx="6" fill="#f9e1c6"/>
+<text x="530" y="619" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">2/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Forward · Cable 2 · 1/3</title>
+<rect x="610" y="576" width="144" height="68" rx="6" fill="#a24126"/>
+<text x="682" y="619" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">1/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Forward · Cable 3 · 1/3</title>
+<rect x="762" y="576" width="144" height="68" rx="6" fill="#a24126"/>
+<text x="834" y="619" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">1/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Forward · Clearance · 2/3</title>
+<rect x="914" y="576" width="144" height="68" rx="6" fill="#f9e1c6"/>
+<text x="986" y="619" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">2/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Forward · Hole count · 3/3</title>
+<rect x="1066" y="576" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1138" y="619" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Forward · All images · 9/15</title>
+<rect x="1218" y="576" width="144" height="68" rx="6" fill="#f9e1c6"/>
+<text x="1290" y="619" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">9/15</text>
+</g>
+<g><title>GPT-6.1 Terra · Forward · Full sets · 1/5</title>
+<rect x="1370" y="576" width="144" height="68" rx="6" fill="#a24126"/>
+<text x="1442" y="619" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">1/5</text>
+</g>
+<text x="60" y="692" fill="#112d39" font-size="24" font-weight="700" text-anchor="start">GPT-6.1 Terra</text>
+<text x="296" y="692" fill="#47636e" font-size="22" font-weight="400" text-anchor="start">Reverse</text>
+<g><title>GPT-6.1 Terra · Reverse · Cable 1 · 3/3</title>
+<rect x="458" y="650" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="530" y="693" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Reverse · Cable 2 · 2/3</title>
+<rect x="610" y="650" width="144" height="68" rx="6" fill="#f9e1c6"/>
+<text x="682" y="693" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">2/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Reverse · Cable 3 · 3/3</title>
+<rect x="762" y="650" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="834" y="693" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Reverse · Clearance · 1/3</title>
+<rect x="914" y="650" width="144" height="68" rx="6" fill="#a24126"/>
+<text x="986" y="693" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">1/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Reverse · Hole count · 3/3</title>
+<rect x="1066" y="650" width="144" height="68" rx="6" fill="#096c5d"/>
+<text x="1138" y="693" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">3/3</text>
+</g>
+<g><title>GPT-6.1 Terra · Reverse · All images · 12/15</title>
+<rect x="1218" y="650" width="144" height="68" rx="6" fill="#bce7da"/>
+<text x="1290" y="693" fill="#0b4a40" font-size="26" font-weight="700" text-anchor="middle">12/15</text>
+</g>
+<g><title>GPT-6.1 Terra · Reverse · Full sets · 3/5</title>
+<rect x="1370" y="650" width="144" height="68" rx="6" fill="#f9e1c6"/>
+<text x="1442" y="693" fill="#763c1e" font-size="26" font-weight="700" text-anchor="middle">3/5</text>
+</g>
+<text x="60" y="770" fill="#112d39" font-size="21" font-weight="700" text-anchor="start">Correct / tested</text>
+<rect x="310" y="751" width="28" height="22" rx="4" fill="#096c5d"/>
+<text x="349" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">100%</text>
+<rect x="545" y="751" width="28" height="22" rx="4" fill="#bce7da"/>
+<text x="584" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">80 to &lt;100%</text>
+<rect x="780" y="751" width="28" height="22" rx="4" fill="#f9e1c6"/>
+<text x="819" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">60 to &lt;80%</text>
+<rect x="1015" y="751" width="28" height="22" rx="4" fill="#a24126"/>
+<text x="1054" y="770" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">&lt;60%</text>
+<text x="1260" y="770" fill="#47636e" font-size="20" font-weight="400" text-anchor="start">N/A = no trials</text>
+<rect x="60" y="794" width="1480" height="1" rx="0" fill="#cededc"/>
+<text x="60" y="832" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">Each task has three related images. Full sets require all three correct. Cable 3 includes one hidden connection that requires abstention.</text>
+<text x="60" y="864" fill="#47636e" font-size="21" font-weight="400" text-anchor="start">The repeat used a fresh agent and reversed the same 15 images. Both factors changed together, so the cause of the difference is unknown.</text>
+</svg>

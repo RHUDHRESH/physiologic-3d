@@ -1,0 +1,43 @@
+.aeLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,370px);gap:18px;align-items:stretch;font-variant-numeric:tabular-nums}
+.aePanel{border-radius:14px;overflow:hidden;background:#101f29;color:#f2fbfa;display:flex;flex-direction:column;min-width:0}
+.aeHead,.aePresets,.aeProof,.aeShutter{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.aeHead,.aeProof{padding:14px 20px;justify-content:space-between;font-size:13px;color:#c3d9df}
+.aeHead b{font-size:16px;color:#fff}
+#aeStage{display:block;width:100%;height:auto;margin:auto 0;user-select:none;-webkit-user-select:none}
+#aeStage [data-drag]{cursor:ns-resize;touch-action:none}
+#aeStage [data-drag]:hover circle:first-of-type{stroke:white;stroke-width:2}
+.aePresets{padding:14px 20px 0;border-top:1px solid #304551}
+.aePanel button{flex:1;background:#1e333e;color:#e3eef0;border:1px solid #405965;min-height:42px;padding:0 10px;white-space:nowrap}
+.aePanel button[aria-pressed=true]{background:#caf8ed;color:#08483d;border-color:transparent;font-weight:650}
+.aePanel button:hover:enabled{background:#305261;color:#fff;border-color:#74d2bd}
+.aeProof{font-size:12px;overflow-wrap:anywhere}
+.aeProof button{flex:0 1 auto}
+.aeControls{display:flex;flex-direction:column;gap:14px;padding:20px;justify-content:space-between}
+.aeVerdict{padding-bottom:16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.aeVerdict h2{font-size:clamp(21px,1.8vw,28px);font-weight:650;letter-spacing:-.8px;line-height:1.25;color:var(--green);margin:5px 0}
+.aeSlider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;font-size:13px;font-weight:600}
+.aeSlider output{color:#415b67;font-weight:500}
+.aeSlider input[type=range]{grid-column:1/-1;margin:0;padding:0;border:0;background:none;min-height:28px;accent-color:var(--green);cursor:ew-resize}
+.aeSlider #aeA{accent-color:#d25414}
+.aeSlider #aelight{accent-color:#546f7f}
+.aeSlider input[type=range]:focus-visible{outline:2px solid var(--green)}
+.aeShutter{font-size:13px;cursor:pointer;min-height:36px}
+.aeShutter input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.aeFoot{font-size:13px;color:var(--dim)}
+.aeControls #aeDuel{min-height:44px}
+.aeCamera{width:100%;display:block;border-radius:8px}
+@media(max-width:860px){
+ .aeLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .aeControls{gap:10px;padding:16px}
+ .aeSlider input[type=range]{min-height:38px}
+ .aePanel button,.aeShutter{min-height:44px}
+ .aePresets{padding:12px 12px 0;gap:6px}
+ .aeHead,.aeProof{padding:10px 12px;gap:6px}
+ .aeHead span{font-size:12px}
+ .aePanel button{font-size:12px;padding:0 6px}
+}
+@media(max-width:500px){
+ .aeProof button{width:100%;flex:1 1 100%}
+ .aeSlider{font-size:13px}
+ .aeProof{font-size:11px}
+}

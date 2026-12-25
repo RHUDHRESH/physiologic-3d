@@ -1,0 +1,250 @@
+{
+  "commit": "e93849d7e31581c313ff52a828644d6ff4162dac",
+  "hashes": {
+    "frontier_claude_sonnet46_40case/predictions.jsonl": "1c3a2d7a90a23cfb71be3352d85e6fe70fdf7486bc682ee8c03512a875f3903f",
+    "qwen3b_constrained/predictions.jsonl": "0f37dd1d58e2c0a12cae75b844ba55c470e6a204ec10a22183dcca4e52ead7ef",
+    "proof_gate_report.json": "11f2d517dce5a14035c3373f3da8745100aa4be2af528abddd7a99f5f3c19737",
+    "proof_mutation_report.json": "99e0eb6f8b662192a5e9cd7285a71e4d2f6579941d411ec4a97b10b2704a0370"
+  },
+  "scenes": [
+    {
+      "id": "triplet-003-base",
+      "file": "base.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "truth": "A",
+      "mm": 63,
+      "signed": [
+        63,
+        63
+      ],
+      "optical": [
+        63,
+        63
+      ],
+      "parameters": {
+        "height": {
+          "A": 0.183,
+          "B": 0.12
+        },
+        "light_position": [
+          -0.33,
+          -0.28,
+          0.72
+        ],
+        "occluded": false,
+        "wrist_azimuth_deg": -56,
+        "xy": {
+          "A": [
+            -0.13172198467799556,
+            0.010340406745080915
+          ],
+          "B": [
+            0.11213584107098563,
+            -0.013238545830212858
+          ]
+        }
+      },
+      "score": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "triplet-003-critical_flip",
+      "file": "critical_flip.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "truth": "B",
+      "mm": -63,
+      "signed": [
+        -63,
+        -63
+      ],
+      "optical": [
+        -63,
+        -63
+      ],
+      "parameters": {
+        "height": {
+          "A": 0.056999999999999995,
+          "B": 0.12
+        },
+        "light_position": [
+          -0.33,
+          -0.28,
+          0.72
+        ],
+        "occluded": false,
+        "wrist_azimuth_deg": -56,
+        "xy": {
+          "A": [
+            -0.13172198467799556,
+            0.010340406745080915
+          ],
+          "B": [
+            0.11213584107098563,
+            -0.013238545830212858
+          ]
+        }
+      },
+      "score": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "triplet-003-nuisance_keep",
+      "file": "nuisance_keep.png",
+      "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+      "truth": "A",
+      "mm": 63,
+      "signed": [
+        63,
+        63
+      ],
+      "optical": [
+        63,
+        63
+      ],
+      "parameters": {
+        "height": {
+          "A": 0.183,
+          "B": 0.12
+        },
+        "light_position": [
+          0.31,
+          0.25,
+          0.67
+        ],
+        "occluded": false,
+        "wrist_azimuth_deg": -56,
+        "xy": {
+          "A": [
+            -0.13172198467799556,
+            0.010340406745080915
+          ],
+          "B": [
+            0.11213584107098563,
+            -0.013238545830212858
+          ]
+        }
+      },
+      "score": [
+        4,
+        4
+      ]
+    }
+  ],
+  "conditions": {
+    "blueprint": [
+      116,
+      160
+    ],
+    "visual": [
+      124,
+      160
+    ],
+    "blind": [
+      72,
+      160
+    ]
+  },
+  "variants": {
+    "base": [
+      40,
+      48
+    ],
+    "critical_flip": [
+      25,
+      48
+    ],
+    "nuisance_keep": [
+      43,
+      48
+    ],
+    "unanswerable_occluded": [
+      16,
+      16
+    ]
+  },
+  "checks": 1242,
+  "failed": 0,
+  "mutations": [
+    20,
+    20
+  ],
+  "qwen": {
+    "overall": {
+      "C0": [
+        123,
+        500
+      ],
+      "C1": [
+        213,
+        500
+      ]
+    },
+    "stack": {
+      "C0": [
+        14,
+        125
+      ],
+      "C1": [
+        101,
+        125
+      ]
+    },
+    "other": {
+      "C0": [
+        109,
+        375
+      ],
+      "C1": [
+        112,
+        375
+      ]
+    },
+    "share": 96.66666666666667
+  },
+  "motion": {
+    "slow": {
+      "family": "all",
+      "policy": "planned",
+      "speed": 2,
+      "runs": 96,
+      "success": 96,
+      "collision": 0,
+      "timeout": 0,
+      "noRoute": 0,
+      "agreements": 96,
+      "meanSuccessSeconds": 11.035
+    },
+    "fast": {
+      "family": "all",
+      "policy": "planned",
+      "speed": 12,
+      "runs": 96,
+      "success": 0,
+      "collision": 96,
+      "timeout": 0,
+      "noRoute": 0,
+      "agreements": 96,
+      "meanSuccessSeconds": null
+    },
+    "turn": {
+      "family": "all",
+      "policy": "turn-aware",
+      "speed": 12,
+      "runs": 96,
+      "success": 96,
+      "collision": 0,
+      "timeout": 0,
+      "noRoute": 0,
+      "agreements": 96,
+      "meanSuccessSeconds": 7.249
+    },
+    "worlds": 96,
+    "runs": 864,
+    "agreements": 864,
+    "reduction": 34.30901676483915
+  }
+}

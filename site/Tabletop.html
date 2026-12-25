@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysioLogic-3D Visual Task Factory</title>
+  <meta name="description" content="Generate verified 3D visual reasoning tasks from a seed: MuJoCo physics, paired camera and blueprint views, sensor maps, and live frontier VLM evaluation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..750&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./factory.css">
+  <!-- One stylesheet and script per feature module. Each module listens for pl3d:batch / pl3d:task and renders into its own mount. -->
+  <link rel="stylesheet" href="./modules/insights.css">
+  <link rel="stylesheet" href="./modules/inspector.css">
+  <link rel="stylesheet" href="./modules/scale.css">
+  <link rel="stylesheet" href="./modules/exports.css">
+  <link rel="stylesheet" href="./modules/datalab.css">
+  <link rel="stylesheet" href="./modules/robotics.css">
+  <!-- The app shell (sidebar pages, full-page Generate studio, batch switcher) loads last so it can arrange what the modules built. -->
+  <link rel="stylesheet" href="./app.css">
+  <script src="./factory.js" defer></script>
+  <script src="./modules/datalab.js" defer></script>
+  <script src="./modules/insights.js" defer></script>
+  <script src="./modules/inspector.js" defer></script>
+  <script src="./modules/scale.js" defer></script>
+  <script src="./modules/exports.js" defer></script>
+  <script src="./modules/robotics.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./index.html" aria-label="Go to dataset workspace">
+        <span class="brand-mark" aria-hidden="true"><i class="dot-a"></i><i class="dot-b"></i></span>
+        <span class="brand-name">PhysioLogic-3D</span>
+      </a>
+      <button type="button" class="switcher" id="switcher" aria-haspopup="dialog" aria-controls="batches-dialog">
+        <span class="switcher-label" id="switcher-label">Select batch</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <span class="engine" id="engine" data-state="checking"><i></i><span id="engine-text">Checking engine</span></span>
+      <a class="toplink" href="/deck">Pitch Deck</a>
+      <button type="button" class="toplink-btn" id="open-help">How it works</button>
+      
+      <button type="button" class="btn-primary btn-new" id="open-new"><span aria-hidden="true">+</span> New batch</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <nav class="sidenav" aria-label="Factory workspace">
+      <a href="#build" data-page="build">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+        <span>Settings</span>
+      </a>
+      <a href="#puzzles" data-page="puzzles">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6l8-4 8 4-8 4zM2 6v8l8 4 8-4V6M10 10v8"/></svg>
+        <span>Generate</span><b class="count" data-count="puzzles"></b>
+      </a>
+      <a href="#data" data-page="data">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10c0 4 14 4 14 0V5M3 10c0 4 14 4 14 0"/></svg>
+        <span>Data</span>
+      </a>
+    </nav>
+
+    <main class="work" id="work" tabindex="-1">
+      <nav id="section-nav" aria-label="Current workspace"></nav>
+      <div class="runbar" id="runbar">
+        <ol class="pipeline" id="pipeline" aria-label="Processing steps">
+          <li data-step="simulate"><span class="num">1</span><span class="step-body"><strong>Build scenes</strong><span class="step-detail">Physics engine places objects and lets them settle</span></span></li>
+          <li data-step="render"><span class="num">2</span><span class="step-body"><strong>Render images</strong><span class="step-detail">Two cameras, blueprint, depth &amp; segmentation maps</span></span></li>
+          <li data-step="verify"><span class="num">3</span><span class="step-body"><strong>Check answers</strong><span class="step-detail">Worked out twice: physics and optical depth</span></span></li>
+          <li data-step="audit"><span class="num">4</span><span class="step-body"><strong>Test the checker</strong><span class="step-detail">20 planted mistakes must all be caught</span></span></li>
+        </ol>
+        <p class="run-status" id="run-status" aria-live="polite"></p>
+      </div>
+
+      <!-- Full-page Factory Generator (always accessible, first screen on entry) -->
+      <section class="page build-page" data-page="build" aria-labelledby="input-title">
+        <div class="page-head build-head">
+          <div>
+            <h1 id="input-title">Batch settings</h1>
+            <p class="hint">Choose the scene, difficulty and number of tasks. Preview changes before generating.</p>
+          </div>
+          <div class="quick">
+            <button type="button" class="btn-secondary" id="open-example-btn">Open example batch</button>
+          </div>
+        </div>
+
+        <div class="build-layout">
+          <form id="batch-form" class="build-card" novalidate>
+            <div class="build-section">
+              <div class="build-section-head">
+                <h2>Starting points</h2>
+                <p class="hint">Select a preset to fill in the settings.</p>
+              </div>
+              <div class="preset-bar" id="recipe-presets" role="group" aria-label="Factory recipe presets">
+                <button type="button" class="preset-btn" data-preset="stress">Tight margins</button>
+                <button type="button" class="preset-btn" data-preset="diversity">Mixed scenes</button>
+                <button type="button" class="preset-btn" data-preset="chirality">Left or right</button>
+                <button type="button" class="preset-btn" data-preset="occlusion">Hidden objects</button>
+                <button type="button" class="preset-btn" data-preset="fast">Quick test</button>
+              </div>
+            </div>
+
+            <div class="build-section">
+              <div class="build-section-head">
+                <h2>Scene and difficulty</h2>
+                <p class="hint">Use the same seed and settings to repeat a batch.</p>
+              </div>
+              <div class="build-grid-2">
+                <div class="field">
+                  <label for="seed">Seed</label>
+                  <div class="seed-row">
+                    <input id="seed" name="seed" type="number" inputmode="numeric" min="0" max="999999" step="1" value="31415" required aria-describedby="seed-hint">
+                    <button type="button" class="btn-secondary" id="seed-random">Random</button>
+                  </div>
+                  <p class="hint" id="seed-hint">Whole number from 0 to 999,999.</p>
+                </div>
+
+                <fieldset class="field">
+                  <legend>Question sets (triplets)</legend>
+                  <div class="segmented" role="radiogroup" id="triplets" aria-describedby="sets-hint">
+                    <label><input type="radio" name="triplets" value="1"><span>1</span></label>
+                    <label><input type="radio" name="triplets" value="2" checked><span>2</span></label>
+                    <label><input type="radio" name="triplets" value="3"><span>3</span></label>
+                    <label><input type="radio" name="triplets" value="4"><span>4</span></label>
+                  </div>
+                  <p class="hint" id="sets-hint">Each set builds 3 matched scenes: original, physical flip, lighting-only.</p>
+                </fieldset>
+              </div>
+
+              <div class="build-grid-3">
+                <div class="field">
+                  <label for="skill">Spatial skill</label>
+                  <select id="skill" name="skill" aria-describedby="skill-hint">
+                    <option value="both" selected>Both, taking turns</option>
+                    <option value="wrist_horizontal_order">Left or right (wrist camera)</option>
+                    <option value="world_height_order">Which ball is higher</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tier">Difficulty</label>
+                  <select id="tier" name="tier" aria-describedby="tier-hint">
+                    <option value="" selected>Mixed, 1 to 5</option>
+                    <option value="1">1, easiest</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5, hardest</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="occluded">Hidden-ball tasks</label>
+                  <select id="occluded" name="occluded" aria-describedby="occluded-hint">
+                    <option value="" selected>Standard</option>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint" id="skill-hint" hidden></p>
+              <p class="hint" id="tier-hint"></p>
+              <div class="eng-gauge" id="tier-gauge" aria-live="polite"></div>
+              <p class="hint" id="occluded-hint">Hidden-ball tasks block Ball A from every camera so the only verified answer is “cannot tell”.</p>
+            </div>
+
+            <div class="build-section">
+              <div class="build-section-head">
+                <h2>2. Balls, Stands &amp; Optical Contrast Constraints</h2>
+                <p class="hint">Hyper-tune ball radius (26–36 mm), 8 ball colors, stand geometry, and 4 stand colors with real-time RGB separation telemetry.</p>
+              </div>
+              <fieldset class="field objects" id="objects-field" aria-describedby="objects-hint">
+                <legend class="sr-only">Balls and stands</legend>
+                <div class="segmented three" role="radiogroup" aria-label="Balls and stands">
+                  <label><input type="radio" name="objects-style" value="classic"><span>Classic</span></label>
+                  <label><input type="radio" name="objects-style" value="varied" checked><span>Varied</span></label>
+                  <label><input type="radio" name="objects-style" value="custom"><span>Custom</span></label>
+                </div>
+                <p class="hint" id="objects-hint"></p>
+                <div class="objects-custom" id="objects-custom" hidden>
+                  <div class="field">
+                    <label for="obj-radius">Ball size <output id="obj-radius-out" for="obj-radius">32 mm</output></label>
+                    <input type="range" id="obj-radius" min="26" max="36" step="1" value="32">
+                  </div>
+                  <div class="field"><span class="label">Ball A</span><div class="swatches" id="obj-ball-a" role="radiogroup" aria-label="Ball A colour"></div></div>
+                  <div class="field"><span class="label">Ball B</span><div class="swatches" id="obj-ball-b" role="radiogroup" aria-label="Ball B colour"></div></div>
+                  <div class="field">
+                    <span class="label">Stand shape</span>
+                    <div class="segmented two" role="radiogroup" aria-label="Stand shape">
+                      <label><input type="radio" name="obj-shape" value="round" checked><span>Round</span></label>
+                      <label><input type="radio" name="obj-shape" value="square"><span>Square</span></label>
+                    </div>
+                  </div>
+                  <div class="field"><span class="label">Stand colour</span><div class="swatches" id="obj-pillar" role="radiogroup" aria-label="Stand colour"></div></div>
+                </div>
+                <div class="objects-preview" id="objects-preview" aria-hidden="true"></div>
+                <div class="contrast-telemetry" id="contrast-telemetry" aria-live="polite"></div>
+              </fieldset>
+            </div>
+
+            <div class="build-section">
+              <div class="build-section-head">
+                <h2>3. Verification &amp; Build</h2>
+              </div>
+              <label class="check field">
+                <input type="checkbox" id="audit" checked aria-describedby="audit-hint">
+                <span>
+                  <strong>Run 20/20 planted-mistake audit on the verifier</strong>
+                  <span class="hint" id="audit-hint">Injects 20 corruptions (zero gravity, mirrored camera, swapped depth, erased masks) and proves all 20 are caught. Adds ~10–15 s; uncheck for fastest renders.</span>
+                </span>
+              </label>
+
+              <details class="recipe-json" id="recipe-details">
+                <summary>API Request Payload (JSON)</summary>
+                <p class="hint">Exact payload sent to <code>POST /api/mujoco</code> (with <code>include_sensors: true</code>).</p>
+                <pre id="recipe-json" tabindex="0" aria-label="Request body as JSON"></pre>
+                <button type="button" class="btn-tiny" id="copy-recipe">Copy JSON</button>
+              </details>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <div class="build-submit-row">
+                <button type="submit" class="btn-primary build-submit-btn" id="generate">Generate batch on MuJoCo</button>
+                <span class="hint" id="build-eta"></span>
+              </div>
+            </div>
+          </form>
+
+          <aside class="build-rail">
+            <div class="rail-card" id="build-preview">
+              <h3>What this build will generate</h3>
+              <dl class="rail-stats" id="build-preview-stats"></dl>
+              <p class="hint" id="build-preview-note">When the build finishes, you land directly on <strong>Images &amp; Tasks</strong> with every rendered view and parameter visible.</p>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-card-head">
+                <h3>Saved &amp; Reference Batches</h3>
+                <button type="button" class="btn-tiny" id="clear-history-rail" hidden>Clear</button>
+              </div>
+              <ul class="recent rail-recent" id="recent-rail"></ul>
+              <p class="hint">Click any batch to open its images, parameters, verification charts, and model evaluations.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Hidden anchor kept for backward compatibility -->
+      <section class="empty" id="empty" hidden></section>
+
+      <section class="output" id="output" hidden>
+        <!-- FACTORY FLOOR: #1 landing & post-build view showing Live Churn Controls + 4 Tangible Outputs + EVERY Churned Visual Product -->
+        <section class="page" data-page="puzzles" aria-labelledby="puzzles-title">
+          <!-- Live Quick-Churn Factory Strip right above the products -->
+          <form class="quick-churn" id="quick-churn-form" aria-label="Quick batch generator">
+            <div class="qc-brand">
+              
+              <div>
+                <strong>New batch</strong>
+                <span>MuJoCo simulation</span>
+              </div>
+            </div>
+            <div class="qc-controls">
+              <label class="qc-field">
+                <span>Seed</span>
+                <div class="qc-seed-wrap">
+                  <input type="number" id="qc-seed" min="0" max="999999" step="1" value="921732" aria-label="Quick seed">
+                  <button type="button" class="btn-quiet qc-rand" id="qc-random" title="Pick random seed" aria-label="Pick random seed">&#8635;</button>
+                </div>
+              </label>
+              <label class="qc-field">
+                <span>Sets</span>
+                <select id="qc-triplets" aria-label="Question sets">
+                  <option value="1">1 set (4 tasks)</option>
+                  <option value="2" selected>2 sets (7 tasks)</option>
+                  <option value="3">3 sets (10 tasks)</option>
+                  <option value="4">4 sets (14 tasks)</option>
+                </select>
+              </label>
+              <label class="qc-field">
+                <span>Objects</span>
+                <select id="qc-objects" aria-label="Balls and stands style">
+                  <option value="varied" selected>Varied colors &amp; stands</option>
+                  <option value="classic">Classic orange / teal</option>
+                </select>
+              </label>
+              <label class="qc-field">
+                <span>Skill</span>
+                <select id="qc-skill" aria-label="Spatial skill">
+                  <option value="both" selected>Both skills</option>
+                  <option value="wrist_horizontal_order">Wrist Left/Right</option>
+                  <option value="world_height_order">World Height</option>
+                </select>
+              </label>
+              <label class="qc-check" title="Run 20/20 adversarial mutation audit on the verifier">
+                <input type="checkbox" id="qc-audit">
+                <span>Audit</span>
+              </label>
+              <button type="submit" class="btn-primary qc-go" id="qc-go">Generate batch</button>
+              <a class="btn-quiet qc-adv" href="#build">Settings</a>
+            </div>
+          </form>
+
+          <div class="gallery-hero">
+            <div class="gallery-hero-main">
+              <div class="gallery-kicker" id="gallery-kicker">Verified visual batch</div>
+              <h1 id="puzzles-title">Generated tasks</h1>
+              <p class="hint" id="gallery-summary-line"></p>
+
+            </div>
+            <div class="quick">
+              <a class="btn-secondary" href="#overview">Check answers</a>
+              <a class="btn-primary" href="#export">Export batch</a>
+            </div>
+          </div>
+
+          <details class="batch-details"><summary>Batch details</summary>
+          <dl class="facts" id="gallery-facts"></dl>
+          <!-- 4 Concrete Products Churned Out by This Batch -->
+          <section class="product-shelf" id="product-shelf" aria-label="Factory deliverables for this batch"></section></details>
+
+          <details class="gallery-options"><summary>View and filters</summary>
+          <div class="gallery-toolbar" id="gallery-toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-label">View</span>
+              <div class="view-toggle" role="radiogroup" aria-label="Image layer shown on every task card">
+                <label><input type="radio" name="view" value="camera" checked><span>Camera</span></label>
+                <label><input type="radio" name="view" value="blueprint"><span>Plan</span></label>
+                <label><input type="radio" name="view" value="depth"><span>Depth</span></label>
+                <label><input type="radio" name="view" value="segmentation"><span>Masks</span></label>
+                <label><input type="radio" name="view" value="checker"><span>3D fit</span></label>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <span class="toolbar-label">Filter</span>
+              <div class="filter-pills" id="variant-filters" role="group" aria-label="Filter tasks by variant">
+                <button type="button" class="pill-btn is-on" data-variant="all">All</button>
+                <button type="button" class="pill-btn" data-variant="base">Original</button>
+                <button type="button" class="pill-btn" data-variant="critical_flip">Flipped</button>
+                <button type="button" class="pill-btn" data-variant="nuisance_keep">Lighting Only</button>
+                <button type="button" class="pill-btn" data-variant="unanswerable_occluded">Hidden Ball</button>
+              </div>
+            </div>
+            <div class="toolbar-group">
+              <span class="toolbar-label">Layout</span>
+              <div class="filter-pills" id="layout-toggle" role="group" aria-label="Gallery layout">
+                <button type="button" class="pill-btn is-on" data-layout="triplets">Triplets</button>
+                <button type="button" class="pill-btn" data-layout="grid">Grid</button>
+              </div>
+              <button type="button" class="pill-btn" id="toggle-all-specs" aria-pressed="false">Show parameters</button>
+            </div>
+          </div>
+
+          </details>
+          <div id="groups"></div>
+        </section>
+
+        <!-- VERIFICATION & PROOF CHARTS -->
+        <section class="page" data-page="overview" aria-labelledby="batch-title">
+          <div class="batch-head">
+            <div>
+              <h1 id="batch-title">Verification &amp; Proof</h1>
+              <p class="batch-summary" id="batch-summary"></p>
+              <dl class="facts" id="batch-facts"></dl>
+            </div>
+            <div class="quick">
+              <a class="btn-secondary" href="#puzzles">Back to Images &amp; Tasks</a>
+              <a class="btn-secondary" href="#models">Run AI Models</a>
+              <a class="btn-secondary" href="#export">Download files</a>
+            </div>
+          </div>
+          <div id="recipe-mount"></div>
+
+          <section class="live-attack-bar" aria-label="Live 20/20 adversarial verifier self-test">
+            <div>
+              <strong>Live Verifier Stress Test (Gate G7 · 20 Adversarial Corruptions)</strong>
+              <p class="hint" id="live-attack-status">Inject 20 real faults (zero gravity, mirrored camera chirality, swapped depth, erased masks, altered question) on Cloud Run MuJoCo and watch the independent verifier catch 20/20 live.</p>
+            </div>
+            <button type="button" class="btn-primary live-attack-btn" id="run-live-attack">Attack Verifier Live (20/20)</button>
+          </section>
+          <div id="live-attack-results" hidden></div>
+
+          <div class="section-head">
+            <h2>Proof every task is fair &amp; verified</h2>
+            <p class="hint">Independent checks from MuJoCo dual-timestep replay and optical depth back-projection. Hover any mark for exact values.</p>
+          </div>
+          <section class="stats" id="stats" aria-label="Batch statistics"></section>
+        </section>
+
+        <!-- DATA LAB -->
+        <section class="page" data-page="data" aria-label="Data Lab">
+          <section id="datalab-mount" aria-label="The data behind this batch"></section>
+        </section>
+
+        <!-- MODELS: LIVE RUNNER ON ANY BATCH + FULL SEED-42 4-MODEL INSIGHTS -->
+        <section class="page" data-page="models" aria-labelledby="models-title">
+          <section class="live-eval-card" id="live-eval-panel" aria-labelledby="live-eval-title">
+            <div class="live-eval-head">
+              <div>
+                <h1 id="live-eval-title">Live Frontier Model Evaluation</h1>
+                <p class="hint" id="live-eval-sub">Score real frontier VLMs (Claude 4.5/4.6/5.5 &amp; Vertex AI Gemini 3) directly on the batch currently open — including newly generated seeds.</p>
+              </div>
+            </div>
+            <div class="live-eval-controls">
+              <div class="field">
+                <label for="batch-model-select">Model</label>
+                <select id="batch-model-select" aria-label="Model to evaluate"></select>
+              </div>
+              <div class="field">
+                <label for="batch-cond-select">Input modality</label>
+                <select id="batch-cond-select" aria-label="Input modality">
+                  <option value="visual" selected>Camera views (Room + Wrist)</option>
+                  <option value="blueprint">Plan</option>
+                  <option value="blind">Question-only (No image / Blind)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="batch-scope-select">Tasks to score</label>
+                <select id="batch-scope-select" aria-label="How many tasks to score">
+                  <option value="4" selected>Quick check (first triplet + hidden, up to 4)</option>
+                  <option value="8">Medium check (up to 8 tasks)</option>
+                  <option value="16">Full live batch (up to 16 tasks)</option>
+                </select>
+              </div>
+              <div class="live-eval-actions">
+                <button type="button" class="btn-primary" id="run-batch-eval">Score this batch live</button>
+                <button type="button" class="btn-secondary" id="stop-batch-eval" hidden>Stop</button>
+              </div>
+            </div>
+            <p class="run-status" id="live-eval-status" aria-live="polite"></p>
+            <div id="live-eval-results" hidden></div>
+          </section>
+
+          <section class="models" id="models" aria-labelledby="models-title" hidden>
+            <div class="page-head">
+              <h2 id="models-title">Recorded 4-Model Benchmark (1,128 CircularEval Calls)</h2>
+              <p class="hint" id="models-note"></p>
+            </div>
+            <div class="model-grid" id="model-grid"></div>
+          </section>
+          <section id="insights-mount" aria-live="polite"></section>
+          <div class="page-empty live-models-callout" id="models-empty" hidden>
+            <strong>Want the full 25-chart ROC/AUC, heatmap, and 4-model CircularEval study?</strong>
+            <p class="hint">Use the live evaluator above to score any AI model on this custom batch right now, or open the Seed-42 Reference Batch (which already has 1,128 recorded evaluations across Claude Sonnet 4.6, Claude Haiku 4.5, Qwen2.5-VL-3B, and SmolVLM2-2.2B).</p>
+            <button type="button" class="btn-secondary" id="open-example-from-models">Open Seed-42 4-Model Benchmark</button>
+          </div>
+        </section>
+
+        <!-- EXPORT -->
+        <section class="page" data-page="export" aria-labelledby="export-title">
+          <div class="page-head">
+            <h1 id="export-title">Export</h1>
+            <p class="hint">Everything this batch made, ready for an evaluation run or for training. Every file is built in your browser from the batch on screen.</p>
+          </div>
+          <div class="batch-actions" id="batch-actions">
+            <button type="button" class="btn-secondary" id="dl-jsonl" title="Question, choices and embedded images only. No answers, measurements or parameters. IDs are opaque and rows are shuffled.">Test file (no answers)</button>
+            <button type="button" class="btn-secondary" id="dl-key" title="Answer, answer index, variant and question set for each test ID. Keep it away from the model.">Answer key</button>
+            <button type="button" class="btn-secondary" id="dl-full" title="Everything: question, choices, answer, variant, measurements, scene parameters when present, and image links.">Full training file</button>
+            <button type="button" class="btn-secondary" id="dl-harbor" title="One Harbor task folder per puzzle, with images, verifier and reference solution, in the layout of judges/export_harbor.py.">Harbor task bundle (.zip)</button>
+            <button type="button" class="btn-secondary" id="dl-manifest" title="Recipe, every check result, the planted-mistake audit, image sha256 hashes and file hashes.">Summary (.json)</button>
+            <button type="button" class="btn-quiet" id="copy-api">Copy API call</button>
+          </div>
+
+          <details class="report" id="report" open>
+            <summary>Full check report</summary>
+            <div class="report-body">
+              <table class="gates">
+                <thead><tr><th scope="col">Check</th><th scope="col">What it makes sure of</th><th scope="col" class="num-col">Passed</th><th scope="col" class="num-col">Didn’t apply</th></tr></thead>
+                <tbody id="gates-body"></tbody>
+              </table>
+              <div id="faults"></div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <!-- SCALE STUDY: Always accessible even before opening a batch -->
+      <section class="page scale-page" data-page="scale" aria-label="Scale study">
+        <section id="scale-mount"></section>
+      </section>
+
+      <!-- 4-PILLAR ROBOTICS, QLORA FORENSICS & RLVR SANDBOX: Always accessible -->
+      <section class="page robotics-page" data-page="robotics" aria-label="4-Pillar Physical AI Robotics and RLVR">
+        <section id="robotics-mount"></section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="batches" id="batches-dialog" aria-labelledby="batches-title">
+    <div class="side-head">
+      <h3 id="batches-title">Your batches</h3>
+      <button type="button" class="btn-tiny" id="clear-history" hidden>Clear</button>
+    </div>
+    <ul class="recent" id="recent"></ul>
+    <p class="hint" id="history-hint">Batches you build are saved in this browser. Opening one rebuilds it from its seed.</p>
+    <button type="button" class="btn-secondary batches-new" id="batches-new">+ New batch</button>
+  </dialog>
+
+  <dialog class="task" id="task-dialog" aria-labelledby="task-title">
+    <form method="dialog" class="task-close"><button class="btn-quiet" aria-label="Close task">Close</button></form>
+    <div class="task-grid">
+      <div class="task-media">
+        <div class="media-tabs" role="tablist">
+          <button type="button" role="tab" data-media="camera" aria-selected="true">Camera views</button>
+          <button type="button" role="tab" data-media="blueprint" aria-selected="false">Blueprint</button>
+          <button type="button" role="tab" data-media="depth" aria-selected="false">Depth</button>
+          <button type="button" role="tab" data-media="segmentation" aria-selected="false">Masks</button>
+          <button type="button" role="tab" data-media="checker" aria-selected="false">3D Fit</button>
+        </div>
+        <img id="task-image" alt="">
+        <p class="media-caption" id="task-caption"></p>
+        <div id="inspector-mount"></div>
+      </div>
+      <div class="task-info">
+        <p class="task-kind" id="task-kind"></p>
+        <h2 id="task-title"></h2>
+        <p class="task-question" id="task-question"></p>
+        <ol class="choices" id="task-choices"></ol>
+        <p class="task-note" id="task-note"></p>
+        <h3>All scene parameters &amp; verification measurements</h3>
+        <table class="measure" id="task-measure"></table>
+        <div class="model-check" id="model-check" hidden>
+          <h3>Live Frontier VLM Arena &amp; CircularEval</h3>
+          <div class="model-row">
+            <select id="model-select" aria-label="Model"></select>
+            <select id="model-cond-select" aria-label="Input condition">
+              <option value="visual" selected>Camera</option>
+              <option value="blueprint">Blueprint</option>
+              <option value="blind">Blind</option>
+            </select>
+            <button type="button" class="btn-secondary" id="ask-model">Ask 1 model</button>
+          </div>
+          <div class="arena-btn-row">
+            <button type="button" class="btn-primary arena-btn" id="ask-arena" title="Run Claude Sonnet 4.6, Claude Haiku 4.5, Claude Sonnet 5.5, and Vertex AI Gemini 3 Flash in parallel on this scene">4-Model Head-to-Head Arena</button>
+            <button type="button" class="btn-secondary arena-btn" id="ask-rotations" title="Send all 4 cyclic A/B/C/D option rotations to test placement bias live">4-Rotation CircularEval</button>
+          </div>
+          <p class="model-result" id="model-result" aria-live="polite"></p>
+          <div id="arena-output" hidden></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <dialog class="help" id="help-dialog" aria-label="How it works">
+    <form method="dialog" class="task-close"><button class="btn-quiet" aria-label="Close">Close</button></form>
+    <div class="help-body" id="help-body"></div>
+  </dialog>
+
+  <template id="explainer-tpl">
+    <article class="explainer">
+      <header class="ex-hero">
+        <h1>Picture puzzles that show whether an AI really looks.</h1>
+        <p class="ex-lead">AI models that read images often seem smart while actually guessing: they lean on the wording of the question, or on whichever answer is usually right. This factory builds 3D visual tasks where guessing doesn’t work, and proves every answer is correct before anyone uses it.</p>
+      </header>
+
+      <section class="ex-block">
+        <h2>One question, three pictures</h2>
+        <p class="ex-text">The question is always the same: <em>“Which ball is farther to the right, as seen from the robot’s wrist camera?”</em> Orange is ball A, teal is ball B. Only the scene changes.</p>
+        <div class="ex-triplet">
+          <figure>
+            <img src="evidence/pack40/triplet-000-base/camera.png" alt="Original scene: two balls on posts, seen from the room and from the robot wrist" loading="lazy">
+            <figcaption><span class="answer b">B</span><span><strong>Original</strong>Teal is farther right.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="evidence/pack40/triplet-000-critical_flip/camera.png" alt="Same scene with the wrist camera turned the other way" loading="lazy">
+            <figcaption><span class="answer a">A</span><span><strong>One thing changed</strong>The wrist camera was turned, so now orange is farther right.</span></figcaption>
+          </figure>
+          <figure>
+            <img src="evidence/pack40/triplet-000-nuisance_keep/camera.png" alt="Same scene with different lighting" loading="lazy">
+            <figcaption><span class="answer b">B</span><span><strong>Only the lights changed</strong>Nothing moved, so the answer must stay B.</span></figcaption>
+          </figure>
+        </div>
+        <p class="ex-text">A model that really looks gets all three right. A model that guesses can’t, because the words of the question never change.</p>
+      </section>
+
+      <section class="ex-block ex-hidden">
+        <img src="evidence/pack40/occluded-000/camera.png" alt="Scene where the orange ball is hidden behind a block in both cameras" loading="lazy">
+        <div>
+          <h2>And one it can’t answer</h2>
+          <p class="ex-text">Here the orange ball is behind a block in every picture. The honest answer is <strong>cannot tell</strong>. We prove it: the factory builds a second scene with the opposite answer and confirms it produces exactly the same pictures, pixel for pixel. A model that answers A or B is making it up.</p>
+        </div>
+      </section>
+
+      <section class="ex-block">
+        <h2>What happens when you build a batch</h2>
+        <ol class="ex-steps">
+          <li><strong>Build scenes.</strong> A physics engine (MuJoCo) places the objects and lets gravity settle them. Your seed decides every detail.</li>
+          <li><strong>Render images.</strong> One camera in the room, one on the robot’s wrist, a 2D blueprint, plus depth, segmentation, and 3D fit maps.</li>
+          <li><strong>Check answers.</strong> Each answer is worked out twice: from the physics, and by measuring the depth pixels alone.</li>
+          <li><strong>Test the checker.</strong> We plant 20 deliberate mistakes, such as gravity switched off, a mirrored camera or a wrong answer key, and confirm every one is caught.</li>
+        </ol>
+      </section>
+
+      <div class="ex-cta">
+        <button type="button" class="btn-primary" data-action="build">Go to Factory Generator</button>
+        <button type="button" class="btn-secondary" data-action="example">Open the Seed-42 batch</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

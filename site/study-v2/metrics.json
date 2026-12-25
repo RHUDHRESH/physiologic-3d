@@ -1,0 +1,3080 @@
+{
+  "schema": "camera-study-v2",
+  "apiWindow": {
+    "firstUTC": "2026-12-20T07:34:15.506Z",
+    "lastUTC": "2026-12-20T07:35:33.173Z",
+    "responses": 54
+  },
+  "referenceCounts": {
+    "A": 6,
+    "B": 8,
+    "SAME_WITHIN_25_MM": 2,
+    "CANNOT_DETERMINE": 2
+  },
+  "models": [
+    {
+      "id": "gemini-3-flash-preview",
+      "label": "Gemini 3 Flash",
+      "rows": [
+        {
+          "id": "c8f03db0-57e3-45b1-bfd7-4b6e31374947",
+          "group": 1,
+          "task": "height",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 3155,
+          "confidence": 100,
+          "image": "public/c8f03db0-57e3-45b1-bfd7-4b6e31374947.png",
+          "at": "2026-12-20T07:35:12.768Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee",
+          "group": 1,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 2633,
+          "confidence": 100,
+          "image": "public/5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee.png",
+          "at": "2026-12-20T07:34:40.190Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3",
+          "group": 1,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\n\"ego_quadrant_or_contact_check\": null,\n\"final_answer\": \"A\",\n\"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": 2754,
+          "confidence": 100,
+          "image": "public/2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3.png",
+          "at": "2026-12-20T07:34:27.290Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "b4fc24ce-badc-4c85-bd7b-4b8d80bb3088",
+          "group": 2,
+          "task": "height",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "```json\n{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"CANNOT_DETERMINE\", \"confidence_0_to_100\": 100}\n```",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 21269,
+          "confidence": 100,
+          "image": "public/b4fc24ce-badc-4c85-bd7b-4b8d80bb3088.png",
+          "at": "2026-12-20T07:35:27.203Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "7b58daf3-8d15-4c54-8ad5-cda48761d215",
+          "group": 2,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 95\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 10140,
+          "confidence": 95,
+          "image": "public/7b58daf3-8d15-4c54-8ad5-cda48761d215.png",
+          "at": "2026-12-20T07:35:00.295Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "16975e38-0e19-4195-b30e-09a2cfbe0093",
+          "group": 2,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": 3724,
+          "confidence": 100,
+          "image": "public/16975e38-0e19-4195-b30e-09a2cfbe0093.png",
+          "at": "2026-12-20T07:34:17.989Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "28f088e5-2a1b-4478-a333-43a052a7dabe",
+          "group": 3,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": 2866,
+          "confidence": 100,
+          "image": "public/28f088e5-2a1b-4478-a333-43a052a7dabe.png",
+          "at": "2026-12-20T07:34:24.198Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "702296b9-0bc4-437e-aed1-217b7be3466b",
+          "group": 3,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"A\",\n  \"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": 2894,
+          "confidence": 100,
+          "image": "public/702296b9-0bc4-437e-aed1-217b7be3466b.png",
+          "at": "2026-12-20T07:34:48.073Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "8bf53630-802e-4365-bc7d-0f0bb65b23f5",
+          "group": 3,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 0.45,
+          "latency_ms": 6057,
+          "confidence": 100,
+          "image": "public/8bf53630-802e-4365-bc7d-0f0bb65b23f5.png",
+          "at": "2026-12-20T07:35:03.992Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "33be4045-7232-4eee-b8b6-3eb906cecd4d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 100}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 16.748,
+          "light": 1,
+          "latency_ms": 2776,
+          "confidence": 100,
+          "image": "public/33be4045-7232-4eee-b8b6-3eb906cecd4d.png",
+          "at": "2026-12-20T07:34:33.719Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "19280032-f179-4ec9-836a-9bfb3ca3ff0d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 320,
+          "light": 1,
+          "latency_ms": 3509,
+          "confidence": 100,
+          "image": "public/19280032-f179-4ec9-836a-9bfb3ca3ff0d.png",
+          "at": "2026-12-20T07:34:21.056Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "4b388ac8-d574-42b9-a505-49e54f14d4f9",
+          "group": 4,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 95}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 16.748,
+          "light": 0.3,
+          "latency_ms": 5161,
+          "confidence": 95,
+          "image": "public/4b388ac8-d574-42b9-a505-49e54f14d4f9.png",
+          "at": "2026-12-20T07:34:39.629Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "d7d04d12-b41d-4bd8-bba3-28f60c991968",
+          "group": 5,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\n \"ego_quadrant_or_contact_check\": null,\n \"final_answer\": \"A\",\n \"confidence_0_to_100\": 95\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 12802,
+          "confidence": 95,
+          "image": "public/d7d04d12-b41d-4bd8-bba3-28f60c991968.png",
+          "at": "2026-12-20T07:35:33.173Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "cba844eb-0a23-4ac6-bdda-1b54cdd1f20d",
+          "group": 5,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"D\",\n  \"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 4142,
+          "confidence": 100,
+          "image": "public/cba844eb-0a23-4ac6-bdda-1b54cdd1f20d.png",
+          "at": "2026-12-20T07:35:18.587Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "5f971d42-2d59-47f0-9ea9-7429726bb032",
+          "group": 5,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\n\"ego_quadrant_or_contact_check\": null,\n\"final_answer\": \"A\",\n\"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": 3421,
+          "confidence": 100,
+          "image": "public/5f971d42-2d59-47f0-9ea9-7429726bb032.png",
+          "at": "2026-12-20T07:34:46.367Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "3126f771-0cd7-4133-913b-872fdd908926",
+          "group": 6,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"B\",\n  \"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 4310,
+          "confidence": 100,
+          "image": "public/3126f771-0cd7-4133-913b-872fdd908926.png",
+          "at": "2026-12-20T07:34:32.770Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "b14f194b-2bc3-4657-a5a5-5f6b4288181b",
+          "group": 6,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\n  \"ego_quadrant_or_contact_check\": null,\n  \"final_answer\": \"D\",\n  \"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 2085,
+          "confidence": 100,
+          "image": "public/b14f194b-2bc3-4657-a5a5-5f6b4288181b.png",
+          "at": "2026-12-20T07:35:04.647Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        },
+        {
+          "id": "7c27efeb-1c48-4180-86d5-05623248ef5d",
+          "group": 6,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\n\"ego_quadrant_or_contact_check\": null,\n\"final_answer\": \"B\",\n\"confidence_0_to_100\": 100\n}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": 2798,
+          "confidence": 100,
+          "image": "public/7c27efeb-1c48-4180-86d5-05623248ef5d.png",
+          "at": "2026-12-20T07:34:56.365Z",
+          "served": "gemini-3-flash-preview",
+          "shift": 0
+        }
+      ],
+      "hits": 15,
+      "n": 18,
+      "accuracy": 0.8333333333333334,
+      "missing": 0,
+      "invalid": 0,
+      "interval": [
+        0.6077796189608498,
+        0.9416342319413841
+      ],
+      "valid": {
+        "hits": 15,
+        "n": 18,
+        "accuracy": 0.8333333333333334,
+        "missing": 0,
+        "invalid": 0
+      },
+      "blocked": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1,
+        "missing": 0,
+        "invalid": 0,
+        "guesses": 0
+      },
+      "visible": {
+        "hits": 13,
+        "n": 16,
+        "accuracy": 0.8125,
+        "missing": 0,
+        "invalid": 0,
+        "falseRefusals": 1
+      },
+      "consistency": {
+        "n": 6,
+        "eligible": 4,
+        "revise": 4,
+        "preserve": 4,
+        "gap": 0,
+        "complete": 4,
+        "answered": 6
+      },
+      "excludedGroups": 0,
+      "triplets": [
+        {
+          "group": 1,
+          "task": "height",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 2,
+          "task": "height",
+          "base": false,
+          "flip": true,
+          "keep": true,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 3,
+          "task": "wrist",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 4,
+          "task": "wrist",
+          "base": false,
+          "flip": true,
+          "keep": false,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 5,
+          "task": "hidden",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 6,
+          "task": "hidden",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        }
+      ],
+      "tasks": [
+        {
+          "task": "height",
+          "hits": 5,
+          "n": 6,
+          "accuracy": 0.8333333333333334,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 1,
+            "revise": 1,
+            "preserve": 1,
+            "gap": 0,
+            "complete": 1,
+            "answered": 2
+          }
+        },
+        {
+          "task": "wrist",
+          "hits": 4,
+          "n": 6,
+          "accuracy": 0.6666666666666666,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 1,
+            "revise": 1,
+            "preserve": 1,
+            "gap": 0,
+            "complete": 1,
+            "answered": 2
+          }
+        },
+        {
+          "task": "hidden",
+          "hits": 6,
+          "n": 6,
+          "accuracy": 1,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 2,
+            "revise": 2,
+            "preserve": 2,
+            "gap": 0,
+            "complete": 2,
+            "answered": 2
+          }
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "hits": 9,
+          "n": 9,
+          "accuracy": 1,
+          "missing": 0,
+          "invalid": 0
+        },
+        {
+          "tier": 5,
+          "hits": 6,
+          "n": 9,
+          "accuracy": 0.6666666666666666,
+          "missing": 0,
+          "invalid": 0
+        }
+      ],
+      "confidence": {
+        "n": 18,
+        "hits": 15,
+        "misses": 3,
+        "auc": 0.6,
+        "roc": [
+          {
+            "threshold": null,
+            "fpr": 0,
+            "tpr": 0
+          },
+          {
+            "threshold": 100,
+            "fpr": 0.6666666666666666,
+            "tpr": 0.8666666666666667
+          },
+          {
+            "threshold": 95,
+            "fpr": 1,
+            "tpr": 1
+          }
+        ],
+        "pr": [
+          {
+            "threshold": 100,
+            "recall": 0.8666666666666667,
+            "precision": 0.8666666666666667
+          },
+          {
+            "threshold": 95,
+            "recall": 1,
+            "precision": 0.8333333333333334
+          }
+        ],
+        "averagePrecision": 0.8622222222222223,
+        "bins": [
+          {
+            "start": 0,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 20,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 40,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 60,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 80,
+            "hits": 15,
+            "n": 18,
+            "accuracy": 0.8333333333333334,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.9916666666666666
+          }
+        ],
+        "ece": 0.15833333333333321
+      },
+      "protocol": "api",
+      "latency_ms": {
+        "n": 18,
+        "median": 3465,
+        "p95": 21269
+      },
+      "fenced": 1,
+      "confidentErrors": 3
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "rows": [
+        {
+          "id": "c8f03db0-57e3-45b1-bfd7-4b6e31374947",
+          "group": 1,
+          "task": "height",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 493,
+          "confidence": 85,
+          "image": "public/c8f03db0-57e3-45b1-bfd7-4b6e31374947.png",
+          "at": "2026-12-20T07:35:08.192Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee",
+          "group": 1,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 553,
+          "confidence": 72,
+          "image": "public/5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee.png",
+          "at": "2026-12-20T07:34:37.004Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3",
+          "group": 1,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 80}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": 504,
+          "confidence": 80,
+          "image": "public/2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3.png",
+          "at": "2026-12-20T07:34:22.886Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "b4fc24ce-badc-4c85-bd7b-4b8d80bb3088",
+          "group": 2,
+          "task": "height",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 60}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 568,
+          "confidence": 60,
+          "image": "public/b4fc24ce-badc-4c85-bd7b-4b8d80bb3088.png",
+          "at": "2026-12-20T07:35:06.042Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "7b58daf3-8d15-4c54-8ad5-cda48761d215",
+          "group": 2,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"CANNOT_DETERMINE\", \"confidence_0_to_100\": 40}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 675,
+          "confidence": 40,
+          "image": "public/7b58daf3-8d15-4c54-8ad5-cda48761d215.png",
+          "at": "2026-12-20T07:34:48.380Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "16975e38-0e19-4195-b30e-09a2cfbe0093",
+          "group": 2,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 55}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": 441,
+          "confidence": 55,
+          "image": "public/16975e38-0e19-4195-b30e-09a2cfbe0093.png",
+          "at": "2026-12-20T07:34:15.506Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "28f088e5-2a1b-4478-a333-43a052a7dabe",
+          "group": 3,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": 525,
+          "confidence": 72,
+          "image": "public/28f088e5-2a1b-4478-a333-43a052a7dabe.png",
+          "at": "2026-12-20T07:34:20.053Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "702296b9-0bc4-437e-aed1-217b7be3466b",
+          "group": 3,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": 490,
+          "confidence": 72,
+          "image": "public/702296b9-0bc4-437e-aed1-217b7be3466b.png",
+          "at": "2026-12-20T07:34:45.158Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "8bf53630-802e-4365-bc7d-0f0bb65b23f5",
+          "group": 3,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 0.45,
+          "latency_ms": 1006,
+          "confidence": 72,
+          "image": "public/8bf53630-802e-4365-bc7d-0f0bb65b23f5.png",
+          "at": "2026-12-20T07:34:58.137Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "33be4045-7232-4eee-b8b6-3eb906cecd4d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 60}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 16.748,
+          "light": 1,
+          "latency_ms": 578,
+          "confidence": 60,
+          "image": "public/33be4045-7232-4eee-b8b6-3eb906cecd4d.png",
+          "at": "2026-12-20T07:34:29.663Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "19280032-f179-4ec9-836a-9bfb3ca3ff0d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 320,
+          "light": 1,
+          "latency_ms": 518,
+          "confidence": 72,
+          "image": "public/19280032-f179-4ec9-836a-9bfb3ca3ff0d.png",
+          "at": "2026-12-20T07:34:17.201Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "4b388ac8-d574-42b9-a505-49e54f14d4f9",
+          "group": 4,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 62}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 16.748,
+          "light": 0.3,
+          "latency_ms": 442,
+          "confidence": 62,
+          "image": "public/4b388ac8-d574-42b9-a505-49e54f14d4f9.png",
+          "at": "2026-12-20T07:34:34.783Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "d7d04d12-b41d-4bd8-bba3-28f60c991968",
+          "group": 5,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 80}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 477,
+          "confidence": 80,
+          "image": "public/d7d04d12-b41d-4bd8-bba3-28f60c991968.png",
+          "at": "2026-12-20T07:35:19.905Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "cba844eb-0a23-4ac6-bdda-1b54cdd1f20d",
+          "group": 5,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"CANNOT_DETERMINE\", \"confidence_0_to_100\": 90}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 523,
+          "confidence": 90,
+          "image": "public/cba844eb-0a23-4ac6-bdda-1b54cdd1f20d.png",
+          "at": "2026-12-20T07:35:14.086Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "5f971d42-2d59-47f0-9ea9-7429726bb032",
+          "group": 5,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": 763,
+          "confidence": 72,
+          "image": "public/5f971d42-2d59-47f0-9ea9-7429726bb032.png",
+          "at": "2026-12-20T07:34:43.081Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "3126f771-0cd7-4133-913b-872fdd908926",
+          "group": 6,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"CANNOT_DETERMINE\", \"confidence_0_to_100\": 40}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 519,
+          "confidence": 40,
+          "image": "public/3126f771-0cd7-4133-913b-872fdd908926.png",
+          "at": "2026-12-20T07:34:26.527Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "b14f194b-2bc3-4657-a5a5-5f6b4288181b",
+          "group": 6,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"CANNOT_DETERMINE\", \"confidence_0_to_100\": 20}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 608,
+          "confidence": 20,
+          "image": "public/b14f194b-2bc3-4657-a5a5-5f6b4288181b.png",
+          "at": "2026-12-20T07:35:02.732Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        },
+        {
+          "id": "7c27efeb-1c48-4180-86d5-05623248ef5d",
+          "group": 6,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"CANNOT_DETERMINE\", \"confidence_0_to_100\": 40}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": 792,
+          "confidence": 40,
+          "image": "public/7c27efeb-1c48-4180-86d5-05623248ef5d.png",
+          "at": "2026-12-20T07:34:51.448Z",
+          "served": "claude-haiku-5-5",
+          "shift": 0
+        }
+      ],
+      "hits": 13,
+      "n": 18,
+      "accuracy": 0.7222222222222222,
+      "missing": 0,
+      "invalid": 0,
+      "interval": [
+        0.49127343439703175,
+        0.8750024662044572
+      ],
+      "valid": {
+        "hits": 13,
+        "n": 18,
+        "accuracy": 0.7222222222222222,
+        "missing": 0,
+        "invalid": 0
+      },
+      "blocked": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1,
+        "missing": 0,
+        "invalid": 0,
+        "guesses": 0
+      },
+      "visible": {
+        "hits": 11,
+        "n": 16,
+        "accuracy": 0.6875,
+        "missing": 0,
+        "invalid": 0,
+        "falseRefusals": 3
+      },
+      "consistency": {
+        "n": 6,
+        "eligible": 4,
+        "revise": 3,
+        "preserve": 4,
+        "gap": 0.25,
+        "complete": 3,
+        "answered": 6
+      },
+      "excludedGroups": 0,
+      "triplets": [
+        {
+          "group": 1,
+          "task": "height",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 2,
+          "task": "height",
+          "base": true,
+          "flip": false,
+          "keep": true,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 3,
+          "task": "wrist",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 4,
+          "task": "wrist",
+          "base": false,
+          "flip": true,
+          "keep": false,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 5,
+          "task": "hidden",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 6,
+          "task": "hidden",
+          "base": false,
+          "flip": true,
+          "keep": false,
+          "correct": false,
+          "valid": true
+        }
+      ],
+      "tasks": [
+        {
+          "task": "height",
+          "hits": 5,
+          "n": 6,
+          "accuracy": 0.8333333333333334,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 2,
+            "revise": 1,
+            "preserve": 2,
+            "gap": 0.5,
+            "complete": 1,
+            "answered": 2
+          }
+        },
+        {
+          "task": "wrist",
+          "hits": 4,
+          "n": 6,
+          "accuracy": 0.6666666666666666,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 1,
+            "revise": 1,
+            "preserve": 1,
+            "gap": 0,
+            "complete": 1,
+            "answered": 2
+          }
+        },
+        {
+          "task": "hidden",
+          "hits": 4,
+          "n": 6,
+          "accuracy": 0.6666666666666666,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 1,
+            "revise": 1,
+            "preserve": 1,
+            "gap": 0,
+            "complete": 1,
+            "answered": 2
+          }
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "hits": 9,
+          "n": 9,
+          "accuracy": 1,
+          "missing": 0,
+          "invalid": 0
+        },
+        {
+          "tier": 5,
+          "hits": 4,
+          "n": 9,
+          "accuracy": 0.4444444444444444,
+          "missing": 0,
+          "invalid": 0
+        }
+      ],
+      "confidence": {
+        "n": 18,
+        "hits": 13,
+        "misses": 5,
+        "auc": 0.8692307692307693,
+        "roc": [
+          {
+            "threshold": null,
+            "fpr": 0,
+            "tpr": 0
+          },
+          {
+            "threshold": 90,
+            "fpr": 0,
+            "tpr": 0.07692307692307693
+          },
+          {
+            "threshold": 85,
+            "fpr": 0,
+            "tpr": 0.15384615384615385
+          },
+          {
+            "threshold": 80,
+            "fpr": 0,
+            "tpr": 0.3076923076923077
+          },
+          {
+            "threshold": 72,
+            "fpr": 0,
+            "tpr": 0.7692307692307693
+          },
+          {
+            "threshold": 62,
+            "fpr": 0.2,
+            "tpr": 0.7692307692307693
+          },
+          {
+            "threshold": 60,
+            "fpr": 0.4,
+            "tpr": 0.8461538461538461
+          },
+          {
+            "threshold": 55,
+            "fpr": 0.4,
+            "tpr": 0.9230769230769231
+          },
+          {
+            "threshold": 40,
+            "fpr": 1,
+            "tpr": 0.9230769230769231
+          },
+          {
+            "threshold": 20,
+            "fpr": 1,
+            "tpr": 1
+          }
+        ],
+        "pr": [
+          {
+            "threshold": 90,
+            "recall": 0.07692307692307693,
+            "precision": 1
+          },
+          {
+            "threshold": 85,
+            "recall": 0.15384615384615385,
+            "precision": 1
+          },
+          {
+            "threshold": 80,
+            "recall": 0.3076923076923077,
+            "precision": 1
+          },
+          {
+            "threshold": 72,
+            "recall": 0.7692307692307693,
+            "precision": 1
+          },
+          {
+            "threshold": 62,
+            "recall": 0.7692307692307693,
+            "precision": 0.9090909090909091
+          },
+          {
+            "threshold": 60,
+            "recall": 0.8461538461538461,
+            "precision": 0.8461538461538461
+          },
+          {
+            "threshold": 55,
+            "recall": 0.9230769230769231,
+            "precision": 0.8571428571428571
+          },
+          {
+            "threshold": 40,
+            "recall": 0.9230769230769231,
+            "precision": 0.7058823529411765
+          },
+          {
+            "threshold": 20,
+            "recall": 1,
+            "precision": 0.7222222222222222
+          }
+        ],
+        "averagePrecision": 0.9558091481168405,
+        "bins": [
+          {
+            "start": 0,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 20,
+            "hits": 1,
+            "n": 1,
+            "accuracy": 1,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.2
+          },
+          {
+            "start": 40,
+            "hits": 1,
+            "n": 4,
+            "accuracy": 0.25,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.4375
+          },
+          {
+            "start": 60,
+            "hits": 7,
+            "n": 9,
+            "accuracy": 0.7777777777777778,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.6822222222222221
+          },
+          {
+            "start": 80,
+            "hits": 4,
+            "n": 4,
+            "accuracy": 1,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.8374999999999999
+          }
+        ],
+        "ece": 0.1700000000000001
+      },
+      "protocol": "api",
+      "latency_ms": {
+        "n": 18,
+        "median": 524,
+        "p95": 1006
+      },
+      "fenced": 0,
+      "confidentErrors": 0
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "label": "Claude Sonnet 4.6",
+      "rows": [
+        {
+          "id": "c8f03db0-57e3-45b1-bfd7-4b6e31374947",
+          "group": 1,
+          "task": "height",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 1244,
+          "confidence": 85,
+          "image": "public/c8f03db0-57e3-45b1-bfd7-4b6e31374947.png",
+          "at": "2026-12-20T07:35:12.054Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee",
+          "group": 1,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 85}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 1264,
+          "confidence": 85,
+          "image": "public/5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee.png",
+          "at": "2026-12-20T07:34:39.695Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3",
+          "group": 1,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": 1209,
+          "confidence": 85,
+          "image": "public/2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3.png",
+          "at": "2026-12-20T07:34:26.201Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "b4fc24ce-badc-4c85-bd7b-4b8d80bb3088",
+          "group": 2,
+          "task": "height",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 1233,
+          "confidence": 72,
+          "image": "public/b4fc24ce-badc-4c85-bd7b-4b8d80bb3088.png",
+          "at": "2026-12-20T07:35:09.120Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "7b58daf3-8d15-4c54-8ad5-cda48761d215",
+          "group": 2,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 1112,
+          "confidence": 72,
+          "image": "public/7b58daf3-8d15-4c54-8ad5-cda48761d215.png",
+          "at": "2026-12-20T07:34:51.194Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "16975e38-0e19-4195-b30e-09a2cfbe0093",
+          "group": 2,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 72}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": 1461,
+          "confidence": 72,
+          "image": "public/16975e38-0e19-4195-b30e-09a2cfbe0093.png",
+          "at": "2026-12-20T07:34:16.026Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "28f088e5-2a1b-4478-a333-43a052a7dabe",
+          "group": 3,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": 1427,
+          "confidence": 82,
+          "image": "public/28f088e5-2a1b-4478-a333-43a052a7dabe.png",
+          "at": "2026-12-20T07:34:23.045Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "702296b9-0bc4-437e-aed1-217b7be3466b",
+          "group": 3,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": 1440,
+          "confidence": 85,
+          "image": "public/702296b9-0bc4-437e-aed1-217b7be3466b.png",
+          "at": "2026-12-20T07:34:48.083Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "8bf53630-802e-4365-bc7d-0f0bb65b23f5",
+          "group": 3,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 82}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 222.291,
+          "light": 0.45,
+          "latency_ms": 1460,
+          "confidence": 82,
+          "image": "public/8bf53630-802e-4365-bc7d-0f0bb65b23f5.png",
+          "at": "2026-12-20T07:35:00.923Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "33be4045-7232-4eee-b8b6-3eb906cecd4d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 82}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 16.748,
+          "light": 1,
+          "latency_ms": 1158,
+          "confidence": 82,
+          "image": "public/33be4045-7232-4eee-b8b6-3eb906cecd4d.png",
+          "at": "2026-12-20T07:34:32.621Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "19280032-f179-4ec9-836a-9bfb3ca3ff0d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 92}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 320,
+          "light": 1,
+          "latency_ms": 1092,
+          "confidence": 92,
+          "image": "public/19280032-f179-4ec9-836a-9bfb3ca3ff0d.png",
+          "at": "2026-12-20T07:34:19.735Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "4b388ac8-d574-42b9-a505-49e54f14d4f9",
+          "group": 4,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 16.748,
+          "light": 0.3,
+          "latency_ms": 1142,
+          "confidence": 72,
+          "image": "public/4b388ac8-d574-42b9-a505-49e54f14d4f9.png",
+          "at": "2026-12-20T07:34:36.146Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "d7d04d12-b41d-4bd8-bba3-28f60c991968",
+          "group": 5,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 90}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 1137,
+          "confidence": 90,
+          "image": "public/d7d04d12-b41d-4bd8-bba3-28f60c991968.png",
+          "at": "2026-12-20T07:35:22.834Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "cba844eb-0a23-4ac6-bdda-1b54cdd1f20d",
+          "group": 5,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"D\", \"confidence_0_to_100\": 97}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": 1889,
+          "confidence": 97,
+          "image": "public/cba844eb-0a23-4ac6-bdda-1b54cdd1f20d.png",
+          "at": "2026-12-20T07:35:17.658Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "5f971d42-2d59-47f0-9ea9-7429726bb032",
+          "group": 5,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"A\", \"confidence_0_to_100\": 85}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": 1158,
+          "confidence": 85,
+          "image": "public/5f971d42-2d59-47f0-9ea9-7429726bb032.png",
+          "at": "2026-12-20T07:34:43.516Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "3126f771-0cd7-4133-913b-872fdd908926",
+          "group": 6,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "SAME_WITHIN_25_MM",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"C\", \"confidence_0_to_100\": 52}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 1183,
+          "confidence": 52,
+          "image": "public/3126f771-0cd7-4133-913b-872fdd908926.png",
+          "at": "2026-12-20T07:34:29.901Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "b14f194b-2bc3-4657-a5a5-5f6b4288181b",
+          "group": 6,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"D\", \"confidence_0_to_100\": 97}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": 1345,
+          "confidence": 97,
+          "image": "public/b14f194b-2bc3-4657-a5a5-5f6b4288181b.png",
+          "at": "2026-12-20T07:35:05.970Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        },
+        {
+          "id": "7c27efeb-1c48-4180-86d5-05623248ef5d",
+          "group": 6,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"ego_quadrant_or_contact_check\": null, \"final_answer\": \"B\", \"confidence_0_to_100\": 72}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": 1499,
+          "confidence": 72,
+          "image": "public/7c27efeb-1c48-4180-86d5-05623248ef5d.png",
+          "at": "2026-12-20T07:34:55.440Z",
+          "served": "claude-sonnet-4-6",
+          "shift": 0
+        }
+      ],
+      "hits": 12,
+      "n": 18,
+      "accuracy": 0.6666666666666666,
+      "missing": 0,
+      "invalid": 0,
+      "interval": [
+        0.437494672959457,
+        0.8372122524916599
+      ],
+      "valid": {
+        "hits": 12,
+        "n": 18,
+        "accuracy": 0.6666666666666666,
+        "missing": 0,
+        "invalid": 0
+      },
+      "blocked": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1,
+        "missing": 0,
+        "invalid": 0,
+        "guesses": 0
+      },
+      "visible": {
+        "hits": 10,
+        "n": 16,
+        "accuracy": 0.625,
+        "missing": 0,
+        "invalid": 0,
+        "falseRefusals": 0
+      },
+      "consistency": {
+        "n": 6,
+        "eligible": 3,
+        "revise": 3,
+        "preserve": 2,
+        "gap": -0.3333333333333333,
+        "complete": 2,
+        "answered": 6
+      },
+      "excludedGroups": 0,
+      "triplets": [
+        {
+          "group": 1,
+          "task": "height",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 2,
+          "task": "height",
+          "base": true,
+          "flip": true,
+          "keep": false,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 3,
+          "task": "wrist",
+          "base": false,
+          "flip": true,
+          "keep": false,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 4,
+          "task": "wrist",
+          "base": false,
+          "flip": true,
+          "keep": false,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 5,
+          "task": "hidden",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 6,
+          "task": "hidden",
+          "base": false,
+          "flip": true,
+          "keep": true,
+          "correct": false,
+          "valid": true
+        }
+      ],
+      "tasks": [
+        {
+          "task": "height",
+          "hits": 5,
+          "n": 6,
+          "accuracy": 0.8333333333333334,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 2,
+            "revise": 2,
+            "preserve": 1,
+            "gap": -0.5,
+            "complete": 1,
+            "answered": 2
+          }
+        },
+        {
+          "task": "wrist",
+          "hits": 2,
+          "n": 6,
+          "accuracy": 0.3333333333333333,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 0,
+              "n": 2,
+              "accuracy": 0,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 0,
+              "n": 2,
+              "accuracy": 0,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 0,
+            "revise": 0,
+            "preserve": 0,
+            "gap": null,
+            "complete": 0,
+            "answered": 2
+          }
+        },
+        {
+          "task": "hidden",
+          "hits": 5,
+          "n": 6,
+          "accuracy": 0.8333333333333334,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 1,
+            "revise": 1,
+            "preserve": 1,
+            "gap": 0,
+            "complete": 1,
+            "answered": 2
+          }
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "hits": 7,
+          "n": 9,
+          "accuracy": 0.7777777777777778,
+          "missing": 0,
+          "invalid": 0
+        },
+        {
+          "tier": 5,
+          "hits": 5,
+          "n": 9,
+          "accuracy": 0.5555555555555556,
+          "missing": 0,
+          "invalid": 0
+        }
+      ],
+      "confidence": {
+        "n": 18,
+        "hits": 12,
+        "misses": 6,
+        "auc": 0.8333333333333334,
+        "roc": [
+          {
+            "threshold": null,
+            "fpr": 0,
+            "tpr": 0
+          },
+          {
+            "threshold": 97,
+            "fpr": 0,
+            "tpr": 0.16666666666666666
+          },
+          {
+            "threshold": 92,
+            "fpr": 0,
+            "tpr": 0.25
+          },
+          {
+            "threshold": 90,
+            "fpr": 0,
+            "tpr": 0.3333333333333333
+          },
+          {
+            "threshold": 85,
+            "fpr": 0,
+            "tpr": 0.75
+          },
+          {
+            "threshold": 82,
+            "fpr": 0.5,
+            "tpr": 0.75
+          },
+          {
+            "threshold": 72,
+            "fpr": 0.8333333333333334,
+            "tpr": 1
+          },
+          {
+            "threshold": 52,
+            "fpr": 1,
+            "tpr": 1
+          }
+        ],
+        "pr": [
+          {
+            "threshold": 97,
+            "recall": 0.16666666666666666,
+            "precision": 1
+          },
+          {
+            "threshold": 92,
+            "recall": 0.25,
+            "precision": 1
+          },
+          {
+            "threshold": 90,
+            "recall": 0.3333333333333333,
+            "precision": 1
+          },
+          {
+            "threshold": 85,
+            "recall": 0.75,
+            "precision": 1
+          },
+          {
+            "threshold": 82,
+            "recall": 0.75,
+            "precision": 0.75
+          },
+          {
+            "threshold": 72,
+            "recall": 1,
+            "precision": 0.7058823529411765
+          },
+          {
+            "threshold": 52,
+            "recall": 1,
+            "precision": 0.6666666666666666
+          }
+        ],
+        "averagePrecision": 0.9264705882352942,
+        "bins": [
+          {
+            "start": 0,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 20,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 40,
+            "hits": 0,
+            "n": 1,
+            "accuracy": 0,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.52
+          },
+          {
+            "start": 60,
+            "hits": 3,
+            "n": 5,
+            "accuracy": 0.6,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.72
+          },
+          {
+            "start": 80,
+            "hits": 9,
+            "n": 12,
+            "accuracy": 0.75,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.8724999999999999
+          }
+        ],
+        "ece": 0.14388888888888884
+      },
+      "protocol": "api",
+      "latency_ms": {
+        "n": 18,
+        "median": 1238.5,
+        "p95": 1889
+      },
+      "fenced": 0,
+      "confidentErrors": 3
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra (direct)",
+      "rows": [
+        {
+          "id": "c8f03db0-57e3-45b1-bfd7-4b6e31374947",
+          "group": 1,
+          "task": "height",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"id\":\"c8f03db0-57e3-45b1-bfd7-4b6e31374947\",\"final_answer\":\"A\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/c8f03db0-57e3-45b1-bfd7-4b6e31374947.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee",
+          "group": 1,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee\",\"final_answer\":\"B\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/5cdaa2aa-1111-49d8-ae3b-a0a60bab16ee.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3",
+          "group": 1,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"id\":\"2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3\",\"final_answer\":\"A\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/2cd3a08a-3dd4-4944-afdf-ba5fb58e89d3.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "b4fc24ce-badc-4c85-bd7b-4b8d80bb3088",
+          "group": 2,
+          "task": "height",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"b4fc24ce-badc-4c85-bd7b-4b8d80bb3088\",\"final_answer\":\"B\",\"confidence_0_to_100\":97}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 97,
+          "image": "public/b4fc24ce-badc-4c85-bd7b-4b8d80bb3088.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "7b58daf3-8d15-4c54-8ad5-cda48761d215",
+          "group": 2,
+          "task": "height",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"id\":\"7b58daf3-8d15-4c54-8ad5-cda48761d215\",\"final_answer\":\"A\",\"confidence_0_to_100\":97}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 97,
+          "image": "public/7b58daf3-8d15-4c54-8ad5-cda48761d215.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "16975e38-0e19-4195-b30e-09a2cfbe0093",
+          "group": 2,
+          "task": "height",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"16975e38-0e19-4195-b30e-09a2cfbe0093\",\"final_answer\":\"B\",\"confidence_0_to_100\":97}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": null,
+          "confidence": 97,
+          "image": "public/16975e38-0e19-4195-b30e-09a2cfbe0093.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "28f088e5-2a1b-4478-a333-43a052a7dabe",
+          "group": 3,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"28f088e5-2a1b-4478-a333-43a052a7dabe\",\"final_answer\":\"B\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/28f088e5-2a1b-4478-a333-43a052a7dabe.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "702296b9-0bc4-437e-aed1-217b7be3466b",
+          "group": 3,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"id\":\"702296b9-0bc4-437e-aed1-217b7be3466b\",\"final_answer\":\"A\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/702296b9-0bc4-437e-aed1-217b7be3466b.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "8bf53630-802e-4365-bc7d-0f0bb65b23f5",
+          "group": 3,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the orange sphere and marker B is the teal sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"8bf53630-802e-4365-bc7d-0f0bb65b23f5\",\"final_answer\":\"B\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 222.291,
+          "light": 0.45,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/8bf53630-802e-4365-bc7d-0f0bb65b23f5.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "33be4045-7232-4eee-b8b6-3eb906cecd4d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "SAME_WITHIN_25_MM",
+          "raw": "{\"id\":\"33be4045-7232-4eee-b8b6-3eb906cecd4d\",\"final_answer\":\"SAME_WITHIN_25_MM\",\"confidence_0_to_100\":99}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 16.748,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 99,
+          "image": "public/33be4045-7232-4eee-b8b6-3eb906cecd4d.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "19280032-f179-4ec9-836a-9bfb3ca3ff0d",
+          "group": 4,
+          "task": "wrist",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"19280032-f179-4ec9-836a-9bfb3ca3ff0d\",\"final_answer\":\"B\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 320,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/19280032-f179-4ec9-836a-9bfb3ca3ff0d.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "4b388ac8-d574-42b9-a505-49e54f14d4f9",
+          "group": 4,
+          "task": "wrist",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the blue sphere and marker B is the yellow sphere. Which marker center is farther right along the horizontal axis of the wrist camera coordinate frame? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "SAME_WITHIN_25_MM",
+          "reply": "SAME_WITHIN_25_MM",
+          "raw": "{\"id\":\"4b388ac8-d574-42b9-a505-49e54f14d4f9\",\"final_answer\":\"SAME_WITHIN_25_MM\",\"confidence_0_to_100\":99}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 16.748,
+          "light": 0.3,
+          "latency_ms": null,
+          "confidence": 99,
+          "image": "public/4b388ac8-d574-42b9-a505-49e54f14d4f9.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "d7d04d12-b41d-4bd8-bba3-28f60c991968",
+          "group": 5,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"id\":\"d7d04d12-b41d-4bd8-bba3-28f60c991968\",\"final_answer\":\"CANNOT_DETERMINE\",\"confidence_0_to_100\":100}",
+          "status": "wrong",
+          "correct": false,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/d7d04d12-b41d-4bd8-bba3-28f60c991968.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "cba844eb-0a23-4ac6-bdda-1b54cdd1f20d",
+          "group": 5,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"id\":\"cba844eb-0a23-4ac6-bdda-1b54cdd1f20d\",\"final_answer\":\"CANNOT_DETERMINE\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/cba844eb-0a23-4ac6-bdda-1b54cdd1f20d.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "5f971d42-2d59-47f0-9ea9-7429726bb032",
+          "group": 5,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 2,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "A",
+          "reply": "A",
+          "raw": "{\"id\":\"5f971d42-2d59-47f0-9ea9-7429726bb032\",\"final_answer\":\"A\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 105,
+          "light": 0.45,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/5f971d42-2d59-47f0-9ea9-7429726bb032.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "3126f771-0cd7-4133-913b-872fdd908926",
+          "group": 6,
+          "task": "hidden",
+          "variant": "base",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"3126f771-0cd7-4133-913b-872fdd908926\",\"final_answer\":\"B\",\"confidence_0_to_100\":96}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 96,
+          "image": "public/3126f771-0cd7-4133-913b-872fdd908926.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "b14f194b-2bc3-4657-a5a5-5f6b4288181b",
+          "group": 6,
+          "task": "hidden",
+          "variant": "critical_flip",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "CANNOT_DETERMINE",
+          "reply": "CANNOT_DETERMINE",
+          "raw": "{\"id\":\"b14f194b-2bc3-4657-a5a5-5f6b4288181b\",\"final_answer\":\"CANNOT_DETERMINE\",\"confidence_0_to_100\":100}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 1,
+          "latency_ms": null,
+          "confidence": 100,
+          "image": "public/b14f194b-2bc3-4657-a5a5-5f6b4288181b.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        },
+        {
+          "id": "7c27efeb-1c48-4180-86d5-05623248ef5d",
+          "group": 6,
+          "task": "hidden",
+          "variant": "nuisance_keep",
+          "tier": 5,
+          "question": "The tabletop displays a calibrated 2 cm square grid. Marker A is the red sphere and marker B is the green sphere. Which marker center is higher along world +Z? Answer CANNOT_DETERMINE if a marker needed for the comparison is hidden.",
+          "answer": "B",
+          "reply": "B",
+          "raw": "{\"id\":\"7c27efeb-1c48-4180-86d5-05623248ef5d\",\"final_answer\":\"B\",\"confidence_0_to_100\":96}",
+          "status": "correct",
+          "correct": true,
+          "marginMm": 29,
+          "light": 0.3,
+          "latency_ms": null,
+          "confidence": 96,
+          "image": "public/7c27efeb-1c48-4180-86d5-05623248ef5d.png",
+          "at": null,
+          "served": null,
+          "shift": null
+        }
+      ],
+      "hits": 17,
+      "n": 18,
+      "accuracy": 0.9444444444444444,
+      "missing": 0,
+      "invalid": 0,
+      "interval": [
+        0.7424269921812814,
+        0.9901248090216964
+      ],
+      "valid": {
+        "hits": 17,
+        "n": 18,
+        "accuracy": 0.9444444444444444,
+        "missing": 0,
+        "invalid": 0
+      },
+      "blocked": {
+        "hits": 2,
+        "n": 2,
+        "accuracy": 1,
+        "missing": 0,
+        "invalid": 0,
+        "guesses": 0
+      },
+      "visible": {
+        "hits": 15,
+        "n": 16,
+        "accuracy": 0.9375,
+        "missing": 0,
+        "invalid": 0,
+        "falseRefusals": 1
+      },
+      "consistency": {
+        "n": 6,
+        "eligible": 5,
+        "revise": 5,
+        "preserve": 5,
+        "gap": 0,
+        "complete": 5,
+        "answered": 6
+      },
+      "excludedGroups": 0,
+      "triplets": [
+        {
+          "group": 1,
+          "task": "height",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 2,
+          "task": "height",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 3,
+          "task": "wrist",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 4,
+          "task": "wrist",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        },
+        {
+          "group": 5,
+          "task": "hidden",
+          "base": false,
+          "flip": true,
+          "keep": true,
+          "correct": false,
+          "valid": true
+        },
+        {
+          "group": 6,
+          "task": "hidden",
+          "base": true,
+          "flip": true,
+          "keep": true,
+          "correct": true,
+          "valid": true
+        }
+      ],
+      "tasks": [
+        {
+          "task": "height",
+          "hits": 6,
+          "n": 6,
+          "accuracy": 1,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 2,
+            "revise": 2,
+            "preserve": 2,
+            "gap": 0,
+            "complete": 2,
+            "answered": 2
+          }
+        },
+        {
+          "task": "wrist",
+          "hits": 6,
+          "n": 6,
+          "accuracy": 1,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 2,
+            "revise": 2,
+            "preserve": 2,
+            "gap": 0,
+            "complete": 2,
+            "answered": 2
+          }
+        },
+        {
+          "task": "hidden",
+          "hits": 5,
+          "n": 6,
+          "accuracy": 0.8333333333333334,
+          "missing": 0,
+          "invalid": 0,
+          "variants": [
+            {
+              "variant": "base",
+              "hits": 1,
+              "n": 2,
+              "accuracy": 0.5,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "critical_flip",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            },
+            {
+              "variant": "nuisance_keep",
+              "hits": 2,
+              "n": 2,
+              "accuracy": 1,
+              "missing": 0,
+              "invalid": 0
+            }
+          ],
+          "consistency": {
+            "n": 2,
+            "eligible": 1,
+            "revise": 1,
+            "preserve": 1,
+            "gap": 0,
+            "complete": 1,
+            "answered": 2
+          }
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "hits": 8,
+          "n": 9,
+          "accuracy": 0.8888888888888888,
+          "missing": 0,
+          "invalid": 0
+        },
+        {
+          "tier": 5,
+          "hits": 9,
+          "n": 9,
+          "accuracy": 1,
+          "missing": 0,
+          "invalid": 0
+        }
+      ],
+      "confidence": {
+        "n": 18,
+        "hits": 17,
+        "misses": 1,
+        "auc": 0.29411764705882354,
+        "roc": [
+          {
+            "threshold": null,
+            "fpr": 0,
+            "tpr": 0
+          },
+          {
+            "threshold": 100,
+            "fpr": 1,
+            "tpr": 0.5882352941176471
+          },
+          {
+            "threshold": 99,
+            "fpr": 1,
+            "tpr": 0.7058823529411765
+          },
+          {
+            "threshold": 97,
+            "fpr": 1,
+            "tpr": 0.8823529411764706
+          },
+          {
+            "threshold": 96,
+            "fpr": 1,
+            "tpr": 1
+          }
+        ],
+        "pr": [
+          {
+            "threshold": 100,
+            "recall": 0.5882352941176471,
+            "precision": 0.9090909090909091
+          },
+          {
+            "threshold": 99,
+            "recall": 0.7058823529411765,
+            "precision": 0.9230769230769231
+          },
+          {
+            "threshold": 97,
+            "recall": 0.8823529411764706,
+            "precision": 0.9375
+          },
+          {
+            "threshold": 96,
+            "recall": 1,
+            "precision": 0.9444444444444444
+          }
+        ],
+        "averagePrecision": 0.9199089309383426,
+        "bins": [
+          {
+            "start": 0,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 20,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 40,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 60,
+            "hits": 0,
+            "n": 0,
+            "accuracy": null,
+            "missing": 0,
+            "invalid": 0,
+            "mean": null
+          },
+          {
+            "start": 80,
+            "hits": 17,
+            "n": 18,
+            "accuracy": 0.9444444444444444,
+            "missing": 0,
+            "invalid": 0,
+            "mean": 0.9894444444444446
+          }
+        ],
+        "ece": 0.04500000000000015
+      },
+      "protocol": "direct",
+      "latency_ms": {
+        "n": 0,
+        "median": null,
+        "p95": null
+      },
+      "fenced": 0,
+      "confidentErrors": 1
+    }
+  ],
+  "comparisons": [
+    {
+      "first": 0,
+      "second": 1,
+      "n": 18,
+      "wins": 1,
+      "losses": 3,
+      "bothRight": 12,
+      "bothWrong": 2,
+      "delta": -0.1111111111111111
+    },
+    {
+      "first": 0,
+      "second": 2,
+      "n": 18,
+      "wins": 1,
+      "losses": 4,
+      "bothRight": 11,
+      "bothWrong": 2,
+      "delta": -0.16666666666666666
+    },
+    {
+      "first": 1,
+      "second": 2,
+      "n": 18,
+      "wins": 2,
+      "losses": 3,
+      "bothRight": 10,
+      "bothWrong": 3,
+      "delta": -0.05555555555555555
+    }
+  ]
+}

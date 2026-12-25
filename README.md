@@ -2,6 +2,50 @@
 
 # PhysioLogic-3D
 
+**[Model findings and controlled retests](release/MODEL-FINDINGS.md)** · [Heatmap and calibration](release/camera-proof/reference-heatmap.png) · [End-of-run report](release/camera-proof/model-findings.png)
+
+**[Open the visual editor](https://physiologic-3d.vercel.app/camera#design)** · [Interactive benchmark](https://physiologic-3d.vercel.app/camera#benchmark) · [72 decisions with raw replies, images and scoring](site/study-v2/README.md) · [Camera lab walkthrough](release/CAMERA-LAB.md)
+
+**Design a test.** Choose **Relative height**, enter 4 triplets and select **Cube** as the marker shape. Adjust the pillars and cameras in the preview. Open **Review test**, select one scoring goal and check the models to evaluate. You can set an optional percentage target before confirming.
+
+**Compare flip consistency.** Every triplet contains an original, a change that flips the answer and a lighting change that keeps it. Select a model’s gap to inspect the contributing triplets. [Per-model gap report](release/CAMERA-LAB.md#flip-consistency-gap-by-model) · [CSV](release/camera-proof/flip-consistency.csv)
+
+**Inspect a score.** Open the [benchmark](https://physiologic-3d.vercel.app/camera#benchmark), expand the heatmap and select a square for its images and individual answers. In the 18-scene camera study, Sonnet 4.6 answered 2/6 wrist-order scenes correctly. Astra used a different direct-session protocol. [Full-screen comparison](release/camera-proof/reference-heatmap.png) · [Underlying scenes](release/camera-proof/reference-tile.png).
+
+Each batch tests one goal with 1–3 cameras and 1–100 triplets. Visible height tests support two or three markers of one shape, all balls, cubes or cylinders. Wrist order, occlusion and experimental pillar width use two balls. The recorded study below covers the original two-ball scenes.
+
+**All three API models picked a side on the same 16.748 mm wrist comparison under both lighting conditions.** The specified tie band is 25 mm. A separate [PNG audit](site/study-v2/pixel-audit.json) recovered 18/18 reference answers using the saved camera calibration. This small study contains six matched triplets.
+
+**[Extend successes](https://physiologic-3d.vercel.app/camera#benchmark)** generates a separate challenge from each model’s fully correct triplets. See the [Haiku 5.5 report](site/extensions/haiku/README.md), [Sonnet 4.6 report](site/extensions/sonnet/README.md) and [Gemini 3 Flash report](site/extensions/gemini/README.md). The 27 follow-up replies cover 12 distinct images. The models qualified for different sets.
+
+**[Browse the evidence on GitHub](site/findings/README.md)** · [Download the 58-file evidence ZIP](https://github.com/RHUDHRESH/physiologic-3d/raw/refs/heads/main/site/PhysioLogic-Evidence.zip) · [Build and verify locally](release/BUILD.md)
+
+[12 model profiles and capability heatmaps](https://physiologic-3d.vercel.app/report#models) · [Inference experiments](https://physiologic-3d.vercel.app/report#inference) · [Download profile data](site/findings/profiles.csv)
+
+Replaying four answer orders per scene raised Haiku 4.5 from 23/40 to 26/40 and left Sonnet 4.6 at 33/40. The vote needs four replies. [Inspect the 80 scene and model comparisons](site/findings/inference.csv).
+
+**[Three measured vision failures and the next experiments](https://physiologic-3d.vercel.app/report)** · [Download the public evidence pack](https://physiologic-3d.vercel.app/PhysioLogic-Evidence.zip)
+
+[Live factory](https://physiologic-3d.vercel.app/) · [Where the models missed](https://physiologic-3d.vercel.app/#results) · [GPT vision tests](https://physiologic-3d.vercel.app/#limits) · [Direct-agent recordings and verification](research/vision-limits/README.md)
+
+**The factory can make a new test when the first one stops separating models.** Three direct agents each passed all nine pilot diagrams. On 15 harder images GPT‑6.3 Astra scored 13/15, then 12/15 with a fresh agent in reverse order. All five errors involved cable tracing. GPT‑6.2 Astra scored 15/15 twice and GPT‑6.1 Terra scored 9/15 and 12/15. These small, related diagrams form a separate experiment from the simulated camera runs.
+
+**Across 12 simulated robot-camera sets, Gemini 3 Flash preview answered all three scenes correctly in 12 sets, Claude Sonnet 4.6 in 5 and Claude Haiku 4.5 in 3.**
+
+[Open the judge report](https://physiologic-3d.vercel.app/#audit) · [Inspect the scores and raw replies](release/vision-audit.json) · [Reproduce the comparison](release/BUILD.md#reproduce-the-judge-report)
+
+Each set asks the same question about the original scene, a physical change that flips the answer and a lighting change that keeps it. Across the sets with a correct original, Sonnet got 11/12 relights and 6/12 flips right, a **41.7 percentage point gap**. Gemini got 12/12 on each, and Haiku got 5/7 on each. The zero gaps hide very different performance.
+
+The shared comparison uses one fixed option order, 36 visible and four occluded scenes, fresh Gemini replies and archived Claude replies. The scorer reads the raw answers and allows one Markdown fence. Strict JSON scores are reported separately. A simple pixel rule scored 39/40. These small, simulated tests leave general 3D reasoning and physical robot performance unresolved.
+
+[Create a test](https://physiologic-3d.vercel.app/) · [Challenge the arena](https://physiologic-3d.vercel.app/#arena) · [Order robot camera tests](https://physiologic-3d.vercel.app/#order) · [Build locally](release/BUILD.md) · [Connect an MCP client](mcp/README.md)
+
+Choose equipment, choose a question, then set the dimensions and limits. The factory builds test images, separate answers and labeled training data. The arm example checks geometry at sampled poses. It does not operate hardware.
+
+![Arm setup and test controls](screenshots/factory/arm-studio.png)
+
+The robot camera order desk builds a fresh batch of simulated room and wrist camera scenes to a buyer's settings: seed, sets of three scenes, hidden-marker scenes, difficulty and acceptance bars. Every reference answer is checked before the desk issues a certificate, a blind kit for the model team and a private answer key. A model can then be tested live or from a returned predictions file, and the verdict compares its revise, preserve and abstain rates with the bars. Open **Cameras**, then **Tests**, and see [the order guide](release/CAMERA-ORDER.md).
+
 ### Counterfactual Physical AI Visual Task Factory, Independent 3D Geometry Verifier & Anti-Shortcut VLM/VLA Evaluation Harness
 
 **Innodata AI Hackathon 2026 | Track 2: Visual Task Factory | *Beyond the Caption* for Physical AI**
